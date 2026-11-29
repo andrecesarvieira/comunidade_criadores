@@ -1,37 +1,62 @@
 ---
 title: SEO e AEO (Answer Engine Optimization) com IA
-description: Como estruturar textos, vídeos e guias para rankear no Google e ser citado por buscadores e assistentes de IA.
+description: Como estruturar artigos, vídeos no YouTube e guias técnicos para rankear no Google, no YouTube Search e ser citado por buscadores e assistentes de IA.
 nivel: intermediario
-ultima_revisao: 2026-11-28
-tags: [seo, aeo, busca, distribuicao]
+ultima_revisao: 2026-11-29
+tags: [seo, aeo, busca, youtube-seo, distribuicao]
 ---
 
 # SEO e AEO (Answer Engine Optimization) com IA
 
-Hoje as pessoas descobrem conteúdo de duas formas principais em busca: **resultados tradicionais (Google, YouTube Search)** e **respostas sintetizadas por IA** (Perplexity, ChatGPT Search, Google AI Overviews). Otimizar para os dois exige **clareza estrutural e informação original**.
+Hoje as pessoas descobrem seu conteúdo por **3 portas de busca**: **Google tradicional**, **YouTube Search** e **motores de resposta por IA** (Perplexity, ChatGPT Search, Google AI Overviews). Otimizar para os três exige **estrutura limpa + informação original (*Information Gain*)**.
 
 ---
 
-## 1. O que funciona em SEO + AEO
+## 1. Comparativo prático: o que pesa mais em cada canal
 
-1. **Responda à pergunta principal logo no início:** um resumo objetivo de 2–3 frases antes de aprofundar ajuda tanto o leitor impaciente quanto mecanismos de resposta por IA.
-2. **Use títulos em formato de pergunta ou tarefa clara (`H2` / `H3`):** ex.: *"Como limpar áudio gravado no celular gratuitamente?"* em vez de títulos vagos como *"Dica de ouro"*.
-3. **Tabelas comparativas e listas numeradas:** modelos de IA extraem e citam com muito mais facilidade comparações estruturadas do que blocos densos de texto.
-4. **Informação primária (*Information Gain*):** inclua testes próprios, números reais, prints, exemplos práticos e limitações honestas. Texto genérico reescrito de outros sites não tem motivo para ser citado.
+| Critério | Google (Blog / Docs) | YouTube Search | AEO (Respostas de IA) |
+| :--- | :--- | :--- | :--- |
+| **Fator nº 1** | Intenção de busca + profundidade real | **CTR (capa + título) + Retenção** | Clareza estrutural + dados citáveis |
+| **Estrutura ideal** | `H1` claro, `H2/H3` em pergunta, tabelas, links internos | Palavra-chave nos 15 primeiros segundos da fala (entra na transcrição!) + capítulos | Resposta direta em 2–3 frases logo após o título + tabelas comparativas |
+| **O que mata o alcance** | Texto genérico reescrito de outros sites | Clickbait que quebra a promessa nos 30s iniciais | Conteúdo vago sem números, datas ou limitações honestas |
 
 ---
 
-## 2. Como usar IA para auditar seu conteúdo antes de publicar
+## 2. Antes vs. Depois (Aplicando SEO + AEO na prática)
+
+- ❌ **Título fraco:** *"Dica incrível de áudio para vídeos"*
+- ✅ **Título SEO + AEO:** *"Como limpar áudio gravado no celular grátis (Audacity em -14 LUFS)"*
+
+- ❌ **Abertura fraca:** *"No mundo atual da criação de conteúdo, ter um bom áudio é muito importante..."*
+- ✅ **Abertura AEO (citável em 1 bloco):** *"Para deixar uma gravação de celular com qualidade de estúdio no Audacity gratuito, aplique nesta ordem: Filtro Passa-Alta em 80 Hz, Redução de Ruído em 12 dB, Compressor 3:1 (-18 dB), Limiter em -1 dB e Loudness Normalization para -14 LUFS."*
+
+---
+
+## 3. Checklist rápido de YouTube SEO (5 minutos antes de publicar)
+
+- [ ] A frase/tema principal foi **falada nos primeiros 20 segundos** do vídeo (o YouTube indexa o áudio/transcrição).
+- [ ] Título com até **60 caracteres** (evita corte no celular) com a palavra-chave no início.
+- [ ] Os **2 primeiros parágrafos da descrição** resumem o valor real do vídeo de forma natural (sem lista de spam de tags).
+- [ ] **Capítulos com timestamps** (`00:00`, `01:30`...) descrevendo cada subtópico — aparecem como resultados diretos no Google!
+- [ ] Legenda `.srt` revisada enviada manualmente (gerada grátis com Whisper).
+
+---
+
+## 4. Prompt de auditoria SEO + AEO antes de publicar
 
 ```text
-Atue como especialista em SEO e AEO. Analise o rascunho abaixo para a palavra-chave principal "[PALAVRA-CHAVE]".
+Atue como especialista em SEO e AEO. Analise o rascunho abaixo para a busca principal "[PALAVRA-CHAVE]".
 
-Me entregue:
-1. Lacunas de conteúdo: que dúvidas importantes o leitor ainda terá depois de ler este texto?
+Entregue:
+1. Lacunas reais: que dúvidas importantes o leitor ainda terá depois de ler este conteúdo?
 2. 3 sugestões de título (até 60 caracteres) e meta description (até 155 caracteres)
-3. Trechos que estão vagos demais e precisam de exemplos concretos ou tabelas
-4. 5 perguntas frequentes (FAQ) reais para adicionar ao final.
+3. Trechos vagos demais que deveriam virar tabela, comando copiável ou exemplo numérico
+4. 5 perguntas frequentes (FAQ) objetivas (40–60 palavras cada) para incluir ao final.
 
 Rascunho:
 [COLE AQUI]
 ```
+
+## Apoio visual (Vídeo Auditado pela Transcrição Integral)
+
+- [O que é SEO e seus principais pilares? Em 10 minutos! — Semrush Brasil](https://www.youtube.com/watch?v=hWd-Cfqd0B8) *(✅ 1.759 palavras auditadas)*

@@ -1,40 +1,45 @@
 ---
 title: Música, Trilhas Sonoras e Efeitos Sonoros (SFX) com IA
-description: Como criar trilhas de fundo e efeitos sonoros com IA sem problemas de direitos autorais, mixar corretamente com a voz e usar bancos gratuitos.
+description: Comparativo de licenças comerciais (Suno, Udio, YouTube Audio Library, Freesound), prompts prontos por clima emocional e mixagem exata com auto-ducking.
 nivel: iniciante
-ultima_revisao: 2026-11-28
-tags: [musica, trilha-sonora, sfx, copyright, audio]
+ultima_revisao: 2026-11-29
+tags: [musica, trilha-sonora, sfx, copyright, audio, mixagem]
 ---
 
 # Música, Trilhas Sonoras e Efeitos Sonoros (SFX) com IA
 
-A trilha sonora define o clima emocional do vídeo — mas usar músicas protegidas gera reivindicação de **Content ID** e transfere 100% da receita do vídeo para terceiros.
+A trilha sonora conduz a emoção do vídeo — mas usar música com direitos autorais gera reivindicação de **Content ID** e transfere 100% da receita do vídeo para terceiros.
 
 ---
 
-## 1. Quando usar IA vs. bancos gratuitos livres de copyright
+## 1. Licenças comerciais na prática (o que pode monetizar sem risco)
 
-- **Bancos 100% gratuitos (mais seguros juridicamente):**
-  - **YouTube Audio Library** (dentro do próprio YouTube Studio — zero risco de Content ID).
-  - **Freesound.org** (efeitos sonoros sob licenças Creative Commons — confira se é `CC0` ou `CC-BY`).
-  - **Pixabay Music / SFX** (confira sempre a licença individual antes de usar).
-- **Geração de música e SFX com IA (ex.: Suno, Udio, ElevenLabs SFX, modelos abertos como Stable Audio / MusicGen):**
-  - **Atenção crítica à licença:** na maioria das plataformas de música com IA, **o plano gratuito NÃO dá direito de uso comercial/monetizado** — apenas planos pagos concedem licença comercial para o que foi gerado durante a assinatura ativa. Leia sempre os termos antes de publicar um vídeo monetizado.
-
----
-
-## 2. Como pedir trilhas de fundo úteis (e não músicas que brigam com a voz)
-
-O erro clássico ao gerar trilha com IA é criar uma música cheia de vocais e instrumentos agudos que competem com a sua narração.
-
-- Peça sempre **instrumental** (*no vocals*).
-- Especifique clima, instrumento principal e andamento:
-  - Ex.: *"minimal ambient lo-fi background beat, soft Rhodes piano, subtle bass, 85 BPM, calm documentary mood, no vocals, clean mix"*.
+| Fonte | Custo | Pode monetizar no YouTube? | Cuidado principal |
+| :--- | :--- | :--- | :--- |
+| **YouTube Audio Library** | **R$ 0** | **Sim (mais seguro)** | Confira se a faixa exige crédito na descrição (*CC-BY*) |
+| **Freesound.org** | **R$ 0** | **Sim** (em faixas `CC0` e `CC-BY`) | Filtre pela licença `Creative Commons 0` para não precisar atribuir |
+| **Pixabay Music / SFX** | **R$ 0** | Sim (com ressalva) | Algumas faixas registradas depois geram falso Content ID — guarde o PDF de licença do download |
+| **Suno / Udio (IA Musical)** | Freemium | **Apenas no plano pago!** | **Atenção:** músicas geradas no plano gratuito geralmente **NÃO** possuem licença comercial |
+| **Modelos locais (MusicGen / Stable Audio Open)** | **R$ 0** | Sim (conforme licença do modelo) | Qualidade menor que Suno/Udio, bom para fundos ambientes simples |
 
 ---
 
-## 3. Regra prática de mixagem (Voz vs. Trilha)
+## 2. Prompts prontos para trilhas instrumentais (sem brigar com a voz)
 
-- **Voz principal:** entre `-6 dB` e `-12 dB` nos picos (áudio final em `-14 LUFS`).
-- **Trilha sonora de fundo:** entre **`-24 dB` e `-30 dB`** (ela deve ser *sentida*, não competir com a fala).
-- **Efeitos sonoros (SFX):** use com moderação (transições, alertas sutis, *whoosh* suave) entre `-14 dB` e `-18 dB`.
+O erro clássico é gerar música com vocais ou instrumentos estridentes. Peça sempre **`instrumental, no vocals, clean mix`**:
+
+| Clima do Vídeo | Prompt pronto em inglês (melhor aderência nos modelos) |
+| :--- | :--- |
+| **Tutorial / Explicativo** | `minimal lo-fi background beat, soft Rhodes piano, subtle muted bass, 85 BPM, calm focused mood, instrumental, no vocals, clean mix` |
+| **Documentário / História** | `cinematic subtle ambient documentary underscore, warm low cello pads, gentle minimalist piano pulse, 72 BPM, atmospheric, instrumental, no vocals` |
+| **Mistério / Tensão Narrativa** | `dark minimalist investigative underscore, deep subtle synth bass pulse, light ticking percussion, suspenseful mood, 90 BPM, instrumental, no vocals` |
+| **Tech / Ritmo Rápido (Shorts)** | `modern upbeat electronic tech background groove, crisp soft percussion, light plucky synth, 112 BPM, clean commercial mix, instrumental, no vocals` |
+
+---
+
+## 3. Mixagem exata: Voz vs. Trilha vs. SFX
+
+- **Voz principal:** picos entre `-6 dB` e `-12 dB`, loudness final em **`-14 LUFS`**.
+- **Trilha sonora de fundo:** **`-24 dB` a `-30 dB`** (se você percebe a música conscientemente enquanto alguém fala, ela está alta demais!).
+- **Efeitos sonoros (SFX):** *whoosh* suave, clique limpo ou transição de capítulo entre **`-16 dB` e `-20 dB`**.
+- **Dica de *Auto-Ducking* no DaVinci Resolve (Fairlight):** use o Compressor da faixa de música com *Sidechain (Send/Listen)* apontando para a faixa da voz — a música abaixa automaticamente `-4 dB` sempre que você fala e sobe suavemente nas pausas!

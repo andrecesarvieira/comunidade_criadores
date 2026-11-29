@@ -41,14 +41,14 @@ Ideal se você quer **clonar a si mesmo** para gravar avisos, aulas curtas ou ve
 4. **Mantenha gestos sutis** — braços cruzando na frente do rosto estragam o treinamento do avatar.
 
 ### Realidade de custos na nuvem (o fator 2,5×)
-- Planos de entrada (ex.: HeyGen Creator, Hedra) custam em torno de **US\$ 24–30/mês** (~R\$ 140–175/mês) para minutos limitados, fora o custo de voz (ElevenLabs ~US\$ 5–22/mês).
+- Planos de entrada (ex.: HeyGen Creator, Hedra) custam em torno de **US$ 24–30/mês** (~R$ 140–175/mês) para minutos limitados, fora o custo de voz (ElevenLabs ~US$ 5–22/mês).
 - **Fator oculto:** você quase sempre gera cada cena **2 a 3 vezes** para corrigir pronúncia, piscada estranha ou gesto repetitivo. Um vídeo final de 5 minutos facilmente consome **12 a 15 minutos de créditos**.
 
 ---
 
 ## 4. Caminho B — Avatar e Consistência 100% Local / Open-Source (Custo quase zero)
 
-Ideal para quem quer **controle total, sem mensalidade** (rodando em GPU NVIDIA 12–24GB local ou alugando GPU no RunPod/Vast.ai por ~US\$ 0,40/hora).
+Ideal para quem quer **controle total, sem mensalidade** (rodando em GPU NVIDIA 12–24GB local ou alugando GPU no RunPod/Vast.ai por ~US$ 0,40/hora).
 
 ```mermaid
 flowchart LR
@@ -63,7 +63,7 @@ flowchart LR
 1. **Gerar ou fotografar a imagem mestre:** preencha `ficha-consistencia-personagem.md` e gere sua imagem base limpa com iluminação de estúdio.
 2. **Travar a identidade facial:**
    - **Sem treinar modelo (mais rápido):** use nós de referência facial no ComfyUI (**IP-Adapter FaceID** ou **Flux PuLID**) apontando para a imagem mestre.
-   - **Consistência máxima (para série longa):** gere 15–20 variações limpas de ângulo/expressão e treine um **LoRA de Flux** (custa cerca de US\$ 1,50–3,00 em GPU alugada por 40 minutos usando `ai-toolkit` ou `Kohya_ss`). Carregue o `.safetensors` no nosso blueprint `consistencia-personagem-referencia.json` com peso `0.80–0.90`.
+   - **Consistência máxima (para série longa):** gere 15–20 variações limpas de ângulo/expressão e treine um **LoRA de Flux** (custa cerca de US$ 1,50–3,00 em GPU alugada por 40 minutos usando `ai-toolkit` ou `Kohya_ss`). Carregue o `.safetensors` no nosso blueprint `consistencia-personagem-referencia.json` com peso `0.80–0.90`.
 3. **Animar fala e expressões (*Lip-Sync*):**
    - Combine a imagem gerada + arquivo `.wav` da voz (limpo em `-14 LUFS`) em pipelines abertos de animação facial guiada por áudio no ComfyUI (ex.: **LivePortrait** para transferência de expressão a partir de um vídeo seu gravado no celular, ou **EchoMimic / Sonic / Hallo** para áudio → rosto falando).
 4. **Upscale e correção final:** passe por um *Face Restore* leve (sem exagerar para não ficar com "pele de plástico") antes de levar ao DaVinci Resolve.

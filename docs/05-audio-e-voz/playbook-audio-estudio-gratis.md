@@ -6,11 +6,11 @@ ultima_revisao: 2026-11-29
 tags: [playbook, audio, audacity, ffmpeg, lufs, gratuito]
 ---
 
-# Playbook: Áudio de Estúdio R\$ 0 (Audacity + FFmpeg)
+# Playbook: Áudio de Estúdio R$ 0 (Audacity + FFmpeg)
 
 - **O que você vai construir:** uma voz gravada no celular ou microfone simples limpa, encorpada e nivelada exatamente em **`-14 LUFS`** (padrão oficial de volume do YouTube e Spotify).
 - **Tempo de execução:** 5 a 10 minutos (ou 10 segundos via comando FFmpeg).
-- **Custo:** R\$ 0 (100% open-source, roda em qualquer PC sem placa de vídeo).
+- **Custo:** R$ 0 (100% open-source, roda em qualquer PC sem placa de vídeo).
 
 ---
 

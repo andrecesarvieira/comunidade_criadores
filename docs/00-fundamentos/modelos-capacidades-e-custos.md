@@ -54,46 +54,46 @@ flowchart TD
 
 | Família de Modelos | Onde encontrar (oficial) | Ponto forte para criadores | Custo realista |
 | :--- | :--- | :--- | :--- |
-| **Google Gemini** | [aistudio.google.com](https://aistudio.google.com) / [gemini.google.com](https://gemini.google.com) | Janela de contexto gigante (analisa vídeos longos, áudios e PDFs inteiros) e camada gratuita generosa no AI Studio. | Grátis (cota diária) · Assinatura ~US\$ 20/mês · API por token |
-| **Claude (Anthropic)** | [claude.ai](https://claude.ai) / [console.anthropic.com](https://console.anthropic.com) | Escrita mais natural, ótima aderência ao seu Manual de Tom de Voz e síntese editorial. | Grátis (limitado) · Assinatura ~US\$ 20/mês · API por token |
-| **ChatGPT / GPT (OpenAI)** | [chatgpt.com](https://chatgpt.com) / [platform.openai.com](https://platform.openai.com) | Versátil, busca web integrada, geração de imagem nativa e edição interativa. | Grátis (limitado) · Assinatura ~US\$ 20/mês · API por token |
-| **Modelos Abertos (Qwen, Llama, Gemma, DeepSeek)** | [ollama.com](https://ollama.com) / [huggingface.co](https://huggingface.co) / [openrouter.ai](https://openrouter.ai) | Custo zero rodando localmente (ou centavos via API em agregadores como OpenRouter). | R\$ 0 local (exige RAM/GPU) · API muito barata |
+| **Google Gemini** | [aistudio.google.com](https://aistudio.google.com) / [gemini.google.com](https://gemini.google.com) | Janela de contexto gigante (analisa vídeos longos, áudios e PDFs inteiros) e camada gratuita generosa no AI Studio. | Grátis (cota diária) · Assinatura ~US$ 20/mês · API por token |
+| **Claude (Anthropic)** | [claude.ai](https://claude.ai) / [console.anthropic.com](https://console.anthropic.com) | Escrita mais natural, ótima aderência ao seu Manual de Tom de Voz e síntese editorial. | Grátis (limitado) · Assinatura ~US$ 20/mês · API por token |
+| **ChatGPT / GPT (OpenAI)** | [chatgpt.com](https://chatgpt.com) / [platform.openai.com](https://platform.openai.com) | Versátil, busca web integrada, geração de imagem nativa e edição interativa. | Grátis (limitado) · Assinatura ~US$ 20/mês · API por token |
+| **Modelos Abertos (Qwen, Llama, Gemma, DeepSeek)** | [ollama.com](https://ollama.com) / [huggingface.co](https://huggingface.co) / [openrouter.ai](https://openrouter.ai) | Custo zero rodando localmente (ou centavos via API em agregadores como OpenRouter). | R$ 0 local (exige RAM/GPU) · API muito barata |
 
 ### B. Modelos de Imagem
 
 | Família / Ferramenta | Onde encontrar (oficial) | Ponto forte | Custo realista |
 | :--- | :--- | :--- | :--- |
-| **Flux (Black Forest Labs)** | [bfl.ai](https://bfl.ai) ou local via [ComfyUI](https://www.comfy.org) | Alta fidelidade, excelente em fotografia editorial e versões abertas para rodar localmente com LoRAs. | R\$ 0 local (GPU 12GB+ VRAM) · API ~US\$ 0,02–0,06/imagem |
-| **Ideogram** | [ideogram.ai](https://ideogram.ai) | Melhor controle para gerar texto legível dentro de capas e pôsteres. | Freemium · Planos a partir de ~US\$ 8–20/mês |
-| **Midjourney** | [midjourney.com](https://www.midjourney.com) | Direção de arte muito consistente e estética refinada out-of-the-box. | Apenas pago (~US\$ 10–30/mês) |
+| **Flux (Black Forest Labs)** | [bfl.ai](https://bfl.ai) ou local via [ComfyUI](https://www.comfy.org) | Alta fidelidade, excelente em fotografia editorial e versões abertas para rodar localmente com LoRAs. | R$ 0 local (GPU 12GB+ VRAM) · API ~US$ 0,02–0,06/imagem |
+| **Ideogram** | [ideogram.ai](https://ideogram.ai) | Melhor controle para gerar texto legível dentro de capas e pôsteres. | Freemium · Planos a partir de ~US$ 8–20/mês |
+| **Midjourney** | [midjourney.com](https://www.midjourney.com) | Direção de arte muito consistente e estética refinada out-of-the-box. | Apenas pago (~US$ 10–30/mês) |
 
 ### C. Modelos de Vídeo
 
 | Família / Ferramenta | Onde encontrar (oficial) | Ponto forte | Custo realista |
 | :--- | :--- | :--- | :--- |
-| **Modelos Abertos (LTX, Wan, Hunyuan)** | [huggingface.co](https://huggingface.co) + [ComfyUI](https://www.comfy.org) | Sem mensalidade, controle total via nós, ideal para experimentar sem queimar créditos. | R\$ 0 local (GPU 12–24GB VRAM) ou GPU em nuvem (~US\$ 0,40–1,00/hora) |
-| **Veo (Google) / Runway / Kling / Luma** | Sites oficiais de cada lab | Alta qualidade cinematográfica para B-roll curto (*image-to-video*). | **Atenção:** créditos acabam rápido (~US\$ 15–95/mês). Cada clipe aproveitável costuma exigir 2–4 tentativas. |
+| **Modelos Abertos (LTX, Wan, Hunyuan)** | [huggingface.co](https://huggingface.co) + [ComfyUI](https://www.comfy.org) | Sem mensalidade, controle total via nós, ideal para experimentar sem queimar créditos. | R$ 0 local (GPU 12–24GB VRAM) ou GPU em nuvem (~US$ 0,40–1,00/hora) |
+| **Veo (Google) / Runway / Kling / Luma** | Sites oficiais de cada lab | Alta qualidade cinematográfica para B-roll curto (*image-to-video*). | **Atenção:** créditos acabam rápido (~US$ 15–95/mês). Cada clipe aproveitável costuma exigir 2–4 tentativas. |
 
 ### D. Áudio, Voz e Transcrição
 
 | Família / Ferramenta | Onde encontrar (oficial) | Ponto forte | Custo realista |
 | :--- | :--- | :--- | :--- |
-| **Whisper / Faster-Whisper** | [github.com/SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Transcrição e legendas `.srt` quase perfeitas em PT-BR. | **R\$ 0** (roda até em CPU comum ou Google Colab grátis) |
-| **Kokoro / F5-TTS** | [huggingface.co](https://huggingface.co) | Narração sintética aberta com boa naturalidade. | **R\$ 0** (local) |
-| **ElevenLabs** | [elevenlabs.io](https://elevenlabs.io) | Referência em naturalidade de voz e dublagem. | Freemium (~US\$ 5–22+/mês conforme minutos) |
+| **Whisper / Faster-Whisper** | [github.com/SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Transcrição e legendas `.srt` quase perfeitas em PT-BR. | **R$ 0** (roda até em CPU comum ou Google Colab grátis) |
+| **Kokoro / F5-TTS** | [huggingface.co](https://huggingface.co) | Narração sintética aberta com boa naturalidade. | **R$ 0** (local) |
+| **ElevenLabs** | [elevenlabs.io](https://elevenlabs.io) | Referência em naturalidade de voz e dublagem. | Freemium (~US$ 5–22+/mês conforme minutos) |
 
 ---
 
 ## 4. Quanto custa manter uma operação real de criação?
 
-A armadilha mais comum de iniciantes é assinar 4 ou 5 ferramentas ao mesmo tempo e gastar **R\$ 500+/mês** sem ainda ter audiência nem receita.
+A armadilha mais comum de iniciantes é assinar 4 ou 5 ferramentas ao mesmo tempo e gastar **R$ 500+/mês** sem ainda ter audiência nem receita.
 
 | Perfil | Estratégia recomendada | Custo mensal realista |
 | :--- | :--- | :--- |
-| **Iniciante (Validação)** | Cotas gratuitas (Gemini AI Studio / ChatGPT Free) + sua voz + Whisper + DaVinci Resolve + Photopea/Canva Free | **R\$ 0** |
-| **Criador Regular** | 1 única assinatura de LLM (~US\$ 20) + ferramentas gratuitas de edição/áudio + créditos pontuais de API só quando precisar | **~R\$ 110 a R\$ 150/mês** |
-| **Criador Técnico (Open-Source)** | PC com GPU dedicada (NVIDIA 12GB–24GB VRAM) rodando Ollama + ComfyUI + Whisper + n8n | **R\$ 0 de assinatura** (custo único de hardware + energia) |
+| **Iniciante (Validação)** | Cotas gratuitas (Gemini AI Studio / ChatGPT Free) + sua voz + Whisper + DaVinci Resolve + Photopea/Canva Free | **R$ 0** |
+| **Criador Regular** | 1 única assinatura de LLM (~US$ 20) + ferramentas gratuitas de edição/áudio + créditos pontuais de API só quando precisar | **~R$ 110 a R$ 150/mês** |
+| **Criador Técnico (Open-Source)** | PC com GPU dedicada (NVIDIA 12GB–24GB VRAM) rodando Ollama + ComfyUI + Whisper + n8n | **R$ 0 de assinatura** (custo único de hardware + energia) |
 
 ::: tip Regra prática de API vs. Assinatura
-Se você usa uma ferramenta só 3 vezes por mês (por exemplo, gerar 20 imagens ou 10 minutos de áudio), **não assine um plano mensal caro**. Use APIs ou agregadores sob demanda (como OpenRouter, fal.ai ou Replicate), onde você deposita US\$ 5 e usa por meses pagando centavos por execução.
+Se você usa uma ferramenta só 3 vezes por mês (por exemplo, gerar 20 imagens ou 10 minutos de áudio), **não assine um plano mensal caro**. Use APIs ou agregadores sob demanda (como OpenRouter, fal.ai ou Replicate), onde você deposita US$ 5 e usa por meses pagando centavos por execução.
 :::

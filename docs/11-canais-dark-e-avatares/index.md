@@ -21,10 +21,10 @@ As redes sociais estão cheias de anúncios prometendo *"fature em dólar dormin
 ## Guias desta seção
 
 ### Playbooks Cirúrgicos (Como Fazer de Verdade + Custos + Políticas)
-- [**Playbook Completo: Do Zero ao Primeiro Vídeo de Canal Dark (R\$ 0)**](./playbook-canal-dark-do-zero) — O que é possível vs. impossível, formatos que monetizam e passo a passo de 8 minutos gastando R\$ 0.
+- [**Playbook Completo: Do Zero ao Primeiro Vídeo de Canal Dark (R$ 0)**](./playbook-canal-dark-do-zero) — O que é possível vs. impossível, formatos que monetizam e passo a passo de 8 minutos gastando R$ 0.
 - [**Playbook Completo: Avatar Digital na Prática (Nuvem vs. Local)**](./playbook-avatar-digital-na-pratica) — Possível vs. impossível, gravação base na nuvem, pipeline open-source (ComfyUI + LoRA + Lip-Sync) e edição anti-Vale da Estranheza.
 - [**Políticas de Monetização, Conteúdo Repetitivo e Rotulagem de IA**](./politicas-monetizacao-e-desmonetizacao) — Quando marcar conteúdo sintético, como evitar bloqueio no YPP e como gravar um vídeo de recurso (*appeal*) aprovado.
-- [**Custos Reais, Matemática de Break-Even e Armadilhas Financeiras**](./custos-reais-canal-dark-e-avatar) — Comparativo de 6 stacks (R\$ 0 a R\$ 1.105/mês) + planilha baixável de break-even.
+- [**Custos Reais, Matemática de Break-Even e Armadilhas Financeiras**](./custos-reais-canal-dark-e-avatar) — Comparativo de 6 stacks (R$ 0 a R$ 1.105/mês) + planilha baixável de break-even.
 
 ### Visão Estratégica e Outros Modelos Sem Paywall
 - [**Monetização Real e Sustentável para Criadores**](./monetizacao-real-para-criadores) — As 5 fontes reais de receita além do AdSense (serviços B2B, produtos úteis, publis e comunidade).

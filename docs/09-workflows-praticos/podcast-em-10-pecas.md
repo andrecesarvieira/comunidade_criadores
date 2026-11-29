@@ -10,7 +10,7 @@ tags: [workflow, repurposing, podcast, multiplicacao]
 
 - **Resultado final:** 1 episódio longo + 4 cortes verticais + 1 newsletter + 2 carrosséis + 2 posts curtos + show notes com capítulos.
 - **Tempo estimado:** 1h30 após a gravação.
-- **Custo estimado:** R\$ 0 (Whisper + LLM gratuito + DaVinci/CapCut + Canva/Figma).
+- **Custo estimado:** R$ 0 (Whisper + LLM gratuito + DaVinci/CapCut + Canva/Figma).
 
 ```mermaid
 flowchart TD

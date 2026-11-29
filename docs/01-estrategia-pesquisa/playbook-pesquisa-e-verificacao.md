@@ -10,7 +10,7 @@ tags: [playbook, pesquisa, fact-checking, comentarios, yt-dlp, estrategia]
 
 - **O que você vai construir:** um processo replicável para descobrir pautas com demanda comprovada (sem "achismo") e eliminar erros factuais/alucinações antes de gravar.
 - **Tempo de execução:** 20 minutos por pauta.
-- **Custo:** R\$ 0.
+- **Custo:** R$ 0.
 
 ---
 

@@ -39,7 +39,7 @@
         "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={{ $json.gemini_api_key }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Você é curador editorial para {{ $json.nicho }}. Analise os títulos abaixo e selecione APENAS os 3 mais relevantes para virar vídeo ou artigo prático. Para cada um retorne JSON {titulo_original, link, angulo_de_pauta, gancho_3s}.\\n\\nItens:\\n{{ $json.lista_noticias }}\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"responseMimeType\": \"application/json\"\n  }\n}",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: `Você é curador editorial para ${$json.nicho}. Analise os títulos abaixo e selecione APENAS os 3 mais relevantes para virar vídeo ou artigo prático. Para cada um retorne JSON {pautas: [{titulo_original, link, angulo_de_pauta, gancho_3s}]}.\n\nItens:\n${$json.lista_noticias}` }] }], generationConfig: { responseMimeType: 'application/json' } }) }}",
         "options": {}
       },
       "id": "radar-4",

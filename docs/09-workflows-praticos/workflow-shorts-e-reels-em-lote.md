@@ -6,12 +6,12 @@ ultima_revisao: 2026-11-29
 tags: [workflow, shorts, reels, tiktok, producao-em-lote, gratuito]
 ---
 
-# Workflow: 7 Vídeos Curtos Autorais em 1 Tarde (R\$ 0)
+# Workflow: 7 Vídeos Curtos Autorais em 1 Tarde (R$ 0)
 
 Gravar 1 vídeo curto por dia consome energia demais (montar luz, câmera, microfone e editor 7 vezes na semana). A produção em **lote (*batching*)** resolve isso em **~3 horas** por semana.
 
 - **Resultado final:** 7 vídeos verticais (`9:16`, 35–55s) prontos com áudio `-14 LUFS`, cortes rápidos e legendas limpas.
-- **Custo:** R\$ 0.
+- **Custo:** R$ 0.
 
 ---
 

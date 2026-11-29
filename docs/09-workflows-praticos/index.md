@@ -12,9 +12,9 @@ Ferramentas isoladas raramente geram o melhor resultado — o ganho real está n
 
 ## Workflows disponíveis
 
-- [**Do Tema ao Vídeo Publicado no YouTube**](./do-tema-ao-video-youtube) — Fluxo completo em 6 etapas com custo R\$ 0.
+- [**Do Tema ao Vídeo Publicado no YouTube**](./do-tema-ao-video-youtube) — Fluxo completo em 6 etapas com custo R$ 0.
 - [**1 Podcast ou Live em 10 Peças de Conteúdo**](./podcast-em-10-pecas) — Repurposing multiplataforma preservando sua voz real.
-- [**7 Vídeos Curtos Autorais em 1 Tarde (R\$ 0)**](./workflow-shorts-e-reels-em-lote) — Produção em lote (*batching*) com `auto-editor`, Whisper e template fixo.
+- [**7 Vídeos Curtos Autorais em 1 Tarde (R$ 0)**](./workflow-shorts-e-reels-em-lote) — Produção em lote (*batching*) com `auto-editor`, Whisper e template fixo.
 
 ## Workflows planejados
 

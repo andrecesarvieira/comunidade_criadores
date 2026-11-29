@@ -10,7 +10,7 @@ tags: [trilhas, roadmap, aprendizado]
 
 Não sabe por onde começar? Escolha a trilha que mais combina com o seu objetivo atual.
 
-## 1. Primeiros Passos (Iniciante — Custo R\$ 0)
+## 1. Primeiros Passos (Iniciante — Custo R$ 0)
 
 Para quem quer sair do básico e usar IA sem gastar dinheiro à toa nem gerar conteúdo genérico.
 
@@ -24,9 +24,9 @@ Para quem quer sair do básico e usar IA sem gastar dinheiro à toa nem gerar co
 ## 2. Criador de Vídeos (YouTube, Reels, TikTok e Shorts)
 
 1. [Roteiros para YouTube e Vídeos Curtos](/02-texto-e-roteiros/roteiros-youtube-e-videos-curtos)
-2. [Playbook: Thumbnail de Alto CTR no Photopea R\$ 0](/03-imagem-e-design/playbook-thumbnail-photopea)
+2. [Playbook: Thumbnail de Alto CTR no Photopea R$ 0](/03-imagem-e-design/playbook-thumbnail-photopea)
 3. [Playbook: OBS Studio Profissional + Filtros de Microfone](/04-video-e-animacao/playbook-obs-microfone-e-gravacao)
-4. [Playbook: Áudio de Estúdio R\$ 0 (-14 LUFS)](/05-audio-e-voz/playbook-audio-estudio-gratis)
+4. [Playbook: Áudio de Estúdio R$ 0 (-14 LUFS)](/05-audio-e-voz/playbook-audio-estudio-gratis)
 5. [Playbook: DaVinci Resolve Gratuito para Criadores](/04-video-e-animacao/playbook-davinci-resolve-criadores)
 6. [Playbook: Legendas (.srt) e Cortes Automáticos com Whisper](/04-video-e-animacao/playbook-whisper-legendas-e-cortes)
 7. [Workflow: 7 Vídeos Curtos em 1 Tarde](/09-workflows-praticos/workflow-shorts-e-reels-em-lote)
@@ -49,9 +49,9 @@ Para quem quer sair do básico e usar IA sem gastar dinheiro à toa nem gerar co
 
 ## 5. Canal Dark & Avatar Digital (Sem Paywall e Sem Ilusão)
 
-1. [Checklist Anti-Ilusão (Antes de Gastar R\$ 1)](/11-canais-dark-e-avatares/detector-de-promessas-falsas)
+1. [Checklist Anti-Ilusão (Antes de Gastar R$ 1)](/11-canais-dark-e-avatares/detector-de-promessas-falsas)
 2. [Custos Reais e Matemática de Break-Even](/11-canais-dark-e-avatares/custos-reais-canal-dark-e-avatar)
 3. [Políticas de Monetização, Conteúdo Repetitivo e Rotulagem de IA](/11-canais-dark-e-avatares/politicas-monetizacao-e-desmonetizacao)
-4. [Playbook Completo: Do Zero ao Primeiro Vídeo de Canal Dark (R\$ 0)](/11-canais-dark-e-avatares/playbook-canal-dark-do-zero)
+4. [Playbook Completo: Do Zero ao Primeiro Vídeo de Canal Dark (R$ 0)](/11-canais-dark-e-avatares/playbook-canal-dark-do-zero)
 5. [Playbook Completo: Avatar Digital na Prática (Nuvem vs. Local)](/11-canais-dark-e-avatares/playbook-avatar-digital-na-pratica)
 6. [Monetização Real e Sustentável para Criadores](/11-canais-dark-e-avatares/monetizacao-real-para-criadores)

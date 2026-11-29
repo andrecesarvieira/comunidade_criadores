@@ -20,28 +20,26 @@ Este projeto nasceu para ajudar criadores de conteúdo — do iniciante absoluto
 | [04. Vídeo e Animação](docs/04-video-e-animacao/index.md) | Geração de vídeo, cortes automáticos, legendas e B-roll |
 | [05. Áudio e Voz](docs/05-audio-e-voz/index.md) | Limpeza de áudio, TTS, clonagem de voz, podcasts e trilhas |
 | [06. Automação e Agentes](docs/06-automacao-e-agentes/index.md) | Fluxos (n8n/Make), agentes e repurposing em escala |
-| [07. Catálogo de Ferramentas](docs/07-ferramentas/index.md) | Comparativos honestos (grátis, freemium e open-source) |
-| [08. Prompts e Templates](docs/08-prompts-e-templates/index.md) | Prompts testados e prontos para copiar |
-| [09. Workflows Práticos](docs/09-workflows-praticos/index.md) | Processos completos passo a passo |
-| [10. Glossário](docs/10-glossario/index.md) | Termos de IA traduzidos para linguagem de criador |
-| [11. Canais Dark & Avatares (Sem Paywall)](docs/11-canais-dark-e-avatares/index.md) | Tudo o que cursos caros vendem (canal dark, avatar digital e monetização) de graça e sem ilusão |
+| [07. Catálogo de Ferramentas, Blueprints e Vídeos](docs/07-ferramentas/index.md) | Comparativos honestos, [Central de Blueprints](docs/07-ferramentas/central-de-blueprints.md) (JSON/scripts baixáveis) e [Vídeos Auditados](docs/07-ferramentas/videos-auditados.md) |
+| [08. Prompts e Templates](docs/08-prompts-e-templates/index.md) | 19 prompts testados (básicos e avançados) prontos para copiar |
+| [09. Workflows Práticos](docs/09-workflows-praticos/index.md) | Processos completos ponta a ponta (YouTube, Podcast 1→10, 7 Shorts em 1 Tarde) |
+| [10. Glossário](docs/10-glossario/index.md) | 43 termos de IA, áudio, vídeo e monetização traduzidos (A–Z) |
+| [11. Canais Dark & Avatares (Sem Paywall)](docs/11-canais-dark-e-avatares/index.md) | Playbooks cirúrgicos de Canal Dark e Avatar Digital, políticas YPP, custos reais/break-even e checklist anti-ilusão |
 
 ---
 
-## Como rodar o site localmente
+## Automações e Auditoria do Repositório
 
-Este repositório usa [VitePress](https://vitepress.dev/) para transformar todos os arquivos Markdown de `docs/` em um site rápido e pesquisável.
-
-```bash
-npm install
-npm run docs:dev
-```
-
-Para gerar o build de produção:
+Este projeto é mantido com automações transparentes (veja [FONTES.md](FONTES.md) e [CURADORIA.md](CURADORIA.md)):
 
 ```bash
-npm run docs:build
-npm run docs:preview
+npm run docs:dev          # Sobe o site localmente com busca e Mermaid
+npm run docs:build        # Valida links internos e gera o build de produção
+npm run sources:opml      # Atualiza sources/fontes.opml a partir de sources/fontes.json
+npm run radar:run         # Coleta novidades dos feeds RSS/Atom oficiais e open-source
+npm run docs:stale        # Verifica páginas sem revisão há mais de 180 dias
+npm run audit:video -- URL # Audita a transcrição integral + links de 1 vídeo do YouTube
+npm run youtube:pipeline  # Pesquisa no YouTube (PT/EN), audita transcrições e gera videos-auditados.md
 ```
 
 ---

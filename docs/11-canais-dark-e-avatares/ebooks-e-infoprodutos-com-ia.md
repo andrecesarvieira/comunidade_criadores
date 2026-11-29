@@ -35,8 +35,8 @@ IA funciona muito bem como **editora, pesquisadora e organizadora**, mas muito m
 - **Declaração obrigatória:** a Amazon exige que você informe na publicação se o texto, tradução ou imagens foram **gerados por IA** (*AI-generated*) ou apenas **assistidos por IA** (*AI-assisted*). Mentir nessa declaração pode encerrar a conta permanentemente.
 - **Limite e saturação:** a Amazon limitou a publicação a no máximo 3 livros por dia justamente para frear spam de IA. Nichos como livros de colorir, cadernos de atividades e resumos genéricos têm concorrência gigantesca — subir um livro sem público ou estratégia de descoberta normalmente gera **zero vendas**.
 
-### PLRs (Private Label Rights) e E-books de R\$ 19–R\$ 47 via Anúncio
-- **A conta do tráfego pago que quase ninguém mostra:** se você vende um e-book de R\$ 27 e paga R\$ 25–R\$ 40 em anúncios (Meta Ads) para conseguir cada venda, você **toma prejuízo a cada cliente** — a menos que domine copywriting, funil com upsell/order bump e testes constantes de criativos.
+### PLRs (Private Label Rights) e E-books de R$ 19–R$ 47 via Anúncio
+- **A conta do tráfego pago que quase ninguém mostra:** se você vende um e-book de R$ 27 e paga R$ 25–R$ 40 em anúncios (Meta Ads) para conseguir cada venda, você **toma prejuízo a cada cliente** — a menos que domine copywriting, funil com upsell/order bump e testes constantes de criativos.
 - **Reembolso e reputação:** quem compra um PDF genérico cuspido por IA pede reembolso, reclama no Reclame Aqui e nunca mais compra nada de você.
 
 ---

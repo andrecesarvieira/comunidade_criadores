@@ -8,6 +8,10 @@ tags: [avatar-digital, influenciador-ia, consistencia-facial, lip-sync, etica]
 
 # Avatar e Influenciador de Autoridade Digital
 
+::: tip Quer o passo a passo técnico completo?
+Esta página apresenta os conceitos e limites éticos. Para o tutorial detalhado (gravação base na nuvem, pipeline 100% local com ComfyUI + LoRA + Lip-Sync, ficha de consistência baixável e edição anti-Vale da Estranheza), acesse o [**Playbook Completo: Avatar Digital na Prática**](./playbook-avatar-digital-na-pratica) e [**Custos Reais e Break-Even**](./custos-reais-canal-dark-e-avatar).
+:::
+
 Um dos produtos mais vendidos atualmente em anúncios é o *"Avatar de Autoridade Digital"* — criar um personagem realista (ou um clone digital de você mesmo) para gravar vídeos, Reels, anúncios e aulas sem precisar ligar a câmera todo dia.
 
 Aqui está **exatamente como a tecnologia funciona** e **onde estão os limites reais** que os anúncios omitem.

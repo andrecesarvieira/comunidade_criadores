@@ -6,10 +6,10 @@ ultima_revisao: 2026-11-29
 tags: [playbook, n8n, rss, radar, pautas, automacao, json]
 ---
 
-# Playbook: Radar Automático de Pautas no n8n (R\$ 0)
+# Playbook: Radar Automático de Pautas no n8n (R$ 0)
 
 - **O que você vai construir:** um radar que acorda toda segunda-feira às 08h, lê feeds RSS confiáveis do seu nicho, pede para a IA ignorar 90% do ruído e entregar **apenas 3 ideias prontas de vídeo/post** com ângulo e gancho de 3 segundos.
-- **Custo:** R\$ 0 (n8n local + cota gratuita do Gemini API).
+- **Custo:** R$ 0 (n8n local + cota gratuita do Gemini API).
 
 ---
 

@@ -10,7 +10,7 @@ tags: [playbook, comfyui, flux, imagem, local, json, blueprint]
 
 - **O que você vai construir:** geração local de imagens fotorrealistas/editoriais em `1280×720` (formato YouTube) usando **Flux FP8** no **ComfyUI**, sem mensalidade e sem censura arbitrária.
 - **Requisitos:** placa de vídeo NVIDIA com **12 GB+ VRAM** (roda em **8 GB VRAM** usando versão GGUF `Q4_K_S` + `--lowvram`).
-- **Custo:** R\$ 0.
+- **Custo:** R$ 0.
 
 ---
 

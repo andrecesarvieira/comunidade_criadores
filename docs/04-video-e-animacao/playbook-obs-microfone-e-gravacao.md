@@ -6,7 +6,7 @@ ultima_revisao: 2026-11-29
 tags: [playbook, obs, gravacao, microfone, lives, audio, gratuito]
 ---
 
-# Playbook: OBS Studio Profissional R\$ 0
+# Playbook: OBS Studio Profissional R$ 0
 
 - **O que você vai construir:** gravações de tela/câmera nítidas (que nunca corrompem se faltar luz) e áudio de microfone limpo **em tempo real** sem instalar plugins pagos.
 - **Ferramenta:** [obsproject.com](https://obsproject.com/) (100% open-source e gratuito).

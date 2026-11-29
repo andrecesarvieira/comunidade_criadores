@@ -6,11 +6,11 @@ ultima_revisao: 2026-11-29
 tags: [playbook, whisper, ffmpeg, auto-editor, legendas, cortes, gratuito]
 ---
 
-# Playbook: Legendas (`.srt`) e Cortes Automáticos R\$ 0
+# Playbook: Legendas (`.srt`) e Cortes Automáticos R$ 0
 
 - **O que você vai construir:** um fluxo local que pega um vídeo bruto, **trata o áudio**, **remove silêncios mortos** e gera **legendas `.srt` precisas em Português** sem pagar assinatura mensal.
 - **Tempo de execução:** 3 a 5 minutos por vídeo (rodando em segundo plano).
-- **Custo:** R\$ 0 (100% open-source).
+- **Custo:** R$ 0 (100% open-source).
 
 ---
 

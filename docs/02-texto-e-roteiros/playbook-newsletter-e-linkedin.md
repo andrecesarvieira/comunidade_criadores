@@ -9,7 +9,7 @@ tags: [playbook, newsletter, linkedin, escrita, tom-de-voz]
 # Playbook: Newsletters, Artigos e LinkedIn Autoral com IA
 
 - **O que você vai construir:** um fluxo semanal de escrita em 45 minutos que transforma anotações reais suas (ou áudios gravados no celular) em newsletter + 3 posts de LinkedIn mantendo sua identidade.
-- **Custo:** R\$ 0.
+- **Custo:** R$ 0.
 
 ---
 

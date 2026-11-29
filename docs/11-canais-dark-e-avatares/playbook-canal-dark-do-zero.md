@@ -6,9 +6,9 @@ ultima_revisao: 2026-11-29
 tags: [playbook, canal-dark, faceless, youtube, monetizacao, gratuito]
 ---
 
-# Playbook Completo: Do Zero ao Primeiro Vídeo de Canal Dark (R\$ 0)
+# Playbook Completo: Do Zero ao Primeiro Vídeo de Canal Dark (R$ 0)
 
-Este guia entrega gratuitamente **tudo** o que cursos de R\$ 497 a R\$ 2.997 vendem como "método secreto de canal dark" — somado ao que eles escondem: **o que é possível, o que é impossível e como não ser desmonetizado**.
+Este guia entrega gratuitamente **tudo** o que cursos de R$ 497 a R$ 2.997 vendem como "método secreto de canal dark" — somado ao que eles escondem: **o que é possível, o que é impossível e como não ser desmonetizado**.
 
 ---
 
@@ -18,8 +18,8 @@ Este guia entrega gratuitamente **tudo** o que cursos de R\$ 497 a R\$ 2.997 ven
 | :--- | :--- | :--- |
 | **Produção sem aparecer** | Construir canais sérios e monetizados sem mostrar o rosto (documentários, análises, tutoriais, história, finanças, tecnologia). | Automatizar 100% com 1 prompt e "nunca mais encostar no canal" mantendo monetização ativa. |
 | **Tempo de produção** | Produzir um bom vídeo de 8–10 min em **2h30 a 4h** usando IA nos gargalos (pesquisa, estrutura, áudio, legendas, B-roll). | Criar um vídeo de alta retenção em *"15 minutos no piloto automático"* — vídeos rasos morrem com 200 views. |
-| **Custo inicial** | Começar e validar seu canal com **R\$ 0** (sua voz + Audacity/FFmpeg + DaVinci Resolve + Photopea + cotas grátis de LLM). | Ganhar dinheiro rápido pagando R\$ 500/mês em 5 ferramentas de vídeo IA antes de saber roteirizar e reter audiência. |
-| **Monetização** | Monetizar via AdSense (vídeos longos) + patrocínios + produtos úteis após **6 a 18 meses** de consistência real. | *"Faturar R\$ 10.000 em dólar já no primeiro mês"* com Shorts genéricos de frases motivacionais. |
+| **Custo inicial** | Começar e validar seu canal com **R$ 0** (sua voz + Audacity/FFmpeg + DaVinci Resolve + Photopea + cotas grátis de LLM). | Ganhar dinheiro rápido pagando R$ 500/mês em 5 ferramentas de vídeo IA antes de saber roteirizar e reter audiência. |
+| **Monetização** | Monetizar via AdSense (vídeos longos) + patrocínios + produtos úteis após **6 a 18 meses** de consistência real. | *"Faturar R$ 10.000 em dólar já no primeiro mês"* com Shorts genéricos de frases motivacionais. |
 
 ---
 
@@ -34,7 +34,7 @@ Este guia entrega gratuitamente **tudo** o que cursos de R\$ 497 a R\$ 2.997 ven
 
 ---
 
-## 3. Passo a passo cirúrgico: seu primeiro vídeo de 8 minutos (R\$ 0)
+## 3. Passo a passo cirúrgico: seu primeiro vídeo de 8 minutos (R$ 0)
 
 ```mermaid
 flowchart LR
@@ -51,7 +51,7 @@ flowchart LR
 
 ### Passo 2 — Definir Título + Thumbnail ANTES de escrever (15 min)
 1. Gere 10 combinações com o prompt **Laboratório de Títulos e Thumbnails** ([Biblioteca de Prompts](/08-prompts-e-templates/biblioteca-de-prompts)).
-2. Monte o rascunho da capa no **Photopea** seguindo o [Playbook de Thumbnail R\$ 0](/03-imagem-e-design/playbook-thumbnail-photopea) e faça o **teste dos 15% de zoom**.
+2. Monte o rascunho da capa no **Photopea** seguindo o [Playbook de Thumbnail R$ 0](/03-imagem-e-design/playbook-thumbnail-photopea) e faça o **teste dos 15% de zoom**.
 
 ### Passo 3 — Roteiro em 2 Colunas (45 min)
 1. Para um vídeo de 8 minutos, escreva cerca de **1.150 a 1.300 palavras** (~150 palavras/minuto).
@@ -60,7 +60,7 @@ flowchart LR
 4. Rode o prompt **Editor Crítico** e o [Checklist de Desrobotização](/02-texto-e-roteiros/tom-de-voz-e-desrobotizacao).
 
 ### Passo 4 — Áudio limpo em `-14 LUFS` (25 min)
-- **Opção recomendada (R\$ 0 e zero risco de "voz genérica"):** grave com a **sua própria voz** no celular ou microfone simples e passe pelo [Playbook de Áudio de Estúdio R\$ 0](/05-audio-e-voz/playbook-audio-estudio-gratis).
+- **Opção recomendada (R$ 0 e zero risco de "voz genérica"):** grave com a **sua própria voz** no celular ou microfone simples e passe pelo [Playbook de Áudio de Estúdio R$ 0](/05-audio-e-voz/playbook-audio-estudio-gratis).
 - **Se optar por voz sintética:** siga o [Playbook de TTS Local Gratuito](/05-audio-e-voz/playbook-tts-local-gratis) e quebre frases longas para manter naturalidade.
 - Passe o áudio pelo `auto-editor` (`--margin 0.15sec`) para eliminar pausas mortas.
 

@@ -8,7 +8,7 @@ tags: [playbook, tts, voz, audio, local, kokoro, gratuito]
 
 # Playbook: Narração por IA (TTS) Gratuita em Português
 
-> **Lembrete honesto:** se você puder gravar com a **sua própria voz** usando o [Playbook de Áudio de Estúdio R\$ 0](./playbook-audio-estudio-gratis), sua autenticidade e retenção quase sempre serão maiores. Use TTS quando realmente precisar (acessibilidade, testes rápidos, dublagem ou formato sem narração própria).
+> **Lembrete honesto:** se você puder gravar com a **sua própria voz** usando o [Playbook de Áudio de Estúdio R$ 0](./playbook-audio-estudio-gratis), sua autenticidade e retenção quase sempre serão maiores. Use TTS quando realmente precisar (acessibilidade, testes rápidos, dublagem ou formato sem narração própria).
 
 ---
 

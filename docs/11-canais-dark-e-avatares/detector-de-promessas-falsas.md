@@ -19,12 +19,12 @@ Um erro comum é olhar apenas prints de faturamento sem ver **volume de views, c
 - **Fórmula básica de AdSense (YouTube):**
   `Receita = (Visualizações / 1.000) × RPM`
 - **Exemplo realista no Brasil:**
-  - Em vídeos longos de entretenimento/curiosidades, o RPM costuma variar bastante (muitas vezes entre R\$ 3 e R\$ 15 por mil views, dependendo do nicho e da época do ano).
-  - Para fazer R\$ 3.000/mês com um RPM de R\$ 10, você precisa de **300.000 visualizações monetizadas todo mês** — de forma recorrente.
+  - Em vídeos longos de entretenimento/curiosidades, o RPM costuma variar bastante (muitas vezes entre R$ 3 e R$ 15 por mil views, dependendo do nicho e da época do ano).
+  - Para fazer R$ 3.000/mês com um RPM de R$ 10, você precisa de **300.000 visualizações monetizadas todo mês** — de forma recorrente.
   - Em **Shorts**, o RPM costuma ser muito menor (frequentemente centavos por mil views), exigindo **milhões** de visualizações mensais para a mesma receita.
 - **Agora subtraia os custos:**
   - Assinatura de LLM + gerador de imagem + gerador de vídeo + voz + editor + tempo gasto testando gerações que deram errado.
-  - Muitos iniciantes gastam **R\$ 200 a R\$ 600 por mês em créditos de IA** antes de ganhar o primeiro real.
+  - Muitos iniciantes gastam **R$ 200 a R$ 600 por mês em créditos de IA** antes de ganhar o primeiro real.
 
 ---
 
@@ -42,7 +42,7 @@ Se a página de vendas ou o anúncio tiver **3 ou mais** destes sinais, desconfi
 
 ---
 
-## 3. Como validar qualquer ideia gastando R\$ 0
+## 3. Como validar qualquer ideia gastando R$ 0
 
 Antes de investir 1 centavo em curso ou assinatura cara:
 

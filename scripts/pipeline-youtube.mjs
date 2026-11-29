@@ -13,6 +13,7 @@ const getArg = (prefix, fallback = '') => {
 const maxPerQuery = Number(getArg('--per-query=', '2'))
 const forceReaudit = args.includes('--force')
 const retryMissing = args.includes('--retry-missing')
+const regenOnly = args.includes('--regen')
 const useAi = args.includes('--ai')
 
 const localYtDlp = resolve('.tools/yt-dlp')
@@ -179,6 +180,7 @@ function fetchMetadataAndTranscript(videoId) {
       titulo: meta.title || 'Sem título',
       canal: meta.channel || meta.uploader || 'Desconhecido',
       duracao_seg: Number(meta.duration || 0),
+      idioma_video: meta.language || null,
       data_publicacao: meta.upload_date
         ? `${meta.upload_date.slice(0, 4)}-${meta.upload_date.slice(4, 6)}-${meta.upload_date.slice(6, 8)}`
         : null,
@@ -286,6 +288,18 @@ Transcrição: ${data.transcript.slice(0, 20000)}`
   }
 }
 
+function detectVideoLanguage(v) {
+  if (v.idioma_video) {
+    return v.idioma_video.toLowerCase().startsWith('pt') ? '🇧🇷 PT' : '🇺🇸 EN'
+  }
+  const title = (v.titulo || '').toLowerCase()
+  const ptScore = (title.match(/[ãõçáéíóúâêô]|\b(como|para|você|voce|seu|sua|passo|iniciantes|português|grátis|gratis|áudio|vídeo|roteiro|conteúdo)\b/g) || []).length
+  const enScore = (title.match(/\b(how to|explained|beginners|tutorial for|step by step|policy|loudness|mixing|briefly|tech behind|for film|agents|free)\b/g) || []).length
+  if (ptScore > enScore) return '🇧🇷 PT'
+  if (enScore > ptScore) return '🇺🇸 EN'
+  return (v.idioma_transcricao || '').toLowerCase().startsWith('pt') ? '🇧🇷 PT' : '🇺🇸 EN'
+}
+
 function generateDocsPage(db) {
   const all = Object.values(db.videos)
   const aprovados = all.filter((v) => v.veredito === 'APROVADO')
@@ -337,7 +351,7 @@ function generateDocsPage(db) {
         const min = Math.round((v.duracao_seg || 0) / 60)
         const safeTitle = v.titulo.replace(/\|/g, '-')
         const safeCanal = v.canal.replace(/\|/g, '-')
-        const lang = (v.idioma_transcricao || '').toLowerCase().startsWith('pt') ? '🇧🇷 PT' : '🇺🇸 EN'
+        const lang = detectVideoLanguage(v)
         lines.push(
           `| [${safeTitle}](${v.url}) | ${safeCanal} | ${lang} | ~${min} min | ✅ ${v.palavras_transcricao} palavras | ${v.data_publicacao || '-'} |`
         )
@@ -357,6 +371,12 @@ const maxDur = config.meta?.max_duracao_seg ?? 7200
 const db = existsSync(dbPath)
   ? JSON.parse(readFileSync(dbPath, 'utf8'))
   : { meta: { atualizado_em: '' }, videos: {} }
+
+if (regenOnly) {
+  generateDocsPage(db)
+  console.log(`Página regenerada a partir de ${dbPath} -> ${docOutPath}`)
+  process.exit(0)
+}
 
 console.log(`Iniciando pipeline YouTube (per-query=${maxPerQuery}, yt-dlp=${ytDlpBin})...`)
 
@@ -406,6 +426,7 @@ for (const cand of candidates) {
       tema: cand.tema,
       query_origem: cand.query,
       duracao_seg: full.duracao_seg,
+      idioma_video: full.idioma_video,
       data_publicacao: full.data_publicacao,
       idioma_transcricao: full.idioma_transcricao,
       palavras_transcricao: evalRes.palavras_transcricao,

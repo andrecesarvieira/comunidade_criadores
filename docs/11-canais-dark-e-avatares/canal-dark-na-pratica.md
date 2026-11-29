@@ -8,6 +8,10 @@ tags: [canal-dark, faceless, youtube, shorts, monetizacao]
 
 # Canal Dark (Faceless) na Prática
 
+::: tip Quer o passo a passo técnico completo?
+Esta página traz a visão geral do pipeline. Para o guia cirúrgico completo (o que é possível vs. impossível, formatos que monetizam, custos e passo a passo de 8 minutos com R$ 0), acesse o [**Playbook Completo: Canal Dark do Zero**](./playbook-canal-dark-do-zero) e [**Políticas e Desmonetização**](./politicas-monetizacao-e-desmonetizacao).
+:::
+
 Um **canal dark** (ou *faceless*) é simplesmente um canal onde o criador não aparece na câmera — usando narração, imagens, B-roll, animações, gravação de tela ou documentos visuais. Isso existe no YouTube há mais de uma década (canais de história, curiosidades, documentários, tutoriais, finanças). A IA apenas acelerou a produção.
 
 O que separa um canal dark sustentável de um canal que morre com 200 visualizações (ou é desmonetizado) é **valor editorial real**.

@@ -27,8 +27,8 @@ Nos vídeos marcados como `EN`, clique em **Configurações (⚙️) → Legenda
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Engenharia De Prompt: 7 Passos Para O Prompt Perfeito - ChatGPT](https://www.youtube.com/watch?v=oFGXr2pgKLY) | Bruno Picinini | 🇧🇷 PT | ~8 min | ✅ 1562 palavras | 2023-06-20 |
 | [Entenda IA Local de Uma Vez: Qual Modelo Cabe na Sua Placa de Vídeo #ia #ialocal #ollama #vram](https://www.youtube.com/watch?v=fHIrFDwDKhE) | Kauã Miguel - Dev | 🇧🇷 PT | ~24 min | ✅ 6162 palavras | 2026-08-18 |
-| [Large Language Models explained briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs) | 3Blue1Brown | 🇧🇷 PT | ~8 min | ✅ 1364 palavras | 2024-11-20 |
-| [Transformers, the tech behind LLMs - Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) | 3Blue1Brown | 🇧🇷 PT | ~27 min | ✅ 5011 palavras | 2024-04-01 |
+| [Large Language Models explained briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs) | 3Blue1Brown | 🇺🇸 EN | ~8 min | ✅ 1364 palavras | 2024-11-20 |
+| [Transformers, the tech behind LLMs - Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) | 3Blue1Brown | 🇺🇸 EN | ~27 min | ✅ 5011 palavras | 2024-04-01 |
 | [ENGENHARIA DE PROMPT PARA AGENTES DE IA: Curso Completo Para Iniciantes](https://www.youtube.com/watch?v=6RkeqxOrA7c) | Enzzo Panarotto - IA Para Empresas | 🇧🇷 PT | ~32 min | ✅ 6174 palavras | 2025-06-06 |
 
 ## 01. Estratégia, SEO e Analytics
@@ -70,20 +70,20 @@ Nos vídeos marcados como `EN`, clique em **Configurações (⚙️) → Legenda
 | [PARA INICIANTES - como melhorar o áudio no Audacity de forma profissional.](https://www.youtube.com/watch?v=sJXjGanZtJg) | Jota Chris | 🇧🇷 PT | ~10 min | ✅ 2020 palavras | 2023-04-07 |
 | [TRATAMENTO DE ÁUDIO: Como MELHORAR SEU ÁUDIO de forma muito simples no AUDACITY (Atualizado 2023)](https://www.youtube.com/watch?v=uq2niiuH4mw) | Felipe Drumond  | 🇧🇷 PT | ~9 min | ✅ 1802 palavras | 2023-03-14 |
 | [Como melhorar a qualidade da sua voz no Audacity (Passo a passo)](https://www.youtube.com/watch?v=mtbq_35TOEE) | Júnior Pinheiro Voz | 🇧🇷 PT | ~15 min | ✅ 2326 palavras | 2025-11-03 |
-| [Sound Mixing for Film, Loudness](https://www.youtube.com/watch?v=26k9pQg2YNs) | Tom Efinger | 🇧🇷 PT | ~5 min | ✅ 749 palavras | 2023-12-07 |
+| [Sound Mixing for Film, Loudness](https://www.youtube.com/watch?v=26k9pQg2YNs) | Tom Efinger | 🇺🇸 EN | ~5 min | ✅ 749 palavras | 2023-12-07 |
 
 ## 06. Automação com n8n e Agentes
 
 | Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Como Criar Seu Primeiro Agente de IA no N8N: Tutorial Completo para Iniciantes](https://www.youtube.com/watch?v=iFDukMTw4Go) | Luciana Papini - Automação com IA | 🇧🇷 PT | ~20 min | ✅ 3974 palavras | 2026-04-29 |
-| [n8n AI Agent Tutorial for Beginners 2026 - Step by Step](https://www.youtube.com/watch?v=PfdnYe2690E) | Metics Media | 🇧🇷 PT | ~24 min | ✅ 4452 palavras | 2025-07-21 |
+| [n8n AI Agent Tutorial for Beginners 2026 - Step by Step](https://www.youtube.com/watch?v=PfdnYe2690E) | Metics Media | 🇺🇸 EN | ~24 min | ✅ 4452 palavras | 2025-07-21 |
 
 ## 11. Políticas, Canais Dark e Avatares Open-Source
 
 | Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [YouTube Reused Content Policy — Explained!](https://www.youtube.com/watch?v=YPrCfgbX71E) | Creator Insider | 🇧🇷 PT | ~4 min | ✅ 632 palavras | 2024-04-25 |
+| [YouTube Reused Content Policy — Explained!](https://www.youtube.com/watch?v=YPrCfgbX71E) | Creator Insider | 🇺🇸 EN | ~4 min | ✅ 632 palavras | 2024-04-25 |
 | [CONTEÚDO REUTILIZADO:  O Erro que Não Deixa Você Monetizar no Youtube](https://www.youtube.com/watch?v=2u6tiNocB78) | Big Marcos Tutorial | 🇧🇷 PT | ~6 min | ✅ 1017 palavras | 2026-10-11 |
 | [Conteúdo Reutilizado no YouTube - Como Fazer a Contestação - Passo a Passo](https://www.youtube.com/watch?v=x67LWn9BUHc) | Rodrigo Gomes  | 🇧🇷 PT | ~6 min | ✅ 1225 palavras | 2024-10-30 |
 | [Como Criar um Avatar com IA e Sincronia Labial GRÁTIS (Passo a Passo Completo!)](https://www.youtube.com/watch?v=rPNLHBT8Kus) | Enzo IA | 🇧🇷 PT | ~18 min | ✅ 3474 palavras | 2025-06-16 |

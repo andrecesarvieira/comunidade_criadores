@@ -10,7 +10,7 @@ tags: [workflow, youtube, producao, gratuito]
 
 - **Resultado final:** 1 vídeo longo pronto e publicado + thumbnail + título + descrição com capítulos.
 - **Tempo estimado:** 2h a 3h (com prática).
-- **Custo estimado:** R\$ 0 (usando o stack gratuito).
+- **Custo estimado:** R$ 0 (usando o stack gratuito).
 
 ```mermaid
 flowchart LR

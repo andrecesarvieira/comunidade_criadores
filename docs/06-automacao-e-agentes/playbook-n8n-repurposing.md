@@ -10,7 +10,7 @@ tags: [playbook, n8n, json, blueprint, automacao, repurposing]
 
 - **O que você vai construir:** um fluxo real no **n8n** que recebe a transcrição do seu vídeo/artigo + seu **Tom de Voz**, gera automaticamente um JSON estruturado com **5 formatos** (LinkedIn, Thread, Carrossel de 7 slides, 2 roteiros de Shorts e Newsletter) e para numa **Porta de Aprovação Humana**.
 - **Tempo de montagem:** 5 minutos.
-- **Custo:** R\$ 0 rodando o n8n localmente + camada gratuita da API do Google AI Studio (ou centavos sob demanda).
+- **Custo:** R$ 0 rodando o n8n localmente + camada gratuita da API do Google AI Studio (ou centavos sob demanda).
 
 ---
 

@@ -13,7 +13,7 @@ Guia prático para criar peças visuais profissionais mesmo sem ser designer —
 ## Guias disponíveis
 
 - [**Playbook: ComfyUI + Flux Local (com Blueprint `.json`)**](./playbook-comfyui-flux-local) — Pastas exatas de modelos, parâmetros Flux (`CFG 1.0`, `FluxGuidance 3.5`) e troubleshooting de VRAM.
-- [**Playbook: Thumbnail de Alto CTR no Photopea R\$ 0**](./playbook-thumbnail-photopea) — Montagem em 5 camadas no navegador + regra do teste em 15% de zoom.
+- [**Playbook: Thumbnail de Alto CTR no Photopea R$ 0**](./playbook-thumbnail-photopea) — Montagem em 5 camadas no navegador + regra do teste em 15% de zoom.
 - [**Prompts Visuais, Consistência e Thumbnails de Alto CTR**](./prompts-visuais-e-thumbnails) — Anatomia de prompt visual, consistência de estilo e regra dos 3 elementos.
 
 ## Tópicos desta seção

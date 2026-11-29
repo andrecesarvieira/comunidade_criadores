@@ -6,7 +6,7 @@ ultima_revisao: 2026-11-29
 tags: [playbook, thumbnail, photopea, design, ctr, youtube, gratuito]
 ---
 
-# Playbook: Thumbnail de Alto CTR no Photopea (R\$ 0)
+# Playbook: Thumbnail de Alto CTR no Photopea (R$ 0)
 
 - **O que você vai construir:** uma thumbnail profissional `1280×720` com leitura instantânea no celular, sem instalar nada e sem pagar Photoshop.
 - **Ferramenta:** [photopea.com](https://www.photopea.com/) (funciona no navegador, compatível com arquivos `.psd`).

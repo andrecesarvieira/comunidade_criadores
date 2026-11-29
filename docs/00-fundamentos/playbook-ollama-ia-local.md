@@ -10,7 +10,7 @@ tags: [playbook, ollama, local, open-webui, vram, gratuito, privacidade]
 
 - **O que você vai construir:** seu próprio assistente de IA rodando 100% offline/localmente, com interface web igual ao ChatGPT, privacidade total e **custo zero de assinatura**.
 - **Tempo de montagem:** 10 minutos.
-- **Custo:** R\$ 0.
+- **Custo:** R$ 0.
 
 ---
 

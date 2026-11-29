@@ -64,8 +64,8 @@ Os canais abaixo formam o **radar inicial de referências** (selecionados por hi
 | Canal | Foco Principal | Por que acompanhar | Link |
 | :--- | :--- | :--- | :--- |
 | **Curso em Vídeo (Gustavo Guanabara)** | Python, lógica e Photoshop básico | Ensino 100% gratuito e didático — ideal para construir base técnica antes de automatizar com IA. | [youtube.com/@cursoemvideo](https://www.youtube.com/@cursoemvideo) |
-| **USP / ICMC** | Aulas universitárias abertas | Disciplinas reais de aprendizado de máquina e computação disponibilizadas gratuitamente. | [youtube.com/@icmcusp](https://www.youtube.com/@icmcusp) |
-| **Instituto Superior Técnico (ULisboa)** | Seminários e aulas de IA (PT-PT) | Rigor acadêmico em português sobre IA, visão computacional e PLN. | [youtube.com/@tecnicolisboa](https://www.youtube.com/@tecnicolisboa) |
+| **USP / ICMC** | Aulas universitárias abertas | Disciplinas reais de aprendizado de máquina e computação disponibilizadas gratuitamente. | [Ver canal](https://www.youtube.com/results?search_query=ICMC+USP+aulas+inteligencia+artificial) |
+| **Instituto Superior Técnico (ULisboa)** | Seminários e aulas de IA (PT-PT) | Rigor acadêmico em português sobre IA, visão computacional e PLN. | [Ver canal](https://www.youtube.com/results?search_query=Instituto+Superior+Tecnico+Inteligencia+Artificial) |
 
 ---
 

@@ -53,7 +53,7 @@
         "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={{ $json.gemini_api_key }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Você é meu co-editor de conteúdo. Tom de voz: {{ $json.tom_de_voz }}.\\n\\nA partir do material abaixo, gere APENAS um JSON válido com as chaves: linkedin (string até 180 palavras), thread (array de 5 strings curtas), carrossel (array de 7 objetos {slide, titulo, texto}), shorts (array de 2 roteiros de 45s), newsletter (string 400 palavras).\\n\\nNÃO invente fatos fora do material original.\\n\\nTítulo: {{ $json.titulo_original }}\\nMaterial:\\n{{ $json.transcricao }}\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"responseMimeType\": \"application/json\"\n  }\n}",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: `Você é meu co-editor de conteúdo. Tom de voz: ${$json.tom_de_voz}\n\nA partir do material abaixo, gere APENAS um JSON válido com as chaves: linkedin (string até 180 palavras), thread (array de 5 strings curtas), carrossel (array de 7 objetos {slide, titulo, texto}), shorts (array de 2 roteiros de 45s), newsletter (string 400 palavras).\n\nNÃO invente fatos fora do material original.\n\nTítulo: ${$json.titulo_original}\nMaterial:\n${$json.transcricao}` }] }], generationConfig: { responseMimeType: 'application/json' } }) }}",
         "options": {}
       },
       "id": "node-http-3",

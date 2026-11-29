@@ -13,8 +13,8 @@ Do corte automático de gravações reais até cenas geradas por texto ou imagem
 ## Guias disponíveis
 
 - [**Playbook: DaVinci Resolve Gratuito para Criadores**](./playbook-davinci-resolve-criadores) — Proxies para PC fraco, os 7 atalhos essenciais, Fairlight e preset de exportação.
-- [**Playbook: OBS Studio Profissional R\$ 0**](./playbook-obs-microfone-e-gravacao) — Gravação `.mkv` + `CQP` + cadeia exata de filtros de microfone (`RNNoise`, `Noise Gate`, `Compressor`, `Limiter`).
-- [**Playbook: Legendas (.srt) e Cortes Automáticos R\$ 0**](./playbook-whisper-legendas-e-cortes) — Comandos prontos de Whisper, `auto-editor`, `ffmpeg` e script baixável `processar-video.sh`.
+- [**Playbook: OBS Studio Profissional R$ 0**](./playbook-obs-microfone-e-gravacao) — Gravação `.mkv` + `CQP` + cadeia exata de filtros de microfone (`RNNoise`, `Noise Gate`, `Compressor`, `Limiter`).
+- [**Playbook: Legendas (.srt) e Cortes Automáticos R$ 0**](./playbook-whisper-legendas-e-cortes) — Comandos prontos de Whisper, `auto-editor`, `ffmpeg` e script baixável `processar-video.sh`.
 - [**Geração e Edição de Vídeo Assistida por IA**](./geracao-e-edicao-de-video) — *Image-to-video*, edição por texto, remoção de silêncio e B-roll.
 - [**Lives, Dublagem Multilíngue e Acessibilidade**](./lives-dublagem-e-acessibilidade) — Legendas `.srt`, faixas de áudio traduzidas e remoção de ruído ao vivo no OBS.
 
