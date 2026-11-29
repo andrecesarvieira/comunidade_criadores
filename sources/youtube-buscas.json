@@ -95,11 +95,23 @@
       ]
     },
     {
+      "secao": "13-criacao-pelo-celular",
+      "tema": "13. Criação pelo Celular",
+      "tipo_conteudo": "tutorial_operacional",
+      "queries": [
+        "vn video editor tutorial completo celular",
+        "edits instagram tutorial edicao video celular",
+        "como gravar audio limpo no celular iluminacao janela"
+      ]
+    },
+    {
       "secao": "14-provedores-e-modelos-de-ia",
       "tema": "14. Provedores de IA, Modelos e APIs",
+      "tipo_conteudo": "tutorial_operacional",
       "queries": [
         "openrouter api tutorial how to use multiple llms",
         "google ai studio tutorial free gemini api",
+        "notebooklm google tutorial como usar portugues",
         "como usar openrouter api varios modelos ia portugues",
         "como usar google ai studio api gratuita gemini tutorial portugues",
         "prompt caching api llm explained tutorial"

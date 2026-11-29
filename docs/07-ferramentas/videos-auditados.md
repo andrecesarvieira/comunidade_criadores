@@ -28,12 +28,12 @@ Esta página é gerada automaticamente a partir da fonte única `sources/videos-
 
 ## Resumo atual do banco (`sources/videos-auditados.json`)
 
-- **Total de vídeos registrados:** 97
+- **Total de vídeos registrados:** 105
 - **✅ Conteúdo auditado (5 critérios sustentados por evidência):** 3 (3 elegível(is) para recomendação principal)
 - **🔎 Triagem automática concluída (aguardando reprodução prática/evidência completa):** 5
-- **⚠️ Em revisão (falta transcrição ou decisão editorial aberta):** 69
+- **⚠️ Em revisão (falta transcrição ou decisão editorial aberta):** 77
 - **❌ Reprovados (motivo documentado conforme protocolo):** 20
-- **Registros sem transcrição obtida:** 49 histórico(s) sem causa determinável no registro original · 2 falha(s) de extração registrada(s) · 0 legenda(s) indisponível(is).
+- **Registros sem transcrição obtida:** 49 histórico(s) sem causa determinável no registro original · 10 falha(s) de extração registrada(s) · 0 legenda(s) indisponível(is).
 
 ::: tip Vídeos em inglês com legendas em português
 Nos vídeos marcados como `🇺🇸 EN`, clique em **Configurações (⚙️) → Legendas → Traduzir automaticamente → Português** no player do YouTube.
@@ -107,7 +107,7 @@ No commit de referência `f8f6339`, estes 32 vídeos estavam marcados como `APRO
 
 </details>
 
-## ⚠️ Em revisão (69) e ❌ Reprovados (20)
+## ⚠️ Em revisão (77) e ❌ Reprovados (20)
 
-- **Em revisão (69):** vídeos que aguardam obtenção de transcrição (incluindo 49 registros históricos com 0 palavras sem causa determinável no banco original e 2 falhas de extração registradas) ou decisão editorial sobre ressalvas. Nenhum deles recebeu data de verificação retroativa.
+- **Em revisão (77):** vídeos que aguardam obtenção de transcrição (incluindo 49 registros históricos com 0 palavras sem causa determinável no banco original e 10 falhas de extração registradas) ou decisão editorial sobre ressalvas. Nenhum deles recebeu data de verificação retroativa.
 - **Reprovados (20):** vídeos descartados com motivo documentado em `sources/videos-auditados.json` (checkout/infoproduto, funil de curso, promessa irreal de renda, afiliado disfarçado/patrocinado sem alternativa gratuita ou incoerência ética/técnica).

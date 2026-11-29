@@ -5588,6 +5588,374 @@
       ],
       "tipo_conteudo": "tutorial_operacional",
       "verificacao_atualidade": null
+    },
+    "jKRiib3Xzoo": {
+      "videoId": "jKRiib3Xzoo",
+      "url": "https://www.youtube.com/watch?v=jKRiib3Xzoo",
+      "titulo": "A/B testing on YouTube",
+      "canal": "YouTube Creators",
+      "secao": "01-estrategia-pesquisa",
+      "tema": "01. Estratégia, SEO e Analytics",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "Creator Insider test and compare titles thumbnails",
+      "duracao_seg": 253,
+      "idioma_video": "en-US",
+      "data_publicacao": "2025-12-08",
+      "idioma_transcricao": "en",
+      "tipo_legenda": "manual",
+      "transcricao_status": "falha_extracao",
+      "erro_extracao": "HTTP 429 ao baixar legenda vtt (en)",
+      "palavras_transcricao": 0,
+      "estado": "EM_REVISAO",
+      "estado_publico": "Em revisão",
+      "veredito": "EM_REVISAO",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (en)).",
+        "Descrição e links externos inspecionados sem funil comercial, checkout ou afiliados; pendente leitura da transcrição após fim do HTTP 429 e conferência de atualidade."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-11-29",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-11-29",
+          "estado": "EM_REVISAO",
+          "metodo": "triagem_deterministica",
+          "palavras_transcricao": 0,
+          "transcricao_status": "falha_extracao",
+          "motivos": [
+            "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (en))."
+          ]
+        }
+      ]
+    },
+    "ubFTkoJkNX4": {
+      "videoId": "ubFTkoJkNX4",
+      "url": "https://www.youtube.com/watch?v=ubFTkoJkNX4",
+      "titulo": "Titles & Thumbnails",
+      "canal": "YouTube Creators",
+      "secao": "01-estrategia-pesquisa",
+      "tema": "01. Estratégia, SEO e Analytics",
+      "tipo_conteudo": "fundamentos_duradouros",
+      "query_origem": "Creator Insider test and compare titles thumbnails",
+      "duracao_seg": 441,
+      "idioma_video": "en-US",
+      "data_publicacao": "2022-09-16",
+      "idioma_transcricao": "en",
+      "tipo_legenda": "manual",
+      "transcricao_status": "falha_extracao",
+      "erro_extracao": "HTTP 429 ao baixar legenda vtt (en)",
+      "palavras_transcricao": 0,
+      "estado": "EM_REVISAO",
+      "estado_publico": "Em revisão",
+      "veredito": "EM_REVISAO",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (en)).",
+        "Descrição e links externos inspecionados sem funil comercial, checkout ou afiliados; pendente leitura da transcrição após fim do HTTP 429 e conferência de atualidade."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-11-29",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-11-29",
+          "estado": "EM_REVISAO",
+          "metodo": "triagem_deterministica",
+          "palavras_transcricao": 0,
+          "transcricao_status": "falha_extracao",
+          "motivos": [
+            "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (en))."
+          ]
+        }
+      ]
+    },
+    "ZT_kGG06NXw": {
+      "videoId": "ZT_kGG06NXw",
+      "url": "https://www.youtube.com/watch?v=ZT_kGG06NXw",
+      "titulo": "Melhor Editor de Vídeo Grátis para Celular Sem Marca Dágua - VN Video Editor",
+      "canal": "Jhow Willian",
+      "secao": "13-criacao-pelo-celular",
+      "tema": "13. Criação pelo Celular",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "vn video editor tutorial completo celular 2026",
+      "duracao_seg": 445,
+      "idioma_video": "pt-BR",
+      "data_publicacao": "2026-05-22",
+      "idioma_transcricao": "pt-orig",
+      "tipo_legenda": "auto",
+      "transcricao_status": "falha_extracao",
+      "erro_extracao": "HTTP 429 ao baixar legenda vtt (pt-orig)",
+      "palavras_transcricao": 0,
+      "estado": "EM_REVISAO",
+      "estado_publico": "Em revisão",
+      "veredito": "EM_REVISAO",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (pt-orig)).",
+        "Descrição e links externos inspecionados sem funil comercial, checkout ou afiliados; pendente leitura da transcrição após fim do HTTP 429 e conferência de atualidade."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-11-29",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-11-29",
+          "estado": "EM_REVISAO",
+          "metodo": "triagem_deterministica",
+          "palavras_transcricao": 0,
+          "transcricao_status": "falha_extracao",
+          "motivos": [
+            "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (pt-orig))."
+          ]
+        }
+      ]
+    },
+    "e-5pRjL7BdM": {
+      "videoId": "e-5pRjL7BdM",
+      "url": "https://www.youtube.com/watch?v=e-5pRjL7BdM",
+      "titulo": "Como CRIAR THUMBNAIL pro YOUTUBE no CANVA",
+      "canal": "Carol Indica",
+      "secao": "03-imagem-e-design",
+      "tema": "03. Imagem, ComfyUI e Thumbnails",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "como fazer thumbnail canva gratuito youtube 2026",
+      "duracao_seg": 348,
+      "idioma_video": "pt",
+      "data_publicacao": "2026-01-02",
+      "idioma_transcricao": "pt-orig",
+      "tipo_legenda": "auto",
+      "transcricao_status": "falha_extracao",
+      "erro_extracao": "HTTP 429 ao baixar legenda vtt (pt-orig)",
+      "palavras_transcricao": 0,
+      "estado": "EM_REVISAO",
+      "estado_publico": "Em revisão",
+      "veredito": "EM_REVISAO",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (pt-orig)).",
+        "Descrição e links externos inspecionados sem funil comercial, checkout ou afiliados; pendente leitura da transcrição após fim do HTTP 429 e conferência de atualidade."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-11-29",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-11-29",
+          "estado": "EM_REVISAO",
+          "metodo": "triagem_deterministica",
+          "palavras_transcricao": 0,
+          "transcricao_status": "falha_extracao",
+          "motivos": [
+            "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (pt-orig))."
+          ]
+        }
+      ]
+    },
+    "mQ9aD1d_2ow": {
+      "videoId": "mQ9aD1d_2ow",
+      "url": "https://www.youtube.com/watch?v=mQ9aD1d_2ow",
+      "titulo": "How to Use Google AI Studio (2026): Complete Beginner’s Guide",
+      "canal": "TechPP",
+      "secao": "14-provedores-e-modelos-de-ia",
+      "tema": "14. Provedores de IA, Modelos e APIs",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "google ai studio tutorial gratuito 2026",
+      "duracao_seg": 687,
+      "idioma_video": "en-US",
+      "data_publicacao": "2026-11-01",
+      "idioma_transcricao": "en-orig",
+      "tipo_legenda": "auto",
+      "transcricao_status": "falha_extracao",
+      "erro_extracao": "HTTP 429 ao baixar legenda vtt (en-orig)",
+      "palavras_transcricao": 0,
+      "estado": "EM_REVISAO",
+      "estado_publico": "Em revisão",
+      "veredito": "EM_REVISAO",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (en-orig)).",
+        "Descrição e links externos inspecionados sem funil comercial, checkout ou afiliados; pendente leitura da transcrição após fim do HTTP 429 e conferência de atualidade."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-11-29",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-11-29",
+          "estado": "EM_REVISAO",
+          "metodo": "triagem_deterministica",
+          "palavras_transcricao": 0,
+          "transcricao_status": "falha_extracao",
+          "motivos": [
+            "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (en-orig))."
+          ]
+        }
+      ]
+    },
+    "-LDmhAPZmAY": {
+      "videoId": "-LDmhAPZmAY",
+      "url": "https://www.youtube.com/watch?v=-LDmhAPZmAY",
+      "titulo": "How to use OpenRouter API with Python Tutorial",
+      "canal": "United Top Tech",
+      "secao": "14-provedores-e-modelos-de-ia",
+      "tema": "14. Provedores de IA, Modelos e APIs",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "openrouter api tutorial beginner 2026",
+      "duracao_seg": 547,
+      "idioma_video": "en-US",
+      "data_publicacao": "2026-03-31",
+      "idioma_transcricao": "en",
+      "tipo_legenda": "manual",
+      "transcricao_status": "falha_extracao",
+      "erro_extracao": "HTTP 429 ao baixar legenda vtt (en)",
+      "palavras_transcricao": 0,
+      "estado": "EM_REVISAO",
+      "estado_publico": "Em revisão",
+      "veredito": "EM_REVISAO",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (en)).",
+        "Descrição e links externos inspecionados sem funil comercial, checkout ou afiliados; pendente leitura da transcrição após fim do HTTP 429 e conferência de atualidade."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-11-29",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-11-29",
+          "estado": "EM_REVISAO",
+          "metodo": "triagem_deterministica",
+          "palavras_transcricao": 0,
+          "transcricao_status": "falha_extracao",
+          "motivos": [
+            "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (en))."
+          ]
+        }
+      ]
+    },
+    "X9gPh7oAjrQ": {
+      "videoId": "X9gPh7oAjrQ",
+      "url": "https://www.youtube.com/watch?v=X9gPh7oAjrQ",
+      "titulo": "Grave AUDIO Profissional para Vídeos do YOUTUBE pelo Celular (Guia Completo)",
+      "canal": "Nexus Creator",
+      "secao": "05-audio-e-voz",
+      "tema": "05. Áudio, Transcrição e Música",
+      "tipo_conteudo": "fundamentos_duradouros",
+      "query_origem": "como gravar audio limpo sem eco em casa microfone",
+      "duracao_seg": 378,
+      "idioma_video": "pt",
+      "data_publicacao": "2023-10-05",
+      "idioma_transcricao": "pt-orig",
+      "tipo_legenda": "auto",
+      "transcricao_status": "falha_extracao",
+      "erro_extracao": "HTTP 429 ao baixar legenda vtt (pt-orig)",
+      "palavras_transcricao": 0,
+      "estado": "EM_REVISAO",
+      "estado_publico": "Em revisão",
+      "veredito": "EM_REVISAO",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (pt-orig)).",
+        "Descrição e links externos inspecionados sem funil comercial, checkout ou afiliados; pendente leitura da transcrição após fim do HTTP 429 e conferência de atualidade."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-11-29",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-11-29",
+          "estado": "EM_REVISAO",
+          "metodo": "triagem_deterministica",
+          "palavras_transcricao": 0,
+          "transcricao_status": "falha_extracao",
+          "motivos": [
+            "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (pt-orig))."
+          ]
+        }
+      ]
+    },
+    "ubBitDoe224": {
+      "videoId": "ubBitDoe224",
+      "url": "https://www.youtube.com/watch?v=ubBitDoe224",
+      "titulo": "Como gravar som em um local barulhento? [Audiofilico Responde #1]",
+      "canal": "Audiofilico.com",
+      "secao": "05-audio-e-voz",
+      "tema": "05. Áudio, Transcrição e Música",
+      "tipo_conteudo": "fundamentos_duradouros",
+      "query_origem": "como gravar audio limpo sem eco em casa microfone",
+      "duracao_seg": 614,
+      "idioma_video": "pt-BR",
+      "data_publicacao": "2020-03-13",
+      "idioma_transcricao": "pt-orig",
+      "tipo_legenda": "auto",
+      "transcricao_status": "falha_extracao",
+      "erro_extracao": "HTTP 429 ao baixar legenda vtt (pt-orig)",
+      "palavras_transcricao": 0,
+      "estado": "EM_REVISAO",
+      "estado_publico": "Em revisão",
+      "veredito": "EM_REVISAO",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (pt-orig)).",
+        "Descrição e links externos inspecionados sem funil comercial, checkout ou afiliados; pendente leitura da transcrição após fim do HTTP 429 e conferência de atualidade."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-11-29",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-11-29",
+          "estado": "EM_REVISAO",
+          "metodo": "triagem_deterministica",
+          "palavras_transcricao": 0,
+          "transcricao_status": "falha_extracao",
+          "motivos": [
+            "Falha ao extrair a legenda (HTTP 429 ao baixar legenda vtt (pt-orig))."
+          ]
+        }
+      ]
     }
   }
 }
