@@ -18,6 +18,7 @@ export default withMermaid(defineConfig({
           { text: 'Ferramentas', link: '/07-ferramentas/catalogo-gratuito-e-freemium' },
           { text: 'Celular', link: '/13-criacao-pelo-celular/piloto-video-45s-celular' },
           { text: 'IA local', link: '/ia-local/' },
+          { text: 'Novidades', link: '/novidades' },
           { text: 'Índice', link: '/indice' }
         ],
 

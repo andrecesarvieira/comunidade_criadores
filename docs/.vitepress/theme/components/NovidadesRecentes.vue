@@ -25,7 +25,7 @@ const itensVisiveis = computed(() =>
   <section class="nov-section" aria-labelledby="nov-heading">
     <div v-if="props.mostrarCabecalho" class="nov-head">
       <div>
-        <h2 id="nov-heading" class="nov-title">Últimas atualizações</h2>
+        <h2 id="nov-heading" class="nov-title">Novidades e atualizações recentes</h2>
         <p v-if="novidades.atualizadoEmPtBr" class="nov-sub">
           Último registro em {{ novidades.atualizadoEmPtBr }} · {{ novidades.totalPaginasComData }} guias com data de revisão.
         </p>
@@ -69,6 +69,7 @@ const itensVisiveis = computed(() =>
 <style scoped>
 .nov-section {
   margin-top: 2rem;
+  scroll-margin-top: 84px;
 }
 
 .nov-head {

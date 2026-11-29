@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
+import { data as novidades } from '../../data/novidades.data'
+
+const ultimaNovidade = novidades.atualizacoes[0] || null
 
 const primaryPaths = [
   {
@@ -63,6 +66,11 @@ const secondaryPaths = [
       <p class="hi-lead">
         Crie vídeos, roteiros e artes com serviços de IA direto no navegador ou no celular — sem precisar de placa de vídeo nem pagar cursos fechados.
       </p>
+      <a v-if="ultimaNovidade" href="#nov-heading" class="hi-news-pill">
+        <span class="hi-news-badge">Novidades · {{ ultimaNovidade.dataPtBr }}</span>
+        <span class="hi-news-text">{{ ultimaNovidade.titulo }}</span>
+        <span aria-hidden="true">↓</span>
+      </a>
     </header>
 
     <section class="hi-section" aria-labelledby="hi-intent-heading">
@@ -137,6 +145,38 @@ const secondaryPaths = [
   max-width: 66ch;
   font-size: clamp(0.98rem, 2vw, 1.12rem);
   line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+
+.hi-news-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+  text-decoration: none !important;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--vp-c-text-1);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.hi-news-pill:hover {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-elv);
+}
+
+.hi-news-badge {
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  white-space: nowrap;
+}
+
+.hi-news-text {
   color: var(--vp-c-text-2);
 }
 
