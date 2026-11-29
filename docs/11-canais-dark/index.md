@@ -20,6 +20,10 @@ As redes sociais estão lotadas de anúncios prometendo *"fature em dólar dormi
 ## Playbooks e Guias Essenciais de Canal Dark
 
 - [**Playbook Completo: Do Zero ao Primeiro Vídeo de Canal Dark (R$ 0)**](./playbook-canal-dark-do-zero) — O que é possível vs. impossível, formatos que monetizam e passo a passo de 8 minutos gastando R$ 0.
+- [**Matriz Real de 20 Nichos de Canal Dark (RPM, Concorrência e Risco YPP)**](./matriz-de-nichos-canal-dark) — Nichos divididos em Zona Verde (seguros), Amarela e Vermelha (*AI slop*).
+- [**Engenharia de Retenção e Storytelling Documental**](./storytelling-e-retencao-canal-dark) — Curva de 3 atos, *Open Loops*, regra visual dos 8 segundos e sound design narrativo.
+- [**Plano Real de 90 Dias: Os Primeiros 30 Vídeos**](./plano-90-dias-30-videos-canal-dark) — 3 ciclos objetivos de execução, diagnóstico de métricas e checklist baixável.
+- [**Canal Dark em Inglês e Espanhol (Estratégia Real vs. Ilusão)**](./canal-dark-multilingue-ingles-espanhol) — RPM internacional, canal separado vs. múltiplas faixas de áudio e localização cultural.
 - [**Políticas de Monetização, Conteúdo Repetitivo e Rotulagem de IA**](./politicas-monetizacao-e-desmonetizacao) — Quando marcar conteúdo sintético, como evitar bloqueio no YPP e como gravar um vídeo de recurso (*appeal*).
 - [**Custos Reais, Matemática de Break-Even e Calculadora Interativa**](./custos-reais-canal-dark-e-avatar) — Comparativo de 6 stacks (R$ 0 a R$ 1.105/mês) + simulador ao vivo.
 - [**Canal Dark (Faceless) na Prática — Resumo do Pipeline**](./canal-dark-na-pratica) — Visão rápida das 6 etapas e comparativo de ferramentas.

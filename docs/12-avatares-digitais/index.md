@@ -12,10 +12,14 @@ Outro mercado tomado por cursos caros e promessas irreais é o de *"Avatar de Au
 
 ---
 
-## Guias disponíveis nesta seção
+## Guias e Playbooks desta seção
 
-- [**Playbook Completo: Avatar Digital na Prática (Nuvem vs. Local)**](./playbook-avatar-digital-na-pratica) — O que é possível vs. impossível hoje, gravação base na nuvem, pipeline local (ComfyUI + LoRA/PuLID + LivePortrait/EchoMimic), ficha baixável e edição anti-Vale da Estranheza.
-- [**Avatar e Influenciador de Autoridade Digital (Conceitos e Limites)**](./avatar-autoridade-digital) — Diferença entre clone digital do criador real vs. personagem 100% fictício, custos ocultos e direitos de imagem.
+- [**Playbook Completo: Avatar Digital na Prática (Nuvem vs. Local)**](./playbook-avatar-digital-na-pratica) — O que é possível vs. impossível hoje, gravação base na nuvem, pipeline local (ComfyUI + LoRA/PuLID + Lip-Sync) e edição anti-Vale da Estranheza.
+- [**Playbook: Treinar um LoRA de Personagem no Flux (~R$ 3)**](./playbook-treinamento-lora-personagem) — Dataset de 15–20 fotos, captioning com *trigger word*, arquivo `.yaml` pronto para `ai-toolkit` e troubleshooting de *overfitting*.
+- [**Playbook: Lip-Sync e Animação Facial (LivePortrait, EchoMimic e Nuvem)**](./playbook-lipsync-e-animacao-facial) — Transferência de expressão (*Driving Video*) vs. áudio puro, regra dos 5 pontos na imagem base e pós-edição.
+- [**Voz e Clonagem Ética para Avatares Digitais**](./voz-e-clonagem-etica-para-avatares) — Sua voz real vs. F5-TTS local (R$ 0) vs. ElevenLabs, amostra perfeita e regras legais no Brasil.
+- [**Custos Reais de Avatar Digital: SaaS Mensal vs. Open-Source**](./custos-reais-avatar-digital) — Quanto custa 1 minuto de vídeo aprovado + simulador interativo de viabilidade.
+- [**Avatar e Influenciador de Autoridade Digital (Conceitos e Limites)**](./avatar-autoridade-digital) — Diferença entre clone digital do criador real vs. personagem 100% fictício e direitos de imagem.
 - [**Vídeos UGC e Anúncios de Produtos com IA**](./ugc-e-anuncios-com-ia) — Estúdio virtual legítimo vs. riscos reais de propaganda enganosa (CDC) e bloqueio em Meta/TikTok Ads.
 
 ## Recursos relacionados

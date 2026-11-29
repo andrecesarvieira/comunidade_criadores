@@ -96,6 +96,10 @@ export default withMermaid(defineConfig({
             items: [
               { text: 'Visão Geral (Manifesto Dark)', link: '/11-canais-dark/' },
               { text: 'Playbook: Canal Dark do Zero (R$ 0)', link: '/11-canais-dark/playbook-canal-dark-do-zero' },
+              { text: 'Matriz de 20 Nichos (RPM e Risco)', link: '/11-canais-dark/matriz-de-nichos-canal-dark' },
+              { text: 'Storytelling e Retenção Documental', link: '/11-canais-dark/storytelling-e-retencao-canal-dark' },
+              { text: 'Plano de 90 Dias (30 Vídeos)', link: '/11-canais-dark/plano-90-dias-30-videos-canal-dark' },
+              { text: 'Canal Dark em Inglês e Espanhol', link: '/11-canais-dark/canal-dark-multilingue-ingles-espanhol' },
               { text: 'Políticas e Desmonetização (YPP/IA)', link: '/11-canais-dark/politicas-monetizacao-e-desmonetizacao' },
               { text: 'Custos Reais e Break-Even', link: '/11-canais-dark/custos-reais-canal-dark-e-avatar' },
               { text: 'Monetização Real para Criadores', link: '/11-canais-dark/monetizacao-real-para-criadores' },
@@ -112,6 +116,10 @@ export default withMermaid(defineConfig({
             items: [
               { text: 'Visão Geral (Avatares IA)', link: '/12-avatares-digitais/' },
               { text: 'Playbook: Avatar Digital (Nuvem vs Local)', link: '/12-avatares-digitais/playbook-avatar-digital-na-pratica' },
+              { text: 'Playbook: Treinar LoRA (~R$ 3)', link: '/12-avatares-digitais/playbook-treinamento-lora-personagem' },
+              { text: 'Playbook: Lip-Sync e Animação Facial', link: '/12-avatares-digitais/playbook-lipsync-e-animacao-facial' },
+              { text: 'Voz e Clonagem Ética (F5-TTS / Real)', link: '/12-avatares-digitais/voz-e-clonagem-etica-para-avatares' },
+              { text: 'Custos Reais de Avatar Digital', link: '/12-avatares-digitais/custos-reais-avatar-digital' },
               { text: 'Avatar Digital (Conceitos e Limites)', link: '/12-avatares-digitais/avatar-autoridade-digital' },
               { text: 'UGC e Anúncios de Produtos', link: '/12-avatares-digitais/ugc-e-anuncios-com-ia' }
             ]

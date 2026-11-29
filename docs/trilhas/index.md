@@ -50,17 +50,23 @@ Para quem quer sair do básico e usar IA sem gastar dinheiro à toa nem gerar co
 ## 5. Canais Dark / Faceless (Sem Paywall e Sem Ilusão)
 
 1. [Checklist Anti-Ilusão (Antes de Gastar R$ 1)](/11-canais-dark/detector-de-promessas-falsas)
-2. [Custos Reais e Calculadora Interativa de Break-Even](/11-canais-dark/custos-reais-canal-dark-e-avatar)
-3. [Políticas de Monetização, Conteúdo Repetitivo e Rotulagem de IA](/11-canais-dark/politicas-monetizacao-e-desmonetizacao)
-4. [Playbook Completo: Do Zero ao Primeiro Vídeo de Canal Dark (R$ 0)](/11-canais-dark/playbook-canal-dark-do-zero)
-5. [Monetização Real e Sustentável para Criadores](/11-canais-dark/monetizacao-real-para-criadores)
+2. [Matriz Real de 20 Nichos (RPM, Concorrência e Risco YPP)](/11-canais-dark/matriz-de-nichos-canal-dark)
+3. [Custos Reais e Calculadora Interativa de Break-Even](/11-canais-dark/custos-reais-canal-dark-e-avatar)
+4. [Políticas de Monetização, Conteúdo Repetitivo e Rotulagem de IA](/11-canais-dark/politicas-monetizacao-e-desmonetizacao)
+5. [Playbook Completo: Do Zero ao Primeiro Vídeo de Canal Dark (R$ 0)](/11-canais-dark/playbook-canal-dark-do-zero)
+6. [Engenharia de Retenção e Storytelling Documental](/11-canais-dark/storytelling-e-retencao-canal-dark)
+7. [Plano Real de 90 Dias (Os Primeiros 30 Vídeos)](/11-canais-dark/plano-90-dias-30-videos-canal-dark)
+8. [Canal Dark em Inglês e Espanhol (Estratégia Real)](/11-canais-dark/canal-dark-multilingue-ingles-espanhol)
 
 ## 6. Avatares Digitais e Influenciadores IA (Sem Paywall)
 
 1. [Visão Geral: O que é Possível vs. Impossível em Avatares](/12-avatares-digitais/)
-2. [Avatar Digital: Clone Real vs. Personagem Fictício e Ética](/12-avatares-digitais/avatar-autoridade-digital)
+2. [Custos Reais de Avatar Digital: SaaS vs. Open-Source](/12-avatares-digitais/custos-reais-avatar-digital)
 3. [Playbook Completo: Avatar Digital na Prática (Nuvem vs. Local)](/12-avatares-digitais/playbook-avatar-digital-na-pratica)
-4. [Vídeos UGC e Anúncios de Produtos com IA](/12-avatares-digitais/ugc-e-anuncios-com-ia)
+4. [Playbook: Treinar um LoRA de Personagem no Flux (~R$ 3)](/12-avatares-digitais/playbook-treinamento-lora-personagem)
+5. [Playbook: Lip-Sync e Animação Facial (LivePortrait / EchoMimic)](/12-avatares-digitais/playbook-lipsync-e-animacao-facial)
+6. [Voz e Clonagem Ética para Avatares Digitais](/12-avatares-digitais/voz-e-clonagem-etica-para-avatares)
+7. [Vídeos UGC e Anúncios de Produtos com IA](/12-avatares-digitais/ugc-e-anuncios-com-ia)
 
 ## 7. Criação 100% pelo Celular (Sem PC — R$ 0)
 
