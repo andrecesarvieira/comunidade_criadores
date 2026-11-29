@@ -87,13 +87,17 @@ export default withMermaid(defineConfig({
             ]
           },
           {
-            text: 'Sem Paywall (Anti-Hype)',
+            text: 'Sem Paywall (Canais Dark & Avatares)',
             collapsed: false,
             items: [
               { text: '11. Visão Geral (Manifesto)', link: '/11-canais-dark-e-avatares/' },
+              { text: 'Playbook: Canal Dark do Zero (R$ 0)', link: '/11-canais-dark-e-avatares/playbook-canal-dark-do-zero' },
+              { text: 'Playbook: Avatar Digital (Nuvem vs Local)', link: '/11-canais-dark-e-avatares/playbook-avatar-digital-na-pratica' },
+              { text: 'Políticas e Desmonetização (YPP/IA)', link: '/11-canais-dark-e-avatares/politicas-monetizacao-e-desmonetizacao' },
+              { text: 'Custos Reais e Break-Even', link: '/11-canais-dark-e-avatares/custos-reais-canal-dark-e-avatar' },
               { text: 'Monetização Real para Criadores', link: '/11-canais-dark-e-avatares/monetizacao-real-para-criadores' },
-              { text: 'Canal Dark na Prática', link: '/11-canais-dark-e-avatares/canal-dark-na-pratica' },
-              { text: 'Avatar de Autoridade Digital', link: '/11-canais-dark-e-avatares/avatar-autoridade-digital' },
+              { text: 'Canal Dark (Resumo)', link: '/11-canais-dark-e-avatares/canal-dark-na-pratica' },
+              { text: 'Avatar Digital (Resumo)', link: '/11-canais-dark-e-avatares/avatar-autoridade-digital' },
               { text: 'Fábrica de Cortes e Clipes', link: '/11-canais-dark-e-avatares/cortes-e-clipes-virais' },
               { text: 'E-books, PLRs e Infoprodutos', link: '/11-canais-dark-e-avatares/ebooks-e-infoprodutos-com-ia' },
               { text: 'Perfis Temáticos e Carrosséis', link: '/11-canais-dark-e-avatares/perfis-tematicos-e-carrosseis' },

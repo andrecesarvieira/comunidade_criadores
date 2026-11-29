@@ -46,3 +46,12 @@ Para quem quer sair do básico e usar IA sem gastar dinheiro à toa nem gerar co
 4. [Playbook: n8n Repurposing 1 → 5 (com JSON)](/06-automacao-e-agentes/playbook-n8n-repurposing)
 5. [Playbook: n8n Radar RSS de Pautas (com JSON)](/06-automacao-e-agentes/playbook-n8n-radar-pautas)
 6. [Central de Blueprints e Downloads](/07-ferramentas/central-de-blueprints)
+
+## 5. Canal Dark & Avatar Digital (Sem Paywall e Sem Ilusão)
+
+1. [Checklist Anti-Ilusão (Antes de Gastar R\$ 1)](/11-canais-dark-e-avatares/detector-de-promessas-falsas)
+2. [Custos Reais e Matemática de Break-Even](/11-canais-dark-e-avatares/custos-reais-canal-dark-e-avatar)
+3. [Políticas de Monetização, Conteúdo Repetitivo e Rotulagem de IA](/11-canais-dark-e-avatares/politicas-monetizacao-e-desmonetizacao)
+4. [Playbook Completo: Do Zero ao Primeiro Vídeo de Canal Dark (R\$ 0)](/11-canais-dark-e-avatares/playbook-canal-dark-do-zero)
+5. [Playbook Completo: Avatar Digital na Prática (Nuvem vs. Local)](/11-canais-dark-e-avatares/playbook-avatar-digital-na-pratica)
+6. [Monetização Real e Sustentável para Criadores](/11-canais-dark-e-avatares/monetizacao-real-para-criadores)
