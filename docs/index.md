@@ -48,3 +48,7 @@ features:
 | **Quero baixar workflows prontos (n8n, ComfyUI, scripts, planilhas)** | [Central de Blueprints e Downloads](/07-ferramentas/central-de-blueprints) |
 | **Quero seguir uma ordem guiada do iniciante ao avançado** | [5 Trilhas de Aprendizado](/trilhas/) |
 | **Quero ver vídeos confiáveis do YouTube (PT-BR e EN)** | [Vídeos Auditados pela Transcrição Integral](/07-ferramentas/videos-auditados) |
+
+## Índice Completo (Seções 00 a 14)
+
+<IndiceCompleto />
