@@ -31,6 +31,10 @@ features:
     details: Nenhum vídeo é recomendado pelo título. Nosso pipeline lê a transcrição completa e bloqueia automaticamente links de checkout e promessas irreais.
 ---
 
+## Disponível agora na base (atualizado automaticamente)
+
+<StatsBar />
+
 ## Por onde começar em 10 segundos
 
 | Seu objetivo agora | Melhor ponto de partida |

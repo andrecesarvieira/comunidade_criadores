@@ -1,0 +1,110 @@
+<script setup lang="ts">
+import { withBase } from 'vitepress'
+import { data as stats } from '../../data/stats.data'
+
+const cards = [
+  {
+    value: stats.totalPaginas,
+    label: 'Guias e Artigos',
+    detail: `incluindo ${stats.totalPlaybooks} playbooks passo a passo`,
+    link: '/00-fundamentos/'
+  },
+  {
+    value: stats.videosAprovados,
+    label: 'Vídeos Auditados',
+    detail: `de ${stats.videosInspecionados} inspecionados pela transcrição`,
+    link: '/07-ferramentas/videos-auditados'
+  },
+  {
+    value: stats.totalBlueprints,
+    label: 'Blueprints Baixáveis',
+    detail: 'workflows JSON, scripts e planilhas',
+    link: '/07-ferramentas/central-de-blueprints'
+  },
+  {
+    value: stats.totalPrompts,
+    label: 'Prompts Prontos',
+    detail: 'testados e prontos para copiar',
+    link: '/08-prompts-e-templates/biblioteca-de-prompts'
+  },
+  {
+    value: stats.totalTermosGlossario,
+    label: 'Termos no Glossário',
+    detail: 'de A a Z em linguagem simples',
+    link: '/10-glossario/'
+  },
+  {
+    value: stats.totalFontes,
+    label: 'Fontes no Radar',
+    detail: 'monitoramento automático semanal',
+    link: '/07-ferramentas/referencias-e-canais-youtube'
+  }
+]
+</script>
+
+<template>
+  <section class="stats-section" aria-label="Números atualizados da base de conhecimento">
+    <div class="stats-grid">
+      <a
+        v-for="card in cards"
+        :key="card.label"
+        :href="withBase(card.link)"
+        class="stat-card"
+      >
+        <span class="stat-value">{{ card.value }}</span>
+        <span class="stat-label">{{ card.label }}</span>
+        <span class="stat-detail">{{ card.detail }}</span>
+      </a>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.stats-section {
+  margin: 2rem 0 2.5rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.1rem;
+  border-radius: 12px;
+  background-color: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.stat-card:hover {
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-bg-elv);
+  transform: translateY(-2px);
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--vp-c-brand-1);
+  margin-bottom: 0.35rem;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  margin-bottom: 0.2rem;
+}
+
+.stat-detail {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--vp-c-text-2);
+}
+</style>
