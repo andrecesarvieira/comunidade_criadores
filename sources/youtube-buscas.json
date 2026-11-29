@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "descricao": "Configuração completa de buscas automatizadas no YouTube (PT-BR e EN) cobrindo todos os temas da base de conhecimento.",
+    "min_duracao_seg": 240,
+    "max_duracao_seg": 7200,
+    "atualizado_em": "2026-11-28"
+  },
+  "buscas": [
+    {
+      "secao": "00-fundamentos",
+      "tema": "00. Fundamentos, LLMs e IA Local",
+      "queries": [
+        "engenharia de prompt na pratica tutorial portugues",
+        "how large language models work explained visual 3blue1brown karpathy",
+        "como rodar ia local ollama tutorial portugues",
+        "ollama local llm tutorial beginner guide"
+      ]
+    },
+    {
+      "secao": "01-estrategia-pesquisa",
+      "tema": "01. Estratégia, SEO e Analytics",
+      "queries": [
+        "como analisar metricas youtube studio retencao ctr tutorial",
+        "youtube analytics retention ctr breakdown creator tutorial",
+        "seo para criadores de conteudo pesquisa palavras chave tutorial"
+      ]
+    },
+    {
+      "secao": "02-texto-e-roteiros",
+      "tema": "02. Texto, Roteiros e Storytelling",
+      "queries": [
+        "como escrever roteiro youtube retencao storytelling tutorial",
+        "youtube script writing storytelling structure tutorial"
+      ]
+    },
+    {
+      "secao": "03-imagem-e-design",
+      "tema": "03. Imagem, ComfyUI e Thumbnails",
+      "queries": [
+        "tutorial comfyui portugues iniciantes",
+        "comfyui beginner tutorial workflow explained",
+        "como fazer thumbnail profissional photoshop tutorial",
+        "youtube thumbnail design photoshop tutorial piximperfect"
+      ]
+    },
+    {
+      "secao": "04-video-e-animacao",
+      "tema": "04. Vídeo, Edição (DaVinci) e Lives/OBS",
+      "queries": [
+        "davinci resolve tutorial completo iniciantes portugues",
+        "davinci resolve beginner tutorial free editing",
+        "obs studio configuracao audio microfone filtro ruido tutorial"
+      ]
+    },
+    {
+      "secao": "05-audio-e-voz",
+      "tema": "05. Áudio, Transcrição (Whisper) e Música",
+      "queries": [
+        "como melhorar audio gravacao audacity tutorial",
+        "whisper ai transcription subtitles tutorial free local",
+        "audio mixing voiceover background music lufs tutorial"
+      ]
+    },
+    {
+      "secao": "06-automacao-e-agentes",
+      "tema": "06. Automação com n8n e Agentes",
+      "queries": [
+        "n8n tutorial agentes ia portugues",
+        "n8n ai agent workflow tutorial beginner"
+      ]
+    },
+    {
+      "secao": "11-canais-dark-e-avatares",
+      "tema": "11. Políticas, Avatares Open-Source e Realidade",
+      "queries": [
+        "youtube altered synthetic content policy explained creator",
+        "comfyui consistent character ip adapter tutorial"
+      ]
+    }
+  ]
+}

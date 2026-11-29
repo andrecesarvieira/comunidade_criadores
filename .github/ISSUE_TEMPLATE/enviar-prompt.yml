@@ -1,0 +1,38 @@
+name: Enviar Prompt Testado
+description: Compartilhe um prompt pronto para copiar que gera bons resultados na prática.
+title: "[Prompt]: "
+labels: ["prompt", "triagem"]
+body:
+  - type: input
+    id: objetivo
+    attributes:
+      label: Objetivo do prompt
+      placeholder: Ex. Transformar transcrição de vídeo em carrossel de 7 slides
+    validations:
+      required: true
+
+  - type: dropdown
+    id: nivel
+    attributes:
+      label: Nível
+      options:
+        - Iniciante
+        - Intermediário
+        - Avançado
+    validations:
+      required: true
+
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Texto do prompt
+      description: Use [COLCHETES] para indicar partes editáveis.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: dicas
+    attributes:
+      label: Dicas de uso ou exemplo de resultado (opcional)
+      placeholder: Em qual modelo você testou e que ajustes melhoram o resultado?

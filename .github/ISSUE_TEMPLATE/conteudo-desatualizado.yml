@@ -1,0 +1,20 @@
+name: Reportar Conteúdo Desatualizado
+description: Avise quando uma ferramenta, preço, interface ou técnica mudou.
+title: "[Desatualizado]: "
+labels: ["manutencao"]
+body:
+  - type: input
+    id: pagina
+    attributes:
+      label: Página ou arquivo afetado
+      placeholder: Ex. docs/07-ferramentas/index.md ou URL da página
+    validations:
+      required: true
+
+  - type: textarea
+    id: detalhes
+    attributes:
+      label: O que mudou?
+      placeholder: Explique o que ficou desatualizado e, se souber, qual é a informação atual.
+    validations:
+      required: true

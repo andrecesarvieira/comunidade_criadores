@@ -1,0 +1,54 @@
+name: Sugerir Ferramenta
+description: Indique uma ferramenta de IA útil para criadores de conteúdo (sem links de afiliado).
+title: "[Ferramenta]: "
+labels: ["ferramenta", "triagem"]
+body:
+  - type: input
+    id: nome
+    attributes:
+      label: Nome da ferramenta
+      placeholder: Ex. CapCut, Audacity + OpenVINO, n8n...
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Site oficial (sem link de afiliado)
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Categoria
+      options:
+        - Texto e Raciocínio
+        - Imagem e Design
+        - Vídeo e Animação
+        - Áudio e Voz
+        - Automação e Agentes
+        - Open-Source / Local
+    validations:
+      required: true
+
+  - type: dropdown
+    id: preco
+    attributes:
+      label: Modelo de preço
+      options:
+        - Gratuito
+        - Freemium
+        - Pago
+        - Open-Source
+    validations:
+      required: true
+
+  - type: textarea
+    id: uso
+    attributes:
+      label: Como você usa na prática e quais são as limitações?
+      placeholder: Conte o que ela resolve bem e o que deixa a desejar.
+    validations:
+      required: true

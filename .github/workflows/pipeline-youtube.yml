@@ -1,0 +1,46 @@
+name: Pipeline Automático de Pesquisa e Auditoria no YouTube
+
+on:
+  schedule:
+    - cron: '0 8 * * 3' # Toda quarta-feira às 08:00 UTC
+  workflow_dispatch:
+    inputs:
+      per_query:
+        description: 'Quantidade de vídeos candidatos por busca'
+        required: false
+        default: '3'
+
+permissions:
+  contents: write
+
+jobs:
+  youtube-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar yt-dlp
+        run: python3 -m pip install --quiet yt-dlp
+
+      - name: Executar pesquisa + auditoria de transcrição integral
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/pipeline-youtube.mjs --per-query=${{ inputs.per_query || '3' }} --ai
+
+      - name: Commitar vídeos auditados atualizados (se houver mudanças)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sources/videos-auditados.json docs/07-ferramentas/videos-auditados.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(youtube): atualizar vídeos auditados pela transcrição integral"
+            git push
+          else
+            echo "Nenhuma alteração nos vídeos auditados."
+          fi

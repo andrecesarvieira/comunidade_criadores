@@ -1,0 +1,29 @@
+name: Sugerir Novo Guia ou Workflow
+description: Peça ou proponha um tutorial passo a passo para a base de conhecimento.
+title: "[Guia]: "
+labels: ["conteudo", "triagem"]
+body:
+  - type: dropdown
+    id: secao
+    attributes:
+      label: Seção da base
+      options:
+        - 00. Fundamentos
+        - 01. Estratégia e Pesquisa
+        - 02. Texto e Roteiros
+        - 03. Imagem e Design
+        - 04. Vídeo e Animação
+        - 05. Áudio e Voz
+        - 06. Automação e Agentes
+        - 09. Workflows Práticos
+        - 10. Glossário
+    validations:
+      required: true
+
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que esse guia deveria ensinar?
+      placeholder: Descreva o problema real que ele resolve para criadores de conteúdo.
+    validations:
+      required: true

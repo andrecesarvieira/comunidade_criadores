@@ -1,0 +1,16 @@
+Licença Dupla — IA para Criadores
+
+1. Conteúdo Editorial (docs/, templates/, README.md e demais arquivos Markdown):
+   Licenciado sob Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+   Texto completo: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+   Você é livre para:
+   - Compartilhar: copiar e redistribuir o material em qualquer suporte ou formato.
+   - Adaptar: remixar, transformar e criar a partir do material para qualquer fim, mesmo que comercial.
+
+   Sob os seguintes termos:
+   - Atribuição: você deve dar o crédito apropriado, prover um link para a licença e indicar se mudanças foram feitas.
+   - CompartilhaIgual (ShareAlike): se você remixar, transformar ou criar a partir do material, tem de distribuir as suas contribuições sob a mesma licença que o original.
+
+2. Código, Scripts e Configurações do Site (docs/.vitepress/, .github/, package.json):
+   Licenciado sob a Licença MIT (https://opensource.org/licenses/MIT).

@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "nome": "IA para Criadores — Radar de Fontes",
+    "descricao": "Catálogo centralizado de fontes confiáveis para automação de pesquisa e atualização da base de conhecimento.",
+    "atualizado_em": "2026-11-28"
+  },
+  "fontes": [
+    {
+      "id": "openai-news",
+      "nome": "OpenAI News",
+      "categoria": "Labs e Modelos",
+      "tipo": "rss",
+      "url": "https://openai.com/news/",
+      "feed_url": "https://openai.com/news/rss.xml",
+      "prioridade": "alta",
+      "ativo": true
+    },
+    {
+      "id": "google-deepmind",
+      "nome": "Google DeepMind Blog",
+      "categoria": "Labs e Modelos",
+      "tipo": "rss",
+      "url": "https://deepmind.google/discover/blog/",
+      "feed_url": "https://deepmind.google/blog/rss.xml",
+      "prioridade": "alta",
+      "ativo": true
+    },
+    {
+      "id": "google-ai-blog",
+      "nome": "Google AI Blog",
+      "categoria": "Labs e Modelos",
+      "tipo": "rss",
+      "url": "https://blog.google/technology/ai/",
+      "feed_url": "https://blog.google/technology/ai/rss/",
+      "prioridade": "alta",
+      "ativo": true
+    },
+    {
+      "id": "anthropic-news",
+      "nome": "Anthropic News",
+      "categoria": "Labs e Modelos",
+      "tipo": "web",
+      "url": "https://www.anthropic.com/news",
+      "feed_url": null,
+      "prioridade": "alta",
+      "ativo": true
+    },
+    {
+      "id": "huggingface-blog",
+      "nome": "Hugging Face Blog",
+      "categoria": "Open-Source e Pesquisa",
+      "tipo": "rss",
+      "url": "https://huggingface.co/blog",
+      "feed_url": "https://huggingface.co/blog/feed.xml",
+      "prioridade": "alta",
+      "ativo": true
+    },
+    {
+      "id": "github-comfyui",
+      "nome": "ComfyUI Releases",
+      "categoria": "Open-Source e Pesquisa",
+      "tipo": "atom",
+      "url": "https://github.com/comfyanonymous/ComfyUI",
+      "feed_url": "https://github.com/comfyanonymous/ComfyUI/releases.atom",
+      "prioridade": "alta",
+      "ativo": true
+    },
+    {
+      "id": "github-ollama",
+      "nome": "Ollama Releases",
+      "categoria": "Open-Source e Pesquisa",
+      "tipo": "atom",
+      "url": "https://github.com/ollama/ollama",
+      "feed_url": "https://github.com/ollama/ollama/releases.atom",
+      "prioridade": "alta",
+      "ativo": true
+    },
+    {
+      "id": "github-n8n",
+      "nome": "n8n Releases",
+      "categoria": "Automação e Agentes",
+      "tipo": "atom",
+      "url": "https://github.com/n8n-io/n8n",
+      "feed_url": "https://github.com/n8n-io/n8n/releases.atom",
+      "prioridade": "alta",
+      "ativo": true
+    },
+    {
+      "id": "n8n-blog",
+      "nome": "n8n Blog",
+      "categoria": "Automação e Agentes",
+      "tipo": "rss",
+      "url": "https://blog.n8n.io/",
+      "feed_url": "https://blog.n8n.io/rss/",
+      "prioridade": "media",
+      "ativo": true
+    },
+    {
+      "id": "simon-willison",
+      "nome": "Simon Willison's Weblog",
+      "categoria": "Análises e Curadoria",
+      "tipo": "atom",
+      "url": "https://simonwillison.net/",
+      "feed_url": "https://simonwillison.net/atom/everything/",
+      "prioridade": "alta",
+      "ativo": true
+    },
+    {
+      "id": "the-batch",
+      "nome": "The Batch (DeepLearning.AI)",
+      "categoria": "Análises e Curadoria",
+      "tipo": "web",
+      "url": "https://www.deeplearning.ai/the-batch/",
+      "feed_url": null,
+      "prioridade": "media",
+      "ativo": true
+    },
+    {
+      "id": "reddit-localllama",
+      "nome": "r/LocalLLaMA",
+      "categoria": "Comunidades Práticas",
+      "tipo": "atom",
+      "url": "https://www.reddit.com/r/LocalLLaMA/",
+      "feed_url": "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=week",
+      "prioridade": "alta",
+      "ativo": true,
+      "coletar_no_ci": false
+    },
+    {
+      "id": "reddit-comfyui",
+      "nome": "r/comfyui",
+      "categoria": "Comunidades Práticas",
+      "tipo": "atom",
+      "url": "https://www.reddit.com/r/comfyui/",
+      "feed_url": "https://www.reddit.com/r/comfyui/top/.rss?t=week",
+      "prioridade": "media",
+      "ativo": true,
+      "coletar_no_ci": false
+    },
+    {
+      "id": "reddit-aivideo",
+      "nome": "r/aivideo",
+      "categoria": "Comunidades Práticas",
+      "tipo": "atom",
+      "url": "https://www.reddit.com/r/aivideo/",
+      "feed_url": "https://www.reddit.com/r/aivideo/top/.rss?t=week",
+      "prioridade": "media",
+      "ativo": true,
+      "coletar_no_ci": false
+    },
+    {
+      "id": "reddit-n8n",
+      "nome": "r/n8n",
+      "categoria": "Comunidades Práticas",
+      "tipo": "atom",
+      "url": "https://www.reddit.com/r/n8n/",
+      "feed_url": "https://www.reddit.com/r/n8n/top/.rss?t=week",
+      "prioridade": "media",
+      "ativo": true,
+      "coletar_no_ci": false
+    },
+    {
+      "id": "lmarena",
+      "nome": "LMArena (Chatbot Arena)",
+      "categoria": "Benchmarks",
+      "tipo": "web",
+      "url": "https://lmarena.ai/",
+      "feed_url": null,
+      "prioridade": "alta",
+      "ativo": true
+    },
+    {
+      "id": "artificial-analysis",
+      "nome": "Artificial Analysis",
+      "categoria": "Benchmarks",
+      "tipo": "web",
+      "url": "https://artificialanalysis.ai/",
+      "feed_url": null,
+      "prioridade": "alta",
+      "ativo": true
+    },
+    {
+      "id": "youtube-ai-policy",
+      "nome": "YouTube — Conteúdo Alterado ou Sintético",
+      "categoria": "Políticas de Plataformas",
+      "tipo": "web",
+      "url": "https://support.google.com/youtube/answer/14328491",
+      "feed_url": null,
+      "prioridade": "alta",
+      "ativo": true
+    }
+  ]
+}

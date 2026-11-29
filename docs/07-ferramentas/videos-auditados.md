@@ -1,0 +1,79 @@
+---
+title: Vídeos Auditados pela Transcrição Integral (PT-BR e EN)
+description: Lista gerada automaticamente de vídeos do YouTube em português e inglês que passaram pela auditoria completa de transcrição, descrição e links.
+nivel: todos
+ultima_revisao: 2026-11-29
+tags: [youtube, brasil, ingles, videos-auditados, automacao, curadoria]
+---
+
+# Vídeos Auditados pela Transcrição Integral (PT-BR e EN)
+
+Esta página é gerada automaticamente pelo pipeline `npm run youtube:pipeline` (`scripts/pipeline-youtube.mjs`), que **pesquisa no YouTube em português e inglês**, baixa a **descrição completa, todos os links e a transcrição integral** de cada vídeo e aprova **apenas** os que passam pelas diretrizes de `CURADORIA.md`.
+
+::: tip Vídeos em inglês com legendas em português
+Nos vídeos marcados como `EN`, clique em **Configurações (⚙️) → Legendas → Traduzir automaticamente → Português** no player do YouTube.
+:::
+
+## Resumo da última auditoria
+
+- **Total de vídeos inspecionados:** 65
+- **✅ Aprovados (conteúdo completo livre de funil/checkout/hype):** 22
+- **⚠️ Em revisão humana:** 38
+- **❌ Reprovados automaticamente (venda de curso, checkout ou hype):** 5
+
+## 00. Fundamentos, LLMs e IA Local
+
+| Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [Engenharia De Prompt: 7 Passos Para O Prompt Perfeito - ChatGPT](https://www.youtube.com/watch?v=oFGXr2pgKLY) | Bruno Picinini | 🇧🇷 PT | ~8 min | ✅ 1562 palavras | 2023-06-20 |
+| [Entenda IA Local de Uma Vez: Qual Modelo Cabe na Sua Placa de Vídeo #ia #ialocal #ollama #vram](https://www.youtube.com/watch?v=fHIrFDwDKhE) | Kauã Miguel - Dev | 🇧🇷 PT | ~24 min | ✅ 6162 palavras | 2026-08-18 |
+| [Large Language Models explained briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs) | 3Blue1Brown | 🇧🇷 PT | ~8 min | ✅ 1364 palavras | 2024-11-20 |
+| [Transformers, the tech behind LLMs - Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) | 3Blue1Brown | 🇧🇷 PT | ~27 min | ✅ 5011 palavras | 2024-04-01 |
+
+## 01. Estratégia, SEO e Analytics
+
+| Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [Taxa de cliques do YouTube e o Algoritmo - Tudo que você precisa saber #10](https://www.youtube.com/watch?v=AeRkqS50inw) | Escola para Youtubers - Caique Pereira | 🇧🇷 PT | ~8 min | ✅ 1662 palavras | 2025-07-02 |
+| [O que é SEO e seus principais pilares? Em 10 minutos!🔥](https://www.youtube.com/watch?v=hWd-Cfqd0B8) | Semrush Brasil | 🇧🇷 PT | ~10 min | ✅ 1759 palavras | 2022-01-13 |
+| [Como ANALISAR as MÉTRICAS do YouTube Analytics?](https://www.youtube.com/watch?v=1h_pA4e9Jzc) | Lucas Amarildo | 🇧🇷 PT | ~19 min | ✅ 3655 palavras | 2021-10-04 |
+
+## 02. Texto, Roteiros e Storytelling
+
+| Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [COMO FAZER ROTEIRO PARA VIDEOS NO YOUTUBE! (Serve para QUALQUER CANAL EM 2023!) 🔥](https://www.youtube.com/watch?v=6jw3Iqkbgl4) | YouTopia | 🇧🇷 PT | ~8 min | ✅ 2016 palavras | 2023-07-25 |
+| [Como Fazer Roteiros do Jeito Certo para o YouTube: Dicas Para Criar Vídeos Com Retenção Alta!](https://www.youtube.com/watch?v=MGOqyTFZmzM) | Pat Machadu | 🇧🇷 PT | ~22 min | ✅ 4569 palavras | 2023-06-02 |
+
+## 03. Imagem, ComfyUI e Thumbnails
+
+| Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [Comfyui para iniciantes: tudo o que você precisa saber - Um guia definitivo de comfyui em português](https://www.youtube.com/watch?v=Jruf9X7acxY) | Santinello | 🇧🇷 PT | ~22 min | ✅ 5439 palavras | 2025-04-09 |
+| [TUDO que VOCÊ PRECISA SABER para FAZER UMA THUMBNAIL BONITA](https://www.youtube.com/watch?v=nu2QkJhs-e8) | iGust | 🇧🇷 PT | ~31 min | ✅ 8418 palavras | 2024-03-06 |
+| [Criando uma Thumbnail estilo Cellbit do zero no Photoshop](https://www.youtube.com/watch?v=qlN4gE0I5M4) | Caiko Designs | 🇧🇷 PT | ~35 min | ✅ 6605 palavras | 2026-08-13 |
+
+## 04. Vídeo, Edição (DaVinci) e Lives/OBS
+
+| Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [o GUIA DEFINITIVO pra INICIAR na EDIÇÃO - Davinci Resolve FREE](https://www.youtube.com/watch?v=jPTwQAEYO9Y) | Flavio Kotaka | 🇧🇷 PT | ~26 min | ✅ 5616 palavras | 2025-09-10 |
+| [✅6 filtros para melhorar o SOM do MICROFONE no OBS Studio em 2026 (Guia do Streamer)](https://www.youtube.com/watch?v=gqC3TwLA-Ng) | Guia do Streamer | 🇧🇷 PT | ~6 min | ✅ 1317 palavras | 2024-06-14 |
+| [DAVINCI RESOLVE: Tutorial COMPLETO para EDITAR VÍDEOS DO ZERO no PC](https://www.youtube.com/watch?v=2dpRzhPp3V0) | Brainstorm Tutoriais - Video Production | 🇧🇷 PT | ~15 min | ✅ 3307 palavras | 2026-02-11 |
+| [Como Fazer Qualquer Microfone Parecer Profissional - Configurações de Microfone no OBS Studio](https://www.youtube.com/watch?v=tiZA2yYgPwo) | Abrigo76 | 🇧🇷 PT | ~17 min | ✅ 2744 palavras | 2024-01-19 |
+
+## 05. Áudio, Transcrição (Whisper) e Música
+
+| Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [PARA INICIANTES - como melhorar o áudio no Audacity de forma profissional.](https://www.youtube.com/watch?v=sJXjGanZtJg) | Jota Chris | 🇧🇷 PT | ~10 min | ✅ 2020 palavras | 2023-04-07 |
+| [TRATAMENTO DE ÁUDIO: Como MELHORAR SEU ÁUDIO de forma muito simples no AUDACITY (Atualizado 2023)](https://www.youtube.com/watch?v=uq2niiuH4mw) | Felipe Drumond  | 🇧🇷 PT | ~9 min | ✅ 1802 palavras | 2023-03-14 |
+| [Como melhorar a qualidade da sua voz no Audacity (Passo a passo)](https://www.youtube.com/watch?v=mtbq_35TOEE) | Júnior Pinheiro Voz | 🇧🇷 PT | ~15 min | ✅ 2326 palavras | 2025-11-03 |
+| [Sound Mixing for Film, Loudness](https://www.youtube.com/watch?v=26k9pQg2YNs) | Tom Efinger | 🇧🇷 PT | ~5 min | ✅ 749 palavras | 2023-12-07 |
+
+## 06. Automação com n8n e Agentes
+
+| Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [Como Criar Seu Primeiro Agente de IA no N8N: Tutorial Completo para Iniciantes](https://www.youtube.com/watch?v=iFDukMTw4Go) | Luciana Papini - Automação com IA | 🇧🇷 PT | ~20 min | ✅ 3974 palavras | 2026-04-29 |
+| [n8n AI Agent Tutorial for Beginners 2026 - Step by Step](https://www.youtube.com/watch?v=PfdnYe2690E) | Metics Media | 🇧🇷 PT | ~24 min | ✅ 4452 palavras | 2025-07-21 |

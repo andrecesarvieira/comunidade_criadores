@@ -1,0 +1,58 @@
+name: Auditar Conteúdo Completo de Vídeos
+
+on:
+  pull_request:
+    paths:
+      - 'sources/videos-fila.json'
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'URL de um vídeo específico do YouTube (deixe vazio para auditar sources/videos-fila.json)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar yt-dlp para extração confiável de legendas
+        run: python3 -m pip install --quiet yt-dlp
+
+      - name: Executar auditoria de transcrição completa
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -n "${{ inputs.url }}" ]; then
+            node scripts/audit-youtube.mjs "${{ inputs.url }}" --ai --out=audit-report.md
+          else
+            node scripts/audit-youtube.mjs --file=sources/videos-fila.json --ai --out=audit-report.md
+          fi
+          cat audit-report.md
+
+      - name: Comentar resultado no Pull Request
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs')
+            const body = fs.readFileSync('audit-report.md', 'utf8')
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            })

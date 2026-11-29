@@ -1,0 +1,49 @@
+name: Verificar Conteúdo Desatualizado
+
+on:
+  schedule:
+    - cron: '0 10 1 * *' # Todo dia 1º do mês às 10:00 UTC
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Limite máximo de dias sem revisão'
+        required: false
+        default: '180'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-stale:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verificar páginas desatualizadas
+        run: node scripts/check-stale.mjs --days=${{ inputs.days || '180' }} --out=stale-report.md
+
+      - name: Abrir Issue se houver páginas para revisar
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs')
+            const body = fs.readFileSync('stale-report.md', 'utf8')
+            if (body.includes('Todas as páginas em `docs/` estão dentro do prazo')) {
+              console.log('Nenhuma página desatualizada. Issue não necessária.')
+              return
+            }
+            const date = new Date().toISOString().slice(0, 10)
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[Manutenção] Páginas precisando de revisão — ${date}`,
+              body,
+              labels: ['manutencao']
+            })

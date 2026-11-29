@@ -1,0 +1,21 @@
+{
+  "name": "comunidade_criadores",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Base de conhecimento aberta e gratuita sobre o uso de Inteligência Artificial na criação de conteúdo.",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "sources:opml": "node scripts/generate-opml.mjs",
+    "radar:run": "node scripts/fetch-radar.mjs",
+    "docs:stale": "node scripts/check-stale.mjs",
+    "audit:video": "node scripts/audit-youtube.mjs",
+    "youtube:pipeline": "node scripts/pipeline-youtube.mjs"
+  },
+  "devDependencies": {
+    "mermaid": "^11.17.2",
+    "vitepress": "^1.6.3",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  }
+}
