@@ -10,6 +10,8 @@ tags: [hardware, gpu, vram, local, ollama, comfyui, open-source]
 
 Rodar IA localmente elimina mensalidades e garante privacidade total — mas **não compre placa de vídeo sem entender primeiro o papel da VRAM**.
 
+<SimuladorHardware />
+
 ---
 
 ## 1. O fator nº 1: VRAM (Memória da Placa de Vídeo)

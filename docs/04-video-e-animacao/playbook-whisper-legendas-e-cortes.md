@@ -14,9 +14,10 @@ tags: [playbook, whisper, ffmpeg, auto-editor, legendas, cortes, gratuito]
 
 ---
 
-## Artefato pronto para baixar
+## Artefatos prontos para baixar
 
-- 📥 <a href="/comunidade_criadores/blueprints/scripts/processar-video.sh" download><strong>Baixar script <code>processar-video.sh</code></strong></a> — trata o áudio para `-14 LUFS`, gera o `.mp4` limpo e cria a legenda `.srt` em português em um único comando (`chmod +x processar-video.sh && ./processar-video.sh meu-video.mp4`).
+- 📥 **Linux / macOS:** <a href="/comunidade_criadores/blueprints/scripts/processar-video.sh" download><strong>Baixar <code>processar-video.sh</code></strong></a> (`chmod +x processar-video.sh && ./processar-video.sh meu-video.mp4`).
+- 📥 **Windows (PowerShell):** <a href="/comunidade_criadores/blueprints/scripts/processar-video.ps1" download><strong>Baixar <code>processar-video.ps1</code></strong></a> (`.\processar-video.ps1 "meu-video.mp4"`).
 
 ---
 

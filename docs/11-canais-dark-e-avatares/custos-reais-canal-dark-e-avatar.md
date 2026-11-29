@@ -12,6 +12,8 @@ Antes de assinar qualquer ferramenta de IA para criar um canal dark ou avatar di
 
 - 📥 <a href="/comunidade_criadores/blueprints/templates/planilha-custos-canal-dark-e-avatar.csv" download><strong>Baixar Planilha <code>planilha-custos-canal-dark-e-avatar.csv</code></strong></a> — abra no Excel / LibreOffice / Google Sheets e edite com seus próprios números.
 
+<CalculadoraCanal />
+
 ---
 
 ## 1. Comparativo real de 6 cenários (8 a 16 vídeos/mês)

@@ -43,6 +43,7 @@ export default withMermaid(defineConfig({
               { text: '01. Estratégia e Pesquisa', link: '/01-estrategia-pesquisa/' },
               { text: 'Nicho, Persona e Pautas', link: '/01-estrategia-pesquisa/nicho-persona-e-pautas' },
               { text: 'Playbook: Pesquisa e Fact-Checking', link: '/01-estrategia-pesquisa/playbook-pesquisa-e-verificacao' },
+              { text: 'Sistema Editorial (Segundo Cérebro)', link: '/01-estrategia-pesquisa/sistema-editorial-segundo-cerebro' },
               { text: 'SEO e AEO com IA', link: '/01-estrategia-pesquisa/seo-e-aeo-com-ia' },
               { text: 'Analytics, CTR e Retenção', link: '/01-estrategia-pesquisa/analytics-e-retencao-com-ia' },
               { text: '02. Texto e Roteiros', link: '/02-texto-e-roteiros/' },
@@ -58,11 +59,13 @@ export default withMermaid(defineConfig({
               { text: '03. Imagem e Design', link: '/03-imagem-e-design/' },
               { text: 'Playbook: ComfyUI + Flux (JSON)', link: '/03-imagem-e-design/playbook-comfyui-flux-local' },
               { text: 'Playbook: Thumbnail no Photopea', link: '/03-imagem-e-design/playbook-thumbnail-photopea' },
+              { text: 'Playbook: Fotografia de Produto (R$ 0)', link: '/03-imagem-e-design/playbook-fotografia-produto-ecommerce' },
               { text: 'Prompts Visuais e Thumbnails', link: '/03-imagem-e-design/prompts-visuais-e-thumbnails' },
               { text: '04. Vídeo e Animação', link: '/04-video-e-animacao/' },
               { text: 'Playbook: DaVinci Resolve Grátis', link: '/04-video-e-animacao/playbook-davinci-resolve-criadores' },
               { text: 'Playbook: OBS Studio + Microfone', link: '/04-video-e-animacao/playbook-obs-microfone-e-gravacao' },
               { text: 'Playbook: Whisper, Legendas e Cortes', link: '/04-video-e-animacao/playbook-whisper-legendas-e-cortes' },
+              { text: 'Playbook: Gráficos Animados / Doc', link: '/04-video-e-animacao/playbook-graficos-animados-e-explicativos' },
               { text: 'Geração e Edição de Vídeo', link: '/04-video-e-animacao/geracao-e-edicao-de-video' },
               { text: 'Lives, Dublagem e Acessibilidade', link: '/04-video-e-animacao/lives-dublagem-e-acessibilidade' },
               { text: '05. Áudio e Voz', link: '/05-audio-e-voz/' },
@@ -73,12 +76,22 @@ export default withMermaid(defineConfig({
             ]
           },
           {
+            text: 'Criação 100% pelo Celular',
+            collapsed: false,
+            items: [
+              { text: '12. Visão Geral (Mobile R$ 0)', link: '/12-criacao-pelo-celular/' },
+              { text: 'Playbook: Gravação, Luz e Áudio', link: '/12-criacao-pelo-celular/playbook-gravacao-e-audio-celular' },
+              { text: 'Playbook: Edição, Legendas e IA', link: '/12-criacao-pelo-celular/playbook-edicao-legendas-e-thumbnails-celular' }
+            ]
+          },
+          {
             text: 'Automação & Workflows',
             collapsed: false,
             items: [
               { text: '06. Automação e Agentes', link: '/06-automacao-e-agentes/' },
               { text: 'Playbook: n8n Repurposing (JSON)', link: '/06-automacao-e-agentes/playbook-n8n-repurposing' },
               { text: 'Playbook: n8n Radar RSS (JSON)', link: '/06-automacao-e-agentes/playbook-n8n-radar-pautas' },
+              { text: 'Playbook: MCP para Criadores', link: '/06-automacao-e-agentes/playbook-mcp-para-criadores' },
               { text: 'Repurposing e Fluxos n8n', link: '/06-automacao-e-agentes/repurposing-e-fluxos-n8n' },
               { text: '09. Workflows Práticos', link: '/09-workflows-praticos/' },
               { text: 'Do Tema ao Vídeo no YouTube', link: '/09-workflows-praticos/do-tema-ao-video-youtube' },

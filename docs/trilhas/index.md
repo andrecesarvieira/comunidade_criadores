@@ -55,3 +55,10 @@ Para quem quer sair do básico e usar IA sem gastar dinheiro à toa nem gerar co
 4. [Playbook Completo: Do Zero ao Primeiro Vídeo de Canal Dark (R$ 0)](/11-canais-dark-e-avatares/playbook-canal-dark-do-zero)
 5. [Playbook Completo: Avatar Digital na Prática (Nuvem vs. Local)](/11-canais-dark-e-avatares/playbook-avatar-digital-na-pratica)
 6. [Monetização Real e Sustentável para Criadores](/11-canais-dark-e-avatares/monetizacao-real-para-criadores)
+
+## 6. Criação 100% pelo Celular (Sem PC — R$ 0)
+
+1. [Visão Geral: O que Dá e Não Dá no Smartphone](/12-criacao-pelo-celular/)
+2. [Playbook: Gravação, Luz de Janela e Áudio Limpo no Celular](/12-criacao-pelo-celular/playbook-gravacao-e-audio-celular)
+3. [Playbook: Edição, Legendas, Thumbnails e IA no Celular](/12-criacao-pelo-celular/playbook-edicao-legendas-e-thumbnails-celular)
+4. [Workflow: 7 Vídeos Curtos Autorais em 1 Tarde](/09-workflows-praticos/workflow-shorts-e-reels-em-lote)

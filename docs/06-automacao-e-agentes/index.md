@@ -14,6 +14,7 @@ Quando seu processo editorial já funciona manualmente, automações e agentes d
 
 - [**Playbook: Automação n8n de Repurposing (1 → 5) com JSON Pronto**](./playbook-n8n-repurposing) — Blueprint `.json` importável no n8n local com porta de aprovação humana.
 - [**Playbook: Radar Automático de Notícias e Pautas no n8n (com JSON)**](./playbook-n8n-radar-pautas) — Monitoramento semanal de RSS + filtro com IA para Telegram/Notion.
+- [**Playbook: MCP (Model Context Protocol) para Criadores**](./playbook-mcp-para-criadores) — Conecte seu assistente de IA direto às suas pastas locais de roteiros e notas.
 - [**Repurposing (1 → 10) e Fluxos Automatizados com n8n**](./repurposing-e-fluxos-n8n) — Arquitetura com *human-in-the-loop* e radar automatizado de pesquisa.
 
 ## Tópicos desta seção
