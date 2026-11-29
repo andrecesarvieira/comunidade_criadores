@@ -68,8 +68,7 @@ const secondaryPaths = [
       </p>
       <a v-if="ultimaNovidade" href="#nov-heading" class="hi-news-pill">
         <span class="hi-news-badge">Novidades · {{ ultimaNovidade.dataPtBr }}</span>
-        <span class="hi-news-text">{{ ultimaNovidade.titulo }}</span>
-        <span aria-hidden="true">↓</span>
+        <span class="hi-news-text">{{ ultimaNovidade.titulo }} ↓</span>
       </a>
     </header>
 
@@ -345,6 +344,12 @@ const secondaryPaths = [
 
   .hi-card {
     padding: 0.9rem 0.95rem;
+  }
+
+  .hi-news-pill {
+    border-radius: 10px;
+    padding: 0.45rem 0.75rem;
+    gap: 0.25rem 0.45rem;
   }
 }
 </style>
