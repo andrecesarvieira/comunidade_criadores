@@ -20,13 +20,17 @@ Um dos serviços B2B mais fáceis de vender para pequenos lojistas (e uma econom
 
 ## Pipeline ético e fiel ao produto real
 
-```mermaid
-flowchart LR
-    A["1. Foto Real no Celular (Luz de Janela)"] --> B["2. Recorte Limpo (Photopea / rembg)"]
-    B --> C["3. Gerar Apenas o Cenário (Sem Tocar no Produto)"]
-    C --> D["4. Sombra Real + Cor no Photopea"]
-    D --> E["5. Upscale 4x Limpo (Se Necessário)"]
-```
+<FluxoEtapas
+  titulo="5 etapas para fotografar produto sem distorcer rótulo nem forma"
+  :colunas="3"
+  :etapas="[
+    { numero: '1', titulo: 'Foto real no celular', detalhe: 'Fotografe o produto perto de uma janela com luz suave.', ambiente: 'aparelho' },
+    { numero: '2', titulo: 'Recorte limpo', detalhe: 'Remova o fundo no Photopea (navegador) ou rembg.', ambiente: 'nuvem' },
+    { numero: '3', titulo: 'Gerar só o cenário', detalhe: 'Crie o fundo com IA sem alterar a foto real do produto.', ambiente: 'nuvem' },
+    { numero: '4', titulo: 'Sombra real e cor', detalhe: 'Combine produto, sombra de contato e iluminação no Photopea.', ambiente: 'nuvem' },
+    { numero: '5', titulo: 'Ampliação 4× (opcional)', detalhe: 'Aumente a resolução só se precisar de arquivo maior.', ambiente: 'misto', ambienteLabel: 'Nuvem ou Local' }
+  ]"
+/>
 
 ### Passo 1 — Fotografe o produto real do jeito certo
 - Coloque o produto sobre uma mesa perto de uma janela (luz lateral suave) e fotografe na altura do próprio produto (não de cima para baixo, salvo se for *flat lay*).

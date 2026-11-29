@@ -14,13 +14,26 @@ Gerar uma boa foto do avatar é fácil; fazer o rosto **falar, piscar e mover a 
 
 ## 1. As 2 arquiteturas reais de animação facial
 
+<DiagramaAmpliavel
+  titulo="Qual método de animação facial escolher (nuvem ou local)?"
+  resumo="Escolha entre transferir expressões de um vídeo seu ou gerar movimento apenas a partir do áudio."
+>
+
 ```mermaid
 flowchart TD
-    A["Qual resultado você precisa?"] --> B["Naturalidade máxima (piscadas, sobrancelhas, emoção)"]
-    A --> C["Velocidade / só tenho texto e arquivo de áudio"]
-    B --> D["Driving Video (LivePortrait): você grava seu rosto no celular e transfere as expressões para o avatar"]
-    C --> E["Audio-Driven: EchoMimic / Sonic / Hallo (Local) ou Hedra / HeyGen (Nuvem)"]
+    A["Qual resultado você precisa?"] --> B["Naturalidade máxima<br/>(piscadas, sobrancelhas e expressão)"]
+    A --> C["Velocidade / só tenho texto e áudio"]
+    B --> D["Driving Video (LivePortrait — Local ou GPU alugada):<br/>você grava seu rosto no celular e transfere as expressões"]
+    C --> E["Audio-Driven:<br/>Hedra / HeyGen (Nuvem) ou EchoMimic / Sonic / Hallo (Local)"]
 ```
+
+<template #texto>
+
+- **Se você busca máxima naturalidade (piscadas, sobrancelhas e ritmo humano):** use **Driving Video** com **LivePortrait** (local em GPU ou em GPU alugada na nuvem) — você grava seu próprio rosto no celular e transfere as expressões para o avatar.
+- **Se você busca rapidez e só tem texto/áudio:** use **Audio-Driven** — comece pela **nuvem** (**Hedra** ou **HeyGen**, cobrados por plano/créditos) ou, se tiver placa de vídeo local, use **EchoMimic**, **Sonic** ou **Hallo** no seu computador.
+
+</template>
+</DiagramaAmpliavel>
 
 | Abordagem | Ferramentas reais | Pontos fortes | Limitações honestas |
 | :--- | :--- | :--- | :--- |
@@ -53,6 +66,6 @@ Se a imagem base estiver errada, **nenhum** algoritmo de lip-sync conserta:
 
 ---
 
-## Apoio visual (Vídeo Auditado pela Transcrição Integral)
+## Apoio visual (Curadoria de Vídeos)
 
-- [Como Criar um Avatar com IA e Sincronia Labial GRÁTIS (Passo a Passo Completo!) — Enzo IA](https://www.youtube.com/watch?v=rPNLHBT8Kus) *(✅ 3.474 palavras auditadas)*
+- O tutorial de lip-sync anteriormente citado (`rPNLHBT8Kus`) foi **reprovado** na revisão individual de `2026-11-29` (venda de pacote de prompts no topo da descrição e uso do próprio avatar demo como anúncio de clube de membros pago). Acompanhe o status das avaliações em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).

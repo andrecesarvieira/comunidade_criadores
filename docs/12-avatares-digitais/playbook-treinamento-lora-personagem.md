@@ -1,6 +1,6 @@
 ---
 title: Playbook — Treinar um LoRA de Personagem no Flux (Consistência Facial por ~R$ 3)
-description: Passo a passo cirúrgico de dataset (15-20 fotos), legendagem com trigger word, configuração YAML pronta para ostris/ai-toolkit, treino em GPU alugada (~40 min) e troubleshooting de overfitting.
+description: Passo a passo detalhado para preparar 15 a 20 fotos, legendar com trigger word, configurar YAML no ostris/ai-toolkit, treinar em GPU alugada na nuvem (~40 min) e corrigir overfitting.
 nivel: avancado
 ultima_revisao: 2026-11-29
 tags: [playbook, avatar-digital, lora, flux, comfyui, consistencia-facial, ai-toolkit]

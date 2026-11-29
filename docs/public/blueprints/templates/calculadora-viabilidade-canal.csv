@@ -1,4 +1,4 @@
-Cenario,Formato,Views_Mensais,RPM_Estimado_BRL,Receita_Bruta_AdSense_BRL,Custo_Ferramentas_IA_BRL,Horas_Trabalhadas_Mes,Resultado_Liquido_BRL,Valor_Por_Hora_BRL
+Cenario,Formato,Views_Mensais,RPM_Premissa_BRL,Receita_Bruta_Estimada_BRL,Custo_Ferramentas_IA_BRL,Horas_Trabalhadas_Mes,Saldo_Apos_Ferramentas_BRL,Saldo_Por_Hora_Dedicada_BRL
 Validacao_Zero_Custo,YouTube_Longo,10000,10,100,0,25,100,4.00
 Canal_Medio_BR,YouTube_Longo,100000,12,1200,120,40,1080,27.00
 Canal_Consolidado_BR,YouTube_Longo,350000,15,5250,150,60,5100,85.00

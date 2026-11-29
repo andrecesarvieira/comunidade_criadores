@@ -56,6 +56,6 @@ Diferente do Stable Diffusion clássico, o **Flux** quebra se você usar `CFG 7.
 
 ---
 
-## Apoio visual (Vídeo Auditado pela Transcrição Integral)
+## Apoio visual (Curadoria de Vídeos)
 
-- [ComfyUI para iniciantes: guia definitivo em português — Santinello](https://www.youtube.com/watch?v=Jruf9X7acxY) *(✅ 5.439 palavras auditadas)*
+- O tutorial de ComfyUI listado anteriormente foi **reprovado** na revisão individual de `2026-11-29` (por pitch de curso pago com cupom de urgência na transcrição). Acompanhe referências abertas e o status de novas avaliações em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).

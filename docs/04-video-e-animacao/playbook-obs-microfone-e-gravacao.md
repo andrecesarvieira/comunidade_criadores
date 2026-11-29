@@ -47,7 +47,6 @@ No Mixer de Áudio, clique na engrenagem do seu microfone → **Filtros** → ad
 
 ---
 
-## Apoio visual (Vídeos Auditados pela Transcrição Integral)
+## Apoio visual (Curadoria de Vídeos)
 
-- [6 Filtros para Melhorar o Som do Microfone no OBS Studio — Guia do Streamer](https://www.youtube.com/watch?v=gqC3TwLA-Ng) *(✅ 1.317 palavras auditadas)*
-- [Como Fazer Qualquer Microfone Parecer Profissional no OBS Studio — Abrigo76](https://www.youtube.com/watch?v=tiZA2yYgPwo) *(✅ 2.744 palavras auditadas)*
+- Os dois vídeos de OBS Studio listados anteriormente (`gqC3TwLA-Ng` e `tiZA2yYgPwo`) foram movidos para **⚠️ Em revisão** na auditoria de `2026-11-29` (por links de afiliado/oferta de consultoria paga e ausência de reprodução prática em C5). Acompanhe o status em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).

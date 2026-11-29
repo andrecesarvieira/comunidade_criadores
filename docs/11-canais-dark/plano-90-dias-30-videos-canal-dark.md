@@ -16,11 +16,15 @@ A maioria dos canais morre entre o **vídeo 4 e o vídeo 8** porque o criador es
 
 ## Visão geral dos 3 ciclos (2 a 3 vídeos/semana)
 
-```mermaid
-flowchart LR
-    A["Ciclo 1: Vídeos 01–10 (Dominar Processo e Ritmo)"] --> B["Ciclo 2: Vídeos 11–20 (Otimizar CTR e Gancho 30s)"]
-    B --> C["Ciclo 3: Vídeos 21–30 (Dobrar nos Formatos Vencedores)"]
-```
+<FluxoEtapas
+  titulo="Os 3 ciclos do plano de 90 dias (30 vídeos)"
+  :colunas="3"
+  :etapas="[
+    { numero: 'Ciclo 1', titulo: 'Vídeos 01 a 10', detalhe: 'Dominar o processo, manter constância semanal e acertar o ritmo de produção.' },
+    { numero: 'Ciclo 2', titulo: 'Vídeos 11 a 20', detalhe: 'Ajustar títulos, capas (CTR) e os primeiros 30 segundos com base nos dados reais.' },
+    { numero: 'Ciclo 3', titulo: 'Vídeos 21 a 30', detalhe: 'Repetir e aprofundar os formatos e assuntos que realmente seguraram audiência.' }
+  ]"
+/>
 
 ---
 

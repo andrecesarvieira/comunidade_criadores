@@ -30,7 +30,7 @@ Um dicionário direto ao ponto para traduzir termos técnicos de IA, produção 
 - **CFG Scale (*Classifier-Free Guidance*):** Parâmetro em modelos de imagem que controla o quanto a geração obedece estritamente ao prompt. Em Stable Diffusion costuma ficar entre `5` e `8`; no **Flux**, o CFG do `KSampler` fica em `1.0` e o controle vai para `FluxGuidance` (`3.5`).
 - **Checkpoint:** Arquivo principal de um modelo de imagem ou LLM já treinado (ex.: `.safetensors` no ComfyUI).
 - **Clipping (Distorção de Áudio):** Quando o volume da gravação ultrapassa `0 dB` e o som "estoura" de forma irrecuperável. Evita-se gravando com folga e usando um **Limiter**.
-- **ComfyUI:** Interface open-source baseada em nós (*nodes*) para rodar modelos locais de imagem e vídeo (Flux, SDXL, Wan, LTX) com controle cirúrgico e custo zero de assinatura.
+- **ComfyUI:** Interface open-source baseada em nós (*nodes*) para rodar modelos locais de imagem e vídeo (Flux, SDXL, Wan, LTX) com controle detalhado e sem assinatura mensal.
 - **Content ID:** Sistema automatizado do YouTube que identifica músicas ou vídeos protegidos por direitos autorais e pode redirecionar a receita ou bloquear o vídeo.
 - **Context Rot (Degradação de Contexto):** Queda na precisão e obediência a instruções de um LLM quando sua janela de contexto é entupida com excesso de texto irrelevante ou conversas muito longas misturando assuntos.
 - **ControlNet:** Técnica que permite guiar a geração de imagem por IA usando uma estrutura exata de referência (pose de um corpo, contorno de um desenho, profundidade de cena).

@@ -14,14 +14,18 @@ Quando você aparece na câmera, carisma e expressão facial seguram parte da at
 
 ## 1. A Curva de Retenção em 3 Atos (Modelo de 10 minutos)
 
-```mermaid
-flowchart LR
-    A["0:00–0:20 Gancho + Promessa"] --> B["0:20–1:15 Contexto e Ameaça/Pergunta Central"]
-    B --> C["1:15–4:00 Bloco 1 (Fato + Virada 1)"]
-    C --> D["4:00–7:00 Bloco 2 (Conflito + Virada 2)"]
-    D --> E["7:00–9:15 Bloco 3 (Clímax / Resposta)"]
-    E --> F["9:15–10:00 Lição + Ponte para Próximo Vídeo"]
-```
+<FluxoEtapas
+  titulo="Curva narrativa de um vídeo documental de 10 minutos"
+  :colunas="3"
+  :etapas="[
+    { numero: '1', titulo: 'Gancho e promessa', tempo: '0:00–0:20', detalhe: 'Confirma o título e abre a curiosidade imediata.' },
+    { numero: '2', titulo: 'Contexto e pergunta central', tempo: '0:20–1:15', detalhe: 'Explica o que está em jogo e por que o assunto importa.' },
+    { numero: '3', titulo: 'Bloco 1: Fato + virada 1', tempo: '1:15–4:00', detalhe: 'Apresenta evidência inicial e abre uma nova dúvida.' },
+    { numero: '4', titulo: 'Bloco 2: Conflito + virada 2', tempo: '4:00–7:00', detalhe: 'Aprofunda o obstáculo principal com exemplos concretos.' },
+    { numero: '5', titulo: 'Bloco 3: Clímax e resposta', tempo: '7:00–9:15', detalhe: 'Entrega a resposta completa prometida no início.' },
+    { numero: '6', titulo: 'Lição e próximo vídeo', tempo: '9:15–10:00', detalhe: 'Fecha com síntese clara e convite natural para o próximo tema.' }
+  ]"
+/>
 
 ### A técnica dos *Open Loops* (Loops Abertos)
 O espectador fecha o vídeo assim que sente que *"já entendeu tudo"*. Para evitar isso, **nunca feche um bloco sem abrir a pergunta do próximo**:

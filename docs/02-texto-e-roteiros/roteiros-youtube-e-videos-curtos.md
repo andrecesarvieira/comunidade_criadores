@@ -8,7 +8,14 @@ tags: [roteiros, youtube, shorts, reels, storytelling, ganchos]
 
 # Roteiros para YouTube e Vídeos Curtos com IA
 
-Um bom roteiro não é uma redação escolar — é um **guia falado + plano visual** desenhado para cumprir a promessa da thumbnail logo nos primeiros segundos e manter o ritmo até o final.
+Um bom roteiro não é uma redação escolar — é um **guia falado + plano visual** desenhado para cumprir a promessa da capa logo nos primeiros segundos e manter o ritmo até o final.
+
+::: tip Primeira ação em 10 minutos (direto no navegador)
+1. Abra um serviço de IA no navegador ou celular (**Claude**, **ChatGPT** ou **Google Gemini** — todos têm conta gratuita).
+2. Escreva em **3 frases simples** qual dúvida real o seu vídeo responde e qual exemplo prático você vai mostrar.
+3. Copie o modelo de abertura abaixo (ou o [Prompt de Roteiro em 2 Colunas](/08-prompts-e-templates/biblioteca-de-prompts)) e cole junto com suas 3 frases.
+4. Leia a resposta em voz alta: se alguma frase soar artificial na sua boca, troque pelas palavras que você usaria conversando.
+:::
 
 ---
 
@@ -47,7 +54,6 @@ Nunca comece com *"Fala galera, tudo bem? Já deixa o like..."*. Comece com uma 
 
 ---
 
-## Apoio visual (Vídeos Auditados pela Transcrição Integral)
+## Apoio visual (Curadoria de Vídeos)
 
-- [Como Fazer Roteiros do Jeito Certo para o YouTube (Retenção Alta) — Pat Machadu](https://www.youtube.com/watch?v=MGOqyTFZmzM) *(✅ 4.569 palavras auditadas)*
-- [Como Fazer Roteiro para Vídeos no YouTube — YouTopia](https://www.youtube.com/watch?v=6jw3Iqkbgl4) *(✅ 2.016 palavras auditadas)*
+- Os vídeos anteriormente listados aqui foram **reprovados** na revisão individual de `2026-11-29` (por inserção patrocinada/afiliados na fala e venda de produto próprio). Acompanhe novas indicações auditadas em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).

@@ -61,8 +61,15 @@ Se o seu canal dark é 100% original e foi recusado na análise inicial, o YouTu
 
 ---
 
-## 5. Referências auditadas no YouTube (Transcrição Integral Verificada)
+## 5. Fontes oficiais vigentes e apoio em vídeo
 
-- [YouTube Reused Content Policy — Explained! — Creator Insider (Canal Oficial do YouTube)](https://www.youtube.com/watch?v=YPrCfgbX71E) *(✅ 632 palavras auditadas)*
-- [Conteúdo Reutilizado no YouTube: Como Fazer a Contestação Passo a Passo — Rodrigo Gomes](https://www.youtube.com/watch?v=x67LWn9BUHc) *(✅ 1.225 palavras auditadas)*
-- [CONTEÚDO REUTILIZADO: O Erro que Não Deixa Você Monetizar no YouTube — Big Marcos Tutorial](https://www.youtube.com/watch?v=2u6tiNocB78) *(✅ 1.017 palavras auditadas)*
+Para decisões sobre elegibilidade, desmonetização ou prazos de recurso, consulte sempre a **documentação oficial vigente** como referência principal:
+
+- **[Políticas de monetização de canais do YouTube (Ajuda do YouTube)](https://support.google.com/youtube/answer/1311392)** *(consultada em 29/11/2026)* — define as regras vigentes de **conteúdo reutilizado** e **conteúdo inautêntico** (antes chamado de conteúdo repetitivo), avaliadas no nível do canal inteiro.
+- **[Contestar suspensão ou recusa no Programa de Parcerias do YouTube (Ajuda do YouTube)](https://support.google.com/youtube/answer/9564590)** *(consultada em 29/11/2026)* — detalha o prazo de **21 dias** para contestação (vídeo Não Listado de até 5 minutos, sem apagar vídeos antes da análise), resposta alvo em **14 dias**, e espera de **30 dias** após a 1ª recusa sem recurso ou **90 dias** em recusas seguintes/recurso negado.
+
+### Vídeo complementar auditado
+
+<RecomendacaoVideo id="YPrCfgbX71E" />
+
+- *Nota de transparência:* o tutorial de contestação de outubro/2024 (`x67LWn9BUHc`, *Triagem automática concluída*) foi **retirado da recomendação principal** por estar fora da janela de 12 meses sem reprodução prática registrada (além de os prazos de 30 vs. 90 dias exigirem consulta à ajuda oficial acima). Seu histórico e o registro de `2u6tiNocB78` (*Em revisão*) permanecem preservados em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).

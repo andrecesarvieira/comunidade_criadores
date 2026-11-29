@@ -18,13 +18,16 @@ Este guia mostra a arquitetura visual que canais documentais profissionais usam 
 
 Canais que usam **100% imagens estáticas de IA** em slideshow correm risco alto de cair em *Conteúdo Repetitivo* (YPP). Canais que usam **100% clipes de terceiros** vivem sob ameaça de *Content ID* e *Copyright Strike*. O equilíbrio seguro combina **4 camadas visuais**:
 
-```mermaid
-flowchart LR
-    A["40% Gráficos, Mapas e Tipografia Animada<br/>(identidade própria, 0% risco autoral)"] --> E["Vídeo Documental<br/>Original e Monetizável"]
-    B["30% Domínio Público e Stock Limpo<br/>(contexto real histórico/físico)"] --> E
-    C["20% Ilustrações IA com Direção de Arte Fixa<br/>(cenas que não existem em foto/vídeo)"] --> E
-    D["10% Recortes de Tela, Documentos e Dados<br/>(prints anotados com zoom e destaque)"] --> E
-```
+<FluxoEtapas
+  titulo="Composição visual segura (4 camadas que somam 100% de um vídeo documental original)"
+  :colunas="2"
+  :etapas="[
+    { numero: '40%', titulo: 'Gráficos, mapas e tipografia animada', detalhe: 'Identidade visual própria e zero risco de reivindicação autoral.' },
+    { numero: '30%', titulo: 'Domínio público e acervos limpos', detalhe: 'Contexto real histórico ou físico (Wikimedia, Internet Archive, Pexels).' },
+    { numero: '20%', titulo: 'Ilustrações de IA com direção fixa', detalhe: 'Apenas para cenas que não existem em foto ou vídeo real.' },
+    { numero: '10%', titulo: 'Recortes de tela, documentos e dados', detalhe: 'Trechos de fontes primárias com zoom e destaque na informação.' }
+  ]"
+/>
 
 ---
 

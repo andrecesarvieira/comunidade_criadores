@@ -12,15 +12,29 @@ tags: [workflow, repurposing, podcast, multiplicacao]
 - **Tempo estimado:** 1h30 após a gravação.
 - **Custo estimado:** R$ 0 (Whisper + LLM gratuito + DaVinci/CapCut + Canva/Figma).
 
+<DiagramaAmpliavel
+  titulo="Como 1 gravação longa vira 10 peças sem perder revisão humana"
+  resumo="A transcrição pode ser feita na nuvem (YouTube Studio / AI Studio) ou localmente com Whisper; a IA na nuvem ajuda a estruturar os 4 tipos de peça."
+>
+
 ```mermaid
 flowchart TD
-    A["1 Gravação Longa (Podcast / Live)"] --> B["Transcrição Única (.srt via Whisper)"]
-    B --> C["Curadoria IA + Revisão Humana"]
-    C --> D["4 Cortes Verticais (9:16)"]
-    C --> E["1 Newsletter Autoral"]
-    C --> F["2 Carrosséis (7 slides)"]
-    C --> G["2 Posts Curtos + Show Notes"]
+    A["1 gravação longa<br/>(podcast ou live)"] --> B["Transcrição única<br/>(serviço online na nuvem ou Whisper local)"]
+    B --> C["Curadoria com IA na nuvem + revisão humana"]
+    C --> D["4 cortes verticais (9:16)"]
+    C --> E["1 newsletter autoral"]
+    C --> F["2 carrosséis (7 slides)"]
+    C --> G["2 posts curtos + resumo do episódio"]
 ```
+
+<template #texto>
+
+- Tudo parte de **1 gravação longa** (podcast ou transmissão ao vivo).
+- Primeiro, você gera **1 única transcrição** (em serviço na nuvem, como YouTube Studio/Google AI Studio, ou offline com Whisper local).
+- Depois, usa um chat de IA na nuvem somado à sua **revisão humana** para desdobrar o mesmo conteúdo em 4 frentes: **4 cortes verticais (9:16)**, **1 newsletter autoral**, **2 carrosséis de 7 slides** e **2 posts curtos com resumo do episódio**.
+
+</template>
+</DiagramaAmpliavel>
 
 ---
 

@@ -77,10 +77,24 @@ Valores típicos de mercado no Brasil para freelancers com **qualidade mínima p
 | **Thumbnail (pacote com 2–3 variações A/B)** | R$ 40 – R$ 70 | R$ 90 – R$ 180 | R$ 250 – R$ 500+ |
 | **TOTAL POR VÍDEO** | **R$ 270 – R$ 460** | **R$ 660 – R$ 1.330** | **R$ 1.900 – R$ 4.500+** |
 
-### A matemática que quase ninguém faz antes de contratar
-Suponha que você terceirize na **faixa intermediária baixa** a **R$ 700 por vídeo** (4 vídeos/mês = **R$ 2.800/mês**).
-- Em um canal PT-BR com RPM realista de **R$ 12 por 1.000 views**, cada vídeo precisa bater **~58.300 visualizações** só para empatar o custo de produção!
-- Se o canal ainda está no início (média de 2.000 a 8.000 views por vídeo), **terceirizar tudo desde o início gera prejuízo líquido imediato** de mais de R$ 2.500/mês.
+### A matemática passo a passo antes de contratar (repita você mesmo)
+Considere um cenário ilustrativo com as seguintes premissas:
+- **Produção:** `4 vídeos por mês`
+- **Custo de terceirização:** `R$ 700 por vídeo` → **Custo mensal = `4 × R$ 700 = R$ 2.800/mês`**
+- **Premissa do cenário para receita:** **RPM de R$ 12 por 1.000 visualizações monetizadas** *(valor adotado como hipótese ilustrativa — o RPM real varia bastante conforme nicho, país, duração do vídeo e época do ano)*
+
+**Ponto de equilíbrio (apenas para pagar os freelancers, sem impostos nem ferramentas):**
+- Por vídeo: `R$ 700 ÷ R$ 12 × 1.000 = 58.334 visualizações monetizadas por vídeo`
+- Por mês (4 vídeos): `R$ 2.800 ÷ R$ 12 × 1.000 = 233.334 visualizações monetizadas no mês`
+
+**Agora veja os dois extremos de um canal no início (de 2.000 a 8.000 views monetizadas por vídeo):**
+
+| Cenário mensal (4 vídeos) | Views monetizadas no mês | Receita estimada (`RPM R$ 12`) | Custo mensal | Saldo (Receita − Custo) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Extremo 1 — 2.000 views/vídeo** | `4 × 2.000 = 8.000 views` | `(8.000 ÷ 1.000) × R$ 12 = R$ 96` | **R$ 2.800** | **-R$ 2.704/mês** *(prejuízo de R$ 2.704)* |
+| **Extremo 2 — 8.000 views/vídeo** | `4 × 8.000 = 32.000 views` | `(32.000 ÷ 1.000) × R$ 12 = R$ 384` | **R$ 2.800** | **-R$ 2.416/mês** *(prejuízo de R$ 2.416)* |
+
+Em resumo: com **2 mil a 8 mil visualizações monetizadas por vídeo** (sob a premissa de R$ 12 por mil visualizações), o custo mensal é **R$ 2.800**, a receita mensal varia de **R$ 96 a R$ 384** e o **prejuízo mensal varia de R$ 2.416 a R$ 2.704** (sem contar ferramentas, impostos ou sua própria coordenação). Por isso, terceirizar tudo antes de validar demanda costuma drenar o caixa rapidamente.
 
 ---
 

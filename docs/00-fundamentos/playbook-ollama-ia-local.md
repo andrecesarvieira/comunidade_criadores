@@ -83,6 +83,7 @@ O Ollama expõe automaticamente uma API compatível com OpenAI em `http://localh
 
 ---
 
-## Apoio visual (Vídeo Auditado pela Transcrição Integral)
+## Apoio visual e documentação oficial (Status da Curadoria)
 
-- [Entenda IA Local de Uma Vez: Qual Modelo Cabe na Sua Placa de Vídeo — Kauã Miguel - Dev](https://www.youtube.com/watch?v=fHIrFDwDKhE) *(✅ 6.162 palavras auditadas)*
+- **Documentação oficial:** [ollama.com/download](https://ollama.com/download) e [Open WebUI (GitHub)](https://github.com/open-webui/open-webui).
+- *Recomendação em vídeo em aberto:* o candidato recente `fHIrFDwDKhE` (`18/08/2026`, *Triagem automática concluída*) ainda aguarda reprodução prática registrada dos comandos para poder entrar na trilha principal. Veja detalhes em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).

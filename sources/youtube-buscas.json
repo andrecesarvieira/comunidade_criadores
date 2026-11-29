@@ -1,9 +1,11 @@
 {
   "meta": {
-    "descricao": "Configuração completa de buscas automatizadas no YouTube (PT-BR e EN) cobrindo todos os temas da base de conhecimento.",
+    "descricao": "Configuração completa de buscas automatizadas no YouTube (PT-BR e EN), priorizando serviços de IA na nuvem e janela móvel de 12 meses para tutoriais operacionais.",
     "min_duracao_seg": 240,
     "max_duracao_seg": 7200,
-    "atualizado_em": "2026-11-28"
+    "janela_tutoriais_meses": 12,
+    "prioridade_editorial": "servicos_ia_nuvem",
+    "atualizado_em": "2026-11-29"
   },
   "buscas": [
     {

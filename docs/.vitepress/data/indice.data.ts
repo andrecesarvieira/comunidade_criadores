@@ -1,22 +1,81 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
+export type CategoriaExecucao = 'nuvem' | 'geral' | 'misto' | 'local'
+
 export interface IndexPageItem {
   title: string
   description: string
   link: string
   isPlaybook: boolean
+  categoria: CategoriaExecucao
+  sectionTitle: string
 }
 
 export interface IndexSection {
   folder: string
   title: string
   link: string
+  grupo: 'nuvem_geral' | 'local'
   items: IndexPageItem[]
 }
 
-declare const data: IndexSection[]
+export interface IndiceData {
+  nuvemGeralSections: IndexSection[]
+  localSection: IndexSection
+  counts: {
+    totalPaginas: number
+    nuvemGeral: number
+    local: number
+    misto: number
+  }
+}
+
+declare const data: IndiceData
 export { data }
+
+const LOCAL_LINKS = new Set([
+  '/ia-local/',
+  '/00-fundamentos/ia-local-e-hardware',
+  '/00-fundamentos/playbook-ollama-ia-local',
+  '/03-imagem-e-design/playbook-comfyui-flux-local',
+  '/04-video-e-animacao/playbook-whisper-legendas-e-cortes',
+  '/05-audio-e-voz/playbook-tts-local-gratis',
+  '/12-avatares-digitais/playbook-treinamento-lora-personagem',
+  '/12-avatares-digitais/playbook-lipsync-e-animacao-facial'
+])
+
+const MISTO_LINKS = new Set([
+  '/06-automacao-e-agentes/playbook-n8n-repurposing',
+  '/06-automacao-e-agentes/playbook-n8n-radar-pautas',
+  '/06-automacao-e-agentes/playbook-mcp-para-criadores',
+  '/06-automacao-e-agentes/repurposing-e-fluxos-n8n',
+  '/12-avatares-digitais/playbook-avatar-digital-na-pratica',
+  '/14-provedores-e-modelos-de-ia/agregadores-apis-e-chat-vs-api',
+  '/14-provedores-e-modelos-de-ia/modelos-abertos-qwen-deepseek-llama-gemma-mistral',
+  '/14-provedores-e-modelos-de-ia/privacidade-termos-de-uso-e-custos-ocultos-ias'
+])
+
+const NUVEM_LINKS = new Set([
+  '/00-fundamentos/modelos-capacidades-e-custos',
+  '/03-imagem-e-design/playbook-thumbnail-photopea',
+  '/03-imagem-e-design/playbook-fotografia-produto-ecommerce',
+  '/07-ferramentas/catalogo-gratuito-e-freemium',
+  '/09-workflows-praticos/do-tema-ao-video-youtube',
+  '/13-criacao-pelo-celular/piloto-video-45s-celular',
+  '/13-criacao-pelo-celular/playbook-edicao-legendas-e-thumbnails-celular',
+  '/14-provedores-e-modelos-de-ia/modelos-proprietarios-openai-anthropic-google',
+  '/14-provedores-e-modelos-de-ia/provedores-multimodais-imagem-video-audio',
+  '/14-provedores-e-modelos-de-ia/raciocinio-agentes-ferramentas-e-limites-dos-llms',
+  '/14-provedores-e-modelos-de-ia/matriz-qual-modelo-usar-por-tarefa'
+])
+
+function classify(link: string): CategoriaExecucao {
+  if (LOCAL_LINKS.has(link)) return 'local'
+  if (MISTO_LINKS.has(link)) return 'misto'
+  if (NUVEM_LINKS.has(link)) return 'nuvem'
+  return 'geral'
+}
 
 function extractFrontmatter(content: string): { title: string; description: string } {
   const fm = content.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] || ''
@@ -31,13 +90,19 @@ function extractFrontmatter(content: string): { title: string; description: stri
 
 export default {
   watch: ['../**/*.md'],
-  load(): IndexSection[] {
+  load(): IndiceData {
     const docsDir = resolve(process.cwd(), 'docs')
     const dirs = readdirSync(docsDir)
       .filter((d) => /^\d{2}-/.test(d) && statSync(join(docsDir, d)).isDirectory())
       .sort((a, b) => a.localeCompare(b))
 
-    const sections: IndexSection[] = []
+    const nuvemGeralSections: IndexSection[] = []
+    const localItems: IndexPageItem[] = []
+
+    const localHubPath = join(docsDir, 'ia-local/index.md')
+    const localHubFm = existsSync(localHubPath)
+      ? extractFrontmatter(readFileSync(localHubPath, 'utf8'))
+      : { title: 'IA local no computador', description: '' }
 
     for (const dir of dirs) {
       const fullDir = join(docsDir, dir)
@@ -53,25 +118,62 @@ export default {
           return ap - bp || a.localeCompare(b)
         })
 
-      const items: IndexPageItem[] = files.map((file) => {
+      const sectionItems: IndexPageItem[] = []
+
+      for (const file of files) {
+        const link = `/${dir}/${file.replace(/\.md$/, '')}`
         const content = readFileSync(join(fullDir, file), 'utf8')
         const fm = extractFrontmatter(content)
-        return {
+        const categoria = classify(link)
+        const item: IndexPageItem = {
           title: fm.title,
           description: fm.description,
-          link: `/${dir}/${file.replace(/\.md$/, '')}`,
-          isPlaybook: file.startsWith('playbook-')
+          link,
+          isPlaybook: file.startsWith('playbook-'),
+          categoria,
+          sectionTitle: indexFm.title
         }
-      })
 
-      sections.push({
+        if (categoria === 'local') {
+          localItems.push(item)
+        } else {
+          sectionItems.push(item)
+        }
+      }
+
+      nuvemGeralSections.push({
         folder: dir,
         title: indexFm.title,
         link: `/${dir}/`,
-        items
+        grupo: 'nuvem_geral',
+        items: sectionItems
       })
     }
 
-    return sections
+    const localSection: IndexSection = {
+      folder: 'ia-local',
+      title: localHubFm.title,
+      link: '/ia-local/',
+      grupo: 'local',
+      items: localItems
+    }
+
+    const nuvemGeralCount = nuvemGeralSections.reduce((acc, s) => acc + s.items.length + 1, 0)
+    const localCount = localSection.items.length + 1
+    const mistoCount = nuvemGeralSections.reduce(
+      (acc, s) => acc + s.items.filter((i) => i.categoria === 'misto').length,
+      0
+    )
+
+    return {
+      nuvemGeralSections,
+      localSection,
+      counts: {
+        totalPaginas: nuvemGeralCount + localCount,
+        nuvemGeral: nuvemGeralCount,
+        local: localCount,
+        misto: mistoCount
+      }
+    }
   }
 }

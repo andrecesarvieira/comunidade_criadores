@@ -4,12 +4,18 @@ import { join, resolve } from 'node:path'
 export interface SiteStats {
   totalPaginas: number
   totalPlaybooks: number
-  videosAprovados: number
+  totalTrilhas: number
+  videosAuditados: number
+  videosTriagemConcluida: number
+  videosEmRevisao: number
+  videosReprovados: number
   videosInspecionados: number
   totalBlueprints: number
   totalPrompts: number
   totalTermosGlossario: number
-  totalFontes: number
+  fontesAtivas: number
+  fontesComFeed: number
+  feedsColetaSemanal: number
 }
 
 declare const data: SiteStats
@@ -44,22 +50,39 @@ export default {
     const totalPaginas = mdFiles.length
     const totalPlaybooks = mdFiles.filter((f) => f.includes('playbook-')).length
 
-    // 2. Vídeos auditados pela transcrição integral
-    let videosAprovados = 0
+    // 2. Trilhas de aprendizado (calculado diretamente de docs/trilhas/index.md)
+    let totalTrilhas = 0
+    const trilhasPath = resolve(docsDir, 'trilhas/index.md')
+    if (existsSync(trilhasPath)) {
+      const txt = readFileSync(trilhasPath, 'utf8')
+      totalTrilhas = (txt.match(/^##\s+\d+\./gm) || []).length
+    }
+
+    // 3. Curadoria de vídeos (mesma fonte única sources/videos-auditados.json)
+    let videosAuditados = 0
+    let videosTriagemConcluida = 0
+    let videosEmRevisao = 0
+    let videosReprovados = 0
     let videosInspecionados = 0
     const videosPath = resolve(root, 'sources/videos-auditados.json')
     if (existsSync(videosPath)) {
       const db = JSON.parse(readFileSync(videosPath, 'utf8'))
-      const list = Object.values(db.videos || {}) as Array<{ veredito?: string }>
+      const list = Object.values(db.videos || {}) as Array<{ estado?: string; veredito?: string }>
       videosInspecionados = list.length
-      videosAprovados = list.filter((v) => v.veredito === 'APROVADO').length
+      for (const v of list) {
+        const est = v.estado || v.veredito
+        if (est === 'CONTEUDO_AUDITADO') videosAuditados++
+        else if (est === 'TRIAGEM_AUTOMATICA_CONCLUIDA') videosTriagemConcluida++
+        else if (est === 'REPROVADO') videosReprovados++
+        else videosEmRevisao++
+      }
     }
 
-    // 3. Blueprints baixáveis
+    // 4. Blueprints baixáveis (mesma pasta docs/public/blueprints)
     const blueprintsDir = resolve(docsDir, 'public/blueprints')
     const totalBlueprints = walkFiles(blueprintsDir).length
 
-    // 4. Prompts prontos (títulos numerados ## 1. ... em 08-prompts-e-templates)
+    // 5. Prompts prontos (títulos numerados ## N. em 08-prompts-e-templates)
     const promptsDir = resolve(docsDir, '08-prompts-e-templates')
     const promptFiles = walkFiles(promptsDir).filter(
       (f) => f.endsWith('.md') && !f.endsWith('index.md')
@@ -70,7 +93,7 @@ export default {
       totalPrompts += (txt.match(/^##\s+\d+\./gm) || []).length
     }
 
-    // 5. Termos no Glossário A-Z
+    // 6. Termos no Glossário A-Z
     let totalTermosGlossario = 0
     const glossarioPath = resolve(docsDir, '10-glossario/index.md')
     if (existsSync(glossarioPath)) {
@@ -78,23 +101,37 @@ export default {
       totalTermosGlossario = (txt.match(/^- \*\*.+?\*\*/gm) || []).length
     }
 
-    // 6. Fontes ativas no Radar
-    let totalFontes = 0
+    // 7. Radar de Fontes (usando exatamente a regra real de scripts/fetch-radar.mjs)
+    let fontesAtivas = 0
+    let fontesComFeed = 0
+    let feedsColetaSemanal = 0
     const fontesPath = resolve(root, 'sources/fontes.json')
     if (existsSync(fontesPath)) {
       const fdb = JSON.parse(readFileSync(fontesPath, 'utf8'))
-      totalFontes = (fdb.fontes || []).filter((f: { ativo?: boolean }) => f.ativo).length
+      const ativas = (fdb.fontes || []).filter((f: { ativo?: boolean }) => f.ativo)
+      fontesAtivas = ativas.length
+      fontesComFeed = ativas.filter((f: { feed_url?: string | null }) => Boolean(f.feed_url)).length
+      feedsColetaSemanal = ativas.filter(
+        (f: { feed_url?: string | null; coletar_no_ci?: boolean }) =>
+          Boolean(f.feed_url) && f.coletar_no_ci !== false
+      ).length
     }
 
     return {
       totalPaginas,
       totalPlaybooks,
-      videosAprovados,
+      totalTrilhas,
+      videosAuditados,
+      videosTriagemConcluida,
+      videosEmRevisao,
+      videosReprovados,
       videosInspecionados,
       totalBlueprints,
       totalPrompts,
       totalTermosGlossario,
-      totalFontes
+      fontesAtivas,
+      fontesComFeed,
+      feedsColetaSemanal
     }
   }
 }

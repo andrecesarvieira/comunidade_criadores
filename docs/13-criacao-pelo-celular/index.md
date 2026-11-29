@@ -6,14 +6,20 @@ ultima_revisao: 2026-11-29
 tags: [celular, smartphone, android, ios, gratuito, iniciante]
 ---
 
-# 13. Criação 100% pelo Celular (R$ 0)
+# 13. Criação pelo Celular (R$ 0)
 
-A maior barreira falsa na criação de conteúdo é achar que você precisa de um PC gamer ou câmera cara para começar. Um celular intermediário hoje grava com qualidade superior à das câmeras que criaram alguns dos maiores canais do Brasil — desde que você configure **luz, áudio e fluxo** do jeito certo.
+Você não precisa de computador potente nem de câmera cara para começar. Um celular comum grava com boa qualidade quando você ajusta **luz, áudio e ritmo** do jeito certo.
 
-## Playbooks desta seção
+::: tip Primeiro passo, ferramentas e se precisa criar conta
+- **Primeiro passo:** siga o [**Piloto Prático de 45 segundos**](./piloto-video-45s-celular) para escrever, gravar e editar seu primeiro vídeo autoral hoje.
+- **Ferramentas necessárias:** um chat de IA na nuvem (**ChatGPT**, **Gemini** ou **Claude** — conta gratuita no navegador/app) + **VN Video Editor** (gratuito, sem marca d'água e **sem conta obrigatória**) ou **Edits da Meta** (gratuito, **exige conta Instagram/Meta**).
+:::
 
-- [**Playbook: Gravação, Luz e Áudio Profissional no Celular (R$ 0)**](./playbook-gravacao-e-audio-celular) — Configuração exata de câmera (`1080p/30fps`, trava de foco/exposição), iluminação com janela/abajur e truques acústicos gratuitos.
-- [**Playbook: Edição, Legendas, Thumbnails e IA no Celular**](./playbook-edicao-legendas-e-thumbnails-celular) — Stack 100% mobile (sem marca d'água), Photopea no navegador do celular e como usar IA pelo smartphone no dia a dia.
+## Guias desta seção (siga nesta ordem)
+
+1. [**Piloto Prático: Seu Primeiro Vídeo Autoral de ~45 Segundos (R$ 0)**](./piloto-video-45s-celular) — Roteiro preenchido com 2 prompts da biblioteca (exemplos didáticos), gravação, edição e checklist de verificação no próprio aparelho.
+2. [**Gravação, Luz e Áudio Limpo no Celular (R$ 0)**](./playbook-gravacao-e-audio-celular) — Configuração exata de câmera (`1080p/30fps`, trava de foco/exposição), iluminação com janela/abajur e ajustes simples para reduzir eco.
+3. [**Edição, Legendas, Capas e IA no Celular**](./playbook-edicao-legendas-e-thumbnails-celular) — Apps sem marca d'água, fluxo de ~45 minutos de atividade e área segura de legenda.
 
 ## O que dá e o que NÃO dá para fazer só pelo celular
 

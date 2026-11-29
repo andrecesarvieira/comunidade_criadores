@@ -54,7 +54,6 @@ Esqueça clicar na tesoura e arrastar cada corte com o mouse. Decore apenas este
 
 ---
 
-## Apoio visual (Vídeos Auditados pela Transcrição Integral)
+## Apoio visual (Curadoria de Vídeos)
 
-- [O Guia Definitivo para Iniciar na Edição — DaVinci Resolve FREE — Flávio Kotaka](https://www.youtube.com/watch?v=jPTwQAEYO9Y) *(✅ 5.616 palavras auditadas)*
-- [DaVinci Resolve: Tutorial Completo para Editar Vídeos do Zero — Brainstorm Tutoriais](https://www.youtube.com/watch?v=2dpRzhPp3V0) *(✅ 3.307 palavras auditadas)*
+- Na revisão individual de `2026-11-29`, um dos vídeos listados anteriormente (`2dpRzhPp3V0`) foi **reprovado** (pitch de curso pago na fala e descrição) e o outro (`jPTwQAEYO9Y`) passou para **⚠️ Em revisão** (link comercial *"Vire aluno agora mesmo"* na linha 1 da descrição + pendente reprodução prática). Consulte o painel atualizado em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).

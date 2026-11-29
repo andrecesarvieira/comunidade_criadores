@@ -8,7 +8,10 @@ tags: [open-source, open-weight, qwen, deepseek, llama, gemma, mistral, kimi, ol
 
 # Modelos Abertos (*Open-Weight*): Guia Completo para Criadores
 
-Modelos *open-weight* (pesos abertos) diminuíram drasticamente a distância para os modelos fechados. Para criadores, eles trazem **3 grandes vantagens**: rodam **100% grátis e privados no seu PC** (via [Ollama](/00-fundamentos/playbook-ollama-ia-local)), custam **centavos em APIs** (via OpenRouter/Groq) e **não trancam seu processo** dentro de uma única empresa.
+Modelos *open-weight* (modelos com pesos abertos para download) diminuíram bastante a distância para os modelos fechados. Eles podem ser usados de **duas formas bem diferentes**:
+
+- **Na nuvem (sem instalar nada):** acessando por um serviço hospedado ou API (como **OpenRouter**, **DeepSeek API** ou **Groq**). Mesmo sendo um modelo aberto, o processamento acontece nos servidores do provedor e custa centavos sob demanda.
+- **No seu computador (`Local`):** baixando e rodando offline via [Ollama](/00-fundamentos/playbook-ollama-ia-local), sem tarifa por uso e sem enviar arquivos para fora — desde que seu PC tenha memória compatível ([ver requisitos em IA local no computador](/ia-local/)).
 
 ---
 

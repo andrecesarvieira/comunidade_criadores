@@ -8,7 +8,7 @@ tags: [hardware, gpu, vram, local, ollama, comfyui, open-source]
 
 # IA Local e Hardware: O que Realmente Roda no Seu PC
 
-Rodar IA localmente elimina mensalidades e garante privacidade total — mas **não compre placa de vídeo sem entender primeiro o papel da VRAM**.
+Rodar IA localmente elimina mensalidades e garante privacidade total — mas **não compre placa de vídeo sem entender primeiro o papel da VRAM** (memória dedicada da placa de vídeo). Veja também o guia central [**IA local no computador**](/ia-local/) com todos os tutoriais organizados por tarefa.
 
 <SimuladorHardware />
 
@@ -16,7 +16,7 @@ Rodar IA localmente elimina mensalidades e garante privacidade total — mas **n
 
 ## 1. O fator nº 1: VRAM (Memória da Placa de Vídeo)
 
-Para IA local, a **VRAM dedicada NVIDIA (CUDA)** ou a **Memória Unificada (Apple Silicon M1/M2/M3/M4)** importa muito mais do que o processador (CPU):
+Para IA local, a **VRAM dedicada NVIDIA (CUDA)** ou a **Memória Unificada (Apple Silicon M1/M2/M3/M4)** importa muito mais do que o processador (CPU). Para caber em menos memória, a maioria dos modelos locais usa **quantização** (compressão do arquivo do modelo, como `Q4_K_M`, que reduz o consumo de VRAM com perda pequena de qualidade):
 
 | Seu Hardware | Texto (Ollama) | Imagem (ComfyUI) | Vídeo Local | Áudio / Whisper |
 | :--- | :--- | :--- | :--- | :--- |
@@ -29,12 +29,13 @@ Para IA local, a **VRAM dedicada NVIDIA (CUDA)** ou a **Memória Unificada (Appl
 
 ---
 
-## 2. Não tem GPU? Use nuvem gratuita ou aluguel por hora
+## 2. Não tem GPU? Use serviços na nuvem (ou GPU alugada como opção avançada)
 
-Você **não** precisa investir R$ 3.000–R$ 10.000 em hardware para testar modelos abertos:
+Você **não** precisa investir R$ 3.000–R$ 10.000 em hardware para criar conteúdo nem para testar modelos abertos:
 
-1. **Google Colab / Kaggle (Gratuito):** GPUs T4/P100 gratuitas no navegador para rodar **Whisper**, scripts Python e testes leves.
-2. **Aluguel de GPU por hora (RunPod, Vast.ai, Modal):** alugue uma **RTX 4090 (24 GB VRAM)** por cerca de **US$ 0,35 a US$ 0,60/hora**, rode seu ComfyUI ou treine um LoRA em 45 minutos (custo total: **~R$ 3**!) e destrua a máquina logo depois.
+1. **Serviços prontos na nuvem (mais simples):** use chats e geradores online sem configurar servidores ([ver catálogo de ferramentas](/07-ferramentas/catalogo-gratuito-e-freemium)).
+2. **Google Colab / Kaggle (Gratuito com conta):** máquinas temporárias no navegador para rodar scripts Python, **Whisper** e testes leves.
+3. **GPU alugada por hora — opção avançada em nuvem (RunPod, Vast.ai, Modal):** funciona como **infraestrutura em nuvem com configuração própria** (não roda no seu computador). Você aluga uma **RTX 4090 (24 GB VRAM)** por cerca de **US$ 0,35 a US$ 0,60/hora**, roda seu ComfyUI ou treina um LoRA em ~45 minutos e **desliga a máquina ao terminar** para interromper a cobrança.
 
 ---
 
@@ -43,6 +44,7 @@ Você **não** precisa investir R$ 3.000–R$ 10.000 em hardware para testar mod
 - **Começando agora:** não compre hardware. Valide seu canal/conteúdo com ferramentas gratuitas + GPU por hora se precisar.
 - **Produzindo toda semana:** uma **RTX 3060 12GB** ou **RTX 4060 Ti 16GB** costuma ser o ponto de equilíbrio real no Brasil entre preço, consumo de energia e capacidade de rodar Ollama + ComfyUI + Whisper localmente sem mensalidade.
 
-## Apoio visual (Vídeo Auditado pela Transcrição Integral)
+## Apoio visual e fontes oficiais (Status da Curadoria)
 
-- [Entenda IA Local de Uma Vez: Qual Modelo Cabe na Sua Placa de Vídeo — Kauã Miguel - Dev](https://www.youtube.com/watch?v=fHIrFDwDKhE) *(✅ 6.162 palavras auditadas)*
+- **Referências oficiais:** [Instalador oficial do Ollama](https://ollama.com/download) e guia de modelos em [IA local no computador](/ia-local/).
+- *Recomendação em vídeo em aberto:* o vídeo `fHIrFDwDKhE` (*Entenda IA Local de Uma Vez*, publicado em `18/08/2026`) passou pela triagem em C1–C4 sem funil comercial, mas permanece **fora da trilha principal** até ter reprodução prática registrada dos comandos e do cálculo em GPU. Acompanhe o status em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).

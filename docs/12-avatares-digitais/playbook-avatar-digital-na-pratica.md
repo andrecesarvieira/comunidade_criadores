@@ -46,18 +46,25 @@ Ideal se você quer **clonar a si mesmo** para gravar avisos, aulas curtas ou ve
 
 ---
 
-## 4. Caminho B — Avatar e Consistência 100% Local / Open-Source (Custo quase zero)
+## 4. Caminho B — Avatar com Modelos Abertos (No Seu PC ou em GPU Alugada na Nuvem)
 
-Ideal para quem quer **controle total, sem mensalidade** (rodando em GPU NVIDIA 12–24GB local ou alugando GPU no RunPod/Vast.ai por ~US$ 0,40/hora).
+Ideal para quem quer **mais controle visual sem mensalidade fixa de plataformas SaaS**. Há duas formas distintas de rodar este caminho:
 
-```mermaid
-flowchart LR
-    A["1. Ficha Mestre + 15–20 Fotos"] --> B["2. Consistência (LoRA Flux / PuLID)"]
-    B --> C["3. Cena Base (1280x720 no ComfyUI)"]
-    C --> D["4. Voz Limpa (Sua Voz ou TTS)"]
-    D --> E["5. Lip-Sync (LivePortrait / EchoMimic)"]
-    E --> F["6. Edição Dinâmica (Cortes + B-roll a cada 5s)"]
-```
+- **IA local no seu computador:** exige placa de vídeo NVIDIA com **12 a 24 GB de VRAM** ([ver requisitos em IA local no computador](/ia-local/)).
+- **GPU alugada (opção avançada em nuvem):** serviços como **RunPod** e **Vast.ai** (~US$ 0,40/hora) são **infraestrutura em nuvem com configuração própria** — você não instala nada na sua placa, mas precisa configurar o ambiente e desligar a máquina ao terminar para não continuar pagando.
+
+<FluxoEtapas
+  titulo="Pipeline técnico do Caminho B (no seu computador com GPU ou em GPU alugada na nuvem)"
+  :colunas="3"
+  :etapas="[
+    { numero: '1', titulo: 'Ficha e 15–20 fotos', detalhe: 'Defina traços fixos e separe imagens limpas do personagem.', ambiente: 'aparelho' },
+    { numero: '2', titulo: 'Travar identidade', detalhe: 'Use IP-Adapter/PuLID ou treine um LoRA de Flux.', ambiente: 'local', ambienteLabel: 'Local ou GPU alugada' },
+    { numero: '3', titulo: 'Gerar cena base', detalhe: 'Crie a imagem 1280×720 no ComfyUI com iluminação limpa.', ambiente: 'local', ambienteLabel: 'Local ou GPU alugada' },
+    { numero: '4', titulo: 'Preparar voz limpa', detalhe: 'Grave sua própria voz ou gere narração nivelada em -14 LUFS.', ambiente: 'aparelho' },
+    { numero: '5', titulo: 'Animação facial (Lip-Sync)', detalhe: 'Sincronize fala e expressão com LivePortrait ou EchoMimic.', ambiente: 'local', ambienteLabel: 'Local ou GPU alugada' },
+    { numero: '6', titulo: 'Edição dinâmica', detalhe: 'Intercale cortes, gráficos e B-roll a cada 5 a 8 segundos.', ambiente: 'aparelho' }
+  ]"
+/>
 
 ### Etapas técnicas reais
 1. **Gerar ou fotografar a imagem mestre:** preencha `ficha-consistencia-personagem.md` e gere sua imagem base limpa com iluminação de estúdio.
@@ -80,8 +87,7 @@ Mesmo o melhor avatar do mundo fica artificial se ficar parado falando por 60 se
 
 ---
 
-## 6. Referências auditadas no YouTube (Transcrição Integral Verificada)
+## 6. Referências e status da curadoria em vídeo
 
-- [Como Criar um Avatar com IA e Sincronia Labial GRÁTIS (Passo a Passo Completo!) — Enzo IA](https://www.youtube.com/watch?v=rPNLHBT8Kus) *(✅ 3.474 palavras auditadas)*
-- [ComfyUI para Iniciantes: Guia Definitivo em Português — Santinello](https://www.youtube.com/watch?v=Jruf9X7acxY) *(✅ 5.439 palavras auditadas)*
-- [Entenda IA Local de Uma Vez: Qual Modelo Cabe na Sua Placa de Vídeo — Kauã Miguel - Dev](https://www.youtube.com/watch?v=fHIrFDwDKhE) *(✅ 6.162 palavras auditadas)*
+- **Guias internos e documentação oficial:** para alternativa em tempo real sem custo de créditos, veja [Lives, Tempo Real e VTubing (R$ 0)](./avatar-em-tempo-real-lives-e-vtuber); para requisitos de placa de vídeo, veja [IA local no computador](/ia-local/).
+- *Recomendação em vídeo em aberto:* nenhum tutorial operacional de avatar/VTubing atualmente no banco cumpriu a exigência de reprodução prática registrada. Os registros `fHIrFDwDKhE` (`18/08/2026`, pendente de reprodução prática) e `t3-GfJv7dJ8` (`30/07/2023`, fora da janela de 12 meses e sem conferência prática) foram retirados da recomendação principal, e `rPNLHBT8Kus` / `Jruf9X7acxY` permanecem **reprovados**. Todo o histórico está disponível em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).

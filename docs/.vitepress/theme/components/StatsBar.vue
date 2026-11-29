@@ -6,25 +6,25 @@ const cards = [
   {
     value: stats.totalPaginas,
     label: 'Guias e Artigos',
-    detail: `incluindo ${stats.totalPlaybooks} playbooks passo a passo`,
-    link: '/00-fundamentos/'
+    detail: `${stats.totalPlaybooks} playbooks · ${stats.totalTrilhas} trilhas guiadas`,
+    link: '/indice'
   },
   {
-    value: stats.videosAprovados,
-    label: 'Vídeos Auditados',
-    detail: `de ${stats.videosInspecionados} inspecionados pela transcrição`,
+    value: stats.videosAuditados,
+    label: 'Vídeos com Selo Auditado',
+    detail: `+ ${stats.videosTriagemConcluida} em triagem · ${stats.videosInspecionados} no banco`,
     link: '/07-ferramentas/videos-auditados'
   },
   {
     value: stats.totalBlueprints,
     label: 'Blueprints Baixáveis',
-    detail: 'workflows JSON, scripts e planilhas',
+    detail: 'JSON, scripts, tabelas CSV e templates',
     link: '/07-ferramentas/central-de-blueprints'
   },
   {
     value: stats.totalPrompts,
     label: 'Prompts Prontos',
-    detail: 'testados e prontos para copiar',
+    detail: 'estruturados para copiar e adaptar',
     link: '/08-prompts-e-templates/biblioteca-de-prompts'
   },
   {
@@ -34,9 +34,9 @@ const cards = [
     link: '/10-glossario/'
   },
   {
-    value: stats.totalFontes,
-    label: 'Fontes no Radar',
-    detail: 'monitoramento automático semanal',
+    value: stats.feedsColetaSemanal,
+    label: 'Feeds na Coleta Semanal',
+    detail: `de ${stats.fontesComFeed} com feed · ${stats.fontesAtivas} fontes ativas`,
     link: '/07-ferramentas/referencias-e-canais-youtube'
   }
 ]

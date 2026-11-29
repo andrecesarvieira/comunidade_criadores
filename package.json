@@ -11,7 +11,8 @@
     "radar:run": "node scripts/fetch-radar.mjs",
     "docs:stale": "node scripts/check-stale.mjs",
     "audit:video": "node scripts/audit-youtube.mjs",
-    "youtube:pipeline": "node scripts/pipeline-youtube.mjs"
+    "youtube:pipeline": "node scripts/pipeline-youtube.mjs",
+    "test:curadoria": "node --test scripts/test-curadoria-atualidade.mjs"
   },
   "devDependencies": {
     "mermaid": "^11.17.2",

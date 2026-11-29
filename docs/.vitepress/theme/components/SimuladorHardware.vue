@@ -9,7 +9,7 @@ const profiles = [
     imagem: 'Não recomendado localmente. Use Photopea + geradores gratuitos na nuvem.',
     video: 'Inviável localmente. Use DaVinci Resolve com Proxies + bancos gratuitos (Pexels).',
     audio: '✅ Roda muito bem! Faster-Whisper (small), Audacity, FFmpeg e auto-editor.',
-    dica: 'Foque 100% no stack gratuito em nuvem + áudio/legendas locais. Não compre GPU antes de validar seu canal.'
+    dica: 'Use serviços na nuvem pelo navegador para texto e imagem, e editores comuns no computador. Não compre placa de vídeo antes de validar seu canal.'
   },
   {
     id: '8gb',

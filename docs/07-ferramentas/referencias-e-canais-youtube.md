@@ -10,18 +10,18 @@ tags: [youtube, referencias, brasil, curadoria, gratuito]
 
 O YouTube reúne material gratuito melhor do que a maioria dos cursos pagos — desde que você separe **quem realmente ensina e orienta** de quem usa a plataforma apenas para vender promessas de dinheiro fácil.
 
-## Critérios desta curadoria (Auditoria de Conteúdo Completo)
+## Critérios desta curadoria (Protocolo de 4 Estados)
 
-**Nenhum vídeo individual recebe o selo de recomendado apenas pelo título ou capa.**
+**Nenhum vídeo individual recebe o selo ✅ Conteúdo auditado apenas pelo título, capa, contagem de palavras ou resumo de IA.**
 
-Todo vídeo indicado passa pelo nosso auditor automatizado (`npm run audit:video`, documentado em `CURADORIA.md`), que inspeciona a **transcrição integral, a descrição completa e todos os links externos** contra 5 regras:
-- ✅ Entrega completa do passo a passo sem esconder a parte principal atrás de paywall.
-- ✅ Honestidade técnica sobre custos, limites e alternativas gratuitas.
-- ❌ Zero promessas predatórias de renda fácil (*"ganhe em dólar dormindo"*).
-- ❌ Zero funil agressivo de curso pago (`hotmart`, `kiwify`, `eduzz`, etc.) ou afiliados disfarçados.
+Os vídeos individuais entram no catálogo [`videos-auditados`](./videos-auditados) (alimentado por `sources/videos-auditados.json` e documentado em `CURADORIA.md`) sob **4 estados públicos**:
+- **✅ Conteúdo auditado:** há evidência registrada sustentando todos os 5 critérios (entrega completa, zero promessa predatória, zero funil agressivo/afiliado disfarçado, honestidade técnica e replicabilidade/atualidade).
+- **🔎 Triagem automática concluída:** passou pelos filtros automatizados sem violação bloqueante, mas ainda aguarda evidência completa ou reprodução prática.
+- **⚠️ Em revisão:** falta transcrição legível ou existe ressalva pendente de decisão editorial.
+- **❌ Reprovado:** descartado com motivo documentado conforme o protocolo.
 
-::: info Transparência sobre a lista abaixo
-Os canais abaixo formam o **radar inicial de referências** (selecionados por histórico educacional, técnico ou oficial). À medida que vídeos específicos são auditados pela transcrição integral via `sources/videos-fila.json`, eles entram com o selo **✅ Conteúdo Auditado** e resumo do que realmente ensinam.
+::: info Transparência sobre a lista de canais abaixo
+Os canais abaixo formam um **radar editorial de referência por tema** — eles **NÃO** possuem selo de vídeo auditado no nível do canal (inclusive um mesmo canal pode publicar vídeos didáticos e outros com links comerciais/checkout). Para ver o estado real de cada vídeo individual já inspecionado, consulte [Curadoria de Vídeos do YouTube](./videos-auditados).
 :::
 
 ---
@@ -91,3 +91,14 @@ No YouTube, clique em **Configurações (⚙️) → Legendas → Traduzir autom
 ## Quer indicar um criador brasileiro confiável?
 
 Abra uma Issue em **Sugerir Guia / Ferramenta** com o nome do canal, o tema que ele ensina bem e 1 ou 2 vídeos de exemplo que realmente ajudaram você.
+
+---
+
+## Sobre o Radar Automatizado de Fontes (`sources/fontes.json`)
+
+Além dos canais do YouTube acima, mantemos um catálogo estruturado em `sources/fontes.json` (documentado em `FONTES.md`) com:
+- **18 fontes ativas cadastradas** (blogs de laboratórios, lançamentos GitHub, benchmarks e políticas oficiais);
+- **13 fontes com feed RSS/Atom** (exportadas em `sources/fontes.opml` para leitores pessoais);
+- **9 feeds selecionados para a coleta semanal padrão** (`coletar_no_ci !== false`, deixando os 4 feeds do Reddit opcionais para execução local via `--all`).
+
+> **Nota:** o cadastro no radar indica apenas monitoramento configurado; o êxito ou erro de cada feed só é declarado a partir do registro real de uma execução (`npm run radar:run` ou log do workflow semanal).

@@ -8,7 +8,9 @@ tags: [playbook, n8n, rss, radar, pautas, automacao, json]
 
 # Playbook: Radar Automático de Pautas no n8n (R$ 0)
 
-- **O que você vai construir:** um radar que acorda toda segunda-feira às 08h, lê feeds RSS confiáveis do seu nicho, pede para a IA ignorar 90% do ruído e entregar **apenas 3 ideias prontas de vídeo/post** com ângulo e gancho de 3 segundos.
+- **Onde cada etapa roda (`Usa os dois` — fluxo misto):** o **n8n** roda no seu computador (ou servidor) para agendar e ler o feed RSS, enquanto a filtragem das 3 pautas acontece **na nuvem** pela **Gemini API** (exige chave de API do Google AI Studio e conexão à internet).
+- **O que este blueprint realmente executa após a configuração:** dispara semanalmente (segunda às 08h), lê um feed RSS, agrupa os 10 primeiros itens, envia para a Gemini API filtrar 3 pautas em JSON e **termina em um nó marcador (`noOp`)** — você precisa substituir esse último nó pelo destino real (Telegram, Notion ou E-mail).
+- **Status de verificação:** conferido por inspeção estática do JSON (não executado ponta a ponta numa instância ativa do n8n).
 - **Custo:** R$ 0 (n8n local + cota gratuita do Gemini API).
 
 ---
@@ -19,15 +21,19 @@ tags: [playbook, n8n, rss, radar, pautas, automacao, json]
 
 ---
 
-## Fluxo visual
+## Etapas do fluxo
 
-```mermaid
-flowchart LR
-    A["Agenda (Segunda 08h)"] --> B["Ler Feed RSS"]
-    B --> C["Agrupar Top 10 Itens"]
-    C --> D["Gemini API (Filtrar Top 3 Pautas)"]
-    D --> E["Telegram / Notion / E-mail"]
-```
+<FluxoEtapas
+  titulo="Fluxo misto: coleta agendada no n8n local e filtragem na nuvem (Gemini API)"
+  :colunas="3"
+  :etapas="[
+    { numero: '1', titulo: 'Agenda semanal', detalhe: 'Dispara automaticamente toda segunda-feira às 08h.', ambiente: 'local', ambienteLabel: 'n8n local' },
+    { numero: '2', titulo: 'Ler feed RSS', detalhe: 'Busca os artigos mais recentes da fonte escolhida.', ambiente: 'local', ambienteLabel: 'n8n local' },
+    { numero: '3', titulo: 'Agrupar 10 itens', detalhe: 'Prepara a lista com título e resumo das novidades.', ambiente: 'local', ambienteLabel: 'n8n local' },
+    { numero: '4', titulo: 'Filtrar 3 pautas com IA', detalhe: 'Envia a lista pela internet para a Gemini API escolher o que interessa ao seu nicho.', ambiente: 'nuvem', ambienteLabel: 'Nuvem (API)' },
+    { numero: '5', titulo: 'Enviar para revisão', detalhe: 'Você conecta Telegram, Notion ou e-mail no lugar do nó marcador.', ambiente: 'misto', ambienteLabel: 'Você conecta' }
+  ]"
+/>
 
 ---
 

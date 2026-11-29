@@ -1,8 +1,19 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import {
+  avaliarRecomendacaoVideo,
+  ESTADOS_CURADORIA,
+  evaluateDeterministic,
+  fetchYoutubeMetadataAndTranscript,
+  getEstadoMeta,
+  getYtDlpBin,
+  inferTipoConteudo,
+  normalizeEstado,
+  priorizarCandidatosDescoberta,
+  runOptionalSemanticAudit
+} from './lib/curadoria-youtube.mjs'
 
 const args = process.argv.slice(2)
 const getArg = (prefix, fallback = '') => {
@@ -20,78 +31,10 @@ const retryMissing = args.includes('--retry-missing')
 const regenOnly = args.includes('--regen')
 const useAi = args.includes('--ai')
 
-const localYtDlp = resolve('.tools/yt-dlp')
-const ytDlpBin = existsSync(localYtDlp) ? localYtDlp : 'yt-dlp'
-
+const ytDlpBin = getYtDlpBin()
 const buscasPath = resolve('sources/youtube-buscas.json')
 const dbPath = resolve('sources/videos-auditados.json')
 const docOutPath = resolve('docs/07-ferramentas/videos-auditados.md')
-
-const CHECKOUT_DOMAINS = [
-  'hotmart.com',
-  'go.hotmart.com',
-  'pay.hotmart.com',
-  'kiwify.com.br',
-  'pay.kiwify.com.br',
-  'eduzz.com',
-  'sun.eduzz.com',
-  'braip.com',
-  'kirvano.com',
-  'perfectpay.com.br',
-  'cakto.com.br',
-  'monetizze.com.br',
-  'herospark.com',
-  'ticto.app',
-  'skool.com',
-  'whop.com',
-  'kajabi.com',
-  'teachable.com',
-  'stan.store'
-]
-
-const COURSE_PITCH_PATTERNS = [
-  /\bmeu curso\b/i,
-  /\bnosso curso\b/i,
-  /\btreinamento completo\b/i,
-  /\bmentoria\b/i,
-  /\bcomunidade fechada\b/i,
-  /\bárea de membros\b/i,
-  /\barea de membros\b/i,
-  /\bgaranta sua vaga\b/i,
-  /\bvagas limitadas\b/i,
-  /\búltimas vagas\b/i,
-  /\bultimas vagas\b/i,
-  /\binscrições abertas\b/i,
-  /\binscricoes abertas\b/i,
-  /\bdesconto exclusivo\b/i,
-  /\blink na descrição para comprar\b/i,
-  /\bjoin my skool\b/i,
-  /\bbuy my course\b/i,
-  /\benroll in my course\b/i,
-  /\bpaid community\b/i,
-  /\bcoaching program\b/i,
-  /\blimited spots\b/i
-]
-
-const HYPE_PROMISE_PATTERNS = [
-  /\bganhar em dólar\b/i,
-  /\bganhar em dolar\b/i,
-  /\bfaturar em dólar\b/i,
-  /\bfature em dólar\b/i,
-  /\bdinheiro dormindo\b/i,
-  /\brenda passiva automática\b/i,
-  /\brenda extra garantida\b/i,
-  /\bfique rico\b/i,
-  /\b30 minutos por dia\b/i,
-  /\bno piloto automático\b/i,
-  /\bmétodo secreto\b/i,
-  /\bmetodo secreto\b/i,
-  /\bmake \$10,?000\b/i,
-  /\bpassive income on autopilot\b/i,
-  /\bget rich\b/i,
-  /\bmoney while you sleep\b/i,
-  /\bfaceless youtube automation rich\b/i
-]
 
 function searchYoutube(query, count) {
   try {
@@ -110,7 +53,10 @@ function searchYoutube(query, count) {
         url: `https://www.youtube.com/watch?v=${item.id}`,
         titulo: item.title || 'Sem título',
         canal: item.channel || item.uploader || 'Desconhecido',
-        duracao_seg: Number(item.duration || 0)
+        duracao_seg: Number(item.duration || 0),
+        data_publicacao: item.upload_date
+          ? `${item.upload_date.slice(0, 4)}-${item.upload_date.slice(4, 6)}-${item.upload_date.slice(6, 8)}`
+          : null
       }))
   } catch (err) {
     console.error(`Erro na busca "${query}": ${err.message}`)
@@ -118,345 +64,341 @@ function searchYoutube(query, count) {
   }
 }
 
-function fetchMetadataAndTranscript(videoId) {
-  const url = `https://www.youtube.com/watch?v=${videoId}`
-  const tmp = mkdtempSync(join(tmpdir(), 'yt-pipe-'))
-  try {
-    const metaRaw = execFileSync(
-      ytDlpBin,
-      ['--skip-download', '--dump-json', '--no-warnings', url],
-      { encoding: 'utf8', timeout: 30000, maxBuffer: 25 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }
-    )
-    const meta = JSON.parse(metaRaw.trim().split('\n')[0])
-
-    try {
-      execFileSync(
-        ytDlpBin,
-        [
-          '--skip-download',
-          '--write-subs',
-          '--write-auto-subs',
-          '--sub-langs',
-          'pt.*,en.*',
-          '--sleep-subtitles',
-          '2',
-          '--sub-format',
-          'vtt',
-          '--no-warnings',
-          '-o',
-          join(tmp, 'sub'),
-          url
-        ],
-        { stdio: 'ignore', timeout: 35000 }
-      )
-    } catch {
-      // Sem legendas disponíveis
-    }
-
-    const vttFiles = readdirSync(tmp).filter((f) => f.endsWith('.vtt'))
-    const chosenVtt =
-      vttFiles.find((f) => /\.pt(-BR|-orig)?\.vtt$/i.test(f)) || vttFiles[0]
-
-    let transcript = ''
-    let idioma = null
-    if (chosenVtt) {
-      idioma = chosenVtt.split('.').slice(-2, -1)[0] || 'desconhecido'
-      const vtt = readFileSync(join(tmp, chosenVtt), 'utf8')
-      const rawLines = vtt
-        .replace(/^WEBVTT[\s\S]*?\n\n/, '')
-        .replace(/\d{2}:\d{2}:\d{2}\.\d{3} --> .*?\n/g, '')
-        .replace(/<[^>]+>/g, '')
-        .split('\n')
-        .map((l) => l.trim())
-        .filter((l) => l && !/^(align:|position:|NOTE)/.test(l))
-
-      // Remove linhas duplicadas consecutivas típicas de legendas automáticas (rolling captions)
-      const deduped = []
-      for (const line of rawLines) {
-        if (deduped[deduped.length - 1] !== line) deduped.push(line)
-      }
-      transcript = deduped.join(' ').replace(/\s+/g, ' ').trim()
-    }
-
-    return {
-      videoId,
-      url,
-      titulo: meta.title || 'Sem título',
-      canal: meta.channel || meta.uploader || 'Desconhecido',
-      duracao_seg: Number(meta.duration || 0),
-      idioma_video: meta.language || null,
-      data_publicacao: meta.upload_date
-        ? `${meta.upload_date.slice(0, 4)}-${meta.upload_date.slice(4, 6)}-${meta.upload_date.slice(6, 8)}`
-        : null,
-      descricao: meta.description || '',
-      idioma_transcricao: idioma,
-      transcript
-    }
-  } finally {
-    rmSync(tmp, { recursive: true, force: true })
-  }
+function getEffectiveEstado(v) {
+  return normalizeEstado(v.estado || v.veredito)
 }
 
-function findSnippets(text, patterns) {
-  const hits = []
-  for (const regex of patterns) {
-    const m = text.match(regex)
-    if (m && m.index !== undefined) {
-      const start = Math.max(0, m.index - 50)
-      const end = Math.min(text.length, m.index + m[0].length + 70)
-      hits.push({
-        termo: m[0],
-        trecho: text.slice(start, end).replace(/\s+/g, ' ').trim()
-      })
-    }
+function formatCriterioShort(c) {
+  if (!c) return 'Não avaliado'
+  const map = {
+    atendido: '✅ Atendido',
+    atendido_com_ressalva: '⚠️ Com ressalva',
+    nao_atendido: '❌ Não atendido',
+    nao_avaliado: '⏳ Não avaliado'
   }
-  return hits
+  return map[c.status] || c.status
 }
 
-function evaluateContent(data) {
-  const urls = [...new Set((data.descricao.match(/https?:\/\/[^\s)>"']+/g) || []))]
-  const checkoutLinks = urls.filter((u) =>
-    CHECKOUT_DOMAINS.some((domain) => u.toLowerCase().includes(domain))
+export function generateDocsPage(db, options = {}) {
+  const outPath = options.outPath || docOutPath
+  const refDate = options.dataReferencia || db.meta?.atualizado_em || new Date().toISOString().slice(0, 10)
+  const all = Object.values(db.videos || {})
+  const byEstado = {
+    CONTEUDO_AUDITADO: [],
+    TRIAGEM_AUTOMATICA_CONCLUIDA: [],
+    EM_REVISAO: [],
+    REPROVADO: []
+  }
+
+  for (const v of all) {
+    const est = getEffectiveEstado(v)
+    byEstado[est].push(v)
+  }
+
+  const avaliados = new Map(all.map((v) => [v.videoId, avaliarRecomendacaoVideo(v, refDate)]))
+  const recomendadosPrincipais = byEstado.CONTEUDO_AUDITADO
+    .filter((v) => avaliados.get(v.videoId)?.elegivel_trilha_principal)
+    .sort((a, b) => a.tema.localeCompare(b.tema) || a.titulo.localeCompare(b.titulo))
+
+  const auditadosForaPrincipal = byEstado.CONTEUDO_AUDITADO
+    .filter((v) => !avaliados.get(v.videoId)?.elegivel_trilha_principal)
+    .sort((a, b) => a.tema.localeCompare(b.tema) || a.titulo.localeCompare(b.titulo))
+
+  const triagemOrdenada = [...byEstado.TRIAGEM_AUTOMATICA_CONCLUIDA].sort(
+    (a, b) => a.tema.localeCompare(b.tema) || a.titulo.localeCompare(b.titulo)
   )
 
-  const combined = `${data.descricao}\n\n${data.transcript}`
-  const coursePitches = findSnippets(combined, COURSE_PITCH_PATTERNS)
-  const hypePromises = findSnippets(combined, HYPE_PROMISE_PATTERNS)
-  const palavras = data.transcript ? data.transcript.split(/\s+/).filter(Boolean).length : 0
+  const zeroHistoricoIndeterminado = all.filter(
+    (v) => (v.palavras_transcricao || 0) === 0 && v.transcricao_status === 'indeterminada_registro_historico'
+  ).length
+  const zeroFalhaExtracao = all.filter((v) => v.transcricao_status === 'falha_extracao').length
+  const zeroLegendaIndisponivel = all.filter((v) => v.transcricao_status === 'legenda_indisponivel').length
 
-  let veredito = 'APROVADO'
-  const motivos = []
+  const revisao32 = all
+    .filter((v) => v.revisao_referencia_f8f6339)
+    .sort((a, b) => (a.revisao_referencia_f8f6339.ordem || 999) - (b.revisao_referencia_f8f6339.ordem || 999))
 
-  if (palavras < 100) {
-    veredito = 'REVISAO_HUMANA'
-    motivos.push('Transcrição ausente ou curta demais para auditoria completa.')
-  }
-  if (checkoutLinks.length > 0) {
-    veredito = 'REPROVADO'
-    motivos.push(`Descrição contém ${checkoutLinks.length} link(s) de checkout/infoproduto.`)
-  }
-  if (hypePromises.length > 0) {
-    veredito = 'REPROVADO'
-    motivos.push(`Detectados ${hypePromises.length} sinal(is) de promessa irreal/hype.`)
-  }
-  if (coursePitches.length >= 2) {
-    veredito = 'REPROVADO'
-    motivos.push(`Detectados múltiplos sinais de venda de curso/mentoria (${coursePitches.length}).`)
-  } else if (coursePitches.length === 1 && veredito === 'APROVADO') {
-    veredito = 'REVISAO_HUMANA'
-    motivos.push('1 menção a curso/mentoria detectada; requer conferência humana.')
-  }
-
-  return {
-    veredito,
-    motivos,
-    palavras_transcricao: palavras,
-    links_checkout: checkoutLinks,
-    sinais_venda_curso: coursePitches,
-    sinais_promessa_irreal: hypePromises
-  }
-}
-
-async function optionalAiAudit(data) {
-  const geminiKey = process.env.GEMINI_API_KEY
-  if (!useAi || !geminiKey || !data.transcript) return null
-
-  const prompt = `Avalie o vídeo abaixo pela DESCRIÇÃO e TRANSCRIÇÃO COMPLETA contra as diretrizes de uma base 100% gratuita e anti-hype:
-1. Entrega completa do tutorial sem esconder passo principal atrás de curso pago?
-2. Zero promessa predatória de renda fácil?
-3. Zero funil agressivo de curso/checkout/afiliado?
-Responda em JSON: {"veredito_ia":"APROVADO"|"REVISAO_HUMANA"|"REPROVADO","resumo":"1 frase objetiva do que ensina"}
-
-Título: ${data.titulo}
-Canal: ${data.canal}
-Descrição: ${data.descricao.slice(0, 2500)}
-Transcrição: ${data.transcript.slice(0, 20000)}`
-
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json' }
-        })
-      }
-    )
-    if (!res.ok) return null
-    const json = await res.json()
-    return JSON.parse(json.candidates?.[0]?.content?.parts?.[0]?.text || 'null')
-  } catch {
-    return null
-  }
-}
-
-function detectVideoLanguage(v) {
-  if (v.idioma_video) {
-    return v.idioma_video.toLowerCase().startsWith('pt') ? '🇧🇷 PT' : '🇺🇸 EN'
-  }
-  const title = (v.titulo || '').toLowerCase()
-  const ptScore = (title.match(/[ãõçáéíóúâêô]|\b(como|para|você|voce|seu|sua|passo|iniciantes|português|grátis|gratis|áudio|vídeo|roteiro|conteúdo)\b/g) || []).length
-  const enScore = (title.match(/\b(how to|explained|beginners|tutorial for|step by step|policy|loudness|mixing|briefly|tech behind|for film|agents|free)\b/g) || []).length
-  if (ptScore > enScore) return '🇧🇷 PT'
-  if (enScore > ptScore) return '🇺🇸 EN'
-  return (v.idioma_transcricao || '').toLowerCase().startsWith('pt') ? '🇧🇷 PT' : '🇺🇸 EN'
-}
-
-function generateDocsPage(db) {
-  const all = Object.values(db.videos)
-  const aprovados = all.filter((v) => v.veredito === 'APROVADO')
-  const reprovados = all.filter((v) => v.veredito === 'REPROVADO')
-  const revisao = all.filter((v) => v.veredito === 'REVISAO_HUMANA')
-
-  const byTema = new Map()
-  for (const v of aprovados) {
-    if (!byTema.has(v.tema)) byTema.set(v.tema, [])
-    byTema.get(v.tema).push(v)
-  }
-
-  const today = new Date().toISOString().slice(0, 10)
   const lines = [
     '---',
-    'title: Vídeos Auditados pela Transcrição Integral (PT-BR e EN)',
-    'description: Lista gerada automaticamente de vídeos do YouTube em português e inglês que passaram pela auditoria completa de transcrição, descrição e links.',
+    'title: Curadoria de Vídeos do YouTube (Estados, Atualidade e Auditoria)',
+    'description: "Catálogo transparente de vídeos do YouTube separados por estado editorial e verificação de atualidade (data de publicação, o que ainda vale e o que foi conferido), gerado a partir de sources/videos-auditados.json."',
     'nivel: todos',
-    `ultima_revisao: ${today}`,
-    'tags: [youtube, brasil, ingles, videos-auditados, automacao, curadoria]',
+    `ultima_revisao: ${refDate}`,
+    'tags: [youtube, brasil, ingles, curadoria, videos-auditados, atualidade, transparencia]',
     '---',
     '',
-    '# Vídeos Auditados pela Transcrição Integral (PT-BR e EN)',
+    '# Curadoria de Vídeos do YouTube (PT-BR e EN)',
     '',
-    'Esta página é gerada automaticamente pelo pipeline `npm run youtube:pipeline` (`scripts/pipeline-youtube.mjs`), que **pesquisa no YouTube em português e inglês**, baixa a **descrição completa, todos os links e a transcrição integral** de cada vídeo e aprova **apenas** os que passam pelas diretrizes de `CURADORIA.md`.',
+    'Esta página é gerada automaticamente a partir da fonte única `sources/videos-auditados.json` pelo script `scripts/pipeline-youtube.mjs`. Antes de abrir qualquer vídeo, você vê **quando ele foi publicado**, **o que ainda está válido** e **se alguém conferiu os passos hoje**.',
     '',
-    '::: tip Vídeos em inglês com legendas em português',
-    'Nos vídeos marcados como `EN`, clique em **Configurações (⚙️) → Legendas → Traduzir automaticamente → Português** no player do YouTube.',
+    '## Como ler os 4 estados públicos e a regra de atualidade',
+    '',
+    '| Estado público | O que significa na prática |',
+    '| :--- | :--- |',
+    `| **${ESTADOS_CURADORIA.CONTEUDO_AUDITADO.icone} ${ESTADOS_CURADORIA.CONTEUDO_AUDITADO.rotulo}** | ${ESTADOS_CURADORIA.CONTEUDO_AUDITADO.descricao} |`,
+    `| **${ESTADOS_CURADORIA.TRIAGEM_AUTOMATICA_CONCLUIDA.icone} ${ESTADOS_CURADORIA.TRIAGEM_AUTOMATICA_CONCLUIDA.rotulo}** | ${ESTADOS_CURADORIA.TRIAGEM_AUTOMATICA_CONCLUIDA.descricao} |`,
+    `| **${ESTADOS_CURADORIA.EM_REVISAO.icone} ${ESTADOS_CURADORIA.EM_REVISAO.rotulo}** | ${ESTADOS_CURADORIA.EM_REVISAO.descricao} |`,
+    `| **${ESTADOS_CURADORIA.REPROVADO.icone} ${ESTADOS_CURADORIA.REPROVADO.rotulo}** | ${ESTADOS_CURADORIA.REPROVADO.descricao} |`,
+    '',
+    '::: info Atualidade separada do selo editorial',
+    '- **Tutoriais operacionais (interfaces, APIs, menus e software):** priorizam vídeos dos **últimos 12 meses** (janela móvel) e **só entram na recomendação principal com reprodução prática registrada**. Tutoriais mais antigos só entram com passos conferidos na prática e justificativa documentada.',
+    '- **Fundamentos e técnicas duradouras:** avaliados por clareza e utilidade, independentemente do ano — contextualizando exemplos antigos antes do link.',
+    '- **Políticas, preços e planos:** a documentação oficial vigente é sempre a referência principal; o vídeo atua como apoio complementar com conferência datada.',
+    '- **Coleta não é verificação:** datas de extração de legenda, execução de script ou build do site nunca aparecem como data de conferência.',
     ':::',
     '',
-    '## Resumo da última auditoria',
+    '## Resumo atual do banco (`sources/videos-auditados.json`)',
     '',
-    `- **Total de vídeos inspecionados:** ${all.length}`,
-    `- **✅ Aprovados (conteúdo completo livre de funil/checkout/hype):** ${aprovados.length}`,
-    `- **⚠️ Em revisão humana:** ${revisao.length}`,
-    `- **❌ Reprovados automaticamente (venda de curso, checkout ou hype):** ${reprovados.length}`,
+    `- **Total de vídeos registrados:** ${all.length}`,
+    `- **✅ Conteúdo auditado (5 critérios sustentados por evidência):** ${byEstado.CONTEUDO_AUDITADO.length} (${recomendadosPrincipais.length} elegível(is) para recomendação principal)`,
+    `- **🔎 Triagem automática concluída (aguardando reprodução prática/evidência completa):** ${byEstado.TRIAGEM_AUTOMATICA_CONCLUIDA.length}`,
+    `- **⚠️ Em revisão (falta transcrição ou decisão editorial aberta):** ${byEstado.EM_REVISAO.length}`,
+    `- **❌ Reprovados (motivo documentado conforme protocolo):** ${byEstado.REPROVADO.length}`,
+    `- **Registros sem transcrição obtida:** ${zeroHistoricoIndeterminado} histórico(s) sem causa determinável no registro original · ${zeroFalhaExtracao} falha(s) de extração registrada(s) · ${zeroLegendaIndisponivel} legenda(s) indisponível(is).`,
+    '',
+    '::: tip Vídeos em inglês com legendas em português',
+    'Nos vídeos marcados como `🇺🇸 EN`, clique em **Configurações (⚙️) → Legendas → Traduzir automaticamente → Português** no player do YouTube.',
+    ':::',
     ''
   ]
 
-  if (aprovados.length === 0) {
-    lines.push('_Nenhum vídeo aprovado ainda. Execute `npm run youtube:pipeline` para popular._', '')
+  // Seção 1: Conteúdo auditado na trilha principal
+  lines.push(`## ✅ Conteúdo auditado — Recomendações principais (${recomendadosPrincipais.length})`, '')
+  if (recomendadosPrincipais.length === 0) {
+    lines.push('_Nenhum vídeo elegível para a trilha principal até o momento._', '')
   } else {
-    const sortedTemas = [...byTema.entries()].sort((a, b) => a[0].localeCompare(b[0]))
-    for (const [tema, lista] of sortedTemas) {
-      lines.push(`## ${tema}`, '')
-      lines.push('| Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |')
-      lines.push('| :--- | :--- | :--- | :--- | :--- | :--- |')
-      for (const v of lista) {
-        const min = Math.round((v.duracao_seg || 0) / 60)
-        const safeTitle = v.titulo.replace(/\|/g, '-')
-        const safeCanal = v.canal.replace(/\|/g, '-')
-        const lang = detectVideoLanguage(v)
-        lines.push(
-          `| [${safeTitle}](${v.url}) | ${safeCanal} | ${lang} | ~${min} min | ✅ ${v.palavras_transcricao} palavras | ${v.data_publicacao || '-'} |`
-        )
-      }
-      lines.push('')
-    }
-  }
-
-  writeFileSync(docOutPath, lines.join('\n'), 'utf8')
-}
-
-// --- Execução principal ---
-const config = JSON.parse(readFileSync(buscasPath, 'utf8'))
-const minDur = config.meta?.min_duracao_seg ?? 240
-const maxDur = config.meta?.max_duracao_seg ?? 7200
-
-const db = existsSync(dbPath)
-  ? JSON.parse(readFileSync(dbPath, 'utf8'))
-  : { meta: { atualizado_em: '' }, videos: {} }
-
-if (regenOnly) {
-  generateDocsPage(db)
-  console.log(`Página regenerada a partir de ${dbPath} -> ${docOutPath}`)
-  process.exit(0)
-}
-
-console.log(`Iniciando pipeline YouTube (per-query=${maxPerQuery}, yt-dlp=${ytDlpBin})...`)
-
-const candidates = []
-const seen = new Set()
-
-for (const grupo of config.buscas) {
-  if (secaoFilter.length > 0 && !secaoFilter.includes(grupo.secao)) continue
-  for (const query of grupo.queries) {
-    console.log(`🔎 Pesquisando: "${query}"...`)
-    const found = searchYoutube(query, maxPerQuery)
-    for (const item of found) {
-      if (seen.has(item.videoId)) continue
-      if (item.duracao_seg && (item.duracao_seg < minDur || item.duracao_seg > maxDur)) continue
-      seen.add(item.videoId)
-      candidates.push({ ...item, secao: grupo.secao, tema: grupo.tema, query })
-    }
-  }
-}
-
-console.log(`Total de candidatos únicos filtrados por duração: ${candidates.length}`)
-
-for (const cand of candidates) {
-  const existing = db.videos[cand.videoId]
-  const shouldSkip =
-    existing && !forceReaudit && !(retryMissing && existing.palavras_transcricao === 0)
-  if (shouldSkip) {
-    existing.tema = cand.tema
-    existing.secao = cand.secao
-    console.log(`⏭️  Já auditado: ${cand.titulo}`)
-    continue
-  }
-  console.log(`🎧 Auditando transcrição completa: ${cand.titulo} (${cand.canal})...`)
-  try {
-    const full = fetchMetadataAndTranscript(cand.videoId)
-    const evalRes = evaluateContent(full)
-    const aiRes = await optionalAiAudit(full)
-
-    const finalVerdict =
-      aiRes?.veredito_ia && evalRes.veredito === 'APROVADO' ? aiRes.veredito_ia : evalRes.veredito
-
-    db.videos[cand.videoId] = {
-      videoId: full.videoId,
-      url: full.url,
-      titulo: full.titulo,
-      canal: full.canal,
-      secao: cand.secao,
-      tema: cand.tema,
-      query_origem: cand.query,
-      duracao_seg: full.duracao_seg,
-      idioma_video: full.idioma_video,
-      data_publicacao: full.data_publicacao,
-      idioma_transcricao: full.idioma_transcricao,
-      palavras_transcricao: evalRes.palavras_transcricao,
-      veredito: finalVerdict,
-      motivos: evalRes.motivos,
-      links_checkout: evalRes.links_checkout,
-      sinais_venda_curso: evalRes.sinais_venda_curso.map((s) => s.termo),
-      sinais_promessa_irreal: evalRes.sinais_promessa_irreal.map((s) => s.termo),
-      resumo_ia: aiRes?.resumo || null,
-      auditado_em: new Date().toISOString().slice(0, 10)
-    }
-    console.log(
-      `   → ${finalVerdict} (${evalRes.palavras_transcricao} palavras${evalRes.motivos.length ? ' | ' + evalRes.motivos.join('; ') : ''})`
+    lines.push(
+      'Todos os cartões abaixo são alimentados diretamente de `sources/videos-auditados.json` — o mesmo componente usado dentro dos guias.',
+      ''
     )
-  } catch (err) {
-    console.error(`   → Erro ao auditar ${cand.videoId}: ${err.message}`)
+    for (const v of recomendadosPrincipais) {
+      lines.push(`<RecomendacaoVideo id="${v.videoId}" :mostrar-detalhes="true" />`, '')
+    }
   }
+
+  if (auditadosForaPrincipal.length > 0) {
+    lines.push(`### Auditados fora da trilha principal (${auditadosForaPrincipal.length})`, '')
+    for (const v of auditadosForaPrincipal) {
+      lines.push(`<RecomendacaoVideo id="${v.videoId}" :mostrar-detalhes="true" />`, '')
+    }
+  }
+
+  // Seção 2: Triagem automática concluída (fora da trilha principal)
+  lines.push(`## 🔎 Triagem automática concluída — Pendentes de conferência prática (${triagemOrdenada.length})`, '')
+  lines.push(
+    'Estes vídeos passaram pelos filtros automatizados e pela leitura editorial em C1–C4 sem violação bloqueante, mas **não estão na trilha principal de recomendações** porque são tutoriais operacionais ainda sem reprodução prática registrada (Critério 5). Quando houver documentação oficial atual para a tarefa, ela aparece destacada no próprio cartão.',
+    ''
+  )
+  if (triagemOrdenada.length === 0) {
+    lines.push('_Nenhum vídeo nesta categoria._', '')
+  } else {
+    for (const v of triagemOrdenada) {
+      lines.push(`<RecomendacaoVideo id="${v.videoId}" :mostrar-detalhes="true" />`, '')
+    }
+  }
+
+  // Seção 3: Auditoria individual dos 32 vídeos do commit de referência f8f6339
+  if (revisao32.length > 0) {
+    const cAudit = revisao32.filter((v) => getEffectiveEstado(v) === 'CONTEUDO_AUDITADO').length
+    const cTriag = revisao32.filter((v) => getEffectiveEstado(v) === 'TRIAGEM_AUTOMATICA_CONCLUIDA').length
+    const cRev = revisao32.filter((v) => getEffectiveEstado(v) === 'EM_REVISAO').length
+    const cRepr = revisao32.filter((v) => getEffectiveEstado(v) === 'REPROVADO').length
+
+    lines.push(
+      `## 📋 Detalhes dos 5 critérios — Registro da revisão dos ${revisao32.length} vídeos do commit \`f8f6339\``,
+      '',
+      `No commit de referência \`f8f6339\`, estes ${revisao32.length} vídeos estavam marcados como \`APROVADO\` após triagem automatizada. Após revisão individual de descrição, links externos e transcrição em \`2026-11-29\`, o grupo ficou distribuído em: **${cAudit}** em Conteúdo auditado, **${cTriag}** em Triagem automática concluída, **${cRev}** em Em revisão e **${cRepr}** em Reprovado.`,
+      '',
+      '<details>',
+      '<summary>Abrir tabela completa dos 32 registros revisados (evidência por critério C1–C5)</summary>',
+      '',
+      '| # | ID | Vídeo e Canal | Antes (`f8f6339`) → Atual | Publicação / Atualidade | C1 · C2 · C3 · C4 · C5 | Sem avaliação | Reprod. prática | Motivo resumido |',
+      '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |'
+    )
+
+    for (const v of revisao32) {
+      const r = v.revisao_editorial
+      const ref = v.revisao_referencia_f8f6339
+      const estMeta = getEstadoMeta(getEffectiveEstado(v))
+      const av = avaliados.get(v.videoId)
+      const safeTitle = v.titulo.replace(/\|/g, '-')
+      const safeCanal = v.canal.replace(/\|/g, '-')
+      const cr = r.criterios || {}
+      const cSummary = [
+        `C1:${formatCriterioShort(cr.c1_entrega_completa_sem_paywall)}`,
+        `C2:${formatCriterioShort(cr.c2_zero_promessa_predatoria)}`,
+        `C3:${formatCriterioShort(cr.c3_zero_funil_agressivo_ou_afiliado)}`,
+        `C4:${formatCriterioShort(cr.c4_honestidade_tecnica)}`,
+        `C5:${formatCriterioShort(cr.c5_replicavel_e_atual)}`
+      ].join(' / ')
+      const naoAv = (r.criterios_nao_avaliados || []).length > 0 ? r.criterios_nao_avaliados.join(', ') : 'Nenhum'
+      const rep = r.reproducao_pratica ? 'Sim' : 'Não'
+      const motivoClean = (r.motivo || '').replace(/\|/g, '-')
+      const atualidadeCell = `${av.parte_publicacao} · ${av.parte_verificacao}`.replace(/\|/g, '-')
+      lines.push(
+        `| ${ref.ordem} | \`${v.videoId}\` | [${safeTitle}](${v.url}) — ${safeCanal} | \`${r.decisao_anterior}\` → **${estMeta.icone} ${estMeta.rotulo}** | ${atualidadeCell} | ${cSummary} | ${naoAv} | ${rep} | ${motivoClean} |`
+      )
+    }
+    lines.push('', '</details>', '')
+  }
+
+  // Seção 4: Transparência sobre Reprovados e Em Revisão
+  lines.push(
+    `## ⚠️ Em revisão (${byEstado.EM_REVISAO.length}) e ❌ Reprovados (${byEstado.REPROVADO.length})`,
+    '',
+    `- **Em revisão (${byEstado.EM_REVISAO.length}):** vídeos que aguardam obtenção de transcrição (incluindo ${zeroHistoricoIndeterminado} registros históricos com 0 palavras sem causa determinável no banco original e ${zeroFalhaExtracao} falhas de extração registradas) ou decisão editorial sobre ressalvas. Nenhum deles recebeu data de verificação retroativa.`,
+    `- **Reprovados (${byEstado.REPROVADO.length}):** vídeos descartados com motivo documentado em \`sources/videos-auditados.json\` (checkout/infoproduto, funil de curso, promessa irreal de renda, afiliado disfarçado/patrocinado sem alternativa gratuita ou incoerência ética/técnica).`,
+    ''
+  )
+
+  const content = lines.join('\n')
+  writeFileSync(outPath, content, 'utf8')
+  return content
 }
 
-db.meta.atualizado_em = new Date().toISOString().slice(0, 10)
-writeFileSync(dbPath, JSON.stringify(db, null, 2), 'utf8')
-generateDocsPage(db)
+async function main() {
+  const config = JSON.parse(readFileSync(buscasPath, 'utf8'))
+  const minDur = config.meta?.min_duracao_seg ?? 240
+  const maxDur = config.meta?.max_duracao_seg ?? 7200
 
-const all = Object.values(db.videos)
-console.log(
-  `\n✅ Pipeline concluído! Total: ${all.length} | Aprovados: ${all.filter((v) => v.veredito === 'APROVADO').length} | Revisão: ${all.filter((v) => v.veredito === 'REVISAO_HUMANA').length} | Reprovados: ${all.filter((v) => v.veredito === 'REPROVADO').length}`
-)
-console.log(`Página gerada: ${docOutPath}`)
+  const db = existsSync(dbPath)
+    ? JSON.parse(readFileSync(dbPath, 'utf8'))
+    : { meta: { atualizado_em: '' }, videos: {} }
+
+  if (regenOnly) {
+    generateDocsPage(db)
+    console.log(`Página regenerada preservando decisões, datas de verificação e histórico: ${dbPath} -> ${docOutPath}`)
+    process.exit(0)
+  }
+
+  console.log(`Iniciando pipeline YouTube (per-query=${maxPerQuery}, yt-dlp=${ytDlpBin})...`)
+
+  const today = new Date().toISOString().slice(0, 10)
+  const rawCandidates = []
+  const seen = new Set()
+
+  for (const grupo of config.buscas) {
+    if (secaoFilter.length > 0 && !secaoFilter.includes(grupo.secao)) continue
+    for (const query of grupo.queries) {
+      console.log(`🔎 Pesquisando: "${query}"...`)
+      const found = searchYoutube(query, maxPerQuery)
+      for (const item of found) {
+        if (seen.has(item.videoId)) continue
+        if (item.duracao_seg && (item.duracao_seg < minDur || item.duracao_seg > maxDur)) continue
+        seen.add(item.videoId)
+        rawCandidates.push({
+          ...item,
+          secao: grupo.secao,
+          tema: grupo.tema,
+          tipo_conteudo: grupo.tipo_conteudo || inferTipoConteudo({ ...item, tema: grupo.tema, query_origem: query }),
+          query
+        })
+      }
+    }
+  }
+
+  // Prioriza tutoriais operacionais publicados na janela móvel de 12 meses sem penalizar fundamentos
+  const candidates = priorizarCandidatosDescoberta(rawCandidates, today)
+  console.log(`Total de candidatos únicos priorizados pela janela de 12 meses: ${candidates.length}`)
+
+  for (const cand of candidates) {
+    const existing = db.videos[cand.videoId]
+
+    // Preserva SEMPRE decisões editoriais humanas, verificações de atualidade e histórico!
+    if (existing?.origem_decisao === 'revisao_editorial') {
+      existing.tema = cand.tema
+      existing.secao = cand.secao
+      if (!existing.tipo_conteudo && cand.tipo_conteudo) existing.tipo_conteudo = cand.tipo_conteudo
+      console.log(`🔒 Decisão editorial humana preservada: ${cand.titulo} (${existing.estado})`)
+      continue
+    }
+
+    const shouldSkip =
+      existing && !forceReaudit && !(retryMissing && (existing.palavras_transcricao || 0) === 0)
+    if (shouldSkip) {
+      existing.tema = cand.tema
+      existing.secao = cand.secao
+      if (!existing.tipo_conteudo && cand.tipo_conteudo) existing.tipo_conteudo = cand.tipo_conteudo
+      console.log(`⏭️  Já triado: ${cand.titulo} (${getEffectiveEstado(existing)})`)
+      continue
+    }
+
+    console.log(`🎧 Inspecionando: ${cand.titulo} (${cand.canal})...`)
+    try {
+      const full = await fetchYoutubeMetadataAndTranscript(cand.videoId)
+      const evalRes = evaluateDeterministic(full)
+      const aiRes = useAi ? await runOptionalSemanticAudit(full) : null
+
+      let estadoFinal = evalRes.estado
+      if (aiRes?.executado && aiRes.resultado?.sugestao_estado) {
+        if (aiRes.resultado.sugestao_estado === 'REPROVADO') estadoFinal = 'REPROVADO'
+        else if (aiRes.resultado.sugestao_estado === 'EM_REVISAO' && estadoFinal === 'TRIAGEM_AUTOMATICA_CONCLUIDA') {
+          estadoFinal = 'EM_REVISAO'
+        }
+      }
+
+      const prevHist = Array.isArray(existing?.historico_decisoes) ? existing.historico_decisoes : []
+      const newHistEntry = {
+        data: today,
+        estado: estadoFinal,
+        metodo: useAi && aiRes?.executado ? 'triagem_deterministica_e_ia' : 'triagem_deterministica',
+        palavras_transcricao: evalRes.palavras_transcricao,
+        transcricao_status: full.transcricao_status,
+        motivos: evalRes.motivos
+      }
+
+      // ATENÇÃO: auditado_em é data de coleta/triagem; nunca gravamos verificacao_atualidade.data automaticamente!
+      db.videos[cand.videoId] = {
+        ...(existing || {}),
+        videoId: full.videoId,
+        url: full.url,
+        titulo: full.titulo,
+        canal: full.canal,
+        secao: cand.secao,
+        tema: cand.tema,
+        tipo_conteudo: existing?.tipo_conteudo || cand.tipo_conteudo || inferTipoConteudo(full),
+        query_origem: cand.query,
+        duracao_seg: full.duracao_seg,
+        idioma_video: full.idioma_video,
+        data_publicacao: full.data_publicacao,
+        idioma_transcricao: full.idioma_transcricao,
+        tipo_legenda: full.tipo_legenda,
+        transcricao_status: full.transcricao_status,
+        erro_extracao: full.erro_extracao,
+        palavras_transcricao: evalRes.palavras_transcricao,
+        estado: estadoFinal,
+        estado_publico: getEstadoMeta(estadoFinal).rotulo,
+        veredito: estadoFinal,
+        origem_decisao: 'triagem_automatica',
+        motivos: evalRes.motivos,
+        links_checkout: evalRes.links_checkout,
+        links_afiliado: evalRes.links_afiliado,
+        sinais_venda_curso: evalRes.sinais_venda_curso.map((s) => s.termo),
+        sinais_promessa_irreal: evalRes.sinais_promessa_irreal.map((s) => s.termo),
+        analise_semantica_ia: aiRes,
+        resumo_ia: aiRes?.resultado?.resumo_conteudo_real || null,
+        auditado_em: today,
+        verificacao_atualidade: existing?.verificacao_atualidade || null,
+        historico_decisoes: [...prevHist, newHistEntry]
+      }
+      console.log(
+        `   → ${getEstadoMeta(estadoFinal).rotulo} (${evalRes.palavras_transcricao} palavras · ${full.transcricao_status})`
+      )
+    } catch (err) {
+      console.error(`   → Erro ao inspecionar ${cand.videoId}: ${err.message}`)
+    }
+  }
+
+  db.meta.atualizado_em = today
+  writeFileSync(dbPath, JSON.stringify(db, null, 2), 'utf8')
+  generateDocsPage(db)
+
+  const all = Object.values(db.videos)
+  console.log(
+    `\n✅ Pipeline concluído! Total: ${all.length} | Conteúdo auditado: ${all.filter((v) => getEffectiveEstado(v) === 'CONTEUDO_AUDITADO').length} | Triagem concluída: ${all.filter((v) => getEffectiveEstado(v) === 'TRIAGEM_AUTOMATICA_CONCLUIDA').length} | Em revisão: ${all.filter((v) => getEffectiveEstado(v) === 'EM_REVISAO').length} | Reprovados: ${all.filter((v) => getEffectiveEstado(v) === 'REPROVADO').length}`
+  )
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main()
+}

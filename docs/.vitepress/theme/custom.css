@@ -1,0 +1,79 @@
+/* Estilos globais de navegação, foco acessível e legibilidade móvel */
+
+:root {
+  --ipc-focus-ring: 2px solid var(--vp-c-brand-1);
+}
+
+/* Foco visível consistente para navegação por teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--ipc-focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Página inicial compacta sem área vazia acima do conteúdo */
+.VPHome {
+  padding-bottom: 48px !important;
+}
+
+.VPHome .vp-doc {
+  padding-top: 0 !important;
+}
+
+/* Destaque claro da página ativa e da seção aberta na barra lateral */
+.VPSidebarItem.is-link > .item > .link {
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.VPSidebarItem.is-active > .item > .link {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1) !important;
+  font-weight: 700 !important;
+}
+
+.VPSidebarItem.has-active > .item > .text,
+.VPSidebarItem.has-active > .item > .link > .text {
+  color: var(--vp-c-brand-1);
+  font-weight: 700;
+}
+
+/* Evitar reticências que escondem o destino no menu lateral e no sumário da página */
+.VPSidebarItem .text {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.35 !important;
+}
+
+.VPDocAsideOutline .outline-link {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.35 !important;
+  padding: 3px 0;
+}
+
+/* Prevenir estouro horizontal em tabelas largas e código dentro de artigos em telas pequenas */
+.vp-doc table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.vp-doc pre {
+  max-width: 100%;
+}
+
+/* Melhorar contraste e área de toque no menu local do celular */
+.VPLocalNav .menu,
+.VPLocalNavOutlineDropdown > button {
+  font-weight: 600;
+}

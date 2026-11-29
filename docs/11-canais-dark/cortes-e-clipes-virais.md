@@ -1,6 +1,6 @@
 ---
 title: Fábrica de Cortes e Clipes Virais com IA — Guia Gratuito e Realidade
-description: Como funciona tecnicamente a produção de cortes para Shorts, Reels e TikTok com IA, stack gratuito e a verdade sobre monetização e direitos autorais.
+description: Como funciona na prática a produção de cortes para Shorts, Reels e TikTok com IA, ferramentas gratuitas e as regras reais de monetização e direitos autorais.
 nivel: iniciante
 ultima_revisao: 2026-11-28
 tags: [cortes, shorts, reels, tiktok, conteudo-reutilizado]
@@ -30,7 +30,7 @@ Um dos apelos mais comuns em anúncios é: *"pegue podcasts famosos, jogue numa 
 - **Gratuito:** **DaVinci Resolve** (Smart Reframe / corte manual limpo), **CapCut Desktop** ou **FFmpeg** para automação em lote.
 - **Ritmo:** remova pausas longas, adicione um título fixo no topo nos primeiros 3 segundos (contextualizando o assunto) e use legendas sincronizadas com boa leitura (sem poluir o rosto).
 
-### Stack Gratuito vs. Pago
+### Ferramentas gratuitas vs. pagas
 
 | Etapa | Gratuito / Open-Source | Pago (conveniência) |
 | :--- | :--- | :--- |

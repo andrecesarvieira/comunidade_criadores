@@ -16,7 +16,7 @@ tags: [canal-dark, ingles, espanhol, dolar, rpm, dublagem, internacional]
 
 - ✅ **O que é verdade:** o RPM de visualizações vindas dos EUA, Canadá, Reino Unido e Austrália costuma ser **3× a 5× maior** que o RPM médio no Brasil (dependendo do nicho). Em espanhol (México, Espanha, EUA hispânico), costuma ficar intermediário — com **concorrência bem menor** que em inglês!
 - ❌ **O que escondem:**
-  1. **Concorrência global brutal em inglês:** você compete direto com equipes americanas/europeias com roteiristas nativos, editores de tempo integral e altíssimo padrão de retenção.
+  1. **Concorrência global muito forte em inglês:** você compete direto com equipes americanas/europeias com roteiristas nativos, editores de tempo integral e alto padrão de edição.
   2. **Tradução literal derruba retenção na hora:** nativos em inglês percebem em 3 segundos quando um roteiro foi traduzido literalmente do português (expressões estranhas, entonação artificial, gírias fora de contexto).
   3. **Impostos (*Withholding Tax*):** sem preencher corretamente o formulário fiscal **W-8BEN** no AdSense (para residentes no Brasil), o YouTube pode reter até **24%–30%** das visualizações americanas. Preencher o formulário corretamente reduz a retenção sobre tráfego dos EUA (confira sempre as regras fiscais vigentes com um contador).
 
@@ -24,14 +24,31 @@ tags: [canal-dark, ingles, espanhol, dolar, rpm, dublagem, internacional]
 
 ## 2. Canal Separado vs. Múltiplas Faixas de Áudio no Mesmo Canal
 
+<DiagramaAmpliavel
+  titulo="Quando criar um canal separado em inglês ou espanhol?"
+  resumo="Use este fluxo de decisão antes de duplicar seu trabalho em um segundo canal."
+>
+
 ```mermaid
 flowchart TD
-    A["Você já tem um canal em Português validado?"] -->|Sim| B["Teste 1º com Legendas .srt + Faixas de Áudio Multilíngues no mesmo canal"]
-    A -->|Não| C["Comece no idioma que você consegue REVISAR com critério"]
-    B --> D["O idioma estrangeiro trouxe >20% das views?"]
-    D -->|Sim| E["Aí sim avalie abrir um canal dedicado naquele idioma"]
-    D -->|Não| F["Mantenha foco total no canal principal sem dividir esforço"]
+    A["Você já tem um canal em português validado?"] -->|"Sim"| B["Teste 1º com legendas e faixas de áudio no mesmo canal"]
+    A -->|"Não"| C["Comece no idioma que você consegue revisar com critério"]
+    B --> D["O novo idioma trouxe mais de 20% das visualizações?"]
+    D -->|"Sim"| E["Avalie abrir um canal dedicado naquele idioma"]
+    D -->|"Não"| F["Mantenha foco no canal principal sem dividir esforço"]
 ```
+
+<template #texto>
+
+- **Pergunta 1 — Você já tem um canal em português validado?**
+  - **Não:** comece apenas no idioma que você consegue ler, ouvir e revisar com segurança.
+  - **Sim:** teste primeiro adicionando legendas e faixas de áudio em outro idioma dentro do mesmo canal.
+- **Pergunta 2 — Esse teste trouxe mais de 20% das visualizações?**
+  - **Sim:** vale avaliar um canal separado para aquele idioma.
+  - **Não:** mantenha todo o esforço no canal principal em vez de manter dois canais parados.
+
+</template>
+</DiagramaAmpliavel>
 
 | Critério | Canal Separado (EN / ES) | Múltiplas Faixas de Áudio no Mesmo Vídeo |
 | :--- | :--- | :--- |

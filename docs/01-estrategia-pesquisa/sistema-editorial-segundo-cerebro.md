@@ -8,7 +8,7 @@ tags: [estrategia, organizacao, obsidian, notion, produtividade, sistema-editori
 
 # Sistema Editorial e "Segundo Cérebro" do Criador
 
-A maioria dos criadores não desiste por falta de talento — desiste por **caos operacional**: ideias espalhadas no WhatsApp, prompts perdidos em 40 chats diferentes, arquivos de vídeo sem nome e zero registro do que deu certo no mês passado.
+Muitos criadores abandonam a constância não por falta de talento, mas por **desorganização operacional**: ideias espalhadas no WhatsApp, prompts perdidos em dezenas de conversas, arquivos de vídeo sem nome e zero registro do que deu certo no mês passado.
 
 ---
 

@@ -91,7 +91,6 @@ ffmpeg -y -i corte_vertical.mp4 \
 
 ---
 
-## Apoio visual (Vídeos Auditados pela Transcrição Integral)
+## Apoio visual (Curadoria de Vídeos)
 
-- [O Guia Definitivo para Iniciar na Edição — DaVinci Resolve FREE — Flávio Kotaka](https://www.youtube.com/watch?v=jPTwQAEYO9Y) *(✅ 5.616 palavras auditadas)*
-- [DaVinci Resolve: Tutorial Completo do Zero no PC — Brainstorm Tutoriais](https://www.youtube.com/watch?v=2dpRzhPp3V0) *(✅ 3.307 palavras auditadas)*
+- Na revisão de `2026-11-29`, um dos vídeos de DaVinci citados anteriormente (`2dpRzhPp3V0`) foi **reprovado** e o outro (`jPTwQAEYO9Y`) passou para **⚠️ Em revisão**. Consulte apenas referências com estado atualizado em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).

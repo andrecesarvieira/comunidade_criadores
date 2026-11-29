@@ -57,6 +57,6 @@ Rascunho:
 [COLE AQUI]
 ```
 
-## Apoio visual (Vídeo Auditado pela Transcrição Integral)
+## Apoio visual (Curadoria de Vídeos)
 
-- [O que é SEO e seus principais pilares? Em 10 minutos! — Semrush Brasil](https://www.youtube.com/watch?v=hWd-Cfqd0B8) *(✅ 1.759 palavras auditadas)*
+- O vídeo anteriormente citado neste bloco foi movido para **⚠️ Em revisão** (conteúdo conceitual de 2022 com links encurtados da Semrush). Consulte o painel atualizado de vídeos em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).

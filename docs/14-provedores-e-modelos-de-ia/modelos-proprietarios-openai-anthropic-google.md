@@ -38,7 +38,7 @@ Os três grandes laboratórios oferecem modelos de fronteira com janelas de cont
   - **Líder no ecossistema MCP** para conectar o assistente direto às suas pastas locais de roteiros.
 - **Pontos de atenção:**
   - Não gera vídeo/imagem fotorrealista nativamente (foca em texto, visão, análise e código/SVG).
-  - Na API, aproveite o **Prompt Caching** (desconto de ~80% em contexto repetido — perfeito para enviar seu Manual de Tom de Voz + roteiros anteriores em toda chamada).
+  - Na API, aproveite o **Prompt Caching** (gravação a 1,25× no TTL de 5 min e leitura com **95% a 97,5% de desconto** nos modelos Claude 5 quando você reutiliza o mesmo prefixo fixo na mesma sessão).
 
 ---
 
@@ -71,12 +71,14 @@ Os três grandes laboratórios oferecem modelos de fronteira com janelas de cont
 
 ---
 
-## Tabela resumo (API e Uso Prático)
+## Tabela resumo (API e Uso Prático — consultado em `2026-11-29`)
 
-| Provedor | Melhor força para criadores | Janela de Contexto | Faixa típica de API (flagship vs. balanceado) |
-| :--- | :--- | :--- | :--- |
-| **OpenAI (GPT-6)** | Ecossistema completo (chat + voz + busca + imagem + código) | ~1,05M tokens | US$ 2–10 entrada · US$ 10–50 saída / 1M |
-| **Anthropic (Claude 5)** | Escrita natural, Tom de Voz, Artefatos HTML/SVG e MCP | 1M tokens | US$ 4–8 entrada · US$ 20–40 saída / 1M |
-| **Google (Gemini 4)** | Subir vídeo/áudio longo nativamente, custo-benefício e AI Studio | ~1,05M tokens | US$ 2–4 entrada · US$ 10–20 saída / 1M *(Flash muito menor)* |
-| **xAI (Grok 4.x)** | Radar de tendências em tempo real (X) e custo intermediário | 1M tokens | US$ 1,25–2 entrada · US$ 2,50–6 saída / 1M |
-| **Perplexity** | Pesquisa web com citações verificáveis e Deep Research | 100K+ tokens | Tokens + taxa fixa por busca/requisição |
+> Tarifas e limites mudam com frequência; confira sempre as páginas oficiais abaixo antes de contratar ou rodar lotes grandes.
+
+| Provedor | Melhor força editorial (recomendação) | Janela de Contexto | Faixa típica de API (Standard, por 1M tokens) | Fonte oficial (`2026-11-29`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **OpenAI (GPT-6.2)** | Ecossistema completo (chat + voz + busca + imagem + código); `Sol`: US$ 2 entr. / US$ 2,50 grav. cache 30m / US$ 0,10 leit. cache / US$ 10 saída | ~1,05M tokens | US$ 2–10 entrada · US$ 10–50 saída | [developers.openai.com/api/docs/pricing](https://developers.openai.com/api/docs/pricing) |
+| **Anthropic (Claude 5)** | Escrita natural, Tom de Voz, Artefatos HTML/SVG e MCP (`Sonnet 5.5` US$ 2/10 · `Opus 5.5` US$ 4/20 · `Fable 5.2` US$ 8/40; grav. cache 1,25× em 5m) | 1M tokens | US$ 2–8 entrada · US$ 10–40 saída | [platform.claude.com/docs/en/about-claude/pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
+| **Google (Gemini 3.8 / 4)** | Subir vídeo/áudio longo nativamente, AI Studio e custo competitivo *(atenção: tarifas promocionais de `Carbon`/`Argon` dobram em 01/12/2026 e de `3.8 Flash` em 01/01/2027)* | ~1,05M tokens | US$ 0,75–3,00 entrada · US$ 3,75–15,00 saída *(Standard promocional)* | [ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing) |
+| **xAI (Grok 4.x)** | Radar de tendências em tempo real (X); `Grok 4.7` (<200K): US$ 2 entr. / US$ 0,50 leit. cache / US$ 6 saída | 500K–1M tokens | US$ 1–2 entrada · US$ 2–6 saída (<200K) | [console.x.ai](https://console.x.ai) |
+| **Perplexity** | Pesquisa web com citações verificáveis e Deep Research | 100K+ tokens | Tokens + taxa fixa por busca/requisição | [docs.perplexity.ai](https://docs.perplexity.ai) |

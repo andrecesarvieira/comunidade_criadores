@@ -12,10 +12,10 @@ Este catálogo é mantido com foco em **utilidade real**, não em hype. Cada fer
 
 ## Guias principais
 
-- [**Central de Blueprints, Scripts e Templates Gratuitos**](./central-de-blueprints) — Todos os arquivos `.json` (n8n e ComfyUI), scripts `.sh`, templates e planilha CSV para baixar em 1 clique.
+- [**Central de Blueprints, Scripts e Templates Gratuitos**](./central-de-blueprints) — Os 16 arquivos gratuitos (`.json`, `.yaml`, scripts `.sh`/`.ps1`, tabelas CSV de cenários e templates) com status honesto de verificação.
 - [**Catálogo Inicial: Ferramentas Gratuitas, Freemium e Open-Source**](./catalogo-gratuito-e-freemium) — Comparativo prático por categoria sem links de afiliado.
-- [**Vídeos Brasileiros Auditados pela Transcrição Integral**](./videos-auditados) — Lista gerada automaticamente após auditoria completa de transcrição, descrição e links.
-- [**Canais e Referências Confiáveis no YouTube (Sem Venda de Curso)**](./referencias-e-canais-youtube) — Curadoria de canais educacionais, oficiais e open-source.
+- [**Curadoria de Vídeos do YouTube (Estados, Triagem e Auditoria)**](./videos-auditados) — Catálogo gerado automaticamente a partir de `sources/videos-auditados.json` separando **Conteúdo auditado**, **Triagem automática concluída**, **Em revisão** e **Reprovado**.
+- [**Canais e Referências no YouTube (Radar Editorial)**](./referencias-e-canais-youtube) — Radar de canais educacionais, oficiais e open-source (sem selo de auditoria no nível do canal).
 
 ## Critérios de inclusão
 

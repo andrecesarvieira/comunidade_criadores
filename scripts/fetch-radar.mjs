@@ -15,9 +15,9 @@ const asJson = args.includes('--json')
 const includeAll = args.includes('--all')
 
 const sourcesData = JSON.parse(readFileSync(resolve('sources/fontes.json'), 'utf8'))
-const activeFeeds = sourcesData.fontes.filter(
-  (f) => f.ativo && f.feed_url && (includeAll || f.coletar_no_ci !== false)
-)
+const fontesAtivas = sourcesData.fontes.filter((f) => f.ativo)
+const fontesComFeed = fontesAtivas.filter((f) => Boolean(f.feed_url))
+const activeFeeds = fontesComFeed.filter((f) => includeAll || f.coletar_no_ci !== false)
 
 const cutoff = Date.now() - days * 24 * 60 * 60 * 1000
 
@@ -124,11 +124,12 @@ for (const r of results) {
   byCategory.get(r.fonte.categoria).push(r)
 }
 
+const sucessos = results.filter((r) => !r.error).length
 const today = new Date().toISOString().slice(0, 10)
 const lines = [
   `# Radar de Novidades — ${today}`,
   '',
-  `Coleta automática dos últimos **${days} dias** a partir de \`sources/fontes.json\` (**${totalItems}** itens encontrados em **${activeFeeds.length}** feeds ativos).`,
+  `Coleta dos últimos **${days} dias** a partir de \`sources/fontes.json\`: **${fontesAtivas.length}** fontes ativas cadastradas · **${fontesComFeed.length}** com feed RSS/Atom · **${activeFeeds.length}** selecionadas para esta execução (**${sucessos}** respondidas sem erro, **${errors.length}** com erro, **${totalItems}** itens encontrados).`,
   ''
 ]
 

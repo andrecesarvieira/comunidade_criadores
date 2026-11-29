@@ -16,13 +16,17 @@ tags: [playbook, audio, audacity, ffmpeg, lufs, gratuito]
 
 ## Cadeia de processamento (a ordem importa!)
 
-```mermaid
-flowchart LR
-    A["1. Filtro Passa-Alta (80 Hz)"] --> B["2. Redução de Ruído Suave"]
-    B --> C["3. Compressor (Nivelar picos)"]
-    C --> D["4. Limiter (-1.0 dB)"]
-    D --> E["5. Loudness (-14 LUFS)"]
-```
+<FluxoEtapas
+  titulo="Ordem exata dos 5 efeitos no Audacity (do início ao fim)"
+  :colunas="3"
+  :etapas="[
+    { numero: '1', titulo: 'Filtro Passa-Alta (80 Hz)', detalhe: 'Remove graves de vento, batidas na mesa e vibração.' },
+    { numero: '2', titulo: 'Redução de ruído suave', detalhe: 'Limpa o chiado de fundo sem deixar a voz metálica.' },
+    { numero: '3', titulo: 'Compressor', detalhe: 'Equilibra falas mais altas e mais baixas.' },
+    { numero: '4', titulo: 'Limiter (-1,0 dB)', detalhe: 'Impede que qualquer pico de voz distorça o áudio.' },
+    { numero: '5', titulo: 'Loudness (-14 LUFS)', detalhe: 'Nivela o volume final no padrão do YouTube e Spotify.' }
+  ]"
+/>
 
 ---
 
@@ -86,7 +90,6 @@ ffmpeg -y -i entrada.wav \
 
 ---
 
-## Apoio visual (Vídeos Auditados pela Transcrição Integral)
+## Apoio visual (Curadoria de Vídeos)
 
-- [Como melhorar a qualidade da sua voz no Audacity (Passo a passo) — Júnior Pinheiro Voz](https://www.youtube.com/watch?v=mtbq_35TOEE) *(✅ 2.326 palavras auditadas)*
-- [Sound Mixing for Film, Loudness — Tom Efinger](https://www.youtube.com/watch?v=26k9pQg2YNs) *(✅ 749 palavras auditadas)*
+- Os dois vídeos listados anteriormente (`mtbq_35TOEE` e `26k9pQg2YNs`) foram **reprovados** na revisão individual de `2026-11-29` (por promoção de cursos/programas pagos na descrição; o segundo também tratava de loudness de TV/Cinema `-24/-27 LKFS` em vez de `-14 LUFS` web). Acompanhe o status de novas avaliações em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).

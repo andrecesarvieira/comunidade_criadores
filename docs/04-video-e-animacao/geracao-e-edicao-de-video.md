@@ -16,12 +16,16 @@ Em produção de vídeo, o erro mais caro é tentar gerar um vídeo inteiro por 
 
 Gerar vídeo direto de texto (*Text-to-Video*) produz resultados imprevisíveis e queima créditos. O fluxo controlado é:
 
-```mermaid
-flowchart LR
-    A["1. Gerar Frame Inicial Perfeito (Imagem)"] --> B["2. Animar 3–5s (Image-to-Video)"]
-    B --> C["3. Cortar nos 2–4s melhores (antes de deformar)"]
-    C --> D["4. Unificar cor + film grain no DaVinci"]
-```
+<FluxoEtapas
+  titulo="4 etapas para usar clipes de IA sem aspecto artificial"
+  :colunas="2"
+  :etapas="[
+    { numero: '1', titulo: 'Gerar o quadro inicial', detalhe: 'Crie primeiro uma imagem limpa e coerente com a cena.', ambiente: 'nuvem' },
+    { numero: '2', titulo: 'Animar 3 a 5 segundos', detalhe: 'Use Image-to-Video a partir do quadro aprovado.', ambiente: 'misto', ambienteLabel: 'Nuvem ou Local' },
+    { numero: '3', titulo: 'Aproveitar os 2 a 4s melhores', detalhe: 'Corte antes que a movimentação comece a deformar.', ambiente: 'aparelho' },
+    { numero: '4', titulo: 'Unificar cor e granulação', detalhe: 'Aplique correção de cor e film grain leve no DaVinci Resolve.', ambiente: 'aparelho' }
+  ]"
+/>
 
 ---
 

@@ -11,6 +11,7 @@ Você não precisa instalar nada nem usar linha de comando:
 1. Vá até a aba **Issues** do repositório no GitHub.
 2. Clique em **New Issue**.
 3. Escolha o formulário correspondente:
+   - **Relatar Teste Prático de Guia ou Piloto** *(conte qual guia e ferramenta usou, até onde chegou e onde travou — base para a validação comunitária)*
    - **Sugerir Ferramenta**
    - **Enviar Prompt Testado**
    - **Sugerir Novo Guia ou Workflow**

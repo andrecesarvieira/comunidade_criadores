@@ -15,7 +15,7 @@ Multiplicar o alcance de um vídeo que você **já gravou** costuma dar mais ret
 ## 1. Acessibilidade prática (aumenta alcance, SEO e retenção)
 
 - **Legendas fechadas (`.srt` / CC):** gere gratuitamente com Whisper ([Playbook Whisper](./playbook-whisper-legendas-e-cortes)), revise nomes próprios em 3 minutos e suba no YouTube Studio em **Legendas → Adicionar idioma**.
-- **Legendas traduzidas preservando timestamps:** use o prompt nº 1 de [10 Prompts Avançados](/08-prompts-e-templates/prompts-por-nicho-e-formato) para traduzir seu `.srt` para inglês e espanhol sem quebrar a sincronia.
+- **Legendas traduzidas preservando timestamps:** use o prompt nº 1 de [Prompts Avançados por Formato](/08-prompts-e-templates/prompts-por-nicho-e-formato) para traduzir seu `.srt` para inglês e espanhol sem quebrar a sincronia.
 - **Descrição alternativa (`alt text`) em carrosséis/posts:** ao publicar no Instagram, LinkedIn ou blog, adicione texto alternativo claro descrevendo o conteúdo visual (ajuda leitores de tela e melhora descoberta orgânica).
 
 ---

@@ -16,13 +16,27 @@ Se você perde 15 minutos todo dia copiando e colando seu *Manual de Tom de Voz*
 
 Pense no **MCP como o "cabo USB-C" da Inteligência Artificial**: um padrão aberto que permite que o seu assistente de IA **leia e interaja diretamente** com suas pastas locais, seu Notion, seu Google Drive, seu Obsidian ou banco de dados — sem você precisar ficar colando arquivos manualmente.
 
+<DiagramaAmpliavel
+  titulo="Como o protocolo MCP conecta um assistente de IA às suas ferramentas"
+  resumo="Fluxo misto: o modelo de IA normalmente roda na nuvem (Claude, Cursor), enquanto os servidores MCP leem pastas locais ou serviços online autorizados por você."
+>
+
 ```mermaid
-flowchart LR
-    A["Assistente de IA (Claude / Cursor / Antigravity / Cliente MCP)"] <--> B["Protocolo MCP"]
-    B <--> C["Pasta Local (Roteiros + Tom de Voz)"]
-    B <--> D["Notion / Obsidian (Calendário Editorial)"]
-    B <--> E["Planilhas / Analytics"]
+flowchart TD
+    A["Assistente de IA na nuvem<br/>(Claude / Cursor / Cliente MCP)"] <--> B["Protocolo MCP<br/>(ponte padronizada com permissões)"]
+    B <--> C["Pasta local no computador<br/>(roteiros e manual de tom de voz)"]
+    B <--> D["Notion ou Obsidian<br/>(calendário editorial)"]
+    B <--> E["Planilhas e métricas<br/>(acompanhamento de resultados)"]
 ```
+
+<template #texto>
+
+- O **Assistente de IA** (em geral rodando na nuvem, como Claude ou Cursor) conversa com suas ferramentas por meio do **Protocolo MCP**, que atua como uma ponte com permissões definidas por você.
+- Por essa ponte, o assistente pode consultar ou atualizar três tipos de destino: sua **pasta local** (roteiros e manual de tom de voz), seu **Notion ou Obsidian** (calendário editorial) e suas **planilhas ou métricas**.
+- Como o texto lido pode ser enviado ao modelo na nuvem para gerar a resposta, libere acesso apenas às pastas e projetos necessários.
+
+</template>
+</DiagramaAmpliavel>
 
 ---
 

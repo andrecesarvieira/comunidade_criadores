@@ -9,7 +9,7 @@ tags: [canal-dark, faceless, youtube, shorts, monetizacao]
 # Canal Dark (Faceless) na Prática
 
 ::: tip Quer o passo a passo técnico completo?
-Esta página traz a visão geral do pipeline. Para o guia cirúrgico completo (o que é possível vs. impossível, formatos que monetizam, custos e passo a passo de 8 minutos com R$ 0), acesse o [**Playbook Completo: Canal Dark do Zero**](./playbook-canal-dark-do-zero) e [**Políticas e Desmonetização**](./politicas-monetizacao-e-desmonetizacao).
+Esta página traz a visão geral do processo. Para o guia prático completo (o que é possível, quais formatos monetizam, custos e passo a passo de um vídeo de 8 minutos com R$ 0), acesse o [**Playbook Completo: Canal Dark do Zero**](./playbook-canal-dark-do-zero) e [**Políticas e Desmonetização**](./politicas-monetizacao-e-desmonetizacao).
 :::
 
 Um **canal dark** (ou *faceless*) é simplesmente um canal onde o criador não aparece na câmera — usando narração, imagens, B-roll, animações, gravação de tela ou documentos visuais. Isso existe no YouTube há mais de uma década (canais de história, curiosidades, documentários, tutoriais, finanças). A IA apenas acelerou a produção.
@@ -22,14 +22,18 @@ O que separa um canal dark sustentável de um canal que morre com 200 visualiza�
 
 Na prática, qualquer canal dark segue exatamente estas 6 etapas:
 
-```mermaid
-flowchart LR
-    A["1. Pauta e Ângulo"] --> B["2. Roteiro Humano + IA"]
-    B --> C["3. Narração / Voz"]
-    C --> D["4. Visual e B-roll"]
-    D --> E["5. Edição e Ritmo"]
-    E --> F["6. Thumbnail e Publicação"]
-```
+<FluxoEtapas
+  titulo="Resumo das 6 etapas de produção de um vídeo de Canal Dark"
+  :colunas="3"
+  :etapas="[
+    { numero: '1', titulo: 'Pauta e ângulo', detalhe: 'Escolher uma pergunta específica com fontes verificáveis.' },
+    { numero: '2', titulo: 'Roteiro humano + IA', detalhe: 'Estruturar narrativa e revisar em voz alta.' },
+    { numero: '3', titulo: 'Narração / Voz', detalhe: 'Gravar sua própria voz (recomendado) ou usar TTS com ritmo natural.' },
+    { numero: '4', titulo: 'Visual e B-roll', detalhe: 'Combinar gráficos, acervo limpo e ilustrações coerentes.' },
+    { numero: '5', titulo: 'Edição e ritmo', detalhe: 'Manter trocas visuais regulares e trilha abaixo da voz.' },
+    { numero: '6', titulo: 'Capa e publicação', detalhe: 'Testar thumbnail pequena, revisar legendas e rotulagem.' }
+  ]"
+/>
 
 ### Etapa 1 — Nicho, pauta e ângulo
 - **Evite nichos saturados de *AI slop*:** frases motivacionais genéricas, "fatos aleatórios" copiados sem verificação e resumos rasos de notícias. As plataformas reduzem o alcance desse tipo de conteúdo.

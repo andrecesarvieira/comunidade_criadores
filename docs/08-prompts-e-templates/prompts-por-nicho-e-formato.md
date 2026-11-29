@@ -1,6 +1,6 @@
 ---
 title: Prompts Avançados por Formato e Tarefa Real (13 Prompts)
-description: Prompts cirúrgicos para traduzir legendas .srt mantendo timestamps, gerar capítulos do YouTube, packaging A/B de canal dark, storyboard 2 colunas, JSON para n8n e propostas B2B honestas.
+description: Prompts prontos para traduzir legendas .srt mantendo horários, gerar capítulos do YouTube, testar títulos e capas, escrever roteiro em 2 colunas, estruturar JSON para n8n e montar propostas B2B.
 nivel: intermediario
 ultima_revisao: 2026-11-29
 tags: [prompts, avancado, srt, youtube, seo, b2b, pesquisa, canal-dark, json]

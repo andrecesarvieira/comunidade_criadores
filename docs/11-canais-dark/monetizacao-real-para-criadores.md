@@ -14,13 +14,17 @@ Desmistificar promessas falsas é só metade do caminho. A outra metade é mostr
 
 ## 1. A escada real de monetização (do mais rápido ao mais escalável)
 
-```mermaid
-flowchart LR
-    A["1. Serviços B2B (Renda em semanas)"] --> B["2. Audiência Qualificada + Newsletter"]
-    B --> C["3. Produtos Úteis / Templates"]
-    C --> D["4. Publis, Patrocínios e Comunidade"]
-    D --> E["5. AdSense / Plataforma (Bônus)"]
-```
+<FluxoEtapas
+  titulo="Escada realista de receita para criadores (da renda mais rápida à mais lenta)"
+  :colunas="3"
+  :etapas="[
+    { numero: '1', titulo: 'Serviços B2B', detalhe: 'Pode gerar receita em semanas resolvendo uma dor concreta de clientes.' },
+    { numero: '2', titulo: 'Audiência e newsletter', detalhe: 'Construção de canal próprio menos dependente do algoritmo.' },
+    { numero: '3', titulo: 'Produtos úteis e templates', detalhe: 'Materiais práticos que economizam tempo de quem já acompanha seu trabalho.' },
+    { numero: '4', titulo: 'Patrocínios e comunidade', detalhe: 'Parcerias recorrentes quando existe confiança e público segmentado.' },
+    { numero: '5', titulo: 'AdSense / plataforma', detalhe: 'Encare a receita de anúncios como bônus de longo prazo, não como único plano.' }
+  ]"
+/>
 
 ---
 
@@ -47,7 +51,7 @@ Se você precisa de renda extra **nos próximos 30 a 60 dias** sem esperar 1 ano
 | **Estúdio Virtual de Produto (Pequeno E-commerce)** | 15 a 30 fotos limpas de catálogo a partir de fotos reais | R$ 500 a R$ 1.500 / projeto |
 | **Implantação de Fluxo n8n (Repurposing / Radar)** | Configuração + treinamento + manutenção leve | R$ 1.000 a R$ 3.500 / projeto |
 
-*(Dica: use o prompt nº 8 — **Proposta Comercial B2B Honesta** — em [10 Prompts Avançados](/08-prompts-e-templates/prompts-por-nicho-e-formato).)*
+*(Dica: use o prompt nº 8 — **Proposta Comercial B2B Honesta** — em [Prompts Avançados por Formato](/08-prompts-e-templates/prompts-por-nicho-e-formato).)*
 
 ---
 

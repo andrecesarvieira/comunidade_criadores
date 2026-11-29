@@ -20,12 +20,12 @@ function applyPreset(p: (typeof presets)[number]) {
   horasMes.value = p.horas
 }
 
-const receitaBruta = computed(() => (views.value / 1000) * rpm.value)
-const resultadoLiquido = computed(() => receitaBruta.value - custoMensal.value)
-const valorHora = computed(() =>
-  horasMes.value > 0 ? resultadoLiquido.value / horasMes.value : 0
+const receitaEstimada = computed(() => (views.value / 1000) * rpm.value)
+const saldoAposFerramentas = computed(() => receitaEstimada.value - custoMensal.value)
+const saldoPorHora = computed(() =>
+  horasMes.value > 0 ? saldoAposFerramentas.value / horasMes.value : 0
 )
-const viewsBreakEven = computed(() =>
+const viewsBreakEvenFerramentas = computed(() =>
   rpm.value > 0 ? Math.ceil((custoMensal.value / rpm.value) * 1000) : 0
 )
 
@@ -37,7 +37,7 @@ const fmtNum = (v: number) => v.toLocaleString('pt-BR')
 <template>
   <div class="calc-box">
     <div class="calc-header">
-      <strong>Simulador Interativo de Viabilidade e Break-Even</strong>
+      <strong>Simulador Interativo: Ferramentas vs. Receita Estimada (AdSense)</strong>
       <div class="calc-presets">
         <button
           v-for="p in presets"
@@ -53,17 +53,17 @@ const fmtNum = (v: number) => v.toLocaleString('pt-BR')
 
     <div class="calc-controls">
       <label class="ctrl">
-        <span>Visualizações monetizadas/mês: <strong>{{ fmtNum(views) }}</strong></span>
+        <span>Visualizações monetizadas/mês (premissa): <strong>{{ fmtNum(views) }}</strong></span>
         <input v-model.number="views" type="range" min="0" max="1000000" step="5000" />
       </label>
 
       <label class="ctrl">
-        <span>RPM estimado (R$ / 1.000 views): <strong>{{ fmtBRL(rpm) }}</strong></span>
+        <span>RPM do cenário (R$ / 1.000 views): <strong>{{ fmtBRL(rpm) }}</strong></span>
         <input v-model.number="rpm" type="range" min="0.2" max="50" step="0.2" />
       </label>
 
       <label class="ctrl">
-        <span>Custo mensal com ferramentas/créditos IA: <strong>{{ fmtBRL(custoMensal) }}</strong></span>
+        <span>Despesa mensal só com ferramentas/créditos IA: <strong>{{ fmtBRL(custoMensal) }}</strong></span>
         <input v-model.number="custoMensal" type="range" min="0" max="1500" step="10" />
       </label>
 
@@ -75,21 +75,30 @@ const fmtNum = (v: number) => v.toLocaleString('pt-BR')
 
     <div class="calc-results">
       <div class="res-card">
-        <span class="res-label">Receita Bruta (AdSense)</span>
-        <span class="res-val">{{ fmtBRL(receitaBruta) }}</span>
+        <span class="res-label">Receita estimada (AdSense)</span>
+        <span class="res-val">{{ fmtBRL(receitaEstimada) }}</span>
       </div>
-      <div class="res-card" :class="resultadoLiquido >= 0 ? 'pos' : 'neg'">
-        <span class="res-label">Resultado Líquido / mês</span>
-        <span class="res-val">{{ fmtBRL(resultadoLiquido) }}</span>
-      </div>
-      <div class="res-card">
-        <span class="res-label">Ganho Líquido por Hora</span>
-        <span class="res-val">{{ fmtBRL(valorHora) }}/h</span>
+      <div class="res-card" :class="saldoAposFerramentas >= 0 ? 'pos' : 'neg'">
+        <span class="res-label">Saldo após pagar as ferramentas</span>
+        <span class="res-val">{{ fmtBRL(saldoAposFerramentas) }}</span>
       </div>
       <div class="res-card">
-        <span class="res-label">Views só para empatar (Break-Even)</span>
-        <span class="res-val">{{ fmtNum(viewsBreakEven) }}</span>
+        <span class="res-label">Saldo por hora dedicada</span>
+        <span class="res-val">{{ fmtBRL(saldoPorHora) }}/h</span>
       </div>
+      <div class="res-card">
+        <span class="res-label">Views p/ cobrir só as ferramentas</span>
+        <span class="res-val">{{ fmtNum(viewsBreakEvenFerramentas) }}</span>
+      </div>
+    </div>
+
+    <div class="calc-formulas">
+      <p>
+        <strong>Como esta conta funciona:</strong>
+        (1) <em>Saldo após pagar as ferramentas</em> = <code>Receita estimada − Despesa com ferramentas/créditos IA</code> (não desconta impostos, energia, internet, equipamentos nem freelancers).
+        (2) <em>Saldo por hora dedicada</em> = <code>Saldo após pagar as ferramentas ÷ {{ horasMes }}h</code> — quanto mais horas você investe para o mesmo saldo, menor o ganho por hora (e quando o saldo é negativo, o valor por hora também fica negativo).
+        (3) <em>Ponto de equilíbrio</em> = <code>⌈(Ferramentas ÷ RPM) × 1.000⌉</code> — inclui <strong>somente</strong> a despesa informada em ferramentas/créditos IA, sem contar o valor da sua hora nem outros custos operacionais.
+      </p>
     </div>
   </div>
 </template>
@@ -193,5 +202,20 @@ const fmtNum = (v: number) => v.toLocaleString('pt-BR')
 
 .res-card.neg .res-val {
   color: #ef4444;
+}
+
+.calc-formulas {
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  border-left: 3px solid var(--vp-c-brand-1);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+
+.calc-formulas p {
+  margin: 0;
 }
 </style>

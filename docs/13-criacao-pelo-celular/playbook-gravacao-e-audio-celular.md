@@ -15,7 +15,7 @@ Antes de gastar dinheiro em equipamento, aplique estas configurações exatas �
 ## 1. Configuração exata da câmera (faça antes de apertar REC)
 
 1. **Limpe a lente com pano macio/camiseta:** lente com marca de dedo gera névoa e luz estourada (erro nº 1 de vídeos no celular).
-2. **Use a câmera TRASEIRA sempre que possível:** o sensor traseiro é muito maior e mais nítido que a câmera frontal. Se precisar se enquadrar sozinho, coloque um espelho pequeno atrás do celular.
+2. **Use a câmera traseira sempre que possível:** o sensor traseiro é bem maior e mais nítido que a câmera frontal. Se precisar se enquadrar sozinho, coloque um espelho pequeno atrás do celular.
 3. **Resolução e FPS:** `1080p` a **`30 fps`** (nunca deixe em "Auto FPS" nem `60 fps` em ambiente interno com pouca luz, pois deixa a imagem escura e granulada).
 4. **Trave Foco e Exposição (AE/AF Lock):** toque e segure no seu rosto na tela por 2 segundos até aparecer **AE/AF Travado** — isso impede a câmera de ficar clareando, escurecendo ou desfocando enquanto você se mexe!
 5. **Ative a Grade 3×3:** alinhe seus olhos na linha superior da grade (não deixe metade da tela vazia acima da sua cabeça).
@@ -23,14 +23,18 @@ Antes de gastar dinheiro em equipamento, aplique estas configurações exatas �
 
 ---
 
-## 2. Iluminação de estúdio gastando R$ 0
+## 2. Iluminação natural gastando R$ 0
 
-```mermaid
-flowchart LR
-    A["Janela com Luz Natural (De frente / 45°)"] --> B["Você (Olhando para a luz)"]
-    B --> C["Celular apoiado entre você e a janela"]
-    B --> D["Fundo a 1,5m+ atrás de você (dá profundidade)"]
-```
+<FluxoEtapas
+  titulo="Posicionamento físico em 4 pontos para luz limpa e profundidade (R$ 0)"
+  :colunas="2"
+  :etapas="[
+    { numero: '1', titulo: 'Janela com luz natural', detalhe: 'Fique de frente ou a 45° para a janela (nunca de costas para a luz).' },
+    { numero: '2', titulo: 'Celular entre você e a janela', detalhe: 'Apoie na altura dos olhos, a 30–50 cm de distância do rosto.' },
+    { numero: '3', titulo: 'Você olhando para a lente', detalhe: 'Olhe para a lente traseira enquanto fala para manter contato visual.' },
+    { numero: '4', titulo: 'Fundo a 1,5 m ou mais atrás', detalhe: 'Afastar-se da parede reduz sombras duras e dá profundidade natural.' }
+  ]"
+/>
 
 - **Nunca fique de costas para a janela:** o fundo estoura de branco e seu rosto fica escuro.
 - **Luz suave:** se o sol estiver batendo forte direto na janela, feche uma cortina branca fina (ou prenda um lençol branco fino) — isso funciona exatamente como um *softbox* de R$ 500!

@@ -8,7 +8,7 @@ tags: [canal-dark, packaging, thumbnail, titulo, ctr, teste-ab, youtube]
 
 # Packaging de Canal Dark: Títulos, Thumbnails Sem Rosto e Teste A/B
 
-Em um canal tradicional, parte do clique vem da **fama do rosto** ("vou clicar porque gosto desse apresentador"). Em um **Canal Dark**, você começa com **zero capital facial**. Isso significa uma regra brutal e libertadora:
+Em um canal tradicional, parte do clique vem da **fama do rosto** ("vou clicar porque gosto desse apresentador"). Em um **Canal Dark**, você começa sem essa vantagem de reconhecimento. Isso traz uma regra direta e prática:
 
 > **100% do seu clique inicial depende do *Packaging* (Ideia + Título + Thumbnail + Confirmação nos primeiros 5 segundos).**
 
@@ -79,7 +79,9 @@ Evite títulos "acadêmicos demais" (*"Análise histórica da logística ferrovi
 
 ## 5. Como Usar o Teste A/B Nativo do YouTube (Sem Pagar Nada)
 
-O YouTube Studio oferece gratuitamente o recurso **Testar e Comparar** (até 3 thumbnails e, em contas habilitadas, testes combinados de título/miniatura).
+O YouTube Studio no computador oferece gratuitamente os [**Testes A/B de títulos e miniaturas (Ajuda oficial do YouTube)**](https://support.google.com/youtube/answer/16391400) *(documentação consultada em 29/11/2026)* — permitindo comparar até **3 opções** de **apenas títulos**, **apenas miniaturas** ou **combinações de título e miniatura** em vídeos longos públicos (requer **recursos avançados** ativados no canal; indisponível para Shorts, vídeos privados ou conteúdo para crianças).
+
+*Nota de curadoria:* não há, no momento, um tutorial em vídeo com reprodução prática registrada na interface atual para este recurso; acompanhe a documentação oficial acima e o registro pendente (`_tAvYxg4Kak`) em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).
 
 ### O erro que a maioria comete no Teste A/B
 Muita gente testa 3 versões quase iguais (só mudando a cor do texto de amarelo para branco). Isso gera empate estatístico e não ensina nada.

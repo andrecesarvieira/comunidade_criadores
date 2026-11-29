@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "descricao": "Registro editorial das atualizações recentes do projeto IA para Criadores (exibido de forma resumida na página inicial e completo em /novidades).",
+    "atualizado_em": "2026-11-29"
+  },
+  "atualizacoes": [
+    {
+      "id": "curadoria-atualidade-videos",
+      "data": "2026-11-29",
+      "categoria": "Curadoria",
+      "titulo": "Regra de atualidade e conferência de vídeos do YouTube",
+      "resumo": "Os cartões de vídeo agora mostram data de publicação, o que ainda vale e se os passos foram conferidos na prática, com janela móvel de 12 meses para tutoriais e links oficiais priorizados.",
+      "link": "/07-ferramentas/videos-auditados"
+    },
+    {
+      "id": "nuvem-primeiro-e-ia-local",
+      "data": "2026-11-29",
+      "categoria": "Navegação",
+      "titulo": "Separação clara entre serviços na nuvem e área de IA local",
+      "resumo": "A página inicial, o índice filtrável e o catálogo por tarefa agora começam por serviços online, com uma área dedicada para quem quer instalar e rodar modelos no próprio computador.",
+      "link": "/ia-local/"
+    },
+    {
+      "id": "fluxogramas-e-simulador-celular",
+      "data": "2026-11-29",
+      "categoria": "Interface",
+      "titulo": "Fluxogramas clicáveis e simulador de custos adaptado ao celular",
+      "resumo": "Os 25 diagramas foram revisados (etapas clicáveis ou ampliação acessível com versão em texto) e o simulador de API passou a exibir cartões sem rolagem horizontal no celular.",
+      "link": "/14-provedores-e-modelos-de-ia/agregadores-apis-e-chat-vs-api"
+    },
+    {
+      "id": "piloto-celular-45s",
+      "data": "2026-11-29",
+      "categoria": "Guias",
+      "titulo": "Novo piloto prático: vídeo autoral de 45s pelo celular (R$ 0)",
+      "resumo": "Passo a passo completo para planejar, gravar, editar e revisar seu primeiro vídeo no smartphone usando apps gratuitos, indicando quais exigem criar conta.",
+      "link": "/13-criacao-pelo-celular/piloto-video-45s-celular"
+    },
+    {
+      "id": "revisao-custos-limites-apis",
+      "data": "2026-11-29",
+      "categoria": "Custos",
+      "titulo": "Revisão de limites de gasto em APIs, tarifas de cache e cálculos de canal",
+      "resumo": "Atualizamos as tarifas oficiais de API (separando entrada, gravação e leitura de cache), a diferença entre alerta e bloqueio de cobrança e o cálculo demonstrado de terceirização.",
+      "link": "/14-provedores-e-modelos-de-ia/privacidade-termos-de-uso-e-custos-ocultos-ias"
+    }
+  ]
+}

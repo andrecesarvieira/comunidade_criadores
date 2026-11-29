@@ -27,14 +27,31 @@ A partir de **1 vídeo longo ou artigo aprofundado**, um fluxo estruturado gera 
 
 ## 2. Arquitetura de um fluxo saudável no n8n
 
+<DiagramaAmpliavel
+  titulo="Fluxo com aprovação humana obrigatória no n8n"
+  resumo="Fluxo misto: o n8n local dispara e organiza o texto, a IA gera rascunhos na nuvem (API) e nada é publicado sem a sua aprovação."
+>
+
 ```mermaid
-flowchart LR
-    A["Gatilho (Vídeo / RSS / Notion)"] --> B["Extração (Transcrição / Texto)"]
-    B --> C["Agente LLM (Tom de Voz + Formatos)"]
-    C --> D{"Aprovação Humana"}
-    D -->|Aprovado| E["Agendamento / Publicação"]
-    D -->|Ajustar| C
+flowchart TD
+    A["1. Gatilho no n8n local<br/>(novo vídeo, RSS ou item no Notion)"] --> B["2. Extrair transcrição ou texto"]
+    B --> C["3. Chamada de IA na nuvem (API)<br/>(gera rascunhos com seu tom de voz)"]
+    C --> D{"4. Sua aprovação humana"}
+    D -->|"Aprovado"| E["5. Salvar na fila ou agendar publicação"]
+    D -->|"Precisa ajustar"| C
 ```
+
+<template #texto>
+
+1. **Gatilho no n8n (local ou servidor):** detecta um novo vídeo, feed RSS ou rascunho no Notion.
+2. **Extração:** reúne a transcrição ou o texto principal.
+3. **Geração pela IA na nuvem (API):** envia o texto com suas regras de estilo para criar os rascunhos.
+4. **Decisão humana obrigatória:** você lê o resultado.
+   - Se estiver **Aprovado**, o fluxo envia para a fila ou agendamento.
+   - Se **Precisar ajustar**, você corrige o pedido ou o texto e repete a etapa antes de publicar.
+
+</template>
+</DiagramaAmpliavel>
 
 ### Regra de ouro: *Human-in-the-Loop*
 **Nunca** conecte a saída bruta de um LLM diretamente na API de publicação das suas redes. Coloque sempre uma etapa intermediária onde você revisa em 5 minutos, aprova com 1 clique e só então o fluxo publica ou agenda.

@@ -14,9 +14,14 @@ tags: [playbook, pesquisa, fact-checking, comentarios, yt-dlp, estrategia]
 
 ---
 
-## Artefato pronto para baixar
+## Artefato pronto para baixar (Tabela de Cenários Ilustrativos)
 
-- 📥 <a href="/comunidade_criadores/blueprints/templates/calculadora-viabilidade-canal.csv" download><strong>Baixar Planilha <code>calculadora-viabilidade-canal.csv</code></strong></a> — abra no Excel, LibreOffice Calc ou Google Sheets para simular views × RPM × custo de ferramentas × valor da sua hora trabalhada antes de escolher um formato.
+- 📥 <a href="/comunidade_criadores/blueprints/templates/calculadora-viabilidade-canal.csv" download><strong>Baixar Tabela de Cenários <code>calculadora-viabilidade-canal.csv</code></strong></a> — arquivo CSV com **6 cenários ilustrativos de valores fixos** (YouTube Longo, Shorts e Serviço B2B) mostrando visualizações, premissa de RPM, receita estimada, despesa com ferramentas IA, horas trabalhadas, **saldo após pagar as ferramentas** e **saldo por hora dedicada**.
+- 🧮 **Quer simular alterando seus próprios números em tempo real?** Use a [**Calculadora Interativa de Viabilidade**](/11-canais-dark/custos-reais-canal-dark-e-avatar) diretamente no navegador (ou, se abrir o CSV no Excel/LibreOffice/Google Sheets, substitua a coluna `E` por `=(C2/1000)*D2`, a coluna `H` por `=E2-F2` e a coluna `I` por `=H2/G2`).
+
+### Exemplo de entrada e saída esperada na tabela
+- **Entrada (linha `Canal_Medio_BR`):** `100.000 views/mês`, premissa `RPM = R$ 12`, `Custo_Ferramentas_IA_BRL = R$ 120`, `Horas_Trabalhadas_Mes = 40h`.
+- **Saída esperada:** `Receita_Bruta_Estimada_BRL = R$ 1.200`, `Saldo_Apos_Ferramentas_BRL = R$ 1.080` *(não desconta impostos, equipamento nem energia)* e `Saldo_Por_Hora_Dedicada_BRL = R$ 27,00/h`.
 
 ---
 

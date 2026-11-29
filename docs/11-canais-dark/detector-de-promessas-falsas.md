@@ -46,7 +46,7 @@ Se a página de vendas ou o anúncio tiver **3 ou mais** destes sinais, desconfi
 
 Antes de investir 1 centavo em curso ou assinatura cara:
 
-1. **Use ferramentas gratuitas por 30 dias** (veja o stack gratuito em [Canal Dark na Prática](./canal-dark-na-pratica)).
+1. **Use ferramentas gratuitas por 30 dias** (veja o conjunto de ferramentas gratuitas em [Canal Dark na Prática](./canal-dark-na-pratica)).
 2. **Publique 10 a 15 peças reais** medindo duas métricas simples: **taxa de clique (CTR)** e **retenção média**.
 3. **Só pague por ferramenta** quando você já provou que o formato segura audiência e a ferramenta paga vai claramente economizar horas que já geram retorno.
 

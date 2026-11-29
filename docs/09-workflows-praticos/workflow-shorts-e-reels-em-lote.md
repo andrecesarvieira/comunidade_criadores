@@ -17,14 +17,18 @@ Gravar 1 vídeo curto por dia consome energia demais (montar luz, câmera, micro
 
 ## Cronograma visual da tarde (3h)
 
-```mermaid
-flowchart LR
-    A["1. Pautas e 7 Ganchos (35m)"] --> B["2. Gravação Contínua (35m)"]
-    B --> C["3. Auto-Editor + Áudio (20m)"]
-    C --> D["4. Legendas Whisper (15m)"]
-    D --> E["5. Edição em Lote (60m)"]
-    E --> F["6. Agendamento (15m)"]
-```
+<FluxoEtapas
+  titulo="As 6 etapas para gravar e editar 7 vídeos curtos em uma tarde (~3 horas)"
+  :colunas="3"
+  :etapas="[
+    { numero: '1', titulo: 'Pautas e 7 aberturas', tempo: '35 min', detalhe: 'Escrever 7 ideias diretas e os ganchos de 3 segundos no navegador.', ambiente: 'nuvem' },
+    { numero: '2', titulo: 'Gravação contínua', tempo: '35 min', detalhe: 'Gravar os 7 roteiros em sequência aproveitando a mesma luz.', ambiente: 'aparelho' },
+    { numero: '3', titulo: 'Cortes de silêncio e áudio', tempo: '20 min', detalhe: 'Limpar pausas no editor (ou auto-editor no PC) e nivelar a voz.', ambiente: 'aparelho' },
+    { numero: '4', titulo: 'Legendas sincronizadas', tempo: '15 min', detalhe: 'Gerar legendas no app/nuvem ou localmente via Whisper.', ambiente: 'misto', ambienteLabel: 'Nuvem ou Local' },
+    { numero: '5', titulo: 'Edição em lote', tempo: '60 min', detalhe: 'Aplicar zoom leve, cortes secos e área segura de texto.', ambiente: 'aparelho' },
+    { numero: '6', titulo: 'Agendamento', tempo: '15 min', detalhe: 'Revisar cada vídeo e programar a publicação da semana.', ambiente: 'nuvem' }
+  ]"
+/>
 
 ---
 

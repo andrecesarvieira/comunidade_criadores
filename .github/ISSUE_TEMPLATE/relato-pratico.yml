@@ -1,0 +1,62 @@
+name: Relatar Teste Prático de Guia ou Piloto
+description: Conte como foi seguir um guia, piloto ou blueprint na prática (ajuda a corrigir gargalos e construir o selo "Testado pela Comunidade").
+title: "[Relato Prático]: "
+labels: ["relato-pratico", "triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por testar o material na prática!
+        Seu relato real é essencial para corrigir passos confusos e embasar futuras validações comunitárias (o selo **"Testado pela Comunidade"** só é concedido a partir de relatos reais).
+
+  - type: input
+    id: guia
+    attributes:
+      label: Qual guia, trilha ou piloto você utilizou?
+      placeholder: Ex. Piloto de Vídeo de 45s pelo Celular (docs/13-criacao-pelo-celular/piloto-video-45s-celular.md)
+    validations:
+      required: true
+
+  - type: input
+    id: ferramenta
+    attributes:
+      label: Qual ferramenta, aplicativo, aparelho ou modelo de IA você utilizou?
+      placeholder: Ex. Android intermediário + VN Video Editor + Gemini (app gratuito)
+    validations:
+      required: true
+
+  - type: input
+    id: data_teste
+    attributes:
+      label: Data em que você executou o teste
+      placeholder: Ex. 2026-11-29
+    validations:
+      required: true
+
+  - type: dropdown
+    id: etapa_concluida
+    attributes:
+      label: Até qual etapa você conseguiu concluir?
+      options:
+        - Concluí todas as etapas até o resultado final verificado
+        - Parei no roteiro / prompts
+        - Parei na gravação / configuração de câmera ou áudio
+        - Parei na edição / legendas / exportação
+        - Parei na revisão final ou publicação
+        - Parei na instalação / configuração da ferramenta
+    validations:
+      required: true
+
+  - type: textarea
+    id: dificuldade
+    attributes:
+      label: Onde encontrou dificuldade ou o que não bateu com o guia?
+      placeholder: Descreva telas diferentes, erros que apareceram, passos que ficaram pouco claros ou limitações do aparelho/app.
+    validations:
+      required: true
+
+  - type: textarea
+    id: resultado
+    attributes:
+      label: O que funcionou bem ou sugestão de melhoria (opcional)
+      placeholder: Ex. A fala ficou clara? As legendas ficaram legíveis? Quanto tempo levou na prática?

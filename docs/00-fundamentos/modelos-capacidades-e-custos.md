@@ -16,12 +16,12 @@ Veja a seção dedicada [**14. Provedores de IA e Modelos de Linguagem**](/14-pr
 
 ---
 
-## 1. Realidade nua e crua: o que é possível vs. o que NÃO é
+## 1. O que a IA faz bem hoje e onde ela ainda falha
 
-| Tarefa | O que a IA FAZ bem hoje | O que a IA NÃO faz bem (ainda) |
+| Tarefa | O que a IA faz bem hoje | O que a IA não faz bem sozinha |
 | :--- | :--- | :--- |
-| **Texto e Roteiro** | Estruturar ideias, resumir fontes longas, adaptar formatos (repurposing), revisar ritmo e propor ganchos. | Ter vivência real, originalidade editorial sem direção humana, ou garantir 100% de precisão factual sem verificação. |
-| **Imagem e Design** | Conceitos visuais, cenários, variações de iluminação, remoção de fundo, *inpainting* e estilos consistentes com referência. | Controle cirúrgico de layout tipográfico complexo ou fidelidade absoluta de produtos reais sem edição manual posterior. |
+| **Texto e Roteiro** | Estruturar ideias, resumir fontes longas, adaptar um vídeo longo em outros formatos, revisar ritmo e propor aberturas. | Ter vivência real, originalidade editorial sem direção humana, ou garantir precisão factual sem verificação. |
+| **Imagem e Design** | Conceitos visuais, cenários, variações de iluminação, remoção de fundo, ajustes pontuais (*inpainting*) e estilos consistentes com referência. | Controle preciso de tipografia complexa ou fidelidade absoluta de produtos reais sem edição manual posterior. |
 | **Vídeo** | Clipes curtos (3–8s) de B-roll, animações estilizadas a partir de imagem (*image-to-video*), legendas e cortes de silêncio. | Cenas longas (30s+) com física complexa, continuidade perfeita de múltiplos personagens e direção de atuação sutil sem dezenas de tentativas pagas. |
 | **Áudio e Voz** | Limpeza de ruído/eco, transcrição precisa (Whisper), narração natural em frases bem pontuadas e trilhas de fundo. | Emoção genuína em momentos dramáticos ou improviso natural de conversa humana. |
 | **Automação** | Coletar fontes, transcrever, gerar rascunhos em lote e organizar pautas automaticamente. | Substituir o julgamento editorial: publicar sem revisão humana destrói alcance e reputação. |
@@ -30,23 +30,37 @@ Veja a seção dedicada [**14. Provedores de IA e Modelos de Linguagem**](/14-pr
 
 ## 2. Árvore de Decisão: Qual caminho escolher?
 
+<DiagramaAmpliavel
+  titulo="Árvore de decisão: qual caminho escolher conforme seu orçamento e equipamento"
+  resumo="Os dois primeiros ramos funcionam direto na nuvem; o terceiro é para quem já tem PC com placa de vídeo e prefere rodar IA local."
+>
+
 ```mermaid
 flowchart TD
-    A["Qual é o seu orçamento mensal?"] --> B["R$ 0 (Começando / Validando)"]
-    A --> C["R$ 100 a R$ 150/mês (1 assinatura principal)"]
-    A --> D["Tenho PC com GPU (12GB+ VRAM)"]
+    A["Qual é o seu cenário hoje?"] --> B["R$ 0 — Começando na nuvem"]
+    A --> C["R$ 100 a R$ 150/mês — Nuvem regular"]
+    A --> D["Tenho PC com GPU (12 GB+ VRAM) — IA local"]
 
-    B --> B1["Texto: Cotas grátis (Gemini AI Studio / ChatGPT / Claude)"]
-    B --> B2["Áudio/Vídeo: Sua voz + Whisper + DaVinci Resolve + Photopea"]
-    B --> B3["Valide retenção e CTR antes de pagar qualquer ferramenta"]
+    B --> B1["Nuvem: cotas grátis (Gemini AI Studio / ChatGPT / Claude)"]
+    B --> B2["Editores comuns: sua voz + YouTube Studio + DaVinci / VN + Photopea"]
+    B --> B3["Valide retenção e cliques antes de assinar ferramentas"]
 
-    C --> C1["Escolha 1 LLM principal (Claude, ChatGPT ou Gemini)"]
-    C --> C2["Use APIs sob demanda (paga só o que usar) em vez de 5 assinaturas"]
+    C --> C1["Nuvem: escolha 1 assinatura principal (Claude, ChatGPT ou Gemini)"]
+    C --> C2["Nuvem (API): pague por uso em vez de manter 5 assinaturas"]
 
-    D --> D1["Texto local: Ollama (Qwen / Llama / Gemma)"]
-    D --> D2["Imagem/Vídeo local: ComfyUI (Flux / LTX / Wan)"]
-    D --> D3["Áudio local: Faster-Whisper + Kokoro / F5-TTS"]
+    D --> D1["Local: texto no Ollama (Qwen / Llama / Gemma)"]
+    D --> D2["Local: imagem e vídeo no ComfyUI (Flux / LTX / Wan)"]
+    D --> D3["Local: áudio offline com Faster-Whisper + Kokoro / F5-TTS"]
 ```
+
+<template #texto>
+
+- **Se você quer gastar R$ 0 (começando na nuvem):** use as cotas gratuitas no navegador (Google AI Studio, ChatGPT ou Claude), grave com sua voz, use legendas online no YouTube Studio e edite em programas gratuitos comuns (DaVinci Resolve, VN ou Photopea). Valide primeiro se o público assiste e clica antes de pagar planos.
+- **Se você pode investir R$ 100 a R$ 150/mês (nuvem regular):** assine apenas 1 serviço principal de chat e use APIs cobradas sob demanda quando precisar de volume pontual, evitando pagar 4 ou 5 assinaturas simultâneas.
+- **Se você já tem PC com placa de vídeo (12 GB+ de VRAM) e quer IA local:** rode texto offline com Ollama, imagem e vídeo com ComfyUI e transcrição/voz com Faster-Whisper e Kokoro/F5-TTS (veja a área [IA local no computador](/ia-local/)).
+
+</template>
+</DiagramaAmpliavel>
 
 ---
 
@@ -65,39 +79,51 @@ flowchart TD
 
 ### B. Modelos de Imagem
 
-| Família / Ferramenta | Onde encontrar (oficial) | Ponto forte | Custo realista |
+| Família / Ferramenta | Onde roda e onde encontrar | Ponto forte | Custo realista |
 | :--- | :--- | :--- | :--- |
-| **Flux (Black Forest Labs)** | [bfl.ai](https://bfl.ai) ou local via [ComfyUI](https://www.comfy.org) | Alta fidelidade, excelente em fotografia editorial e versões abertas para rodar localmente com LoRAs. | R$ 0 local (GPU 12GB+ VRAM) · API ~US$ 0,02–0,06/imagem |
-| **Ideogram** | [ideogram.ai](https://ideogram.ai) | Melhor controle para gerar texto legível dentro de capas e pôsteres. | Freemium · Planos a partir de ~US$ 8–20/mês |
-| **Midjourney** | [midjourney.com](https://www.midjourney.com) | Direção de arte muito consistente e estética refinada out-of-the-box. | Apenas pago (~US$ 10–30/mês) |
+| **Ideogram** | `Nuvem` — [ideogram.ai](https://ideogram.ai) | Melhor controle para gerar texto legível dentro de capas e pôsteres no navegador. | Conta gratuita com créditos limitados · Planos pagos (~US$ 8–20/mês) |
+| **ChatGPT / Gemini (imagem)** | `Nuvem` — [chatgpt.com](https://chatgpt.com) / [gemini.google.com](https://gemini.google.com) | Gera ilustrações e cenários direto na mesma conversa onde você faz o roteiro. | Conta gratuita limitada · Planos pagos (~US$ 20/mês) |
+| **Midjourney** | `Nuvem` — [midjourney.com](https://www.midjourney.com) | Direção de arte muito consistente e estética refinada logo nas primeiras gerações. | Apenas pago (~US$ 10–30/mês) |
+| **Flux (Black Forest Labs)** | `Nuvem` ([bfl.ai](https://bfl.ai) / fal.ai) ou `Local` ([ComfyUI](/03-imagem-e-design/playbook-comfyui-flux-local)) | Alta fidelidade fotográfica; versão aberta pode rodar no computador com LoRAs. | API na nuvem ~US$ 0,02–0,06/imagem · R$ 0 em mensalidade no PC (exige GPU 12 GB+ VRAM) |
 
 ### C. Modelos de Vídeo
 
-| Família / Ferramenta | Onde encontrar (oficial) | Ponto forte | Custo realista |
+| Família / Ferramenta | Onde roda e onde encontrar | Ponto forte | Custo realista |
 | :--- | :--- | :--- | :--- |
-| **Modelos Abertos (LTX, Wan, Hunyuan)** | [huggingface.co](https://huggingface.co) + [ComfyUI](https://www.comfy.org) | Sem mensalidade, controle total via nós, ideal para experimentar sem queimar créditos. | R$ 0 local (GPU 12–24GB VRAM) ou GPU em nuvem (~US$ 0,40–1,00/hora) |
-| **Veo (Google) / Runway / Kling / Luma** | Sites oficiais de cada lab | Alta qualidade cinematográfica para B-roll curto (*image-to-video*). | **Atenção:** créditos acabam rápido (~US$ 15–95/mês). Cada clipe aproveitável costuma exigir 2–4 tentativas. |
+| **Veo (Google) / Runway / Kling / Luma** | `Nuvem` — sites oficiais de cada serviço | Alta qualidade visual para clipes curtos de apoio (*image-to-video*) direto pelo navegador. | **Atenção:** créditos acabam rápido (~US$ 15–95/mês). Cada clipe aproveitável costuma exigir 2 a 4 tentativas. |
+| **Modelos Abertos (LTX, Wan, Hunyuan)** | `Local` ([ComfyUI](/ia-local/)) ou **GPU alugada na nuvem** *(opção avançada)* | Sem mensalidade fixa; controle fino de parâmetros para testar em máquina própria ou alugada por hora. | Sem tarifa por clipe no PC (GPU 12–24 GB VRAM) · GPU alugada ~US$ 0,40–1,00/hora |
 
 ### D. Áudio, Voz e Transcrição
 
-| Família / Ferramenta | Onde encontrar (oficial) | Ponto forte | Custo realista |
+| Família / Ferramenta | Onde roda e onde encontrar | Ponto forte | Custo realista |
 | :--- | :--- | :--- | :--- |
-| **Whisper / Faster-Whisper** | [github.com/SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Transcrição e legendas `.srt` quase perfeitas em PT-BR. | **R$ 0** (roda até em CPU comum ou Google Colab grátis) |
-| **Kokoro / F5-TTS** | [huggingface.co](https://huggingface.co) | Narração sintética aberta com boa naturalidade. | **R$ 0** (local) |
-| **ElevenLabs** | [elevenlabs.io](https://elevenlabs.io) | Referência em naturalidade de voz e dublagem. | Freemium (~US$ 5–22+/mês conforme minutos) |
+| **YouTube Studio / Google AI Studio / Edits** | `Nuvem` — navegador ou app no celular | Legendas e transcrições rápidas sem instalar nada (lembre-se: o áudio vai para o servidor do serviço). | Conta gratuita com limites · API paga para maior privacidade/volume |
+| **ElevenLabs** | `Nuvem` — [elevenlabs.io](https://elevenlabs.io) | Referência em naturalidade de voz e dublagem em português. | Conta gratuita sem uso comercial · Planos pagos a partir de ~US$ 5–22+/mês |
+| **Whisper / Faster-Whisper** | `Local` — [ver guia no computador](/04-video-e-animacao/playbook-whisper-legendas-e-cortes) | Transcrição e legendas `.srt` precisas em PT-BR sem enviar seu áudio para fora. | Sem assinatura (roda até em CPU comum; exige instalação) |
+| **Kokoro / F5-TTS** | `Local` — [ver guia no computador](/05-audio-e-voz/playbook-tts-local-gratis) | Narração sintética aberta rodando na sua máquina. | Sem assinatura (exige configuração local) |
 
 ---
 
 ## 4. Quanto custa manter uma operação real de criação?
 
-A armadilha mais comum de iniciantes é assinar 4 ou 5 ferramentas ao mesmo tempo e gastar **R$ 500+/mês** sem ainda ter audiência nem receita.
+A armadilha mais comum de iniciantes é assinar 4 ou 5 serviços ao mesmo tempo e gastar **R$ 500+/mês** sem ainda ter audiência nem receita.
 
 | Perfil | Estratégia recomendada | Custo mensal realista |
 | :--- | :--- | :--- |
-| **Iniciante (Validação)** | Cotas gratuitas (Gemini AI Studio / ChatGPT Free) + sua voz + Whisper + DaVinci Resolve + Photopea/Canva Free | **R$ 0** |
-| **Criador Regular** | 1 única assinatura de LLM (~US$ 20) + ferramentas gratuitas de edição/áudio + créditos pontuais de API só quando precisar | **~R$ 110 a R$ 150/mês** |
-| **Criador Técnico (Open-Source)** | PC com GPU dedicada (NVIDIA 12GB–24GB VRAM) rodando Ollama + ComfyUI + Whisper + n8n | **R$ 0 de assinatura** (custo único de hardware + energia) |
+| **Iniciante na nuvem (Validação)** | Cotas gratuitas no navegador (Gemini AI Studio / ChatGPT Free) + sua voz + legendas do YouTube Studio + DaVinci Resolve ou VN + Photopea/Canva Free | **R$ 0** |
+| **Criador Regular (Nuvem)** | 1 única assinatura de chat (~US$ 20) + editores gratuitos + créditos pontuais de API só quando precisar | **~R$ 110 a R$ 150/mês** |
+| **Criador com IA Local** | Computador com placa de vídeo dedicada (NVIDIA 12–24 GB VRAM) rodando Ollama + ComfyUI + Whisper ([ver área IA local](/ia-local/)) | **R$ 0 em assinaturas** (exige hardware próprio + energia elétrica) |
 
-::: tip Regra prática de API vs. Assinatura
-Se você usa uma ferramenta só 3 vezes por mês (por exemplo, gerar 20 imagens ou 10 minutos de áudio), **não assine um plano mensal caro**. Use APIs ou agregadores sob demanda (como OpenRouter, fal.ai ou Replicate), onde você deposita US$ 5 e usa por meses pagando centavos por execução.
+::: tip Regra prática de API vs. Assinatura (e onde modelos abertos rodam)
+Se você usa uma ferramenta só algumas vezes por mês, **não assine um plano mensal caro**. Use serviços sob demanda via **API** (interface de programação cobrada por uso) ou agregadores como **OpenRouter**, **fal.ai** ou **Replicate** — lembrando que, mesmo quando você escolhe um modelo aberto (como Qwen ou DeepSeek) dentro do OpenRouter, **o processamento continua acontecendo na nuvem**, e não no seu computador.
 :::
+
+---
+
+## 5. Aulas de fundamentos recomendadas (Curadoria de Vídeos)
+
+Estas aulas conceituais continuam elegíveis independentemente do ano de publicação, com revisão dos conceitos e contexto histórico registrados no catálogo:
+
+<RecomendacaoVideo id="LPZh9BOjkQs" />
+
+<RecomendacaoVideo id="wjZofJX0v4M" />

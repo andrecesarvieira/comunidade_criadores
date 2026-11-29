@@ -1,5 +1,5 @@
 {
-  "name": "IA para Criadores — Repurposing 1 para 5 (Com Aprovação Humana)",
+  "name": "IA para Criadores — Repurposing 1 para 5 (Rascunhos + Ponto de Aprovação)",
   "nodes": [
     {
       "parameters": {},
@@ -36,6 +36,12 @@
               "name": "gemini_api_key",
               "value": "SUA_GEMINI_API_KEY_AQUI",
               "type": "string"
+            },
+            {
+              "id": "cfg-5",
+              "name": "modelo_gemini",
+              "value": "gemini-3.8-flash",
+              "type": "string"
             }
           ]
         },
@@ -50,7 +56,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={{ $json.gemini_api_key }}",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $json.modelo_gemini || 'gemini-3.8-flash' }}:generateContent?key={{ $json.gemini_api_key }}",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: `Você é meu co-editor de conteúdo. Tom de voz: ${$json.tom_de_voz}\n\nA partir do material abaixo, gere APENAS um JSON válido com as chaves: linkedin (string até 180 palavras), thread (array de 5 strings curtas), carrossel (array de 7 objetos {slide, titulo, texto}), shorts (array de 2 roteiros de 45s), newsletter (string 400 palavras).\n\nNÃO invente fatos fora do material original.\n\nTítulo: ${$json.titulo_original}\nMaterial:\n${$json.transcricao}` }] }], generationConfig: { responseMimeType: 'application/json' } }) }}",
@@ -75,7 +81,7 @@
     {
       "parameters": {},
       "id": "node-review-5",
-      "name": "Porta de Aprovação Humana (Conecte Notion / Telegram / Sheets)",
+      "name": "Marcador de Aprovação (Substituir por Telegram / Notion / Sheets)",
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [1240, 300]
@@ -92,7 +98,7 @@
       "main": [[{ "node": "Estruturar Saída JSON", "type": "main", "index": 0 }]]
     },
     "Estruturar Saída JSON": {
-      "main": [[{ "node": "Porta de Aprovação Humana (Conecte Notion / Telegram / Sheets)", "type": "main", "index": 0 }]]
+      "main": [[{ "node": "Marcador de Aprovação (Substituir por Telegram / Notion / Sheets)", "type": "main", "index": 0 }]]
     }
   },
   "active": false,

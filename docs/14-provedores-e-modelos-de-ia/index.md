@@ -12,22 +12,41 @@ Um erro comum de criadores é achar que "IA é tudo igual" — ou, no extremo op
 
 Esta seção mapeia os principais provedores (proprietários e abertos), **o que é tecnicamente possível fazer com cada família de modelos** e **como escolher o modelo certo para cada etapa da sua produção**.
 
+::: info Modelos abertos também rodam na nuvem
+Usar um modelo de pesos abertos (como **Qwen**, **DeepSeek**, **Llama** ou **Gemma**) por meio de um serviço hospedado como **OpenRouter**, **DeepSeek API** ou **Groq** continua sendo **IA na nuvem** — sem precisar baixar nada no computador. Se você quiser instalar e rodar esses modelos offline na sua própria máquina, acesse a área [**IA local no computador**](/ia-local/).
+:::
+
 ---
 
 ## Árvore rápida: qual provedor escolher?
 
+<DiagramaAmpliavel
+  titulo="Árvore rápida: qual provedor de IA escolher para sua tarefa"
+  resumo="Todos os ramos funcionam na nuvem; no último ramo, você também pode optar por rodar modelos abertos localmente via Ollama."
+>
+
 ```mermaid
 flowchart TD
-    A["O que você precisa fazer agora?"] --> B["Analisar vídeo longo, áudio ou PDF gigante"]
-    A --> C["Escrever roteiro/newsletter com tom humano e natural"]
-    A --> D["Pesquisa web + tarefas gerais + imagem + voz no mesmo lugar"]
-    A --> E["Automação barata (n8n) ou privacidade 100% offline"]
+    A["O que você precisa fazer agora?"] --> B["Analisar vídeo longo, áudio ou PDF grande"]
+    A --> C["Escrever roteiro ou newsletter com tom natural"]
+    A --> D["Pesquisa web + escrita + imagem + voz no mesmo lugar"]
+    A --> E["Automação barata por API ou privacidade offline"]
 
-    B --> B1["Google Gemini (multimodal nativo + 1M tokens)"]
-    C --> C1["Anthropic Claude (melhor aderência a Tom de Voz)"]
-    D --> D1["OpenAI GPT-6 / ChatGPT (ecossistema completo)"]
-    E --> E1["Open-Weight: Qwen / DeepSeek / Gemma / Llama (Ollama ou OpenRouter)"]
+    B --> B1["Nuvem: Google Gemini<br/>(lê vídeo, áudio e PDFs longos)"]
+    C --> C1["Nuvem: Anthropic Claude<br/>(boa aderência ao seu tom de voz)"]
+    D --> D1["Nuvem: OpenAI ChatGPT / GPT-6<br/>(ecossistema amplo no navegador e app)"]
+    E --> E1["Nuvem (OpenRouter / API) ou Local (Ollama):<br/>modelos abertos Qwen, DeepSeek, Gemma e Llama"]
 ```
+
+<template #texto>
+
+- **Analisar vídeo longo, áudio ou PDF grande:** use **Google Gemini** (`Nuvem`, janela de contexto longa e suporte a vídeo/áudio nativo).
+- **Escrever roteiro ou newsletter com tom natural:** use **Anthropic Claude** (`Nuvem`, forte aderência a regras de estilo).
+- **Pesquisa web, escrita, imagem e voz no mesmo lugar:** use **OpenAI ChatGPT / GPT-6** (`Nuvem`).
+- **Automação barata por API ou privacidade offline:** escolha **modelos abertos** (**Qwen**, **DeepSeek**, **Gemma**, **Llama**) — na **nuvem** via OpenRouter/API cobrada por uso, ou **localmente no computador** via [Ollama](/ia-local/).
+
+</template>
+</DiagramaAmpliavel>
 
 ---
 
