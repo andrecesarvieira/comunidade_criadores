@@ -40,6 +40,7 @@ features:
 | Seu objetivo agora | Melhor ponto de partida |
 | :--- | :--- |
 | **Quero entender o que a IA faz bem, o que NÃO faz e quanto custa** | [Mapa Real de Modelos, Capacidades e Custos](/00-fundamentos/modelos-capacidades-e-custos) |
+| **Quero comparar provedores de IA (OpenAI, Claude, Gemini, Qwen, DeepSeek...)** | [Seção 14 — Provedores e Modelos de Linguagem](/14-provedores-e-modelos-de-ia/) · [Matriz por Tarefa](/14-provedores-e-modelos-de-ia/matriz-qual-modelo-usar-por-tarefa) |
 | **Quero criar um Canal Dark sem cair em golpe ou desmonetização** | [Seção 11 — Canais Dark](/11-canais-dark/) · [Playbook R$ 0](/11-canais-dark/playbook-canal-dark-do-zero) · [Calculadora Interativa](/11-canais-dark/custos-reais-canal-dark-e-avatar) |
 | **Quero criar um Avatar Digital / Clone IA (Nuvem ou Local)** | [Seção 12 — Avatares Digitais](/12-avatares-digitais/) · [Playbook Avatar Digital](/12-avatares-digitais/playbook-avatar-digital-na-pratica) |
 | **Só tenho celular (não tenho PC) e quero começar gastando R$ 0** | [Seção 13 — Criação 100% pelo Celular](/13-criacao-pelo-celular/) |

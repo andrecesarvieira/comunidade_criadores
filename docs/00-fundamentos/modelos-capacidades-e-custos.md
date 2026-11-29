@@ -10,6 +10,10 @@ tags: [modelos, custos, capacidades, limites, hardware, apis]
 
 Antes de assinar ferramentas ou acreditar em demonstrações editadas nas redes sociais, você precisa saber **o que a IA realmente faz bem**, **onde ela falha**, **onde encontrar cada modelo oficialmente** e **quanto tudo custa de verdade**.
 
+::: tip Quer um comparativo aprofundado de cada provedor de LLM?
+Veja a seção dedicada [**14. Provedores de IA e Modelos de Linguagem**](/14-provedores-e-modelos-de-ia/) com detalhes de **OpenAI (GPT-6), Anthropic (Claude 5), Google (Gemini 4), Qwen, DeepSeek, Llama, Gemma, Mistral, OpenRouter** e a matriz de qual modelo escolher para cada tarefa.
+:::
+
 ---
 
 ## 1. Realidade nua e crua: o que é possível vs. o que NÃO é

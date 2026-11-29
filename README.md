@@ -27,6 +27,7 @@ Este projeto nasceu para ajudar criadores de conteúdo — do iniciante absoluto
 | [11. Canais Dark (Sem Paywall)](docs/11-canais-dark/index.md) | Playbook cirúrgico de Canal Dark R$ 0, políticas YPP, custos reais/break-even e checklist anti-ilusão |
 | [12. Avatares Digitais (Sem Paywall)](docs/12-avatares-digitais/index.md) | Playbook completo de Avatar Digital (nuvem vs. local ComfyUI/LoRA/Lip-Sync) e UGC com IA |
 | [13. Criação 100% pelo Celular](docs/13-criacao-pelo-celular/index.md) | Gravação, iluminação, áudio limpo, edição, legendas e IA 100% pelo smartphone (R$ 0) |
+| [14. Provedores e Modelos de IA (LLMs)](docs/14-provedores-e-modelos-de-ia/index.md) | OpenAI, Anthropic, Google, Qwen, DeepSeek, Llama, Gemma, Mistral, OpenRouter e matriz por tarefa |
 
 ---
 

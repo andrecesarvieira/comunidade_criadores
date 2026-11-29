@@ -37,6 +37,17 @@ export default withMermaid(defineConfig({
             ]
           },
           {
+            text: '14. Provedores e Modelos (LLMs)',
+            collapsed: false,
+            items: [
+              { text: 'Visão Geral (Como Escolher)', link: '/14-provedores-e-modelos-de-ia/' },
+              { text: 'OpenAI, Anthropic e Google', link: '/14-provedores-e-modelos-de-ia/modelos-proprietarios-openai-anthropic-google' },
+              { text: 'Modelos Abertos (Qwen, DeepSeek, Llama...)', link: '/14-provedores-e-modelos-de-ia/modelos-abertos-qwen-deepseek-llama-gemma-mistral' },
+              { text: 'Chat vs. API vs. OpenRouter', link: '/14-provedores-e-modelos-de-ia/agregadores-apis-e-chat-vs-api' },
+              { text: 'Matriz: Qual Modelo por Tarefa', link: '/14-provedores-e-modelos-de-ia/matriz-qual-modelo-usar-por-tarefa' }
+            ]
+          },
+          {
             text: 'Estratégia & Escrita',
             collapsed: false,
             items: [
