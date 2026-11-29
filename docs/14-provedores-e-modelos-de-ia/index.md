@@ -33,7 +33,10 @@ flowchart TD
 
 ## Guias desta seção
 
-- [**Provedores Proprietários: OpenAI (GPT-6), Anthropic (Claude 5) e Google (Gemini 4)**](./modelos-proprietarios-openai-anthropic-google) — Famílias atuais, janelas de contexto, preços de API, pontos fortes reais e armadilhas de cobrança (*thinking tokens* e sobrecarga de prompt longo).
-- [**Modelos Abertos (Open-Weight): Qwen, DeepSeek, Llama, Gemma, Mistral, Kimi e GLM**](./modelos-abertos-qwen-deepseek-llama-gemma-mistral) — O que cada família entrega, licenças comerciais reais e quais funcionam melhor em português.
-- [**Chat Mensal vs. API Sob Demanda vs. Agregadores (OpenRouter, AI Studio, Groq)**](./agregadores-apis-e-chat-vs-api) — Como acessar vários modelos pagando centavos por uso, *Prompt Caching* e regras de privacidade.
+- [**Provedores Proprietários: OpenAI (GPT-6), Anthropic (Claude 5), Google (Gemini 4), xAI e Perplexity**](./modelos-proprietarios-openai-anthropic-google) — Famílias atuais, janelas de contexto, preços de API, pontos fortes reais e armadilhas de cobrança.
+- [**Modelos Abertos (Open-Weight): Qwen, DeepSeek, Llama, Gemma, Mistral, Kimi e GLM**](./modelos-abertos-qwen-deepseek-llama-gemma-mistral) — O que cada família entrega, licenças comerciais reais, comandos Ollama por VRAM e desempenho em português.
+- [**Provedores Especializados: Imagem, Vídeo, Voz e Música (FLUX, Veo, Kling, Wan, ElevenLabs, Suno)**](./provedores-multimodais-imagem-video-audio) — Mapa completo além dos LLMs de texto, limites reais, alternativas *open-weight* e cuidados de licença comercial.
+- [**Chat Mensal vs. API Sob Demanda vs. Agregadores + Simulador Interativo**](./agregadores-apis-e-chat-vs-api) — Compare em tempo real quanto você economiza saindo de múltiplas assinaturas fixas usando OpenRouter, fal.ai e *Prompt Caching*.
+- [**Raciocínio (*Reasoning*), Contexto Longo (*Context Rot*), Agentes e Limites Reais**](./raciocinio-agentes-ferramentas-e-limites-dos-llms) — Quando o modo "pensar" ajuda vs. desperdiça dinheiro, Tool Calling/MCP e o que nenhum LLM faz bem sozinho.
+- [**Privacidade, Treinamento com Seus Dados e As 5 Armadilhas de Preço**](./privacidade-termos-de-uso-e-custos-ocultos-ias) — O que acontece com seus arquivos no Chat, AI Studio Free, API paga e Ollama local + como evitar faturas inesperadas.
 - [**Matriz Prática: Qual Modelo Usar em Cada Tarefa de Criação**](./matriz-qual-modelo-usar-por-tarefa) — 15 tarefas reais do criador com recomendação de **Melhor Pago**, **Melhor Custo-Benefício** e **Melhor Local R$ 0**.

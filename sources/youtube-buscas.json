@@ -75,7 +75,10 @@
       "queries": [
         "youtube altered synthetic content policy explained creator",
         "youtube reused content policy monetization explained",
-        "como evitar conteudo reutilizado monetizacao youtube"
+        "como evitar conteudo reutilizado monetizacao youtube",
+        "documentary style video editing davinci resolve tutorial",
+        "youtube thumbnail test and compare ab testing tutorial",
+        "teste ab thumbnail testar e comparar youtube studio tutorial"
       ]
     },
     {
@@ -84,7 +87,20 @@
       "queries": [
         "comfyui consistent character ip adapter tutorial",
         "liveportrait comfyui lip sync tutorial local free",
-        "como criar avatar ia gratuito tutorial portugues"
+        "como criar avatar ia gratuito tutorial portugues",
+        "flux lora character training ai toolkit tutorial",
+        "vtuber obs studio setup free vroid vseeface tutorial"
+      ]
+    },
+    {
+      "secao": "14-provedores-e-modelos-de-ia",
+      "tema": "14. Provedores de IA, Modelos e APIs",
+      "queries": [
+        "openrouter api tutorial how to use multiple llms",
+        "google ai studio tutorial free gemini api",
+        "como usar openrouter api varios modelos ia portugues",
+        "como usar google ai studio api gratuita gemini tutorial portugues",
+        "prompt caching api llm explained tutorial"
       ]
     }
   ]

@@ -16,10 +16,10 @@ Nos vídeos marcados como `EN`, clique em **Configurações (⚙️) → Legenda
 
 ## Resumo da última auditoria
 
-- **Total de vídeos inspecionados:** 75
-- **✅ Aprovados (conteúdo completo livre de funil/checkout/hype):** 27
-- **⚠️ Em revisão humana:** 42
-- **❌ Reprovados automaticamente (venda de curso, checkout ou hype):** 6
+- **Total de vídeos inspecionados:** 97
+- **✅ Aprovados (conteúdo completo livre de funil/checkout/hype):** 32
+- **⚠️ Em revisão humana:** 58
+- **❌ Reprovados automaticamente (venda de curso, checkout ou hype):** 7
 
 ## 00. Fundamentos, LLMs e IA Local
 
@@ -86,9 +86,19 @@ Nos vídeos marcados como `EN`, clique em **Configurações (⚙️) → Legenda
 | [YouTube Reused Content Policy — Explained!](https://www.youtube.com/watch?v=YPrCfgbX71E) | Creator Insider | 🇺🇸 EN | ~4 min | ✅ 632 palavras | 2024-04-25 |
 | [CONTEÚDO REUTILIZADO:  O Erro que Não Deixa Você Monetizar no Youtube](https://www.youtube.com/watch?v=2u6tiNocB78) | Big Marcos Tutorial | 🇧🇷 PT | ~6 min | ✅ 1017 palavras | 2026-10-11 |
 | [Conteúdo Reutilizado no YouTube - Como Fazer a Contestação - Passo a Passo](https://www.youtube.com/watch?v=x67LWn9BUHc) | Rodrigo Gomes  | 🇧🇷 PT | ~6 min | ✅ 1225 palavras | 2024-10-30 |
+| [Novidade: Teste de Miniatura no YouTube (Teste A/B de Thumbnail)](https://www.youtube.com/watch?v=_tAvYxg4Kak) | Creators of Success | 🇧🇷 PT | ~4 min | ✅ 797 palavras | 2024-06-11 |
+| [Video A/B Testing & Dynamic Thumbnails - Made On YouTube](https://www.youtube.com/watch?v=ImqahdmBXo8) | Creator Insider | 🇺🇸 EN | ~5 min | ✅ 756 palavras | 2026-09-25 |
 
 ## 12. Avatares Digitais, Consistência Facial e Lip-Sync
 
 | Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Como Criar um Avatar com IA e Sincronia Labial GRÁTIS (Passo a Passo Completo!)](https://www.youtube.com/watch?v=rPNLHBT8Kus) | Enzo IA | 🇧🇷 PT | ~18 min | ✅ 3474 palavras | 2025-06-16 |
+| [Como ser um Vtuber 3D de graça (Vroid - Vseeface - OBS studio)](https://www.youtube.com/watch?v=t3-GfJv7dJ8) | Safira_vi | 🇧🇷 PT | ~31 min | ✅ 3949 palavras | 2023-07-30 |
+
+## 14. Provedores de IA, Modelos e APIs
+
+| Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [Open Router: LLMs avançados e de graça para seus agentes de I.A.](https://www.youtube.com/watch?v=nnTeW4lVD0c) | Vini - AI Coders Academy | 🇧🇷 PT | ~5 min | ✅ 971 palavras | 2025-03-20 |
+| [🔍Desvendando o Novo Google AI Studio: Tutorial Completo (Guia Atualizado)](https://www.youtube.com/watch?v=seFhzjxrYAQ) | Onde eu Clico | 🇧🇷 PT | ~22 min | ✅ 4043 palavras | 2026-03-23 |

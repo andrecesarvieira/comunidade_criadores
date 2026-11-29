@@ -11,6 +11,10 @@ const getArg = (prefix, fallback = '') => {
 }
 
 const maxPerQuery = Number(getArg('--per-query=', '2'))
+const secaoFilter = getArg('--secao=', '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean)
 const forceReaudit = args.includes('--force')
 const retryMissing = args.includes('--retry-missing')
 const regenOnly = args.includes('--regen')
@@ -384,6 +388,7 @@ const candidates = []
 const seen = new Set()
 
 for (const grupo of config.buscas) {
+  if (secaoFilter.length > 0 && !secaoFilter.includes(grupo.secao)) continue
   for (const query of grupo.queries) {
     console.log(`🔎 Pesquisando: "${query}"...`)
     const found = searchYoutube(query, maxPerQuery)

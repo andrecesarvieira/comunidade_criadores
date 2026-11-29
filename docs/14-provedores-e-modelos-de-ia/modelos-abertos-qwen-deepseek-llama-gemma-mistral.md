@@ -34,7 +34,20 @@ Modelos *open-weight* (pesos abertos) diminuíram drasticamente a distância par
 
 ---
 
-## 3. O que "Open-Weight" NÃO significa (honestidade técnica)
+## 3. Tabela Prática: Qual Tamanho Roda na Sua GPU (Ollama + Quantização Q4)
+
+Quantização (`Q4_K_M`) compacta os pesos do modelo com perda mínima de qualidade para caber em placas domésticas. Comandos prontos para testar hoje no [Ollama](/00-fundamentos/playbook-ollama-ia-local):
+
+| Sua VRAM / Memória | Faixa de Parâmetros (Q4) | Comandos prontos recomendados (PT-BR) | Uso ideal |
+| :--- | :--- | :--- | :--- |
+| **8 GB VRAM** *(RTX 3060 8G / 4060)* | 7B a 9B | `ollama run qwen3:8b` ou `ollama run gemma3:4b` | Rascunhos rápidos, resumo de pautas, revisão ortográfica e tradução leve |
+| **12 GB VRAM** *(RTX 3060 12G / 4070)* | 12B a 14B | `ollama run qwen3:14b` ou `ollama run gemma3:12b` | **Ponto doce de entrada:** ótima escrita em português, roteiros e JSON para n8n |
+| **16 GB VRAM** *(RTX 4060 Ti 16G / 4080)* | 14B a 24B | `ollama run mistral-small:24b` ou `ollama run qwen3:14b` (contexto maior) | Leitura de transcrições médias, análise editorial e código local |
+| **24 GB+ VRAM** *(RTX 3090/4090 ou Mac 32 GB+)* | 27B a 32B | `ollama run qwen3:32b` ou `ollama run gemma3:27b` | Qualidade muito próxima a modelos proprietários intermediários, 100% offline |
+
+---
+
+## 4. O que "Open-Weight" NÃO significa (honestidade técnica)
 
 1. **Os modelos gigantes (MoE de 200B–600B+ parâmetros como DeepSeek-V4 ou Llama 4 completo) NÃO cabem em um PC comum** — para usar esses gigantes sem servidor próprio, você consome via API de provedores de inferência (OpenRouter, Together, Fireworks, DeepSeek API) pagando centavos por milhão de tokens.
-2. **Privacidade depende de ONDE o modelo roda:** rodar DeepSeek ou Qwen **localmente no Ollama** é 100% privado; usar o **site/app oficial gratuito** de qualquer provedor envia seus dados para os servidores da empresa (leia sempre a política de dados antes de colar contratos ou dados sensíveis).
+2. **Privacidade depende de ONDE o modelo roda:** rodar DeepSeek ou Qwen **localmente no Ollama** é 100% privado; usar o **site/app oficial gratuito** de qualquer provedor envia seus dados para os servidores da empresa (leia [Privacidade e Termos de Uso](./privacidade-termos-de-uso-e-custos-ocultos-ias) antes de colar contratos ou dados sensíveis).

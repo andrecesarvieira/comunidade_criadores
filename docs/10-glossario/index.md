@@ -1,6 +1,6 @@
 ---
 title: 10. Glossário Completo de IA e Criação de Conteúdo (A–Z)
-description: Mais de 40 termos técnicos de Inteligência Artificial, áudio, vídeo, imagem e monetização explicados em linguagem simples para criadores de conteúdo.
+description: Mais de 50 termos técnicos de Inteligência Artificial, áudio, vídeo, imagem, avatares e monetização explicados em linguagem simples para criadores de conteúdo.
 nivel: iniciante
 ultima_revisao: 2026-11-29
 tags: [glossario, conceitos, iniciante, referencia]
@@ -26,17 +26,20 @@ Um dicionário direto ao ponto para traduzir termos técnicos de IA, produção 
 
 ## C
 
+- **C2PA (*Content Credentials*):** Padrão aberto de metadados criptográficos que funciona como uma "etiqueta nutricional" de mídia, registrando origem, autoria e se houve geração ou edição por IA.
 - **CFG Scale (*Classifier-Free Guidance*):** Parâmetro em modelos de imagem que controla o quanto a geração obedece estritamente ao prompt. Em Stable Diffusion costuma ficar entre `5` e `8`; no **Flux**, o CFG do `KSampler` fica em `1.0` e o controle vai para `FluxGuidance` (`3.5`).
 - **Checkpoint:** Arquivo principal de um modelo de imagem ou LLM já treinado (ex.: `.safetensors` no ComfyUI).
 - **Clipping (Distorção de Áudio):** Quando o volume da gravação ultrapassa `0 dB` e o som "estoura" de forma irrecuperável. Evita-se gravando com folga e usando um **Limiter**.
 - **ComfyUI:** Interface open-source baseada em nós (*nodes*) para rodar modelos locais de imagem e vídeo (Flux, SDXL, Wan, LTX) com controle cirúrgico e custo zero de assinatura.
 - **Content ID:** Sistema automatizado do YouTube que identifica músicas ou vídeos protegidos por direitos autorais e pode redirecionar a receita ou bloquear o vídeo.
+- **Context Rot (Degradação de Contexto):** Queda na precisão e obediência a instruções de um LLM quando sua janela de contexto é entupida com excesso de texto irrelevante ou conversas muito longas misturando assuntos.
 - **ControlNet:** Técnica que permite guiar a geração de imagem por IA usando uma estrutura exata de referência (pose de um corpo, contorno de um desenho, profundidade de cena).
 - **CTR (*Click-Through Rate*):** Taxa de cliques — porcentagem de pessoas que viram sua thumbnail + título e clicaram para assistir.
 
 ## D
 
 - **Diffusion (Modelos de Difusão):** Arquitetura usada por geradores de imagem e vídeo que transforma ruído aleatório passo a passo (*steps*) na imagem descrita pelo prompt.
+- **Driving Video:** Gravação real simples feita pelo criador (no celular/webcam) usada como referência de expressões faciais, postura e gestos para animar um avatar digital (*Motion Transfer* / LivePortrait).
 
 ## F
 
@@ -79,6 +82,8 @@ Um dicionário direto ao ponto para traduzir termos técnicos de IA, produção 
 
 ## P
 
+- **Packaging:** Conjunto da embalagem de um vídeo (Ideia + Título + Thumbnail + Confirmação nos primeiros 5 segundos) que determina se o público vai clicar e continuar assistindo.
+- **Prompt Caching:** Recurso de APIs de IA que armazena temporariamente o bloco fixo inicial do prompt (ex.: seu Manual de Tom de Voz) aplicando **75% a 90% de desconto** nas chamadas seguintes.
 - **Proxy Media:** Cópias leves e temporárias de vídeos pesados (ex.: 4K) geradas pelo editor (como DaVinci Resolve) para editar sem travamentos em PCs modestos, mantendo a qualidade máxima na exportação final.
 
 ## Q
@@ -95,11 +100,13 @@ Um dicionário direto ao ponto para traduzir termos técnicos de IA, produção 
 
 - **Sampler / Scheduler:** Algoritmo que conduz os passos de remoção de ruído em modelos de imagem (ex.: `euler` + `simple` no Flux).
 - **Seed:** Número inicial que controla a aleatoriedade de uma geração de imagem/vídeo. Manter a mesma *seed* e o mesmo prompt reproduz a mesma base visual.
+- **Structured Outputs (Saída Estruturada):** Modo de API que obriga o LLM a responder estritamente em um formato JSON válido, essencial para automações no n8n não quebrarem.
 - **System Prompt:** Instrução fixa e persistente que define papel, tom de voz e regras permanentes de um assistente de IA.
 
 ## T
 
 - **Temperatura:** Parâmetro que controla o grau de criatividade/aleatoriedade das respostas de um LLM (valores baixos = mais previsível e técnico; valores altos = mais criativo).
+- **Thinking Tokens (Tokens de Raciocínio):** Tokens internos que modelos de raciocínio geram "pensando" antes da resposta final — na maioria das APIs são faturados como tokens de saída.
 - **Token:** Unidade básica de texto processada por modelos de IA (em português, 1 token equivale em média a 3–4 caracteres).
 - **TTS (*Text-to-Speech*):** Tecnologia que converte texto escrito em narração falada.
 
@@ -108,4 +115,5 @@ Um dicionário direto ao ponto para traduzir termos técnicos de IA, produção 
 - **Upscaling:** Aumentar a resolução e nitidez de uma imagem ou vídeo usando IA.
 - **VAD (*Voice Activity Detection*):** Detector de fala usado em ferramentas como `faster-whisper` para ignorar silêncios/música e evitar alucinações na legenda.
 - **VRAM:** Memória dedicada da placa de vídeo (GPU). É o principal gargalo para rodar modelos de imagem, vídeo e LLMs localmente.
+- **VTuber / PNGTuber:** Criador que usa um avatar 2D ou 3D animado em tempo real (pela voz ou webcam via Veadotube, VSeeFace ou VTube Studio) em lives e vídeos, com latência quase zero e custo R$ 0.
 - **Webhook:** Endereço URL que dispara uma automação (ex.: no n8n) instantaneamente assim que um evento acontece em outro aplicativo.

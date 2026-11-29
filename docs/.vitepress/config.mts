@@ -130,7 +130,7 @@ export default withMermaid(defineConfig({
             collapsed: true,
             items: [
               { text: 'Biblioteca de Prompts Prontos', link: '/08-prompts-e-templates/biblioteca-de-prompts' },
-              { text: '10 Prompts Avançados por Formato', link: '/08-prompts-e-templates/prompts-por-nicho-e-formato' }
+              { text: 'Prompts Avançados por Formato (13)', link: '/08-prompts-e-templates/prompts-por-nicho-e-formato' }
             ]
           },
           {
@@ -155,6 +155,9 @@ export default withMermaid(defineConfig({
               { text: 'Playbook: Canal Dark do Zero (R$ 0)', link: '/11-canais-dark/playbook-canal-dark-do-zero' },
               { text: 'Matriz de 20 Nichos (RPM e Risco)', link: '/11-canais-dark/matriz-de-nichos-canal-dark' },
               { text: 'Storytelling e Retenção Documental', link: '/11-canais-dark/storytelling-e-retencao-canal-dark' },
+              { text: 'Packaging: Títulos, Thumbs e Teste A/B', link: '/11-canais-dark/packaging-titulos-e-thumbnails-canal-dark' },
+              { text: 'B-Roll, Acervo Sem Strike e Fair Use', link: '/11-canais-dark/b-roll-acervo-visual-e-direitos-autorais-dark' },
+              { text: 'Operação em Lote e Terceirização', link: '/11-canais-dark/producao-em-escala-e-operacao-canal-dark' },
               { text: 'Plano de 90 Dias (30 Vídeos)', link: '/11-canais-dark/plano-90-dias-30-videos-canal-dark' },
               { text: 'Canal Dark em Inglês e Espanhol', link: '/11-canais-dark/canal-dark-multilingue-ingles-espanhol' },
               { text: 'Políticas e Desmonetização (YPP/IA)', link: '/11-canais-dark/politicas-monetizacao-e-desmonetizacao' },
@@ -175,7 +178,10 @@ export default withMermaid(defineConfig({
               { text: 'Playbook: Avatar Digital (Nuvem vs Local)', link: '/12-avatares-digitais/playbook-avatar-digital-na-pratica' },
               { text: 'Playbook: Treinar LoRA (~R$ 3)', link: '/12-avatares-digitais/playbook-treinamento-lora-personagem' },
               { text: 'Playbook: Lip-Sync e Animação Facial', link: '/12-avatares-digitais/playbook-lipsync-e-animacao-facial' },
+              { text: 'Corpo Inteiro, Mãos e Video-to-Video', link: '/12-avatares-digitais/video-to-video-e-movimento-corporal-avatar' },
+              { text: 'Lives, Tempo Real e VTubing (R$ 0)', link: '/12-avatares-digitais/avatar-em-tempo-real-lives-e-vtuber' },
               { text: 'Voz e Clonagem Ética (F5-TTS / Real)', link: '/12-avatares-digitais/voz-e-clonagem-etica-para-avatares' },
+              { text: 'Segurança, Contrato e Deepfakes', link: '/12-avatares-digitais/seguranca-identidade-e-protecao-contra-deepfake' },
               { text: 'Custos Reais de Avatar Digital', link: '/12-avatares-digitais/custos-reais-avatar-digital' },
               { text: 'Avatar Digital (Conceitos e Limites)', link: '/12-avatares-digitais/avatar-autoridade-digital' },
               { text: 'UGC e Anúncios de Produtos', link: '/12-avatares-digitais/ugc-e-anuncios-com-ia' }
@@ -191,13 +197,16 @@ export default withMermaid(defineConfig({
             ]
           },
           {
-            text: '14. Provedores e Modelos (LLMs)',
+            text: '14. Provedores e Modelos (IA)',
             link: '/14-provedores-e-modelos-de-ia/',
             collapsed: true,
             items: [
-              { text: 'OpenAI, Anthropic e Google', link: '/14-provedores-e-modelos-de-ia/modelos-proprietarios-openai-anthropic-google' },
+              { text: 'OpenAI, Anthropic, Google, xAI e Perplexity', link: '/14-provedores-e-modelos-de-ia/modelos-proprietarios-openai-anthropic-google' },
               { text: 'Modelos Abertos (Qwen, DeepSeek, Llama...)', link: '/14-provedores-e-modelos-de-ia/modelos-abertos-qwen-deepseek-llama-gemma-mistral' },
-              { text: 'Chat vs. API vs. OpenRouter', link: '/14-provedores-e-modelos-de-ia/agregadores-apis-e-chat-vs-api' },
+              { text: 'Provedores: Imagem, Vídeo, Voz e Música', link: '/14-provedores-e-modelos-de-ia/provedores-multimodais-imagem-video-audio' },
+              { text: 'Chat vs. API vs. OpenRouter (+ Simulador)', link: '/14-provedores-e-modelos-de-ia/agregadores-apis-e-chat-vs-api' },
+              { text: 'Raciocínio, Contexto Longo e Limites', link: '/14-provedores-e-modelos-de-ia/raciocinio-agentes-ferramentas-e-limites-dos-llms' },
+              { text: 'Privacidade e 5 Armadilhas de Preço', link: '/14-provedores-e-modelos-de-ia/privacidade-termos-de-uso-e-custos-ocultos-ias' },
               { text: 'Matriz: Qual Modelo por Tarefa', link: '/14-provedores-e-modelos-de-ia/matriz-qual-modelo-usar-por-tarefa' }
             ]
           }

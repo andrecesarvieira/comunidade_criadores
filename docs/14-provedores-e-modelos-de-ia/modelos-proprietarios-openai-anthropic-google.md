@@ -56,6 +56,21 @@ Os três grandes laboratórios oferecem modelos de fronteira com janelas de cont
 
 ---
 
+## 4. Outros Provedores Proprietários Relevantes para Criadores
+
+### xAI (Família Grok 4.x)
+- **Onde acessar:** [grok.com](https://grok.com) · [console.x.ai](https://console.x.ai) (API)
+- **Contexto e API:** janela de até **1M tokens** com preços intermediários (~US$ 1,25–2,00 entrada / US$ 2,50–6,00 saída por 1M tokens).
+- **Onde brilha para criadores:** leitura de tendências e debates **em tempo real no X (Twitter)** para radar de pautas quentes e pesquisa jornalística rápida.
+- **Ponto de atenção:** algumas faixas aplicam sobretaxa global quando o prompt cruza limites longos de contexto; sempre confira a tabela oficial antes de enviar documentos gigantes.
+
+### Perplexity (Busca com Citações + Agent / Sonar API)
+- **Onde acessar:** [perplexity.ai](https://www.perplexity.ai) · [docs.perplexity.ai](https://docs.perplexity.ai)
+- **Onde brilha para criadores:** **motor de pesquisa factual com links clicáveis em cada frase** — ideal para montar o [Dossiê de Fact-Checking](/01-estrategia-pesquisa/playbook-pesquisa-e-verificacao) antes de escrever o roteiro.
+- **Ponto de atenção:** na API, além dos tokens, há **taxa fixa por busca/requisição** (para automações em lote no n8n, prefira RSS gratuito antes de chamar pesquisa paga).
+
+---
+
 ## Tabela resumo (API e Uso Prático)
 
 | Provedor | Melhor força para criadores | Janela de Contexto | Faixa típica de API (flagship vs. balanceado) |
@@ -63,3 +78,5 @@ Os três grandes laboratórios oferecem modelos de fronteira com janelas de cont
 | **OpenAI (GPT-6)** | Ecossistema completo (chat + voz + busca + imagem + código) | ~1,05M tokens | US$ 2–10 entrada · US$ 10–50 saída / 1M |
 | **Anthropic (Claude 5)** | Escrita natural, Tom de Voz, Artefatos HTML/SVG e MCP | 1M tokens | US$ 4–8 entrada · US$ 20–40 saída / 1M |
 | **Google (Gemini 4)** | Subir vídeo/áudio longo nativamente, custo-benefício e AI Studio | ~1,05M tokens | US$ 2–4 entrada · US$ 10–20 saída / 1M *(Flash muito menor)* |
+| **xAI (Grok 4.x)** | Radar de tendências em tempo real (X) e custo intermediário | 1M tokens | US$ 1,25–2 entrada · US$ 2,50–6 saída / 1M |
+| **Perplexity** | Pesquisa web com citações verificáveis e Deep Research | 100K+ tokens | Tokens + taxa fixa por busca/requisição |

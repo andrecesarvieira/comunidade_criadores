@@ -1,12 +1,12 @@
 ---
-title: 10 Prompts Avançados por Formato e Tarefa Real
-description: Prompts cirúrgicos para traduzir legendas .srt mantendo timestamps, gerar capítulos do YouTube, destilar artigos científicos, analisar concorrentes e escrever propostas B2B honestas.
+title: Prompts Avançados por Formato e Tarefa Real (13 Prompts)
+description: Prompts cirúrgicos para traduzir legendas .srt mantendo timestamps, gerar capítulos do YouTube, packaging A/B de canal dark, storyboard 2 colunas, JSON para n8n e propostas B2B honestas.
 nivel: intermediario
 ultima_revisao: 2026-11-29
-tags: [prompts, avancado, srt, youtube, seo, b2b, pesquisa]
+tags: [prompts, avancado, srt, youtube, seo, b2b, pesquisa, canal-dark, json]
 ---
 
-# 10 Prompts Avançados por Formato e Tarefa Real
+# Prompts Avançados por Formato e Tarefa Real (13 Prompts)
 
 Complemento técnico da [Biblioteca Inicial de Prompts](./biblioteca-de-prompts), focado em tarefas específicas que economizam horas toda semana.
 
@@ -133,4 +133,46 @@ Estrutura:
 
 Transcrição:
 [COLE AQUI]
+```
+
+## 11. Laboratório de Packaging e Teste A/B para Canal Dark (Sem Rosto)
+
+```text
+Atue como estrategista de packaging para YouTube (Canal Dark documental sobre [SEU NICHO]).
+Para o tema "[TEMA DO VÍDEO]", crie 3 conceitos REALMENTE DISTINTOS para usar no recurso "Testar e Comparar" (Teste A/B nativo do YouTube):
+
+- Conceito A (Visual Puro / Zero Texto na Capa): foco em 1 único objeto ou cena de alto contraste.
+- Conceito B (Contraste Antes × Depois ou Escala Numérica): máximo de 2 a 3 palavras/números que NÃO repetem o título.
+- Conceito C (Mapa, Diagrama ou Zoom no Erro): foco no mecanismo técnico ou mistério geográfico.
+
+Para cada conceito entregue:
+1. Título principal (ideia forte nos primeiros 55 caracteres, sem clickbait mentiroso)
+2. Descrição exata da thumbnail (máximo 3 elementos visuais, canto inferior direito livre)
+3. Primeira frase falada (0:00–0:08) que confirma imediatamente a promessa da capa.
+```
+
+## 12. Conversor de Roteiro em Storyboard de 2 Colunas (Com Fonte/Licença Visual)
+
+```text
+Pegue o roteiro narrado abaixo e divida em blocos de 15 a 25 palavras (troca visual a cada 5–10 segundos) em uma tabela Markdown com 4 colunas:
+| Bloco / Tempo | Narração Exata | Sugestão Visual (Alternando 40% Gráfico/Mapa, 30% Domínio Público/Stock, 20% Ilustração IA, 10% Recorte Anotado) | Termo de Busca em Inglês / Tipo de Licença |
+
+Regras:
+- Nunca coloque duas imagens estáticas de IA em sequência sem variar com mapa, dado animado ou B-roll real.
+- Para cada cena que sugerir ilustração IA, gere o prompt já usando meu estilo fixo: "[COLE SEU SUFIXO DE ESTILO AQUI]".
+
+Roteiro:
+[COLE AQUI]
+```
+
+## 13. Arquiteto de System Prompt + Saída JSON Estruturada (Para n8n / API)
+
+```text
+Converta a tarefa editorial abaixo em um par pronto para rodar via API (OpenRouter / Gemini Flash / Ollama no n8n) com custo mínimo e zero quebra de JSON:
+1. SYSTEM PROMPT fixo (otimizado para Prompt Caching: todas as regras permanentes, proibições e tom de voz no topo).
+2. USER PROMPT com variáveis `{{tema}}` e `{{fonte}}` no final.
+3. JSON Schema estrito com os campos exatos que o modelo deve devolver (sem texto solto nem blocos Markdown ```json).
+
+Tarefa que quero automatizar:
+[DESCREVA AQUI]
 ```
