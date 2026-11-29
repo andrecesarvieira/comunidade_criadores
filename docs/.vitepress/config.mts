@@ -48,11 +48,14 @@ export default withMermaid(defineConfig({
               { text: 'Prompts Visuais e Thumbnails', link: '/03-imagem-e-design/prompts-visuais-e-thumbnails' },
               { text: '04. Vídeo e Animação', link: '/04-video-e-animacao/' },
               { text: 'Geração e Edição de Vídeo', link: '/04-video-e-animacao/geracao-e-edicao-de-video' },
+              { text: 'Playbook: Whisper, Legendas e Cortes', link: '/04-video-e-animacao/playbook-whisper-legendas-e-cortes' },
               { text: 'Lives, Dublagem e Acessibilidade', link: '/04-video-e-animacao/lives-dublagem-e-acessibilidade' },
               { text: '05. Áudio e Voz', link: '/05-audio-e-voz/' },
+              { text: 'Playbook: Áudio de Estúdio R$ 0', link: '/05-audio-e-voz/playbook-audio-estudio-gratis' },
               { text: 'Limpeza, TTS e Podcasts', link: '/05-audio-e-voz/audio-limpeza-tts-e-podcasts' },
               { text: 'Música, Trilhas e SFX', link: '/05-audio-e-voz/musica-trilhas-e-sfx' },
               { text: '06. Automação e Agentes', link: '/06-automacao-e-agentes/' },
+              { text: 'Playbook: n8n Repurposing (JSON)', link: '/06-automacao-e-agentes/playbook-n8n-repurposing' },
               { text: 'Repurposing e Fluxos n8n', link: '/06-automacao-e-agentes/repurposing-e-fluxos-n8n' }
             ]
           },

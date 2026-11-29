@@ -1,0 +1,102 @@
+{
+  "name": "IA para Criadores — Repurposing 1 para 5 (Com Aprovação Humana)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "node-trigger-1",
+      "name": "Executar Manualmente",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-1",
+              "name": "titulo_original",
+              "value": "Como limpar áudio gravado no celular de graça",
+              "type": "string"
+            },
+            {
+              "id": "cfg-2",
+              "name": "tom_de_voz",
+              "value": "Direto, prático, honesto, em PT-BR, sem clichês de IA e sem exageros motivacionais.",
+              "type": "string"
+            },
+            {
+              "id": "cfg-3",
+              "name": "transcricao",
+              "value": "COLE AQUI A TRANSCRIÇÃO DO SEU VÍDEO, PODCAST OU ARTIGO.",
+              "type": "string"
+            },
+            {
+              "id": "cfg-4",
+              "name": "gemini_api_key",
+              "value": "SUA_GEMINI_API_KEY_AQUI",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-set-2",
+      "name": "Entrada e Tom de Voz",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={{ $json.gemini_api_key }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Você é meu co-editor de conteúdo. Tom de voz: {{ $json.tom_de_voz }}.\\n\\nA partir do material abaixo, gere APENAS um JSON válido com as chaves: linkedin (string até 180 palavras), thread (array de 5 strings curtas), carrossel (array de 7 objetos {slide, titulo, texto}), shorts (array de 2 roteiros de 45s), newsletter (string 400 palavras).\\n\\nNÃO invente fatos fora do material original.\\n\\nTítulo: {{ $json.titulo_original }}\\nMaterial:\\n{{ $json.transcricao }}\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"responseMimeType\": \"application/json\"\n  }\n}",
+        "options": {}
+      },
+      "id": "node-http-3",
+      "name": "Gerar 5 Formatos (Gemini API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\nconst parsed = JSON.parse(raw);\nreturn [{\n  json: {\n    status_revisao: 'AGUARDANDO_APROVACAO_HUMANA',\n    gerado_em: new Date().toISOString(),\n    ...parsed\n  }\n}];"
+      },
+      "id": "node-code-4",
+      "name": "Estruturar Saída JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [980, 300]
+    },
+    {
+      "parameters": {},
+      "id": "node-review-5",
+      "name": "Porta de Aprovação Humana (Conecte Notion / Telegram / Sheets)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1240, 300]
+    }
+  ],
+  "connections": {
+    "Executar Manualmente": {
+      "main": [[{ "node": "Entrada e Tom de Voz", "type": "main", "index": 0 }]]
+    },
+    "Entrada e Tom de Voz": {
+      "main": [[{ "node": "Gerar 5 Formatos (Gemini API)", "type": "main", "index": 0 }]]
+    },
+    "Gerar 5 Formatos (Gemini API)": {
+      "main": [[{ "node": "Estruturar Saída JSON", "type": "main", "index": 0 }]]
+    },
+    "Estruturar Saída JSON": {
+      "main": [[{ "node": "Porta de Aprovação Humana (Conecte Notion / Telegram / Sheets)", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

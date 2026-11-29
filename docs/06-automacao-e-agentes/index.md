@@ -12,6 +12,7 @@ Quando seu processo editorial já funciona manualmente, automações e agentes d
 
 ## Guias disponíveis
 
+- [**Playbook: Automação n8n de Repurposing (1 → 5) com JSON Pronto**](./playbook-n8n-repurposing) — Blueprint `.json` importável no n8n local com porta de aprovação humana.
 - [**Repurposing (1 → 10) e Fluxos Automatizados com n8n**](./repurposing-e-fluxos-n8n) — Arquitetura com *human-in-the-loop* e radar automatizado de pesquisa.
 
 ## Tópicos desta seção
