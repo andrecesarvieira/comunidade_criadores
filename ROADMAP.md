@@ -14,15 +14,15 @@ Este roadmap acompanha a evolução da base de conhecimento. Itens marcados com 
 - [x] Catálogo inicial de ferramentas gratuitas, freemium e open-source em `07-ferramentas`
 - [x] Primeiros workflows ponta a ponta em `09-workflows-praticos`
 
-## Fase 2 — Profundidade e Automação Inteligente (Próxima)
+## Fase 2 — Playbooks Cirúrgicos, Blueprints e Auditoria de Vídeos (Concluída)
 
-- [ ] Guias completos de roteiros (YouTube, Reels/TikTok, Newsletter, LinkedIn)
-- [ ] Guia prático de thumbnails e consistência visual
-- [ ] Guia de edição de vídeo assistida por IA e cortes automáticos
-- [ ] Guia de limpeza de áudio, narração e podcasts
-- [ ] 5 workflows ponta a ponta em `09-workflows-praticos`
+- [x] Central de Blueprints baixáveis (ComfyUI Flux `.json`, n8n Repurposing `.json`, n8n Radar RSS `.json`, script `processar-video.sh`, `manual-tom-de-voz.md`, `calculadora-viabilidade-canal.csv`)
+- [x] Playbooks técnicos com parâmetros exatos: Ollama + Open WebUI, Pesquisa/Fact-Checking, Newsletter/LinkedIn, ComfyUI + Flux, Photopea Thumbnails, OBS Studio, DaVinci Resolve, Whisper/Auto-Editor, Áudio `-14 LUFS`, TTS Local e n8n
+- [x] Pipeline automatizado de pesquisa e auditoria de transcrição integral no YouTube (PT-BR e EN)
+- [x] Glossário completo A–Z com 43 termos técnicos
+- [x] Biblioteca expandida com 19 prompts prontos para copiar
 
-## Fase 3 — Automação, Escala e Comunidade
+## Fase 3 — Escala, Comunidade e Internacionalização (Próxima)
 
 - [ ] Templates prontos de fluxos n8n / Make em `06-automacao-e-agentes`
 - [ ] Automação de alerta para revisão de artigos com mais de 6 meses

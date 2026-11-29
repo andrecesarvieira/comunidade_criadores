@@ -13,6 +13,7 @@ O maior erro ao usar IA para escrever é aceitar a primeira resposta. Esta seç�
 ## Guias disponíveis
 
 - [**Roteiros para YouTube e Vídeos Curtos**](./roteiros-youtube-e-videos-curtos) — Estruturas de retenção e roteiro em 2 colunas.
+- [**Playbook: Newsletters, Artigos e LinkedIn Autoral**](./playbook-newsletter-e-linkedin) — Fluxo semanal em 45 minutos + template baixável de Manual de Tom de Voz.
 - [**Tom de Voz e Desrobotização**](./tom-de-voz-e-desrobotizacao) — Clichês de IA para cortar e checklist antes de publicar.
 
 ## Tópicos desta seção

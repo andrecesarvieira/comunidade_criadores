@@ -17,7 +17,7 @@ const maxAgeMs = maxAgeDays * 24 * 60 * 60 * 1000
 const walk = (dir) => {
   const files = []
   for (const entry of readdirSync(dir)) {
-    if (entry.startsWith('.')) continue
+    if (entry.startsWith('.') || entry === 'public') continue
     const full = join(dir, entry)
     if (statSync(full).isDirectory()) files.push(...walk(full))
     else if (entry.endsWith('.md')) files.push(full)

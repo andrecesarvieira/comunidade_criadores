@@ -12,6 +12,7 @@ Este catálogo é mantido com foco em **utilidade real**, não em hype. Cada fer
 
 ## Guias principais
 
+- [**Central de Blueprints, Scripts e Templates Gratuitos**](./central-de-blueprints) — Todos os arquivos `.json` (n8n e ComfyUI), scripts `.sh`, templates e planilha CSV para baixar em 1 clique.
 - [**Catálogo Inicial: Ferramentas Gratuitas, Freemium e Open-Source**](./catalogo-gratuito-e-freemium) — Comparativo prático por categoria sem links de afiliado.
 - [**Vídeos Brasileiros Auditados pela Transcrição Integral**](./videos-auditados) — Lista gerada automaticamente após auditoria completa de transcrição, descrição e links.
 - [**Canais e Referências Confiáveis no YouTube (Sem Venda de Curso)**](./referencias-e-canais-youtube) — Curadoria de canais educacionais, oficiais e open-source.

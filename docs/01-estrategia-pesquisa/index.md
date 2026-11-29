@@ -13,6 +13,7 @@ Usar IA antes de ligar a câmera ou abrir o editor evita bloqueio criativo e aum
 ## Guias disponíveis
 
 - [**Nicho, Persona e Pesquisa de Pautas**](./nicho-persona-e-pautas) — Mineração de dores reais em comentários e matriz editorial.
+- [**Playbook: Pesquisa Profunda e Verificação de Fatos**](./playbook-pesquisa-e-verificacao) — Extração de comentários com `yt-dlp`, protocolo anti-alucinação e planilha de viabilidade.
 - [**SEO e AEO com IA**](./seo-e-aeo-com-ia) — Como aparecer no Google e em respostas sintetizadas por IA.
 - [**Análise de Métricas, CTR e Retenção com IA**](./analytics-e-retencao-com-ia) — Como ler gráficos do YouTube Studio/Instagram e transformar dados em melhorias reais.
 

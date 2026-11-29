@@ -13,6 +13,7 @@ Todos os prompts desta biblioteca seguem um padrão claro: **objetivo**, **quand
 ## Acesso rápido
 
 - [**Biblioteca Completa de Prompts Prontos para Copiar**](./biblioteca-de-prompts) — Prompts testados de pesquisa, títulos, roteiros, newsletters, thumbnails, auditoria crítica e repurposing.
+- [**10 Prompts Avançados por Formato e Tarefa Real**](./prompts-por-nicho-e-formato) — Tradução de `.srt`, capítulos do YouTube, destilador de PDFs, roteiro documental e proposta B2B honesta.
 
 ## Categorias
 

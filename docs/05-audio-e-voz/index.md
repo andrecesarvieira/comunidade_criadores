@@ -13,6 +13,7 @@ tags: [audio, voz, tts, podcast, trilha-sonora]
 ## Guias disponíveis
 
 - [**Playbook: Áudio de Estúdio R\$ 0 (Audacity + FFmpeg)**](./playbook-audio-estudio-gratis) — Parâmetros exatos passo a passo e comando único para `-14 LUFS`.
+- [**Playbook: Narração por IA (TTS) Gratuita e Local**](./playbook-tts-local-gratis) — Kokoro, Piper, F5-TTS e Edge-TTS com preparação de texto para entonação natural.
 - [**Limpeza de Áudio, Narração (TTS) e Podcasts**](./audio-limpeza-tts-e-podcasts) — Áudio limpo em `-14 LUFS`, TTS natural e pipeline de podcast.
 - [**Música, Trilhas Sonoras e Efeitos Sonoros (SFX)**](./musica-trilhas-e-sfx) — Como gerar trilhas sem Content ID, regras de licença e mixagem voz vs. música.
 

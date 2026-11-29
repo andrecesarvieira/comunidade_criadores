@@ -16,51 +16,79 @@ export default withMermaid(defineConfig({
       themeConfig: {
         nav: [
           { text: 'Comece Aqui', link: '/00-fundamentos/' },
-          { text: 'Trilhas', link: '/trilhas/' },
-          { text: 'Canais Dark & Avatares', link: '/11-canais-dark-e-avatares/' },
+          { text: 'Blueprints', link: '/07-ferramentas/central-de-blueprints' },
+          { text: 'Sem Paywall', link: '/11-canais-dark-e-avatares/' },
           { text: 'Prompts', link: '/08-prompts-e-templates/' },
-          { text: 'Ferramentas', link: '/07-ferramentas/' }
+          { text: 'Vídeos Auditados', link: '/07-ferramentas/videos-auditados' }
         ],
 
         sidebar: [
           {
-            text: 'Guia Inicial',
+            text: 'Guia Inicial & Fundamentos',
+            collapsed: false,
             items: [
               { text: 'Trilhas de Aprendizado', link: '/trilhas/' },
               { text: '00. Fundamentos (Visão Geral)', link: '/00-fundamentos/' },
               { text: 'Modelos, Capacidades e Custos', link: '/00-fundamentos/modelos-capacidades-e-custos' },
               { text: 'IA Local e Hardware (VRAM)', link: '/00-fundamentos/ia-local-e-hardware' },
+              { text: 'Playbook: Ollama + Open WebUI', link: '/00-fundamentos/playbook-ollama-ia-local' },
               { text: 'Engenharia de Prompt na Prática', link: '/00-fundamentos/engenharia-de-prompt' },
               { text: 'Ética, Direitos Autorais e Regras', link: '/00-fundamentos/etica-direitos-autorais-e-transparencia' }
             ]
           },
           {
-            text: 'Jornada de Criação',
+            text: 'Estratégia & Escrita',
+            collapsed: false,
             items: [
               { text: '01. Estratégia e Pesquisa', link: '/01-estrategia-pesquisa/' },
               { text: 'Nicho, Persona e Pautas', link: '/01-estrategia-pesquisa/nicho-persona-e-pautas' },
+              { text: 'Playbook: Pesquisa e Fact-Checking', link: '/01-estrategia-pesquisa/playbook-pesquisa-e-verificacao' },
               { text: 'SEO e AEO com IA', link: '/01-estrategia-pesquisa/seo-e-aeo-com-ia' },
               { text: 'Analytics, CTR e Retenção', link: '/01-estrategia-pesquisa/analytics-e-retencao-com-ia' },
               { text: '02. Texto e Roteiros', link: '/02-texto-e-roteiros/' },
               { text: 'Roteiros (YouTube e Curtos)', link: '/02-texto-e-roteiros/roteiros-youtube-e-videos-curtos' },
-              { text: 'Tom de Voz e Desrobotização', link: '/02-texto-e-roteiros/tom-de-voz-e-desrobotizacao' },
+              { text: 'Playbook: Newsletter e LinkedIn', link: '/02-texto-e-roteiros/playbook-newsletter-e-linkedin' },
+              { text: 'Tom de Voz e Desrobotização', link: '/02-texto-e-roteiros/tom-de-voz-e-desrobotizacao' }
+            ]
+          },
+          {
+            text: 'Imagem, Vídeo & Áudio (Playbooks)',
+            collapsed: false,
+            items: [
               { text: '03. Imagem e Design', link: '/03-imagem-e-design/' },
+              { text: 'Playbook: ComfyUI + Flux (JSON)', link: '/03-imagem-e-design/playbook-comfyui-flux-local' },
+              { text: 'Playbook: Thumbnail no Photopea', link: '/03-imagem-e-design/playbook-thumbnail-photopea' },
               { text: 'Prompts Visuais e Thumbnails', link: '/03-imagem-e-design/prompts-visuais-e-thumbnails' },
               { text: '04. Vídeo e Animação', link: '/04-video-e-animacao/' },
-              { text: 'Geração e Edição de Vídeo', link: '/04-video-e-animacao/geracao-e-edicao-de-video' },
+              { text: 'Playbook: DaVinci Resolve Grátis', link: '/04-video-e-animacao/playbook-davinci-resolve-criadores' },
+              { text: 'Playbook: OBS Studio + Microfone', link: '/04-video-e-animacao/playbook-obs-microfone-e-gravacao' },
               { text: 'Playbook: Whisper, Legendas e Cortes', link: '/04-video-e-animacao/playbook-whisper-legendas-e-cortes' },
+              { text: 'Geração e Edição de Vídeo', link: '/04-video-e-animacao/geracao-e-edicao-de-video' },
               { text: 'Lives, Dublagem e Acessibilidade', link: '/04-video-e-animacao/lives-dublagem-e-acessibilidade' },
               { text: '05. Áudio e Voz', link: '/05-audio-e-voz/' },
               { text: 'Playbook: Áudio de Estúdio R$ 0', link: '/05-audio-e-voz/playbook-audio-estudio-gratis' },
+              { text: 'Playbook: TTS Local Gratuito', link: '/05-audio-e-voz/playbook-tts-local-gratis' },
               { text: 'Limpeza, TTS e Podcasts', link: '/05-audio-e-voz/audio-limpeza-tts-e-podcasts' },
-              { text: 'Música, Trilhas e SFX', link: '/05-audio-e-voz/musica-trilhas-e-sfx' },
+              { text: 'Música, Trilhas e SFX', link: '/05-audio-e-voz/musica-trilhas-e-sfx' }
+            ]
+          },
+          {
+            text: 'Automação & Workflows',
+            collapsed: false,
+            items: [
               { text: '06. Automação e Agentes', link: '/06-automacao-e-agentes/' },
               { text: 'Playbook: n8n Repurposing (JSON)', link: '/06-automacao-e-agentes/playbook-n8n-repurposing' },
-              { text: 'Repurposing e Fluxos n8n', link: '/06-automacao-e-agentes/repurposing-e-fluxos-n8n' }
+              { text: 'Playbook: n8n Radar RSS (JSON)', link: '/06-automacao-e-agentes/playbook-n8n-radar-pautas' },
+              { text: 'Repurposing e Fluxos n8n', link: '/06-automacao-e-agentes/repurposing-e-fluxos-n8n' },
+              { text: '09. Workflows Práticos', link: '/09-workflows-praticos/' },
+              { text: 'Do Tema ao Vídeo no YouTube', link: '/09-workflows-praticos/do-tema-ao-video-youtube' },
+              { text: '1 Podcast em 10 Peças', link: '/09-workflows-praticos/podcast-em-10-pecas' },
+              { text: '7 Vídeos Curtos em 1 Tarde', link: '/09-workflows-praticos/workflow-shorts-e-reels-em-lote' }
             ]
           },
           {
             text: 'Sem Paywall (Anti-Hype)',
+            collapsed: false,
             items: [
               { text: '11. Visão Geral (Manifesto)', link: '/11-canais-dark-e-avatares/' },
               { text: 'Monetização Real para Criadores', link: '/11-canais-dark-e-avatares/monetizacao-real-para-criadores' },
@@ -74,18 +102,18 @@ export default withMermaid(defineConfig({
             ]
           },
           {
-            text: 'Recursos Práticos',
+            text: 'Recursos, Blueprints & Prompts',
+            collapsed: false,
             items: [
+              { text: 'Central de Blueprints (Downloads)', link: '/07-ferramentas/central-de-blueprints' },
               { text: '07. Catálogo de Ferramentas', link: '/07-ferramentas/' },
               { text: 'Comparativo Gratuito & Freemium', link: '/07-ferramentas/catalogo-gratuito-e-freemium' },
               { text: 'Vídeos Auditados (Transcrição)', link: '/07-ferramentas/videos-auditados' },
               { text: 'Canais Confiáveis no YouTube', link: '/07-ferramentas/referencias-e-canais-youtube' },
               { text: '08. Prompts e Templates', link: '/08-prompts-e-templates/' },
               { text: 'Biblioteca de Prompts Prontos', link: '/08-prompts-e-templates/biblioteca-de-prompts' },
-              { text: '09. Workflows Práticos', link: '/09-workflows-praticos/' },
-              { text: 'Do Tema ao Vídeo no YouTube', link: '/09-workflows-praticos/do-tema-ao-video-youtube' },
-              { text: '1 Podcast em 10 Peças', link: '/09-workflows-praticos/podcast-em-10-pecas' },
-              { text: '10. Glossário', link: '/10-glossario/' }
+              { text: '10 Prompts Avançados por Formato', link: '/08-prompts-e-templates/prompts-por-nicho-e-formato' },
+              { text: '10. Glossário Completo (A–Z)', link: '/10-glossario/' }
             ]
           }
         ],

@@ -1,0 +1,7 @@
+Cenario,Formato,Views_Mensais,RPM_Estimado_BRL,Receita_Bruta_AdSense_BRL,Custo_Ferramentas_IA_BRL,Horas_Trabalhadas_Mes,Resultado_Liquido_BRL,Valor_Por_Hora_BRL
+Validacao_Zero_Custo,YouTube_Longo,10000,10,100,0,25,100,4.00
+Canal_Medio_BR,YouTube_Longo,100000,12,1200,120,40,1080,27.00
+Canal_Consolidado_BR,YouTube_Longo,350000,15,5250,150,60,5100,85.00
+Shorts_Iniciante,YouTube_Shorts,300000,0.25,75,200,40,-125,-3.13
+Shorts_Escala,YouTube_Shorts,3000000,0.30,900,300,60,600,10.00
+Servico_B2B_Cortes_2_Clientes,Servico_Mensal,0,0,3000,120,30,2880,96.00

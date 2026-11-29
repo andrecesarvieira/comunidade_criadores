@@ -10,11 +10,11 @@ hero:
       text: Comece pelos Fundamentos
       link: /00-fundamentos/
     - theme: alt
+      text: Central de Blueprints (JSON / Scripts)
+      link: /07-ferramentas/central-de-blueprints
+    - theme: alt
       text: Canais Dark & Avatares (Grátis)
       link: /11-canais-dark-e-avatares/
-    - theme: alt
-      text: Ver Trilhas de Aprendizado
-      link: /trilhas/
 
 features:
   - icon: 🎯

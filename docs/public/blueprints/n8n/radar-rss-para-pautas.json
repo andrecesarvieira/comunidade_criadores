@@ -1,0 +1,76 @@
+{
+  "name": "IA para Criadores — Radar Semanal RSS para Pautas",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "triggerAtDay": [1], "triggerAtHour": 8 }]
+        }
+      },
+      "id": "radar-1",
+      "name": "Toda Segunda às 08h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://huggingface.co/blog/feed.xml"
+      },
+      "id": "radar-2",
+      "name": "Ler Feed RSS",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().slice(0, 10).map((i, idx) => `${idx + 1}. ${i.json.title} (${i.json.link})`).join('\\n');\nreturn [{ json: { lista_noticias: items, gemini_api_key: 'SUA_GEMINI_API_KEY_AQUI', nicho: 'criadores de conteúdo que usam IA' } }];"
+      },
+      "id": "radar-3",
+      "name": "Agrupar Top 10 Itens",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={{ $json.gemini_api_key }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Você é curador editorial para {{ $json.nicho }}. Analise os títulos abaixo e selecione APENAS os 3 mais relevantes para virar vídeo ou artigo prático. Para cada um retorne JSON {titulo_original, link, angulo_de_pauta, gancho_3s}.\\n\\nItens:\\n{{ $json.lista_noticias }}\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"responseMimeType\": \"application/json\"\n  }\n}",
+        "options": {}
+      },
+      "id": "radar-4",
+      "name": "Filtrar Pautas (Gemini API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 300]
+    },
+    {
+      "parameters": {},
+      "id": "radar-5",
+      "name": "Enviar para Telegram / Notion / E-mail",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1200, 300]
+    }
+  ],
+  "connections": {
+    "Toda Segunda às 08h": {
+      "main": [[{ "node": "Ler Feed RSS", "type": "main", "index": 0 }]]
+    },
+    "Ler Feed RSS": {
+      "main": [[{ "node": "Agrupar Top 10 Itens", "type": "main", "index": 0 }]]
+    },
+    "Agrupar Top 10 Itens": {
+      "main": [[{ "node": "Filtrar Pautas (Gemini API)", "type": "main", "index": 0 }]]
+    },
+    "Filtrar Pautas (Gemini API)": {
+      "main": [[{ "node": "Enviar para Telegram / Notion / E-mail", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
