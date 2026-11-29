@@ -18,7 +18,7 @@ Para quem quer sair do básico e usar IA sem gastar dinheiro à toa nem gerar co
 2. [Engenharia de Prompt na Prática](/00-fundamentos/engenharia-de-prompt)
 3. [Playbook: Pesquisa Profunda e Verificação de Fatos](/01-estrategia-pesquisa/playbook-pesquisa-e-verificacao)
 4. [Tom de Voz e Desrobotização](/02-texto-e-roteiros/tom-de-voz-e-desrobotizacao)
-5. [Checklist Anti-Ilusão](/11-canais-dark-e-avatares/detector-de-promessas-falsas)
+5. [Checklist Anti-Ilusão](/11-canais-dark/detector-de-promessas-falsas)
 6. [Glossário Completo (A–Z)](/10-glossario/)
 
 ## 2. Criador de Vídeos (YouTube, Reels, TikTok e Shorts)
@@ -47,18 +47,24 @@ Para quem quer sair do básico e usar IA sem gastar dinheiro à toa nem gerar co
 5. [Playbook: n8n Radar RSS de Pautas (com JSON)](/06-automacao-e-agentes/playbook-n8n-radar-pautas)
 6. [Central de Blueprints e Downloads](/07-ferramentas/central-de-blueprints)
 
-## 5. Canal Dark & Avatar Digital (Sem Paywall e Sem Ilusão)
+## 5. Canais Dark / Faceless (Sem Paywall e Sem Ilusão)
 
-1. [Checklist Anti-Ilusão (Antes de Gastar R$ 1)](/11-canais-dark-e-avatares/detector-de-promessas-falsas)
-2. [Custos Reais e Matemática de Break-Even](/11-canais-dark-e-avatares/custos-reais-canal-dark-e-avatar)
-3. [Políticas de Monetização, Conteúdo Repetitivo e Rotulagem de IA](/11-canais-dark-e-avatares/politicas-monetizacao-e-desmonetizacao)
-4. [Playbook Completo: Do Zero ao Primeiro Vídeo de Canal Dark (R$ 0)](/11-canais-dark-e-avatares/playbook-canal-dark-do-zero)
-5. [Playbook Completo: Avatar Digital na Prática (Nuvem vs. Local)](/11-canais-dark-e-avatares/playbook-avatar-digital-na-pratica)
-6. [Monetização Real e Sustentável para Criadores](/11-canais-dark-e-avatares/monetizacao-real-para-criadores)
+1. [Checklist Anti-Ilusão (Antes de Gastar R$ 1)](/11-canais-dark/detector-de-promessas-falsas)
+2. [Custos Reais e Calculadora Interativa de Break-Even](/11-canais-dark/custos-reais-canal-dark-e-avatar)
+3. [Políticas de Monetização, Conteúdo Repetitivo e Rotulagem de IA](/11-canais-dark/politicas-monetizacao-e-desmonetizacao)
+4. [Playbook Completo: Do Zero ao Primeiro Vídeo de Canal Dark (R$ 0)](/11-canais-dark/playbook-canal-dark-do-zero)
+5. [Monetização Real e Sustentável para Criadores](/11-canais-dark/monetizacao-real-para-criadores)
 
-## 6. Criação 100% pelo Celular (Sem PC — R$ 0)
+## 6. Avatares Digitais e Influenciadores IA (Sem Paywall)
 
-1. [Visão Geral: O que Dá e Não Dá no Smartphone](/12-criacao-pelo-celular/)
-2. [Playbook: Gravação, Luz de Janela e Áudio Limpo no Celular](/12-criacao-pelo-celular/playbook-gravacao-e-audio-celular)
-3. [Playbook: Edição, Legendas, Thumbnails e IA no Celular](/12-criacao-pelo-celular/playbook-edicao-legendas-e-thumbnails-celular)
+1. [Visão Geral: O que é Possível vs. Impossível em Avatares](/12-avatares-digitais/)
+2. [Avatar Digital: Clone Real vs. Personagem Fictício e Ética](/12-avatares-digitais/avatar-autoridade-digital)
+3. [Playbook Completo: Avatar Digital na Prática (Nuvem vs. Local)](/12-avatares-digitais/playbook-avatar-digital-na-pratica)
+4. [Vídeos UGC e Anúncios de Produtos com IA](/12-avatares-digitais/ugc-e-anuncios-com-ia)
+
+## 7. Criação 100% pelo Celular (Sem PC — R$ 0)
+
+1. [Visão Geral: O que Dá e Não Dá no Smartphone](/13-criacao-pelo-celular/)
+2. [Playbook: Gravação, Luz de Janela e Áudio Limpo no Celular](/13-criacao-pelo-celular/playbook-gravacao-e-audio-celular)
+3. [Playbook: Edição, Legendas, Thumbnails e IA no Celular](/13-criacao-pelo-celular/playbook-edicao-legendas-e-thumbnails-celular)
 4. [Workflow: 7 Vídeos Curtos Autorais em 1 Tarde](/09-workflows-praticos/workflow-shorts-e-reels-em-lote)

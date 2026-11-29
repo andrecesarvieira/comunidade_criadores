@@ -10,11 +10,11 @@ hero:
       text: Comece pelos Fundamentos
       link: /00-fundamentos/
     - theme: alt
-      text: Central de Blueprints (JSON / Scripts)
-      link: /07-ferramentas/central-de-blueprints
+      text: Canais Dark (R$ 0)
+      link: /11-canais-dark/
     - theme: alt
-      text: Canais Dark & Avatares (Grátis)
-      link: /11-canais-dark-e-avatares/
+      text: Avatares Digitais (Grátis)
+      link: /12-avatares-digitais/
 
 features:
   - icon: 🎯
@@ -40,8 +40,9 @@ features:
 | Seu objetivo agora | Melhor ponto de partida |
 | :--- | :--- |
 | **Quero entender o que a IA faz bem, o que NÃO faz e quanto custa** | [Mapa Real de Modelos, Capacidades e Custos](/00-fundamentos/modelos-capacidades-e-custos) |
-| **Quero fazer Canal Dark ou Avatar Digital sem cair em golpe** | [Playbook Canal Dark R$ 0](/11-canais-dark-e-avatares/playbook-canal-dark-do-zero) · [Playbook Avatar Digital](/11-canais-dark-e-avatares/playbook-avatar-digital-na-pratica) · [Calculadora Interativa de Custos](/11-canais-dark-e-avatares/custos-reais-canal-dark-e-avatar) |
-| **Só tenho celular (não tenho PC) e quero começar gastando R$ 0** | [Seção 12 — Criação 100% pelo Celular](/12-criacao-pelo-celular/) |
+| **Quero criar um Canal Dark sem cair em golpe ou desmonetização** | [Seção 11 — Canais Dark](/11-canais-dark/) · [Playbook R$ 0](/11-canais-dark/playbook-canal-dark-do-zero) · [Calculadora Interativa](/11-canais-dark/custos-reais-canal-dark-e-avatar) |
+| **Quero criar um Avatar Digital / Clone IA (Nuvem ou Local)** | [Seção 12 — Avatares Digitais](/12-avatares-digitais/) · [Playbook Avatar Digital](/12-avatares-digitais/playbook-avatar-digital-na-pratica) |
+| **Só tenho celular (não tenho PC) e quero começar gastando R$ 0** | [Seção 13 — Criação 100% pelo Celular](/13-criacao-pelo-celular/) |
 | **Quero saber o que roda no meu PC / Placa de Vídeo (VRAM)** | [Simulador Interativo de Hardware e VRAM](/00-fundamentos/ia-local-e-hardware) |
 | **Quero baixar workflows prontos (n8n, ComfyUI, scripts, planilhas)** | [Central de Blueprints e Downloads](/07-ferramentas/central-de-blueprints) |
 | **Quero seguir uma ordem guiada do iniciante ao avançado** | [5 Trilhas de Aprendizado](/trilhas/) |

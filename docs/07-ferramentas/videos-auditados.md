@@ -79,11 +79,16 @@ Nos vídeos marcados como `EN`, clique em **Configurações (⚙️) → Legenda
 | [Como Criar Seu Primeiro Agente de IA no N8N: Tutorial Completo para Iniciantes](https://www.youtube.com/watch?v=iFDukMTw4Go) | Luciana Papini - Automação com IA | 🇧🇷 PT | ~20 min | ✅ 3974 palavras | 2026-04-29 |
 | [n8n AI Agent Tutorial for Beginners 2026 - Step by Step](https://www.youtube.com/watch?v=PfdnYe2690E) | Metics Media | 🇺🇸 EN | ~24 min | ✅ 4452 palavras | 2025-07-21 |
 
-## 11. Políticas, Canais Dark e Avatares Open-Source
+## 11. Canais Dark e Políticas de Monetização
 
 | Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [YouTube Reused Content Policy — Explained!](https://www.youtube.com/watch?v=YPrCfgbX71E) | Creator Insider | 🇺🇸 EN | ~4 min | ✅ 632 palavras | 2024-04-25 |
 | [CONTEÚDO REUTILIZADO:  O Erro que Não Deixa Você Monetizar no Youtube](https://www.youtube.com/watch?v=2u6tiNocB78) | Big Marcos Tutorial | 🇧🇷 PT | ~6 min | ✅ 1017 palavras | 2026-10-11 |
 | [Conteúdo Reutilizado no YouTube - Como Fazer a Contestação - Passo a Passo](https://www.youtube.com/watch?v=x67LWn9BUHc) | Rodrigo Gomes  | 🇧🇷 PT | ~6 min | ✅ 1225 palavras | 2024-10-30 |
+
+## 12. Avatares Digitais, Consistência Facial e Lip-Sync
+
+| Vídeo | Canal | Idioma | Duração | Transcrição Auditada | Publicado em |
+| :--- | :--- | :--- | :--- | :--- | :--- |
 | [Como Criar um Avatar com IA e Sincronia Labial GRÁTIS (Passo a Passo Completo!)](https://www.youtube.com/watch?v=rPNLHBT8Kus) | Enzo IA | 🇧🇷 PT | ~18 min | ✅ 3474 palavras | 2025-06-16 |

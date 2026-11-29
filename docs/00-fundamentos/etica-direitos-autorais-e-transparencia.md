@@ -18,7 +18,7 @@ Usar IA com transparência protege **sua audiência, sua reputação e a monetiz
 
 | Plataforma | O que exige hoje |
 | :--- | :--- |
-| **YouTube** | Exige marcar **Conteúdo alterado ou sintético** em cenas fotorrealistas de pessoas reais ou eventos sintéticos realistas. Penaliza monetização de canais de conteúdo repetitivo/inautêntico (*AI slop*). Veja o guia completo em [Políticas de Monetização](/11-canais-dark-e-avatares/politicas-monetizacao-e-desmonetizacao). |
+| **YouTube** | Exige marcar **Conteúdo alterado ou sintético** em cenas fotorrealistas de pessoas reais ou eventos sintéticos realistas. Penaliza monetização de canais de conteúdo repetitivo/inautêntico (*AI slop*). Veja o guia completo em [Políticas de Monetização](/11-canais-dark/politicas-monetizacao-e-desmonetizacao). |
 | **TikTok** | Exige ativar o rótulo **AIGC** em mídia realista gerada por IA e lê metadados automáticos (*Content Credentials / C2PA*). |
 | **Instagram / Meta** | Aplica rótulo automático *AI Info* via metadados e exige declaração manual em mídias fotorrealistas sintéticas. |
 | **Amazon KDP** | Exige declarar na publicação se texto, imagens ou tradução foram gerados por IA (*AI-generated*) ou assistidos (*AI-assisted*). |

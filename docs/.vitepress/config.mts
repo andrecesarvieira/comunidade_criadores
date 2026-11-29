@@ -16,9 +16,9 @@ export default withMermaid(defineConfig({
       themeConfig: {
         nav: [
           { text: 'Comece Aqui', link: '/00-fundamentos/' },
+          { text: 'Canais Dark', link: '/11-canais-dark/' },
+          { text: 'Avatares Digitais', link: '/12-avatares-digitais/' },
           { text: 'Blueprints', link: '/07-ferramentas/central-de-blueprints' },
-          { text: 'Sem Paywall', link: '/11-canais-dark-e-avatares/' },
-          { text: 'Prompts', link: '/08-prompts-e-templates/' },
           { text: 'Vídeos Auditados', link: '/07-ferramentas/videos-auditados' }
         ],
 
@@ -76,15 +76,6 @@ export default withMermaid(defineConfig({
             ]
           },
           {
-            text: 'Criação 100% pelo Celular',
-            collapsed: false,
-            items: [
-              { text: '12. Visão Geral (Mobile R$ 0)', link: '/12-criacao-pelo-celular/' },
-              { text: 'Playbook: Gravação, Luz e Áudio', link: '/12-criacao-pelo-celular/playbook-gravacao-e-audio-celular' },
-              { text: 'Playbook: Edição, Legendas e IA', link: '/12-criacao-pelo-celular/playbook-edicao-legendas-e-thumbnails-celular' }
-            ]
-          },
-          {
             text: 'Automação & Workflows',
             collapsed: false,
             items: [
@@ -100,22 +91,38 @@ export default withMermaid(defineConfig({
             ]
           },
           {
-            text: 'Sem Paywall (Canais Dark & Avatares)',
+            text: '11. Canais Dark (Sem Paywall)',
             collapsed: false,
             items: [
-              { text: '11. Visão Geral (Manifesto)', link: '/11-canais-dark-e-avatares/' },
-              { text: 'Playbook: Canal Dark do Zero (R$ 0)', link: '/11-canais-dark-e-avatares/playbook-canal-dark-do-zero' },
-              { text: 'Playbook: Avatar Digital (Nuvem vs Local)', link: '/11-canais-dark-e-avatares/playbook-avatar-digital-na-pratica' },
-              { text: 'Políticas e Desmonetização (YPP/IA)', link: '/11-canais-dark-e-avatares/politicas-monetizacao-e-desmonetizacao' },
-              { text: 'Custos Reais e Break-Even', link: '/11-canais-dark-e-avatares/custos-reais-canal-dark-e-avatar' },
-              { text: 'Monetização Real para Criadores', link: '/11-canais-dark-e-avatares/monetizacao-real-para-criadores' },
-              { text: 'Canal Dark (Resumo)', link: '/11-canais-dark-e-avatares/canal-dark-na-pratica' },
-              { text: 'Avatar Digital (Resumo)', link: '/11-canais-dark-e-avatares/avatar-autoridade-digital' },
-              { text: 'Fábrica de Cortes e Clipes', link: '/11-canais-dark-e-avatares/cortes-e-clipes-virais' },
-              { text: 'E-books, PLRs e Infoprodutos', link: '/11-canais-dark-e-avatares/ebooks-e-infoprodutos-com-ia' },
-              { text: 'Perfis Temáticos e Carrosséis', link: '/11-canais-dark-e-avatares/perfis-tematicos-e-carrosseis' },
-              { text: 'UGC e Anúncios de Produtos', link: '/11-canais-dark-e-avatares/ugc-e-anuncios-com-ia' },
-              { text: 'Checklist Anti-Ilusão', link: '/11-canais-dark-e-avatares/detector-de-promessas-falsas' }
+              { text: 'Visão Geral (Manifesto Dark)', link: '/11-canais-dark/' },
+              { text: 'Playbook: Canal Dark do Zero (R$ 0)', link: '/11-canais-dark/playbook-canal-dark-do-zero' },
+              { text: 'Políticas e Desmonetização (YPP/IA)', link: '/11-canais-dark/politicas-monetizacao-e-desmonetizacao' },
+              { text: 'Custos Reais e Break-Even', link: '/11-canais-dark/custos-reais-canal-dark-e-avatar' },
+              { text: 'Monetização Real para Criadores', link: '/11-canais-dark/monetizacao-real-para-criadores' },
+              { text: 'Canal Dark (Resumo)', link: '/11-canais-dark/canal-dark-na-pratica' },
+              { text: 'Fábrica de Cortes e Clipes', link: '/11-canais-dark/cortes-e-clipes-virais' },
+              { text: 'E-books, PLRs e Infoprodutos', link: '/11-canais-dark/ebooks-e-infoprodutos-com-ia' },
+              { text: 'Perfis Temáticos e Carrosséis', link: '/11-canais-dark/perfis-tematicos-e-carrosseis' },
+              { text: 'Checklist Anti-Ilusão', link: '/11-canais-dark/detector-de-promessas-falsas' }
+            ]
+          },
+          {
+            text: '12. Avatares Digitais (Sem Paywall)',
+            collapsed: false,
+            items: [
+              { text: 'Visão Geral (Avatares IA)', link: '/12-avatares-digitais/' },
+              { text: 'Playbook: Avatar Digital (Nuvem vs Local)', link: '/12-avatares-digitais/playbook-avatar-digital-na-pratica' },
+              { text: 'Avatar Digital (Conceitos e Limites)', link: '/12-avatares-digitais/avatar-autoridade-digital' },
+              { text: 'UGC e Anúncios de Produtos', link: '/12-avatares-digitais/ugc-e-anuncios-com-ia' }
+            ]
+          },
+          {
+            text: '13. Criação 100% pelo Celular',
+            collapsed: false,
+            items: [
+              { text: 'Visão Geral (Mobile R$ 0)', link: '/13-criacao-pelo-celular/' },
+              { text: 'Playbook: Gravação, Luz e Áudio', link: '/13-criacao-pelo-celular/playbook-gravacao-e-audio-celular' },
+              { text: 'Playbook: Edição, Legendas e IA', link: '/13-criacao-pelo-celular/playbook-edicao-legendas-e-thumbnails-celular' }
             ]
           },
           {

@@ -70,12 +70,18 @@
       ]
     },
     {
-      "secao": "11-canais-dark-e-avatares",
-      "tema": "11. Políticas, Canais Dark e Avatares Open-Source",
+      "secao": "11-canais-dark",
+      "tema": "11. Canais Dark e Políticas de Monetização",
       "queries": [
         "youtube altered synthetic content policy explained creator",
         "youtube reused content policy monetization explained",
-        "como evitar conteudo reutilizado monetizacao youtube",
+        "como evitar conteudo reutilizado monetizacao youtube"
+      ]
+    },
+    {
+      "secao": "12-avatares-digitais",
+      "tema": "12. Avatares Digitais, Consistência Facial e Lip-Sync",
+      "queries": [
         "comfyui consistent character ip adapter tutorial",
         "liveportrait comfyui lip sync tutorial local free",
         "como criar avatar ia gratuito tutorial portugues"

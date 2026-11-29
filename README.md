@@ -24,7 +24,9 @@ Este projeto nasceu para ajudar criadores de conteúdo — do iniciante absoluto
 | [08. Prompts e Templates](docs/08-prompts-e-templates/index.md) | 19 prompts testados (básicos e avançados) prontos para copiar |
 | [09. Workflows Práticos](docs/09-workflows-praticos/index.md) | Processos completos ponta a ponta (YouTube, Podcast 1→10, 7 Shorts em 1 Tarde) |
 | [10. Glossário](docs/10-glossario/index.md) | 43 termos de IA, áudio, vídeo e monetização traduzidos (A–Z) |
-| [11. Canais Dark & Avatares (Sem Paywall)](docs/11-canais-dark-e-avatares/index.md) | Playbooks cirúrgicos de Canal Dark e Avatar Digital, políticas YPP, custos reais/break-even e checklist anti-ilusão |
+| [11. Canais Dark (Sem Paywall)](docs/11-canais-dark/index.md) | Playbook cirúrgico de Canal Dark R$ 0, políticas YPP, custos reais/break-even e checklist anti-ilusão |
+| [12. Avatares Digitais (Sem Paywall)](docs/12-avatares-digitais/index.md) | Playbook completo de Avatar Digital (nuvem vs. local ComfyUI/LoRA/Lip-Sync) e UGC com IA |
+| [13. Criação 100% pelo Celular](docs/13-criacao-pelo-celular/index.md) | Gravação, iluminação, áudio limpo, edição, legendas e IA 100% pelo smartphone (R$ 0) |
 
 ---
 
