@@ -1,30 +1,45 @@
 ---
-title: Piloto Prático — Seu Primeiro Vídeo Autoral de ~45 Segundos pelo Celular (R$ 0)
-description: "Passo a passo completo para um iniciante produzir, editar e conferir no próprio smartphone um vídeo autoral de ~45 segundos gastando R$ 0, usando 2 prompts da biblioteca e checklist de verificação."
+title: Gravar um Vídeo de 45 Segundos no Celular (Piloto Prático — R$ 0)
+description: "Passo a passo completo para gravar, editar, colocar legenda e conferir um vídeo autoral de 45 segundos no celular gastando R$ 0 (cerca de 45 minutos de atividade)."
 nivel: iniciante
-ultima_revisao: 2026-11-29
-tags: [piloto, celular, iniciante, video-curto, 45-segundos, prompts, gratuito]
+ultima_revisao: 2026-11-30
+tags: [piloto, celular, iniciante, video-curto, 45-segundos, prompts, gratuito, legendar]
 ---
 
-# Piloto Prático: Seu Primeiro Vídeo Autoral de ~45 Segundos pelo Celular (R$ 0)
+# Gravar um Vídeo de 45 Segundos no Celular (R$ 0)
 
-Este piloto leva você, do zero absoluto, até um **vídeo vertical autoral de aproximadamente 45 segundos** pronto no seu próprio celular, gastando **R$ 0**.
+Este piloto leva você, do zero absoluto, até um **vídeo vertical autoral de cerca de 45 segundos** pronto no seu celular, gastando **R$ 0** e sem instalar modelos de IA.
 
-::: tip Comece por aqui — resumo rápido antes de gravar
-- **Primeiro passo agora:** escolha a dúvida que o vídeo vai responder (pode usar o exemplo de eco no quarto logo abaixo) e abra um chat de IA no celular para gerar o primeiro rascunho de 100 palavras.
-- **Ferramentas necessárias e se exigem conta:**
-  - **Roteiro (na nuvem):** aplicativo ou navegador do **Gemini** (conta Google gratuita), **ChatGPT** (permite testes básicos sem conta; conta gratuita salva histórico) ou **Claude** (conta gratuita).
-  - **Edição no aparelho:** **VN Video Editor** (gratuito, sem marca d'água e **não exige criar conta** para editar e exportar) ou **Edits (Meta)** (gratuito, sem marca d'água, **exige conta Instagram/Meta** e usa a nuvem para gerar legendas).
-:::
+<div class="guia-abertura">
+  <div class="guia-abertura-grid">
+    <div class="guia-abertura-item">
+      <strong>O que você vai produzir</strong>
+      <span>1 vídeo vertical pronto de <strong>~45 segundos</strong> (~100 palavras faladas) com áudio limpo e legendas revisadas.</span>
+    </div>
+    <div class="guia-abertura-item">
+      <strong>Tempo de trabalho e custo</strong>
+      <span><strong>Cerca de 45 minutos de atividade</strong> (roteiro, gravação, edição e revisão) · <strong>R$ 0</strong>.</span>
+    </div>
+    <div class="guia-abertura-item">
+      <strong>Do que precisa</strong>
+      <span>Celular (Android/iOS), luz de janela, chat de IA no navegador (<strong>serviço na nuvem</strong>) e <strong>VN</strong> ou <strong>Edits</strong> (<strong>editor instalado no celular</strong>).</span>
+    </div>
+  </div>
+  <div class="guia-abertura-acao">
+    <span><strong>Primeira ação agora:</strong> escolha a pergunta do vídeo abaixo (ou use o exemplo pronto de eco no quarto) e gere o rascunho de 100 palavras.</span>
+    <a href="#passo-1-tema" class="guia-abertura-btn">Começar pelo passo 1 ↓</a>
+  </div>
+</div>
 
-::: info Não confunda os dois tempos
-- **Duração do vídeo final:** cerca de **45 segundos** (~95 a 110 palavras faladas em ritmo natural).
-- **Tempo estimado da atividade completa:** cerca de **45 minutos** (roteiro, gravação, edição, legendas e revisão no aparelho — conforme o [Playbook de Edição no Celular](./playbook-edicao-legendas-e-thumbnails-celular)).
+::: info Resumo das ferramentas e se exigem conta
+- **Roteiro (serviço na nuvem):** **Gemini** (conta Google gratuita), **ChatGPT** (testes básicos sem conta; conta gratuita salva histórico) ou **Claude** (conta gratuita).
+- **Edição no celular (app instalado no aparelho):** **VN Video Editor** (gratuito, sem marca d'água e **não exige conta**) ou **Edits (Meta)** (gratuito, sem marca d'água, **exige conta Instagram/Meta** e envia o áudio à nuvem para gerar legendas).
+- **IA local no computador:** **não é necessária** neste piloto.
 :::
 
 ---
 
-## 1. Tema simples do piloto e pergunta inicial
+## 1. Tema simples do piloto e pergunta inicial {#passo-1-tema}
 
 Para você não travar escolhendo assunto, este piloto usa um tema universal que qualquer iniciante consegue demonstrar dentro de casa:
 

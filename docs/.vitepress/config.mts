@@ -190,7 +190,7 @@ export default withMermaid(defineConfig({
             ]
           },
           {
-            text: '14. Provedores e Modelos',
+            text: '14. Provedores e Modelos de IA',
             link: '/14-provedores-e-modelos-de-ia/',
             collapsed: true,
             items: [
@@ -220,7 +220,7 @@ export default withMermaid(defineConfig({
         ],
 
         outline: {
-          label: 'Nesta página',
+          label: 'Tópicos deste guia',
           level: [2, 3]
         },
 
@@ -241,7 +241,7 @@ export default withMermaid(defineConfig({
         darkModeSwitchLabel: 'Tema',
         lightModeSwitchTitle: 'Mudar para tema claro',
         darkModeSwitchTitle: 'Mudar para tema escuro',
-        sidebarMenuLabel: 'Explorar guias',
+        sidebarMenuLabel: 'Todos os guias',
         returnToTopLabel: 'Voltar ao topo',
 
         footer: {
@@ -256,16 +256,27 @@ export default withMermaid(defineConfig({
     search: {
       provider: 'local',
       options: {
+        miniSearch: {
+          searchOptions: {
+            fuzzy: 0.15,
+            prefix: true,
+            boost: {
+              title: 6,
+              titles: 4,
+              text: 1
+            }
+          }
+        },
         translations: {
           button: {
-            buttonText: 'Buscar',
-            buttonAriaLabel: 'Buscar na base de conhecimento'
+            buttonText: 'Buscar um guia',
+            buttonAriaLabel: 'Buscar em todos os guias da base'
           },
           modal: {
-            noResultsText: 'Nenhum resultado encontrado para',
+            noResultsText: 'Nenhum guia ou seção encontrado para',
             resetButtonTitle: 'Limpar busca',
             footer: {
-              selectText: 'selecionar',
+              selectText: 'abrir',
               navigateText: 'navegar',
               closeText: 'fechar'
             }

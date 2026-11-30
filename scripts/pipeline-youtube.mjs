@@ -18,6 +18,7 @@ import {
   normalizeEstado,
   priorizarCandidatosDescoberta,
   resolverTopicoVideo,
+  resumirBancoVideos,
   runOptionalSemanticAudit
 } from './lib/curadoria-youtube.mjs'
 
@@ -112,21 +113,7 @@ export function generateDocsPage(db, options = {}) {
   }
 
   const avaliados = new Map(all.map((v) => [v.videoId, avaliarRecomendacaoVideo(v, refDate)]))
-  const referenciasProntas = [...byEstado.CONTEUDO_AUDITADO, ...byEstado.TRIAGEM_AUTOMATICA_CONCLUIDA].filter(
-    (v) => avaliados.get(v.videoId)?.elegivel_trilha_principal
-  )
-
-  const sortReferencia = (a, b) => {
-    const estA = getEffectiveEstado(a) === 'CONTEUDO_AUDITADO' ? 2 : 1
-    const estB = getEffectiveEstado(b) === 'CONTEUDO_AUDITADO' ? 2 : 1
-    if (estB !== estA) return estB - estA
-    const offA = isOfficialOrEducationalChannel(a.canal) ? 1 : 0
-    const offB = isOfficialOrEducationalChannel(b.canal) ? 1 : 0
-    if (offB !== offA) return offB - offA
-    return String(b.data_publicacao || '').localeCompare(String(a.data_publicacao || '')) || a.titulo.localeCompare(b.titulo)
-  }
-
-  const foraFilaAntigoCount = byEstado.EM_REVISAO.filter((v) => v.fora_fila_antigo).length
+  const resumo = resumirBancoVideos(db, refDate)
   const cobertura = buscasConfig ? calcularCoberturaPorTema(db, buscasConfig, refDate) : []
 
   const revisao32 = all
@@ -135,46 +122,47 @@ export function generateDocsPage(db, options = {}) {
 
   const lines = [
     '---',
-    'title: Vídeos de Referência no YouTube (Organizados por Ferramenta e Processo)',
-    'description: "Catálogo prático de vídeos do YouTube em português e inglês para consulta por ferramenta e etapa de criação, sem promessas predatórias e com data de publicação transparente."',
+    'title: Vídeos de Referência no YouTube (Organizados por Tema e Ferramenta)',
+    'description: "Escolha um tema ou ferramenta para ver vídeos gratuitos do YouTube em português e inglês com data de publicação, data de revisão e o que foi verificado."',
     'nivel: todos',
     `ultima_revisao: ${refDate}`,
     'tags: [youtube, brasil, ingles, curadoria, videos-auditados, referencias, tutoriais]',
     '---',
     '',
-    '# Vídeos de Referência no YouTube (PT-BR e EN)',
+    '# Vídeos de Referência no YouTube',
     '',
-    'Esta página reúne **referências práticas para consulta** geradas a partir de `sources/videos-auditados.json` pelo script `scripts/pipeline-youtube.mjs`. O foco é simples: **vídeos que realmente ensinam uma ferramenta ou etapa do processo**, sem promessas irreais de dinheiro fácil e sempre exibindo a data de publicação.',
+    'Escolha o tema abaixo para ver vídeos com **idioma**, **duração**, **publicação**, **revisão** e **o que foi conferido**.',
     '',
-    '## Como ler os selos',
+    '<CatalogoVideos />',
     '',
-    '| Estado | O que significa na prática |',
-    '| :--- | :--- |',
-    `| **${ESTADOS_CURADORIA.CONTEUDO_AUDITADO.icone} ${ESTADOS_CURADORIA.CONTEUDO_AUDITADO.rotulo}** | ${ESTADOS_CURADORIA.CONTEUDO_AUDITADO.descricao} |`,
-    `| **${ESTADOS_CURADORIA.TRIAGEM_AUTOMATICA_CONCLUIDA.icone} ${ESTADOS_CURADORIA.TRIAGEM_AUTOMATICA_CONCLUIDA.rotulo}** | ${ESTADOS_CURADORIA.TRIAGEM_AUTOMATICA_CONCLUIDA.descricao} |`,
-    `| **${ESTADOS_CURADORIA.EM_REVISAO.icone} ${ESTADOS_CURADORIA.EM_REVISAO.rotulo}** | ${ESTADOS_CURADORIA.EM_REVISAO.descricao} |`,
-    `| **${ESTADOS_CURADORIA.REPROVADO.icone} ${ESTADOS_CURADORIA.REPROVADO.rotulo}** | ${ESTADOS_CURADORIA.REPROVADO.descricao} |`,
+    '---',
     '',
-    '::: tip Vídeos em inglês com legendas em português',
-    'Nos vídeos marcados como `🇺🇸 EN`, clique em **Configurações (⚙️) → Legendas → Traduzir automaticamente → Português** no player do YouTube.',
-    ':::',
+    '## Como fazemos a curadoria',
     '',
-    '## Resumo atual do catálogo (`sources/videos-auditados.json`)',
+    'Os vídeos são mantidos na fonte única `sources/videos-auditados.json` pelo script `scripts/pipeline-youtube.mjs`. Os totais e rótulos abaixo são os mesmos exibidos na página inicial:',
     '',
-    `- **Total de vídeos registrados:** ${all.length}`,
-    `- **📚 Referências disponíveis para consulta (✅ + 📚):** **${referenciasProntas.length}** (${byEstado.CONTEUDO_AUDITADO.length} com auditoria detalhada + ${byEstado.TRIAGEM_AUTOMATICA_CONCLUIDA.length} referências aprovadas)`,
-    `- **⚠️ Em revisão / arquivo histórico (>12 meses ou com ressalva técnica):** ${byEstado.EM_REVISAO.length}${foraFilaAntigoCount > 0 ? ` (${foraFilaAntigoCount} tutoriais antigos fora da listagem principal)` : ''}`,
-    `- **❌ Reprovados (promessa predatória, propaganda enganosa ou isca pura de venda):** ${byEstado.REPROVADO.length}`,
+    `- **Total de vídeos no banco:** ${resumo.totalBanco}`,
+    `- **📚 Disponíveis para consulta:** **${resumo.disponiveisConsulta}** (${resumo.auditoriaDetalhada} com **${ESTADOS_CURADORIA.CONTEUDO_AUDITADO.rotulo}** + ${resumo.referenciasAprovadas} como **${ESTADOS_CURADORIA.TRIAGEM_AUTOMATICA_CONCLUIDA.rotulo}** · ${resumo.comTestePratico} com teste prático registrado)`,
+    `- **⚠️ ${ESTADOS_CURADORIA.EM_REVISAO.rotulo}:** ${resumo.emRevisao}${resumo.antigosForaListagem > 0 ? ` (${resumo.antigosForaListagem} tutoriais antigos >12 meses fora da listagem principal)` : ''}`,
+    `- **❌ ${ESTADOS_CURADORIA.REPROVADO.rotulo}s:** ${resumo.reprovados} (descartados por promessa predatória de renda fácil, propaganda enganosa ou funil pesado sem entrega).`,
+    '',
+    '### Diferença entre aprovação prática, auditoria detalhada e teste prático',
+    '',
+    `- **${ESTADOS_CURADORIA.TRIAGEM_AUTOMATICA_CONCLUIDA.icone} ${ESTADOS_CURADORIA.TRIAGEM_AUTOMATICA_CONCLUIDA.rotulo}:** passou na curadoria prática (ensina o tema sem promessas irreais nem propaganda enganosa), pronta para consulta — sem exigir teste manual de cada clique.`,
+    `- **${ESTADOS_CURADORIA.CONTEUDO_AUDITADO.icone} ${ESTADOS_CURADORIA.CONTEUDO_AUDITADO.rotulo}:** recebeu revisão editorial aprofundada com conferência registrada (ex.: leitura da transcrição para fundamentos ou confronto com a documentação oficial vigente).`,
+    '- **Teste prático registrado:** selo exibido apenas quando alguém reproduziu na prática os passos do tutorial na ferramenta atual e registrou a data. Nunca usamos a data de coleta ou build como data de revisão.',
+    '- **Atualidade (janela móvel de 12 meses):** tutoriais de interfaces e ferramentas priorizam vídeos publicados nos últimos 12 meses; aulas de **fundamentos duradouros** permanecem disponíveis independentemente do ano quando sua validade está documentada.',
     ''
   ]
 
-  // Painel de cobertura por ferramenta/processo (meta: 3 vídeos/tema)
+  // Metas de cobertura recolhidas dentro de "Como fazemos a curadoria"
   if (cobertura.length > 0) {
     const temasAtendidos = cobertura.filter((c) => c.faltamParaMeta === 0).length
     lines.push(
-      `## Cobertura por ferramenta e processo (${temasAtendidos}/${cobertura.length} temas com 3+ referências)`,
+      '<details>',
+      `<summary>Ver metas de cobertura por ferramenta e processo (${temasAtendidos}/${cobertura.length} temas com 3+ referências)</summary>`,
       '',
-      '| Tema / Processo | Meta | ✅ Auditados | 📚 Referências aprovadas | Total disponível | Status |',
+      '| Tema / Processo | Meta | ✅ Auditoria detalhada | 📚 Referências aprovadas | Total disponível | Status |',
       '| :--- | :---: | :---: | :---: | :---: | :--- |'
     )
     for (const c of cobertura) {
@@ -184,57 +172,14 @@ export function generateDocsPage(db, options = {}) {
         `| ${c.tema} | ${c.meta} | ${c.auditados} | ${c.triagem} | **${totalDisp}** | ${status} |`
       )
     }
-    lines.push('')
+    lines.push('', '</details>', '')
   }
 
-  // Catálogo principal organizado por ferramenta e processo
-  lines.push(`## 📚 Vídeos de referência por ferramenta e processo (${referenciasProntas.length})`, '')
-  if (buscasConfig?.buscas?.length > 0) {
-    const grupos = buscasConfig.buscas
-    const porTopico = new Map(grupos.map((g) => [g.topico || g.secao, []]))
-    const semTopico = []
-
-    for (const v of referenciasProntas) {
-      const topicoId = resolverTopicoVideo(v, grupos)
-      if (topicoId && porTopico.has(topicoId)) {
-        porTopico.get(topicoId).push(v)
-      } else {
-        semTopico.push(v)
-      }
-    }
-
-    for (const g of grupos) {
-      const topicoId = g.topico || g.secao
-      const lista = (porTopico.get(topicoId) || []).sort(sortReferencia)
-      lines.push(`### ${g.tema} (${lista.length})`, '')
-      if (lista.length === 0) {
-        lines.push('_Nenhuma referência aprovada neste tema até o momento._', '')
-      } else {
-        for (const v of lista) {
-          lines.push(`<RecomendacaoVideo id="${v.videoId}" :mostrar-detalhes="true" />`, '')
-        }
-      }
-    }
-
-    if (semTopico.length > 0) {
-      lines.push(`### Outras referências (${semTopico.length})`, '')
-      for (const v of semTopico.sort(sortReferencia)) {
-        lines.push(`<RecomendacaoVideo id="${v.videoId}" :mostrar-detalhes="true" />`, '')
-      }
-    }
-  } else {
-    for (const v of [...referenciasProntas].sort(sortReferencia)) {
-      lines.push(`<RecomendacaoVideo id="${v.videoId}" :mostrar-detalhes="true" />`, '')
-    }
-  }
-
-  // Seção histórica (revisão de referência f8f6339) recolhida em <details>
+  // Histórico detalhado recolhido
   if (revisao32.length > 0) {
     lines.push(
-      `## 📋 Histórico de revisão detalhada (${revisao32.length} registros)`,
-      '',
       '<details>',
-      '<summary>Abrir tabela de auditoria detalhada dos registros históricos</summary>',
+      `<summary>Ver histórico de revisão detalhada (${revisao32.length} registros históricos)</summary>`,
       '',
       '| # | ID | Vídeo e Canal | Estado atual | Publicação / Nota | Motivo resumido |',
       '| :--- | :--- | :--- | :--- | :--- | :--- |'
@@ -255,15 +200,6 @@ export function generateDocsPage(db, options = {}) {
     }
     lines.push('', '</details>', '')
   }
-
-  // Seção final: Transparência sobre Em Revisão e Reprovados
-  lines.push(
-    `## ⚠️ Em revisão (${byEstado.EM_REVISAO.length}) e ❌ Reprovados (${byEstado.REPROVADO.length})`,
-    '',
-    `- **Em revisão (${byEstado.EM_REVISAO.length}):** vídeos mais antigos (>12 meses de interface sem canal oficial) ou com ressalva técnica aberta. Nenhum deles recebe data falsa de conferência.`,
-    `- **Reprovados (${byEstado.REPROVADO.length}):** vídeos descartados por promessas irreais de renda fácil, propaganda enganosa ou isca pura de venda sem entrega prática (motivos registrados em \`sources/videos-auditados.json\`).`,
-    ''
-  )
 
   const content = lines.join('\n')
   writeFileSync(outPath, content, 'utf8')

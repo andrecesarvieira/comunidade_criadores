@@ -1,64 +1,88 @@
 ---
-title: Playbook — Thumbnail de Alto CTR no Photopea (100% Grátis no Navegador)
-description: Passo a passo direto no Photopea (editor gratuito no navegador) para criar capas legíveis em 1 segundo, com recorte limpo, luz de recorte e teste em miniatura.
+title: Como Fazer Capa (Thumbnail) para YouTube no Photopea — Grátis no Navegador
+description: "Passo a passo gratuito no navegador (Photopea) para fazer capa para YouTube (thumbnail 1280x720) legível no celular, com recorte em 1 clique, contraste e teste em miniatura."
 nivel: iniciante
-ultima_revisao: 2026-11-29
-tags: [playbook, thumbnail, photopea, design, ctr, youtube, gratuito]
+ultima_revisao: 2026-11-30
+tags: [playbook, capa, thumbnail, youtube, photopea, design, ctr, gratuito, navegador]
 ---
 
-# Playbook: Thumbnail de Alto CTR no Photopea (R$ 0)
+# Como Fazer Capa (Thumbnail) para YouTube no Photopea (R$ 0)
 
-- **O que você vai construir:** uma thumbnail profissional `1280×720` com leitura instantânea no celular, sem instalar nada e sem pagar Photoshop.
-- **Ferramenta:** [photopea.com](https://www.photopea.com/) (funciona no navegador, compatível com arquivos `.psd`).
-- **Tempo de execução:** 15 a 20 minutos.
+Crie uma **capa para YouTube (`1280×720`)** chamativa e legível direto no navegador usando o **Photopea** — gratuito, sem precisar instalar Photoshop nem criar conta obrigatória.
+
+<div class="guia-abertura">
+  <div class="guia-abertura-grid">
+    <div class="guia-abertura-item">
+      <strong>O que você vai produzir</strong>
+      <span>1 capa (thumbnail) <code>1280×720</code> em JPG pronta para subir no YouTube Studio, legível até na tela pequena do celular.</span>
+    </div>
+    <div class="guia-abertura-item">
+      <strong>Do que precisa (R$ 0)</strong>
+      <span>Navegador (PC ou celular) + <a href="https://www.photopea.com/" target="_blank" rel="noopener">photopea.com</a> (serviço no navegador, <strong>sem conta obrigatória</strong>) + 1 foto sua ou print limpo.</span>
+    </div>
+    <div class="guia-abertura-item">
+      <strong>Tempo de trabalho</strong>
+      <span>15 a 20 minutos na primeira capa (depois reaproveite o arquivo <code>.psd</code> em 5 min).</span>
+    </div>
+  </div>
+  <div class="guia-abertura-acao">
+    <span><strong>Primeira ação agora:</strong> abra photopea.com, clique em Novo Projeto e defina largura 1280 px por altura 720 px.</span>
+    <a href="#configuracao-da-capa" class="guia-abertura-btn">Começar pelo passo 1 ↓</a>
+  </div>
+</div>
 
 ---
 
-## 1. Configuração exata do documento
+## 1. Configuração exata da capa para YouTube {#configuracao-da-capa}
 
 1. Abra [photopea.com](https://www.photopea.com/) → **Novo Projeto**.
-2. **Largura:** `1280 px` · **Altura:** `720 px` · **DPI:** `72` · **Fundo:** Transparente.
-3. Ative a grade de terços (`Visualizar → Mostrar → Grade`) para alinhar o sujeito em um dos lados (regra dos terços) e deixar o outro lado livre para o texto.
+2. Defina **Largura:** `1280 px` · **Altura:** `720 px` · **DPI:** `72` · **Fundo:** Transparente.
+3. Ative a grade de terços (**Visualizar → Mostrar → Grade**) para posicionar o rosto ou objeto principal em um dos lados e deixar o outro lado limpo para o texto curto.
 
 ---
 
-## 2. Montagem em 5 camadas (a fórmula que nunca falha)
+## 2. Montagem em 5 camadas (a fórmula simples que funciona)
 
 <FluxoEtapas
   titulo="As 5 camadas da capa no Photopea (da base ao topo)"
   :colunas="3"
+  :colapsavel-no-celular="true"
+  rotulo-celular="Ver as 5 camadas da capa"
   :etapas="[
     { numero: 'C1', titulo: 'Fundo escuro e desfocado', detalhe: 'Aplique Gaussian Blur entre 6 e 10 px para destacar o primeiro plano.' },
     { numero: 'C2', titulo: 'Brilho atrás do sujeito', detalhe: 'Pincel macio (0% dureza) para separar a silhueta do fundo.' },
     { numero: 'C3', titulo: 'Sujeito recortado', detalhe: 'Ajuste Camera Raw com Contraste +15 e Claridade +20.' },
     { numero: 'C4', titulo: 'Luz de recorte (Rim Light)', detalhe: 'Realce suave nas bordas do rosto e dos ombros.' },
-    { numero: 'C5', titulo: 'Texto curto no topo', detalhe: '0 a 3 palavras em fonte grossa com sombra projetada para leitura rápida.' }
+    { numero: 'C5', titulo: 'Texto curto no topo', detalhe: '0 a 3 palavras em fonte grossa com sombra projetada.' }
   ]"
 />
 
-### Detalhes técnicos de cada camada
+### Como aplicar cada camada no Photopea
 1. **Recorte rápido do sujeito:** selecione a camada da foto → menu **Selecionar → Remover BG** (recorte automático em 1 clique).
-2. **Separação do fundo:** crie uma camada vazia **atrás** do sujeito, pegue o **Pincel (`B`)** com **Dureza `0%`** e tamanho grande (`400–600 px`), dê 1 clique com uma cor contrastante (ex.: ciano ou laranja suave) e ajuste a opacidade para `35%–50%`.
-3. **Destaque facial:** na camada do sujeito, abra **Filtro → Filtro Camera Raw** → `Contraste +15`, `Claridade +20`, `Saturação +8` (deixa a imagem "saltar" no feed sem exagerar).
-4. **Tipografia legível em miniatura:**
-   - Use fontes sem serifa bem pesadas (*Montserrat ExtraBold*, *Anton*, *Bebas Neue*, *Impact*).
-   - **Máximo 3 palavras** (que complementam o título, nunca o repetem).
+2. **Separação do fundo:** crie uma camada vazia **atrás** do sujeito, pegue o **Pincel (`B`)** com **Dureza `0%`** e tamanho grande (`400–600 px`), dê 1 clique com uma cor contrastante (ciano ou laranja suave) e ajuste a opacidade para `35%–50%`.
+3. **Destaque facial:** na camada do sujeito, abra **Filtro → Filtro Camera Raw** → `Contraste +15`, `Claridade +20`, `Saturação +8`.
+4. **Texto legível em miniatura:**
+   - Use fontes sem serifa pesadas (*Montserrat ExtraBold*, *Anton*, *Bebas Neue* ou *Impact*).
+   - **Máximo 3 palavras** que complementam o título (nunca repita o título inteiro na capa).
    - Clique duas vezes na camada de texto → **Sombra Projetada (*Drop Shadow*)**: Opacidade `85%`, Distância `6 px`, Tamanho `18 px`.
 
 ---
 
-## 3. O Teste Obrigatório dos 15% (antes de exportar!)
+## 3. O Teste dos 15% antes de exportar
 
-1. Dê zoom out até a thumbnail ficar em **`15%`** na sua tela (tamanho real no feed de celular).
-2. Olhe por **1 segundo** e desvie o olhar:
-   - Deu para ler o texto sem esforço?
-   - O rosto/objeto principal se destaca imediatamente do fundo?
-   - O canto inferior direito está livre? *(O YouTube coloca o selo de duração do vídeo exatamente ali!)*
+1. Reduza o zoom até a capa ficar em cerca de **`15%`** da tela (tamanho real no feed do celular).
+2. Olhe por **1 segundo** e confira:
+   - O texto dá para ler sem esforço?
+   - O sujeito se destaca imediatamente do fundo?
+   - O canto inferior direito está livre? *(O YouTube coloca o tempo do vídeo ali.)*
 3. Exporte em **Arquivo → Exportar como → JPG** (qualidade `85%–90%`, sempre abaixo de `2 MB`).
 
 ---
 
-## Apoio visual e referência oficial (Status da Curadoria)
+## Vídeos de referência para fazer capa
 
-- **Ferramenta oficial gratuita:** [photopea.com](https://www.photopea.com) (funciona direto no navegador, sem instalação e sem conta obrigatória).
-- *Recomendação em vídeo em aberto:* o vídeo recente `qlN4gE0I5M4` (`13/08/2026`, *Triagem automática concluída*) permanece **fora da trilha principal** por demonstrar o Adobe Photoshop pago e ainda não ter reprodução prática adaptada ao Photopea; o tutorial anterior (`nu2QkJhs-e8`) segue **reprovado** por contradição entre a promessa "grátis" e o uso irregular sugerido no comentário fixado. Veja o registro completo em [Curadoria de Vídeos do YouTube](/07-ferramentas/videos-auditados).
+<RecomendacaoVideo id="VrOJwVBomT0" />
+
+<RecomendacaoVideo id="WzHc3O-U1dM" />
+
+Veja mais opções em [Vídeos de referência por tema](/07-ferramentas/videos-auditados).

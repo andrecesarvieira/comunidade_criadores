@@ -11,7 +11,8 @@ import {
   evaluateMetadataOnly,
   isOfficialOrEducationalChannel,
   priorizarCandidatosDescoberta,
-  resolverTopicoVideo
+  resolverTopicoVideo,
+  resumirBancoVideos
 } from './lib/curadoria-youtube.mjs'
 import { generateDocsPage, runPendingQueue } from './pipeline-youtube.mjs'
 
@@ -275,18 +276,19 @@ test('Idempotência do catálogo: gerar 2 vezes preserva decisões, datas de ver
     const dbAfter = readFileSync(dbPath, 'utf8')
     assert.equal(dbAfter, dbBefore, 'Regenerar o catálogo não pode alterar sources/videos-auditados.json')
 
-    // Totais no catálogo correspondem exatamente ao banco
-    const all = Object.values(db.videos)
-    const total = all.length
-    const auditados = all.filter((v) => v.estado === 'CONTEUDO_AUDITADO').length
-    const triagem = all.filter((v) => v.estado === 'TRIAGEM_AUTOMATICA_CONCLUIDA').length
-    const revisao = all.filter((v) => v.estado === 'EM_REVISAO').length
-    const reprovados = all.filter((v) => v.estado === 'REPROVADO').length
+    // Totais no catálogo correspondem exatamente à função única resumirBancoVideos
+    const resumo = resumirBancoVideos(db, db.meta.atualizado_em)
 
-    assert.match(catAfter2, new RegExp(`Total de vídeos registrados:\\*\\* ${total}`))
-    assert.match(catAfter2, new RegExp(`\\*\\*${auditados + triagem}\\*\\* \\(${auditados} com auditoria detalhada \\+ ${triagem} referências aprovadas\\)`))
-    assert.match(catAfter2, new RegExp(`Em revisão / arquivo histórico \\(>12 meses ou com ressalva técnica\\):\\*\\* ${revisao}`))
-    assert.match(catAfter2, new RegExp(`Reprovados \\(promessa predatória, propaganda enganosa ou isca pura de venda\\):\\*\\* ${reprovados}`))
+    assert.match(catAfter2, /<CatalogoVideos \/>/)
+    assert.match(catAfter2, /## Como fazemos a curadoria/)
+    assert.match(catAfter2, new RegExp(`Total de vídeos no banco:\\*\\* ${resumo.totalBanco}`))
+    assert.match(catAfter2, new RegExp(`Disponíveis para consulta:\\*\\* \\*\\*${resumo.disponiveisConsulta}\\*\\* \\(${resumo.auditoriaDetalhada} com \\*\\*Auditoria detalhada\\*\\* \\+ ${resumo.referenciasAprovadas} como \\*\\*Referência aprovada\\*\\*`))
+    assert.match(catAfter2, new RegExp(`Em revisão:\\*\\* ${resumo.emRevisao}`))
+    assert.match(catAfter2, new RegExp(`Reprovados:\\*\\* ${resumo.reprovados}`))
+    assert.equal(
+      resumo.auditoriaDetalhada + resumo.referenciasAprovadas + resumo.emRevisao + resumo.reprovados,
+      resumo.totalBanco
+    )
   } finally {
     rmSync(tmpDir, { recursive: true, force: true })
   }

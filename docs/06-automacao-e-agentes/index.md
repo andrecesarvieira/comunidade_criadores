@@ -6,7 +6,7 @@ ultima_revisao: 2026-11-29
 tags: [automacao, agentes, n8n, api, fluxos]
 ---
 
-# 06. Automação e APIs (Aprofundamento)
+# 06. Automação e APIs
 
 Esta seção é um **passo opcional** para quando o seu processo já funciona bem manualmente no navegador. Em vez de substituir sua criatividade, as automações ajudam a coletar pautas e transformar um vídeo longo em rascunhos para outros formatos — sempre com revisão humana antes de publicar.
 

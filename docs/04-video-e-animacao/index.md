@@ -1,12 +1,12 @@
 ---
-title: 04. Vídeo e Animação
-description: Geração de vídeo com IA, B-roll, avatares, edição automatizada, cortes para redes sociais e legendas dinâmicas.
+title: 04. Vídeo e Edição
+description: Edição de vídeo no DaVinci Resolve, gravação no OBS Studio, gráficos animados, cortes, geração de vídeo com IA e legendas.
 nivel: intermediario
-ultima_revisao: 2026-11-28
-tags: [video, animacao, edicao, cortes, legendas]
+ultima_revisao: 2026-11-30
+tags: [video, edicao, animacao, cortes, legendas]
 ---
 
-# 04. Vídeo e Animação
+# 04. Vídeo e Edição
 
 Do corte automático de gravações reais até cenas geradas por texto ou imagem.
 

@@ -1,11 +1,12 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
-export type CategoriaExecucao = 'nuvem' | 'geral' | 'misto' | 'local'
+export type CategoriaExecucao = 'nuvem' | 'aparelho' | 'geral' | 'misto' | 'local'
 
 export interface IndexPageItem {
   title: string
   description: string
+  tags: string[]
   link: string
   isPlaybook: boolean
   categoria: CategoriaExecucao
@@ -45,12 +46,21 @@ const LOCAL_LINKS = new Set([
   '/12-avatares-digitais/playbook-lipsync-e-animacao-facial'
 ])
 
+const APARELHO_LINKS = new Set([
+  '/04-video-e-animacao/playbook-davinci-resolve-criadores',
+  '/04-video-e-animacao/playbook-obs-microfone-e-gravacao',
+  '/05-audio-e-voz/playbook-audio-estudio-gratis',
+  '/13-criacao-pelo-celular/playbook-gravacao-e-audio-celular'
+])
+
 const MISTO_LINKS = new Set([
   '/06-automacao-e-agentes/playbook-n8n-repurposing',
   '/06-automacao-e-agentes/playbook-n8n-radar-pautas',
   '/06-automacao-e-agentes/playbook-mcp-para-criadores',
   '/06-automacao-e-agentes/repurposing-e-fluxos-n8n',
   '/12-avatares-digitais/playbook-avatar-digital-na-pratica',
+  '/13-criacao-pelo-celular/piloto-video-45s-celular',
+  '/13-criacao-pelo-celular/playbook-edicao-legendas-e-thumbnails-celular',
   '/14-provedores-e-modelos-de-ia/agregadores-apis-e-chat-vs-api',
   '/14-provedores-e-modelos-de-ia/modelos-abertos-qwen-deepseek-llama-gemma-mistral',
   '/14-provedores-e-modelos-de-ia/privacidade-termos-de-uso-e-custos-ocultos-ias'
@@ -58,12 +68,11 @@ const MISTO_LINKS = new Set([
 
 const NUVEM_LINKS = new Set([
   '/00-fundamentos/modelos-capacidades-e-custos',
+  '/02-texto-e-roteiros/roteiros-youtube-e-videos-curtos',
   '/03-imagem-e-design/playbook-thumbnail-photopea',
   '/03-imagem-e-design/playbook-fotografia-produto-ecommerce',
   '/07-ferramentas/catalogo-gratuito-e-freemium',
   '/09-workflows-praticos/do-tema-ao-video-youtube',
-  '/13-criacao-pelo-celular/piloto-video-45s-celular',
-  '/13-criacao-pelo-celular/playbook-edicao-legendas-e-thumbnails-celular',
   '/14-provedores-e-modelos-de-ia/modelos-proprietarios-openai-anthropic-google',
   '/14-provedores-e-modelos-de-ia/provedores-multimodais-imagem-video-audio',
   '/14-provedores-e-modelos-de-ia/raciocinio-agentes-ferramentas-e-limites-dos-llms',
@@ -72,12 +81,13 @@ const NUVEM_LINKS = new Set([
 
 function classify(link: string): CategoriaExecucao {
   if (LOCAL_LINKS.has(link)) return 'local'
+  if (APARELHO_LINKS.has(link)) return 'aparelho'
   if (MISTO_LINKS.has(link)) return 'misto'
   if (NUVEM_LINKS.has(link)) return 'nuvem'
   return 'geral'
 }
 
-function extractFrontmatter(content: string): { title: string; description: string } {
+function extractFrontmatter(content: string): { title: string; description: string; tags: string[] } {
   const fm = content.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] || ''
   const title =
     fm.match(/^title:\s*(.+)$/m)?.[1]?.trim().replace(/^["']|["']$/g, '') ||
@@ -85,7 +95,12 @@ function extractFrontmatter(content: string): { title: string; description: stri
     'Sem título'
   const description =
     fm.match(/^description:\s*(.+)$/m)?.[1]?.trim().replace(/^["']|["']$/g, '') || ''
-  return { title, description }
+  const tagsRaw = fm.match(/^tags:\s*\[([^\]]*)\]/m)?.[1] || ''
+  const tags = tagsRaw
+    .split(',')
+    .map((t) => t.trim().replace(/^["']|["']$/g, ''))
+    .filter(Boolean)
+  return { title, description, tags }
 }
 
 export default {
@@ -102,7 +117,7 @@ export default {
     const localHubPath = join(docsDir, 'ia-local/index.md')
     const localHubFm = existsSync(localHubPath)
       ? extractFrontmatter(readFileSync(localHubPath, 'utf8'))
-      : { title: 'IA local no computador', description: '' }
+      : { title: 'IA local no computador', description: '', tags: [] }
 
     for (const dir of dirs) {
       const fullDir = join(docsDir, dir)
@@ -128,6 +143,7 @@ export default {
         const item: IndexPageItem = {
           title: fm.title,
           description: fm.description,
+          tags: fm.tags,
           link,
           isPlaybook: file.startsWith('playbook-'),
           categoria,

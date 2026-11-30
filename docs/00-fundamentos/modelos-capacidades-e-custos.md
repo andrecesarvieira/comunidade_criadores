@@ -30,9 +30,65 @@ Veja a seção dedicada [**14. Provedores de IA e Modelos de Linguagem**](/14-pr
 
 ## 2. Árvore de Decisão: Qual caminho escolher?
 
+Escolha abaixo a situação mais parecida com o seu orçamento e equipamento hoje (você não precisa instalar nada local para começar):
+
+<ArvoreDecisao
+  pergunta="Qual é a sua situação hoje de orçamento e equipamento?"
+  subtitulo="Toque em uma das três situações abaixo para ver a recomendação e o próximo passo em tamanho normal de leitura."
+  :opcoes="[
+    {
+      id: 'nuvem-gratis',
+      badge: 'R$ 0 · Nuvem gratuita',
+      badgeTipo: 'nuvem',
+      titulo: '1. Começar gratuitamente na nuvem',
+      resumoCurto: 'Sem gastar nada e sem precisar de placa de vídeo ou instalação de modelos.',
+      recomendacao: 'Use contas gratuitas no navegador para texto e pesquisa, sua própria voz para gravar e editores comuns gratuitos no celular ou PC.',
+      passos: [
+        'Texto e pesquisa na nuvem: Google AI Studio / Gemini, Claude ou ChatGPT (contas gratuitas).',
+        'Capa no navegador: Photopea (sem conta obrigatória) ou Canva Free.',
+        'Edição e legendas: DaVinci Resolve ou Kdenlive no PC; VN Video Editor ou Edits no celular; legendas no YouTube Studio.',
+        'Valide se as pessoas clicam e assistem antes de assinar qualquer ferramenta paga.'
+      ],
+      proximoPassoLabel: 'Escolher ferramentas grátis na nuvem',
+      proximoPassoHref: '/07-ferramentas/catalogo-gratuito-e-freemium'
+    },
+    {
+      id: 'servico-pago',
+      badge: 'R$ 100 a R$ 150/mês · Nuvem paga',
+      badgeTipo: 'pago',
+      titulo: '2. Investir em um serviço pago na nuvem',
+      resumoCurto: 'Para quem já publica toda semana e bate nos limites das cotas gratuitas.',
+      recomendacao: 'Assine apenas 1 serviço principal de chat (~US$ 20/mês) e use API cobrada por uso para tarefas pontuais ou automações, em vez de pagar 4 ou 5 assinaturas ao mesmo tempo.',
+      passos: [
+        'Escolha 1 chat principal conforme sua tarefa (Claude para roteiro natural, Gemini para vídeos/PDFs longos ou ChatGPT para uso geral).',
+        'Para automações no n8n ou uso sob demanda, carregue US$ 5–10 em créditos de API (OpenRouter, Gemini API ou OpenAI).',
+        'Compare antes o valor mensal estimado em reais no simulador.'
+      ],
+      proximoPassoLabel: 'Abrir simulador de custos de API',
+      proximoPassoHref: '/14-provedores-e-modelos-de-ia/agregadores-apis-e-chat-vs-api#simulador-de-custo'
+    },
+    {
+      id: 'ia-local-pc',
+      badge: 'IA local · Exige PC compatível',
+      badgeTipo: 'local',
+      titulo: '3. Usar um computador compatível para IA local',
+      resumoCurto: 'Opcional: para quem busca privacidade offline ou já tem PC com boa RAM/GPU (placa de vídeo).',
+      recomendacao: 'Instale apenas o programa da tarefa que quer rodar offline no seu computador — sem precisar pagar por token nem enviar arquivos para servidores externos.',
+      passos: [
+        'Texto offline: Ollama + Open WebUI (8 GB VRAM ou 16 GB RAM).',
+        'Transcrição e legendas offline: Faster-Whisper + FFmpeg (roda até só na CPU).',
+        'Imagens locais com controle fino: ComfyUI + Flux/SDXL (exige GPU NVIDIA com 8–12 GB+ de VRAM).',
+        'Confira antes o que roda no seu computador no simulador de equipamento.'
+      ],
+      proximoPassoLabel: 'Abrir área IA local no computador',
+      proximoPassoHref: '/ia-local/'
+    }
+  ]"
+>
+
 <DiagramaAmpliavel
-  titulo="Árvore de decisão: qual caminho escolher conforme seu orçamento e equipamento"
-  resumo="Os dois primeiros ramos funcionam direto na nuvem; o terceiro é para quem já tem PC com placa de vídeo e prefere rodar IA local."
+  titulo="Desenho completo: orçamento e equipamento (visão complementar)"
+  resumo="Visão gráfica dos três caminhos acima. Você pode ampliar ou ler a versão em texto abaixo."
 >
 
 ```mermaid
@@ -61,6 +117,8 @@ flowchart TD
 
 </template>
 </DiagramaAmpliavel>
+
+</ArvoreDecisao>
 
 ---
 

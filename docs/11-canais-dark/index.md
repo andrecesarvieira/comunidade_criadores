@@ -1,12 +1,12 @@
 ---
-title: 11. Canais Dark e Modelos Sem Paywall
+title: 11. Canais Dark
 description: Todo o conhecimento gratuito e honesto sobre Canais Dark (Faceless), políticas de monetização do YouTube, custos reais, cortes, carrosséis e e-books — sem promessas falsas.
 nivel: todos
-ultima_revisao: 2026-11-29
+ultima_revisao: 2026-11-30
 tags: [canal-dark, faceless, monetizacao, anti-hype, manifesto]
 ---
 
-# 11. Canais Dark (Sem Paywall)
+# 11. Canais Dark
 
 As redes sociais estão lotadas de anúncios prometendo *"fature em dólar dormindo com canal dark em 30 minutos por dia"*. Na prática, cobram caro por 3 ou 4 ferramentas públicas embaladas em gatilhos emocionais — omitindo riscos de desmonetização e custos reais.
 

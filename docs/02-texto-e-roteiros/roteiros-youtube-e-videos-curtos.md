@@ -1,8 +1,8 @@
 ---
 title: Roteiros para YouTube e Vídeos Curtos com IA
-description: Estruturas de retenção para vídeos longos e curtos, 5 modelos prontos de gancho de 3–15 segundos e exemplo real de roteiro em 2 colunas preenchido.
+description: Passo a passo no navegador para escrever roteiro de vídeo longo ou curto em 2 colunas, com 5 modelos de abertura e revisão em voz alta para soar natural.
 nivel: iniciante
-ultima_revisao: 2026-11-29
+ultima_revisao: 2026-11-30
 tags: [roteiros, youtube, shorts, reels, storytelling, ganchos]
 ---
 
@@ -10,16 +10,30 @@ tags: [roteiros, youtube, shorts, reels, storytelling, ganchos]
 
 Um bom roteiro não é uma redação escolar — é um **guia falado + plano visual** desenhado para cumprir a promessa da capa logo nos primeiros segundos e manter o ritmo até o final.
 
-::: tip Primeira ação em 10 minutos (direto no navegador)
-1. Abra um serviço de IA no navegador ou celular (**Claude**, **ChatGPT** ou **Google Gemini** — todos têm conta gratuita).
-2. Escreva em **3 frases simples** qual dúvida real o seu vídeo responde e qual exemplo prático você vai mostrar.
-3. Copie o modelo de abertura abaixo (ou o [Prompt de Roteiro em 2 Colunas](/08-prompts-e-templates/biblioteca-de-prompts)) e cole junto com suas 3 frases.
-4. Leia a resposta em voz alta: se alguma frase soar artificial na sua boca, troque pelas palavras que você usaria conversando.
-:::
+<div class="guia-abertura">
+  <div class="guia-abertura-grid">
+    <div class="guia-abertura-item">
+      <strong>O que você vai produzir</strong>
+      <span>1 roteiro em 2 colunas (o que falar + o que mostrar na tela) pronto para gravar sem soar robótico.</span>
+    </div>
+    <div class="guia-abertura-item">
+      <strong>Do que precisa (R$ 0)</strong>
+      <span>Navegador ou celular com conta gratuita em um chat de IA na nuvem (<strong>Claude</strong>, <strong>ChatGPT</strong> ou <strong>Gemini</strong>).</span>
+    </div>
+    <div class="guia-abertura-item">
+      <strong>Tempo de trabalho</strong>
+      <span>10 min para um vídeo curto (~45s) · 25 a 30 min para um vídeo longo de YouTube.</span>
+    </div>
+  </div>
+  <div class="guia-abertura-acao">
+    <span><strong>Primeira ação agora:</strong> escreva em 3 frases simples qual dúvida real o vídeo resolve e escolha um dos 5 modelos de abertura abaixo.</span>
+    <a href="#modelos-de-abertura" class="guia-abertura-btn">Ver 5 modelos de abertura ↓</a>
+  </div>
+</div>
 
 ---
 
-## 1. Os 5 modelos de Gancho que mais seguram retenção (0 a 15s)
+## 1. Os 5 modelos de Gancho que mais seguram retenção (0 a 15s) {#modelos-de-abertura}
 
 Nunca comece com *"Fala galera, tudo bem? Já deixa o like..."*. Comece com uma destas 5 aberturas:
 

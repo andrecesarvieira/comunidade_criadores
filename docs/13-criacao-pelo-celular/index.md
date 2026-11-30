@@ -1,12 +1,12 @@
 ---
-title: 13. Criação 100% pelo Celular (R$ 0 — Android e iOS)
-description: Como gravar, iluminar, limpar áudio, editar, legendar, fazer thumbnails e usar IA profissionalmente usando apenas um smartphone.
+title: 13. Criação pelo Celular
+description: Como gravar, iluminar, limpar áudio, editar, legendar vídeo pelo celular, fazer capas e usar IA gastando R$ 0 no Android e iOS.
 nivel: iniciante
-ultima_revisao: 2026-11-29
-tags: [celular, smartphone, android, ios, gratuito, iniciante]
+ultima_revisao: 2026-11-30
+tags: [celular, smartphone, android, ios, gratuito, iniciante, legendar]
 ---
 
-# 13. Criação pelo Celular (R$ 0)
+# 13. Criação pelo Celular
 
 Você não precisa de computador potente nem de câmera cara para começar. Um celular comum grava com boa qualidade quando você ajusta **luz, áudio e ritmo** do jeito certo.
 

@@ -1,18 +1,50 @@
-/* Estilos globais de navegação, foco acessível e legibilidade móvel */
+/* Estilos globais de navegação, contraste acessível, foco visível e legibilidade móvel */
 
 :root {
   --ipc-focus-ring: 2px solid var(--vp-c-brand-1);
+  /* Tokens de alto contraste (>= 7:1) para botões/chips preenchidos no tema claro e escuro */
+  --ipc-solid-bg: #2e48a3;
+  --ipc-solid-bg-hover: #243a85;
+  --ipc-solid-text: #ffffff;
+  --ipc-solid-border: #2e48a3;
+}
+
+.dark {
+  --ipc-solid-bg: #a8b1ff;
+  --ipc-solid-bg-hover: #c3caff;
+  --ipc-solid-text: #111827;
+  --ipc-solid-border: #c3caff;
 }
 
 /* Foco visível consistente para navegação por teclado */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
   outline: var(--ipc-focus-ring);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* Garantir que âncoras (#etapa-1, #simulador-de-custo, etc.) fiquem visíveis abaixo do cabeçalho fixo */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc [id] {
+  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 36px);
+}
+
+@media (max-width: 959px) {
+  .vp-doc h1,
+  .vp-doc h2,
+  .vp-doc h3,
+  .vp-doc h4,
+  .vp-doc [id] {
+    scroll-margin-top: calc(var(--vp-nav-height, 64px) + 96px);
+  }
 }
 
 /* Página inicial compacta sem área vazia acima do conteúdo */
@@ -24,10 +56,10 @@ summary:focus-visible,
   padding-top: 0 !important;
 }
 
-/* Destaque claro da página ativa e da seção aberta na barra lateral */
+/* Destaque claro da página ativa e da seção aberta na barra lateral (Todos os guias) */
 .VPSidebarItem.is-link > .item > .link {
   border-radius: 6px;
-  padding: 4px 8px;
+  padding: 5px 8px;
   margin-left: -8px;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -44,23 +76,40 @@ summary:focus-visible,
   font-weight: 700;
 }
 
-/* Evitar reticências que escondem o destino no menu lateral e no sumário da página */
-.VPSidebarItem .text {
+/* Permitir quebra de linha em títulos longos no menu lateral, sumário e dropdown móvel */
+.VPSidebarItem .text,
+.VPDocAsideOutline .outline-link,
+.VPLocalNavOutlineDropdown .outline-link {
   white-space: normal !important;
   overflow: visible !important;
   text-overflow: clip !important;
-  line-height: 1.35 !important;
+  line-height: 1.38 !important;
 }
 
 .VPDocAsideOutline .outline-link {
-  white-space: normal !important;
-  overflow: visible !important;
-  text-overflow: clip !important;
-  line-height: 1.35 !important;
-  padding: 3px 0;
+  padding: 4px 0;
 }
 
-/* Prevenir estouro horizontal em tabelas largas e código dentro de artigos em telas pequenas */
+/* Diferenciar visualmente o sumário do artigo ("Tópicos deste guia") do conteúdo principal */
+.VPDocAsideOutline .outline-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-2);
+}
+
+/* Reduzir competição visual no desktop em guias guiados por cartões numerados (ex.: 6 etapas) */
+@media (min-width: 1280px) {
+  .guia-com-etapas .VPDoc .aside {
+    display: none !important;
+  }
+
+  .guia-com-etapas .VPDoc .content-container {
+    max-width: 820px !important;
+  }
+}
+
+/* Prevenir estouro horizontal em tabelas largas e blocos de código em telas pequenas */
 .vp-doc table {
   display: block;
   max-width: 100%;
@@ -72,8 +121,80 @@ summary:focus-visible,
   max-width: 100%;
 }
 
-/* Melhorar contraste e área de toque no menu local do celular */
+/* Melhorar contraste e alvo de toque (>= 44px) no menu local do celular */
 .VPLocalNav .menu,
 .VPLocalNavOutlineDropdown > button {
   font-weight: 600;
+  min-height: 44px;
+}
+
+/* Cartão de abertura prática reutilizável nos guias */
+.guia-abertura {
+  margin: 1rem 0 1.25rem;
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  border: 1.5px solid var(--vp-c-border);
+  border-left: 4px solid var(--vp-c-brand-1);
+}
+
+.guia-abertura-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.guia-abertura-item strong {
+  display: block;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--vp-c-text-2);
+  margin-bottom: 0.2rem;
+}
+
+.guia-abertura-item span {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+}
+
+.guia-abertura-acao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 0.9rem;
+}
+
+.guia-abertura-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 8px;
+  background: var(--ipc-solid-bg);
+  color: var(--ipc-solid-text) !important;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.guia-abertura-btn:hover {
+  background: var(--ipc-solid-bg-hover);
+}
+
+@media (max-width: 720px) {
+  .guia-abertura-grid {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
 }

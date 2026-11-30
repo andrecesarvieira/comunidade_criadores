@@ -22,9 +22,9 @@ Um erro frequente de criadores é pagar **2 ou 3 assinaturas de US$ 20/mês** (~
 
 ---
 
-## 2. Simulador Interativo: API Sob Demanda vs. Referência de US$ 20/mês
+## 2. Simulador Interativo: API Sob Demanda vs. Assinatura de Chat (US$ 20/mês)
 
-Ajuste o número de chamadas, tamanho da entrada/saída e a hipótese de reuso de cache para conferir a conta detalhada por modelo (com fontes oficiais consultadas em `2026-11-29`):
+Escolha quantos vídeos você produz por mês para ver a estimativa em reais na hora (tarifas oficiais consultadas em `2026-11-29`):
 
 <SimuladorCustoLLM />
 

@@ -11,6 +11,9 @@ import FluxoEtapas from './components/FluxoEtapas.vue'
 import DiagramaAmpliavel from './components/DiagramaAmpliavel.vue'
 import RecomendacaoVideo from './components/RecomendacaoVideo.vue'
 import NovidadesRecentes from './components/NovidadesRecentes.vue'
+import CatalogoFerramentas from './components/CatalogoFerramentas.vue'
+import ArvoreDecisao from './components/ArvoreDecisao.vue'
+import CatalogoVideos from './components/CatalogoVideos.vue'
 
 export default {
   extends: DefaultTheme,
@@ -25,5 +28,8 @@ export default {
     app.component('DiagramaAmpliavel', DiagramaAmpliavel)
     app.component('RecomendacaoVideo', RecomendacaoVideo)
     app.component('NovidadesRecentes', NovidadesRecentes)
+    app.component('CatalogoFerramentas', CatalogoFerramentas)
+    app.component('ArvoreDecisao', ArvoreDecisao)
+    app.component('CatalogoVideos', CatalogoVideos)
   }
 } satisfies Theme

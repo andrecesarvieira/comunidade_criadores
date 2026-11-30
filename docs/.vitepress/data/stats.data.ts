@@ -1,14 +1,17 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { resumirBancoVideos } from '../../../scripts/lib/curadoria-youtube.mjs'
 
 export interface SiteStats {
   totalPaginas: number
   totalPlaybooks: number
   totalTrilhas: number
+  videosDisponiveis: number
   videosAuditados: number
-  videosTriagemConcluida: number
+  videosReferenciasAprovadas: number
   videosEmRevisao: number
   videosReprovados: number
+  videosComTestePratico: number
   videosInspecionados: number
   totalBlueprints: number
   totalPrompts: number
@@ -43,14 +46,12 @@ export default {
     const root = process.cwd()
     const docsDir = resolve(root, 'docs')
 
-    // 1. Páginas de conteúdo e playbooks
     const mdFiles = walkFiles(docsDir, ['public', 'cache', 'dist']).filter(
       (f) => f.endsWith('.md') && f !== resolve(docsDir, 'index.md')
     )
     const totalPaginas = mdFiles.length
     const totalPlaybooks = mdFiles.filter((f) => f.includes('playbook-')).length
 
-    // 2. Trilhas de aprendizado (calculado diretamente de docs/trilhas/index.md)
     let totalTrilhas = 0
     const trilhasPath = resolve(docsDir, 'trilhas/index.md')
     if (existsSync(trilhasPath)) {
@@ -58,31 +59,25 @@ export default {
       totalTrilhas = (txt.match(/^##\s+\d+\./gm) || []).length
     }
 
-    // 3. Curadoria de vídeos (mesma fonte única sources/videos-auditados.json)
-    let videosAuditados = 0
-    let videosTriagemConcluida = 0
-    let videosEmRevisao = 0
-    let videosReprovados = 0
-    let videosInspecionados = 0
+    // Mesma função única usada pela página de curadoria (sem divergência de rótulos ou números)
+    let resumoVideos = {
+      totalBanco: 0,
+      disponiveisConsulta: 0,
+      auditoriaDetalhada: 0,
+      referenciasAprovadas: 0,
+      emRevisao: 0,
+      reprovados: 0,
+      comTestePratico: 0
+    }
     const videosPath = resolve(root, 'sources/videos-auditados.json')
     if (existsSync(videosPath)) {
       const db = JSON.parse(readFileSync(videosPath, 'utf8'))
-      const list = Object.values(db.videos || {}) as Array<{ estado?: string; veredito?: string }>
-      videosInspecionados = list.length
-      for (const v of list) {
-        const est = v.estado || v.veredito
-        if (est === 'CONTEUDO_AUDITADO') videosAuditados++
-        else if (est === 'TRIAGEM_AUTOMATICA_CONCLUIDA') videosTriagemConcluida++
-        else if (est === 'REPROVADO') videosReprovados++
-        else videosEmRevisao++
-      }
+      resumoVideos = resumirBancoVideos(db, db.meta?.atualizado_em || new Date().toISOString().slice(0, 10))
     }
 
-    // 4. Blueprints baixáveis (mesma pasta docs/public/blueprints)
     const blueprintsDir = resolve(docsDir, 'public/blueprints')
     const totalBlueprints = walkFiles(blueprintsDir).length
 
-    // 5. Prompts prontos (títulos numerados ## N. em 08-prompts-e-templates)
     const promptsDir = resolve(docsDir, '08-prompts-e-templates')
     const promptFiles = walkFiles(promptsDir).filter(
       (f) => f.endsWith('.md') && !f.endsWith('index.md')
@@ -93,7 +88,6 @@ export default {
       totalPrompts += (txt.match(/^##\s+\d+\./gm) || []).length
     }
 
-    // 6. Termos no Glossário A-Z
     let totalTermosGlossario = 0
     const glossarioPath = resolve(docsDir, '10-glossario/index.md')
     if (existsSync(glossarioPath)) {
@@ -101,7 +95,6 @@ export default {
       totalTermosGlossario = (txt.match(/^- \*\*.+?\*\*/gm) || []).length
     }
 
-    // 7. Radar de Fontes (usando exatamente a regra real de scripts/fetch-radar.mjs)
     let fontesAtivas = 0
     let fontesComFeed = 0
     let feedsColetaSemanal = 0
@@ -121,11 +114,13 @@ export default {
       totalPaginas,
       totalPlaybooks,
       totalTrilhas,
-      videosAuditados,
-      videosTriagemConcluida,
-      videosEmRevisao,
-      videosReprovados,
-      videosInspecionados,
+      videosDisponiveis: resumoVideos.disponiveisConsulta,
+      videosAuditados: resumoVideos.auditoriaDetalhada,
+      videosReferenciasAprovadas: resumoVideos.referenciasAprovadas,
+      videosEmRevisao: resumoVideos.emRevisao,
+      videosReprovados: resumoVideos.reprovados,
+      videosComTestePratico: resumoVideos.comTestePratico,
+      videosInspecionados: resumoVideos.totalBanco,
       totalBlueprints,
       totalPrompts,
       totalTermosGlossario,

@@ -1,12 +1,12 @@
 ---
-title: 07. Catálogo de Ferramentas
-description: Diretório curado e comparativo de ferramentas de IA para criadores — gratuitas, freemium e open-source/locais.
+title: 07. Ferramentas e Vídeos
+description: Catálogo de ferramentas na nuvem e locais por tarefa, central de blueprints baixáveis e vídeos de referência no YouTube.
 nivel: todos
-ultima_revisao: 2026-11-28
-tags: [ferramentas, catalogo, open-source, comparativo]
+ultima_revisao: 2026-11-30
+tags: [ferramentas, catalogo, videos, open-source, comparativo]
 ---
 
-# 07. Catálogo de Ferramentas
+# 07. Ferramentas e Vídeos
 
 Este catálogo é mantido com foco em **utilidade real**, não em hype. Cada ferramenta listada deve informar modelo de preço, pontos fortes, limitações e alternativas gratuitas ou open-source.
 

@@ -1,12 +1,12 @@
 ---
-title: 00. Fundamentos de IA para Criadores
+title: 00. Fundamentos
 description: Conceitos essenciais, engenharia de prompt, escolha de modelos, ética e direitos autorais na criação de conteúdo com IA.
 nivel: iniciante
-ultima_revisao: 2026-11-29
+ultima_revisao: 2026-11-30
 tags: [fundamentos, prompts, etica, direitos-autorais]
 ---
 
-# 00. Fundamentos de IA para Criadores
+# 00. Fundamentos
 
 Antes de testar dezenas de serviços, dominar os fundamentos garante que seu conteúdo tenha qualidade, originalidade e consistência — independente do modelo que estiver em alta.
 

@@ -10,8 +10,29 @@ tags: [ia-local, ollama, comfyui, whisper, gpu, vram, hardware, privacidade]
 
 Esta área reúne os guias para quem quer **baixar e executar modelos de IA diretamente no próprio computador**, sem enviar arquivos para servidores externos e sem pagar cobrança por uso de API.
 
+<div class="guia-abertura">
+  <div class="guia-abertura-grid">
+    <div class="guia-abertura-item">
+      <strong>Quando é opcional</strong>
+      <span>Escrever roteiros, pesquisar, fazer capas, legendar e limpar áudio funcionam perfeitamente na nuvem ou em editores comuns, sem placa de vídeo.</span>
+    </div>
+    <div class="guia-abertura-item">
+      <strong>Quando exige seu próprio PC</strong>
+      <span>Privacidade 100% offline, rodar modelos abertos sem pagar por token/crédito ou gerar imagens avançadas no ComfyUI (GPU NVIDIA / Mac Apple Silicon).</span>
+    </div>
+    <div class="guia-abertura-item">
+      <strong>Não confunda com editores</strong>
+      <span>DaVinci Resolve, Audacity, OBS e VN Video Editor são <strong>editores comuns no aparelho</strong> — não são modelos de IA local.</span>
+    </div>
+  </div>
+  <div class="guia-abertura-acao">
+    <span><strong>Primeira ação agora:</strong> teste abaixo o que roda no seu computador antes de baixar arquivos grandes.</span>
+    <a href="#_2-verifique-o-que-roda-no-seu-equipamento" class="guia-abertura-btn">Verificar meu equipamento ↓</a>
+  </div>
+</div>
+
 ::: tip Quer começar hoje sem instalar modelos?
-Você **não** precisa de placa de vídeo nem de instalação local para produzir conteúdo. Se preferir criar direto pelo navegador ou celular usando serviços online, comece por [Escolher ferramentas na nuvem](/07-ferramentas/catalogo-gratuito-e-freemium) ou siga o guia [Fazer meu primeiro vídeo](/09-workflows-praticos/do-tema-ao-video-youtube).
+Se preferir criar direto pelo navegador ou celular usando serviços online, comece por [Escolher ferramentas na nuvem](/07-ferramentas/catalogo-gratuito-e-freemium) ou siga [Produzir um vídeo longo para o YouTube](/09-workflows-praticos/do-tema-ao-video-youtube).
 :::
 
 ---

@@ -1,12 +1,12 @@
 ---
-title: 10. Glossário Completo de IA e Criação de Conteúdo (A–Z)
-description: Mais de 50 termos técnicos de Inteligência Artificial, áudio, vídeo, imagem, avatares e monetização explicados em linguagem simples para criadores de conteúdo.
+title: 10. Glossário (A–Z)
+description: Mais de 50 termos técnicos de Inteligência Artificial (API, token, cache, GPU, VRAM), áudio, vídeo, imagem e monetização explicados em linguagem simples para criadores.
 nivel: iniciante
-ultima_revisao: 2026-11-29
+ultima_revisao: 2026-11-30
 tags: [glossario, conceitos, iniciante, referencia]
 ---
 
-# 10. Glossário Completo de IA e Criação de Conteúdo (A–Z)
+# 10. Glossário (A–Z)
 
 Um dicionário direto ao ponto para traduzir termos técnicos de IA, produção audiovisual e monetização para a linguagem do dia a dia do criador.
 

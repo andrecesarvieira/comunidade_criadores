@@ -25,7 +25,7 @@ Mantemos o processo leve para que cada ferramenta e etapa de criação tenha **p
 
 | Estado público | Código no banco | Significado prático |
 | :--- | :--- | :--- |
-| **✅ Conteúdo auditado** | `CONTEUDO_AUDITADO` | Referência com revisão editorial detalhada registrada (ex.: fundamentos conferidos ou política checada na documentação oficial). |
+| **✅ Auditoria detalhada** | `CONTEUDO_AUDITADO` | Referência com revisão editorial detalhada registrada (ex.: fundamentos conferidos ou política checada na documentação oficial). |
 | **📚 Referência aprovada** | `TRIAGEM_AUTOMATICA_CONCLUIDA` | Referência pronta para consulta no catálogo e nos guias: passou pela triagem prática (ensina o assunto, sem promessa predatória nem isca enganosa). |
 | **⚠️ Em revisão** | `EM_REVISAO` | Vídeo antigo fora da janela de 12 meses, indisponível ou com ressalva técnica aberta. |
 | **❌ Reprovado** | `REPROVADO` | Descartado por promessa predatória, propaganda enganosa ou isca pura de venda sem entrega real. |

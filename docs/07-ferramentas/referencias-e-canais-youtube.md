@@ -13,7 +13,7 @@ O YouTube reúne material gratuito melhor do que a maioria dos cursos pagos — 
 ## Critérios desta curadoria (Foco Prático)
 
 Os vídeos individuais entram no catálogo [`videos-auditados`](./videos-auditados) (alimentado por `sources/videos-auditados.json` e documentado em `CURADORIA.md`) como **referências práticas para consulta** — o critério central é ensinar o assunto de verdade, sem promessa predatória de dinheiro fácil:
-- **✅ Conteúdo auditado:** referência com revisão editorial detalhada registrada.
+- **✅ Auditoria detalhada:** referência com revisão editorial detalhada registrada.
 - **📚 Referência aprovada:** referência pronta para consulta (ensina o assunto na prática, sem promessa predatória nem isca pura de venda).
 - **⚠️ Em revisão:** vídeo mais antigo (>12 meses de interface) ou com ressalva técnica aberta.
 - **❌ Reprovado:** descartado por promessa predatória de renda fácil, propaganda enganosa ou isca pura sem entrega.

@@ -1,12 +1,12 @@
 ---
-title: 14. Provedores de IA e Modelos de Linguagem (LLMs)
+title: 14. Provedores e Modelos de IA
 description: Guia completo dos principais provedores de IA (OpenAI, Anthropic, Google, Qwen, DeepSeek, Meta, Mistral, Kimi), suas famílias de modelos, o que é possível fazer com cada um e como gastar menos.
 nivel: iniciante
-ultima_revisao: 2026-11-29
+ultima_revisao: 2026-11-30
 tags: [provedores-ia, llms, openai, anthropic, google, open-source, comparativo]
 ---
 
-# 14. Provedores de IA e Modelos de Linguagem (LLMs)
+# 14. Provedores e Modelos de IA
 
 Um erro comum de criadores é achar que "IA é tudo igual" — ou, no extremo oposto, pagar 3 ou 4 assinaturas mensais sem saber o que cada provedor realmente faz melhor.
 
@@ -19,6 +19,49 @@ Usar um modelo de pesos abertos (como **Qwen**, **DeepSeek**, **Llama** ou **Gem
 ---
 
 ## Árvore rápida: qual provedor escolher?
+
+<ArvoreDecisao
+  pergunta="O que você precisa fazer agora?"
+  subtitulo="Todos os caminhos abaixo funcionam direto na nuvem; no último ramo você também pode escolher rodar modelos abertos localmente."
+  :opcoes="[
+    {
+      id: 'prov-video-pdf',
+      badge: 'Nuvem · Contexto longo',
+      badgeTipo: 'nuvem',
+      titulo: 'Analisar vídeo longo, áudio ou PDF grande',
+      recomendacao: 'Use o Google Gemini (no gemini.google.com ou no Google AI Studio). Ele aceita arquivos grandes de áudio, vídeo e PDF nativamente.',
+      proximoPassoLabel: 'Comparar modelos proprietários',
+      proximoPassoHref: '/14-provedores-e-modelos-de-ia/modelos-proprietarios-openai-anthropic-google'
+    },
+    {
+      id: 'prov-roteiro',
+      badge: 'Nuvem · Escrita natural',
+      badgeTipo: 'nuvem',
+      titulo: 'Escrever roteiro ou newsletter mantendo seu tom de voz',
+      recomendacao: 'Comece pelo Anthropic Claude. Ele tende a soar menos robótico em português e segue bem exemplos do seu estilo.',
+      proximoPassoLabel: 'Abrir guia de roteiros práticos',
+      proximoPassoHref: '/02-texto-e-roteiros/roteiros-youtube-e-videos-curtos'
+    },
+    {
+      id: 'prov-geral',
+      badge: 'Nuvem · Tudo em um',
+      badgeTipo: 'nuvem',
+      titulo: 'Pesquisa web, escrita, imagem e voz no mesmo lugar',
+      recomendacao: 'Use o ChatGPT (OpenAI) no navegador ou app mobile para centralizar rascunhos, busca e geração de imagens simples.',
+      proximoPassoLabel: 'Ver matriz qual modelo usar por tarefa',
+      proximoPassoHref: '/14-provedores-e-modelos-de-ia/matriz-qual-modelo-usar-por-tarefa'
+    },
+    {
+      id: 'prov-api-local',
+      badge: 'API barata ou IA local',
+      badgeTipo: 'local',
+      titulo: 'Automação barata por API ou privacidade offline',
+      recomendacao: 'Use modelos abertos (DeepSeek, Qwen, Gemma, Llama) pela nuvem via OpenRouter/API cobrada por uso — ou rode offline no PC via Ollama.',
+      proximoPassoLabel: 'Abrir simulador de custos de API',
+      proximoPassoHref: '/14-provedores-e-modelos-de-ia/agregadores-apis-e-chat-vs-api#simulador-de-custo'
+    }
+  ]"
+>
 
 <DiagramaAmpliavel
   titulo="Árvore rápida: qual provedor de IA escolher para sua tarefa"
@@ -47,6 +90,8 @@ flowchart TD
 
 </template>
 </DiagramaAmpliavel>
+
+</ArvoreDecisao>
 
 ---
 

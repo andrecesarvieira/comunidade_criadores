@@ -14,6 +14,37 @@ Gerar uma boa foto do avatar é fácil; fazer o rosto **falar, piscar e mover a 
 
 ## 1. As 2 arquiteturas reais de animação facial
 
+<ArvoreDecisao
+  pergunta="Qual método de animação facial escolher (nuvem ou local)?"
+  subtitulo="Escolha entre transferir expressões reais gravadas no celular ou animar apenas a partir do áudio."
+  :opcoes="[
+    {
+      id: 'lip-natural',
+      badge: 'IA local ou GPU alugada',
+      badgeTipo: 'local',
+      titulo: 'Naturalidade máxima (piscadas, sobrancelhas e ritmo humano)',
+      recomendacao: 'Use Driving Video com LivePortrait: você grava o próprio rosto no celular e transfere as expressões para a imagem do avatar.',
+      passos: [
+        'Exige placa de vídeo compatível no PC ou aluguel pontual de GPU em nuvem.',
+        'Evita o olhar congelado comum em modelos que usam apenas áudio.'
+      ]
+    },
+    {
+      id: 'lip-rapido',
+      badge: 'Nuvem (mais rápido) ou Local',
+      badgeTipo: 'nuvem',
+      titulo: 'Velocidade — só tenho texto e áudio pronto',
+      recomendacao: 'Use o método Audio-Driven: comece por serviços na nuvem (Hedra ou HeyGen) ou rode EchoMimic / Sonic localmente se tiver GPU.',
+      passos: [
+        'Na nuvem, não exige instalação — verifique o custo por minuto de vídeo no plano.',
+        'No computador local, exige GPU dedicada (veja a área IA local).'
+      ],
+      proximoPassoLabel: 'Verificar requisitos de GPU na área IA local',
+      proximoPassoHref: '/ia-local/'
+    }
+  ]"
+>
+
 <DiagramaAmpliavel
   titulo="Qual método de animação facial escolher (nuvem ou local)?"
   resumo="Escolha entre transferir expressões de um vídeo seu ou gerar movimento apenas a partir do áudio."
@@ -34,6 +65,8 @@ flowchart TD
 
 </template>
 </DiagramaAmpliavel>
+
+</ArvoreDecisao>
 
 | Abordagem | Ferramentas reais | Pontos fortes | Limitações honestas |
 | :--- | :--- | :--- | :--- |

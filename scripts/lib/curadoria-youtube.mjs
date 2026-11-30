@@ -6,16 +6,16 @@ import { join, resolve } from 'node:path'
 export const ESTADOS_CURADORIA = {
   CONTEUDO_AUDITADO: {
     codigo: 'CONTEUDO_AUDITADO',
-    rotulo: 'Conteúdo auditado',
+    rotulo: 'Auditoria detalhada',
     icone: '✅',
-    descricao: 'Referência com revisão editorial detalhada registrada.'
+    descricao: 'Revisão editorial aprofundada registrada (conceitos ou política oficial conferidos).'
   },
   TRIAGEM_AUTOMATICA_CONCLUIDA: {
     codigo: 'TRIAGEM_AUTOMATICA_CONCLUIDA',
     rotulo: 'Referência aprovada',
     icone: '📚',
     descricao:
-      'Referência prática para consulta: ensina o tema sem promessas predatórias ou propaganda enganosa.'
+      'Referência prática aprovada para consulta: ensina o tema sem promessas predatórias ou propaganda enganosa.'
   },
   EM_REVISAO: {
     codigo: 'EM_REVISAO',
@@ -28,6 +28,47 @@ export const ESTADOS_CURADORIA = {
     rotulo: 'Reprovado',
     icone: '❌',
     descricao: 'Descartado por promessa predatória de renda fácil, propaganda enganosa ou isca pura sem entrega.'
+  }
+}
+
+export function resumirBancoVideos(db, dataReferencia = new Date().toISOString().slice(0, 10)) {
+  const all = Object.values(db?.videos || {})
+  let auditoriaDetalhada = 0
+  let referenciasAprovadas = 0
+  let emRevisao = 0
+  let reprovados = 0
+  let comTestePratico = 0
+  let disponiveisConsulta = 0
+  let antigosForaListagem = 0
+
+  for (const v of all) {
+    const av = avaliarRecomendacaoVideo(v, dataReferencia)
+    if (av.estado === 'CONTEUDO_AUDITADO') auditoriaDetalhada++
+    else if (av.estado === 'TRIAGEM_AUTOMATICA_CONCLUIDA') referenciasAprovadas++
+    else if (av.estado === 'REPROVADO') reprovados++
+    else {
+      emRevisao++
+      if (v.fora_fila_antigo) antigosForaListagem++
+    }
+    if (av.elegivel_trilha_principal) disponiveisConsulta++
+    if (av.reproducao_pratica) comTestePratico++
+  }
+
+  return {
+    totalBanco: all.length,
+    disponiveisConsulta,
+    auditoriaDetalhada,
+    referenciasAprovadas,
+    emRevisao,
+    antigosForaListagem,
+    reprovados,
+    comTestePratico,
+    rotulos: {
+      auditoriaDetalhada: ESTADOS_CURADORIA.CONTEUDO_AUDITADO.rotulo,
+      referenciasAprovadas: ESTADOS_CURADORIA.TRIAGEM_AUTOMATICA_CONCLUIDA.rotulo,
+      emRevisao: ESTADOS_CURADORIA.EM_REVISAO.rotulo,
+      reprovados: ESTADOS_CURADORIA.REPROVADO.rotulo
+    }
   }
 }
 
@@ -480,6 +521,33 @@ export function avaliarRecomendacaoVideo(video, dataReferencia = new Date().toIS
 
   const ressalvaAntesLink = (ver?.ressalva_antes_link || ver?.divergencia_fonte_oficial || '').trim() || null
 
+  const dataRevisaoRegistrada = dataVerifValida || (parseIsoDateUTC(video?.revisao_editorial?.data) ? video.revisao_editorial.data : null)
+  const temTranscricao = (video?.palavras_transcricao || 0) >= 50
+  let oQueFoiVerificado = ''
+  if (estado === 'CONTEUDO_AUDITADO') {
+    if (reproducaoPratica) {
+      oQueFoiVerificado = 'Passos reproduzidos na prática + revisão editorial completa.'
+    } else if (tipo === 'politica_preco_plano') {
+      oQueFoiVerificado = 'Transcrição conferida contra a documentação oficial vigente (sem teste prático de software).'
+    } else {
+      oQueFoiVerificado = 'Revisão editorial conceitual com leitura da transcrição (fundamentos duradouros).'
+    }
+  } else if (estado === 'TRIAGEM_AUTOMATICA_CONCLUIDA') {
+    if (video?.origem_decisao === 'revisao_editorial' && temTranscricao) {
+      oQueFoiVerificado = 'Aprovação editorial com leitura da descrição e transcrição (sem teste prático registrado).'
+    } else if (temTranscricao) {
+      oQueFoiVerificado = 'Aprovação automática com metadados, descrição e transcrição sem hype predatório (sem teste prático registrado).'
+    } else {
+      oQueFoiVerificado = 'Aprovação prática por metadados, canal e descrição sem hype predatório (sem teste prático registrado).'
+    }
+  } else if (estado === 'EM_REVISAO') {
+    oQueFoiVerificado = video?.fora_fila_antigo
+      ? 'Tutorial operacional com mais de 12 meses mantido fora da listagem principal.'
+      : 'Aguardando revisão técnica ou conferência de ressalva.'
+  } else {
+    oQueFoiVerificado = 'Reprovado na triagem ou revisão editorial.'
+  }
+
   return {
     videoId: video?.videoId || null,
     estado,
@@ -490,6 +558,8 @@ export function avaliarRecomendacaoVideo(video, dataReferencia = new Date().toIS
     janela_12_meses: janela,
     reproducao_pratica: reproducaoPratica,
     data_verificacao: dataVerifValida,
+    data_revisao_registrada: dataRevisaoRegistrada,
+    o_que_foi_verificado: oQueFoiVerificado,
     resultado_verificacao: resultadoVerif,
     elegivel_trilha_principal: elegivelTrilhaPrincipal,
     motivo_elegibilidade: motivoElegibilidade,

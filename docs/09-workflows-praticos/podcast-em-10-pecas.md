@@ -12,29 +12,18 @@ tags: [workflow, repurposing, podcast, multiplicacao]
 - **Tempo estimado:** 1h30 após a gravação.
 - **Custo estimado:** R$ 0 (Whisper + LLM gratuito + DaVinci/CapCut + Canva/Figma).
 
-<DiagramaAmpliavel
+<FluxoEtapas
   titulo="Como 1 gravação longa vira 10 peças sem perder revisão humana"
-  resumo="A transcrição pode ser feita na nuvem (YouTube Studio / AI Studio) ou localmente com Whisper; a IA na nuvem ajuda a estruturar os 4 tipos de peça."
->
-
-```mermaid
-flowchart TD
-    A["1 gravação longa<br/>(podcast ou live)"] --> B["Transcrição única<br/>(serviço online na nuvem ou Whisper local)"]
-    B --> C["Curadoria com IA na nuvem + revisão humana"]
-    C --> D["4 cortes verticais (9:16)"]
-    C --> E["1 newsletter autoral"]
-    C --> F["2 carrosséis (7 slides)"]
-    C --> G["2 posts curtos + resumo do episódio"]
-```
-
-<template #texto>
-
-- Tudo parte de **1 gravação longa** (podcast ou transmissão ao vivo).
-- Primeiro, você gera **1 única transcrição** (em serviço na nuvem, como YouTube Studio/Google AI Studio, ou offline com Whisper local).
-- Depois, usa um chat de IA na nuvem somado à sua **revisão humana** para desdobrar o mesmo conteúdo em 4 frentes: **4 cortes verticais (9:16)**, **1 newsletter autoral**, **2 carrosséis de 7 slides** e **2 posts curtos com resumo do episódio**.
-
-</template>
-</DiagramaAmpliavel>
+  :colunas="3"
+  :etapas="[
+    { numero: '1', titulo: '1 gravação longa', tempo: 'Base', detalhe: 'Podcast, aula ou transmissão ao vivo já gravada.', ambiente: 'aparelho' },
+    { numero: '2', titulo: 'Transcrição única', tempo: '10 min', detalhe: 'Gerar texto com horários na nuvem (YouTube Studio / AI Studio) ou offline com Whisper.', ambiente: 'misto', ambienteLabel: 'Nuvem ou Local' },
+    { numero: '3', titulo: 'Curadoria + revisão humana', tempo: '15 min', detalhe: 'Selecionar os melhores trechos com ajuda de chat na nuvem.', ambiente: 'nuvem' },
+    { numero: '4', titulo: '4 cortes verticais (9:16)', tempo: '35 min', detalhe: 'Editar trechos curtos no DaVinci, Kdenlive ou VN.', ambiente: 'aparelho' },
+    { numero: '5', titulo: '1 newsletter + 2 carrosséis', tempo: '20 min', detalhe: 'Adaptar os argumentos centrais em texto e slides no Canva/Figma.', ambiente: 'nuvem' },
+    { numero: '6', titulo: '2 posts curtos + resumo', tempo: '10 min', detalhe: 'Fechar capítulos com horários e chamadas para o episódio.', ambiente: 'nuvem' }
+  ]"
+/>
 
 ---
 

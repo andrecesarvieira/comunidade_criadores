@@ -1,9 +1,11 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   avaliarRecomendacaoVideo,
   detectVideoLanguageBadge,
-  formatDatePTBR
+  formatDatePTBR,
+  isOfficialOrEducationalChannel,
+  resolverTopicoVideo
 } from '../../../scripts/lib/curadoria-youtube.mjs'
 
 export interface FonteOficialVideo {
@@ -19,7 +21,13 @@ export interface VideoCardEntry {
   url: string
   titulo: string
   canal: string
+  canalOficial: boolean
   tema: string
+  topico: string
+  topicoTitulo: string
+  dataPublicacaoIso: string
+  dataRevisaoPtBr: string | null
+  oQueFoiVerificado: string
   duracaoMin: number
   idiomaBadge: string
   estado: string
@@ -49,16 +57,23 @@ declare const data: Record<string, VideoCardEntry>
 export { data }
 
 export default {
-  watch: ['../../sources/videos-auditados.json'],
+  watch: ['../../sources/videos-auditados.json', '../../sources/youtube-buscas.json'],
   load(): Record<string, VideoCardEntry> {
     const dbPath = resolve(process.cwd(), 'sources/videos-auditados.json')
+    const buscasPath = resolve(process.cwd(), 'sources/youtube-buscas.json')
     const db = JSON.parse(readFileSync(dbPath, 'utf8'))
+    const buscasCfg = existsSync(buscasPath) ? JSON.parse(readFileSync(buscasPath, 'utf8')) : { buscas: [] }
+    const grupos = buscasCfg.buscas || []
+    const tituloPorTopico = new Map<string, string>(
+      grupos.map((g: { topico?: string; secao: string; tema: string }) => [g.topico || g.secao, g.tema])
+    )
     const refDate = db.meta?.atualizado_em || new Date().toISOString().slice(0, 10)
     const out: Record<string, VideoCardEntry> = {}
 
     for (const v of Object.values(db.videos || {}) as Array<Record<string, any>>) {
       const av = avaliarRecomendacaoVideo(v, refDate)
       const rev = v.revisao_editorial || {}
+      const topicoId = resolverTopicoVideo(v, grupos) || v.secao || 'geral'
       const fo = av.fonte_oficial
         ? {
             nome: av.fonte_oficial.nome,
@@ -74,7 +89,13 @@ export default {
         url: v.url,
         titulo: v.titulo,
         canal: (v.canal || '').trim(),
+        canalOficial: isOfficialOrEducationalChannel(v.canal),
         tema: v.tema || '',
+        topico: topicoId,
+        topicoTitulo: tituloPorTopico.get(topicoId) || v.tema || '',
+        dataPublicacaoIso: v.data_publicacao || '',
+        dataRevisaoPtBr: formatDatePTBR(av.data_revisao_registrada),
+        oQueFoiVerificado: av.o_que_foi_verificado,
         duracaoMin: Math.round((v.duracao_seg || 0) / 60),
         idiomaBadge: detectVideoLanguageBadge(v),
         estado: av.estado,

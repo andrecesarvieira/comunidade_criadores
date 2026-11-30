@@ -10,9 +10,9 @@ const cards = [
     link: '/indice'
   },
   {
-    value: stats.videosAuditados,
-    label: 'Vídeos com Selo Auditado',
-    detail: `+ ${stats.videosTriagemConcluida} em triagem · ${stats.videosInspecionados} no banco`,
+    value: stats.videosDisponiveis,
+    label: 'Vídeos de Referência',
+    detail: `${stats.videosAuditados} com auditoria detalhada · ${stats.videosReferenciasAprovadas} aprovados · ${stats.videosEmRevisao} em revisão`,
     link: '/07-ferramentas/videos-auditados'
   },
   {
@@ -61,19 +61,19 @@ const cards = [
 
 <style scoped>
 .stats-section {
-  margin: 2rem 0 2.5rem;
+  margin: 1.5rem 0 2rem;
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.85rem;
 }
 
 .stat-card {
   display: flex;
   flex-direction: column;
-  padding: 1.25rem 1.1rem;
+  padding: 1rem 1rem;
   border-radius: 12px;
   background-color: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-border);
@@ -88,15 +88,15 @@ const cards = [
 }
 
 .stat-value {
-  font-size: 2rem;
+  font-size: 1.85rem;
   font-weight: 800;
   line-height: 1.1;
   color: var(--vp-c-brand-1);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
 }
 
 .stat-label {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--vp-c-text-1);
   margin-bottom: 0.2rem;
@@ -104,7 +104,18 @@ const cards = [
 
 .stat-detail {
   font-size: 0.8rem;
-  line-height: 1.35;
+  line-height: 1.38;
   color: var(--vp-c-text-2);
+}
+
+@media (max-width: 640px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .stat-card {
+    padding: 0.85rem 0.85rem;
+  }
 }
 </style>

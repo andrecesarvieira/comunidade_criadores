@@ -35,11 +35,11 @@ const badgeClass = computed(() => {
       <span class="rv-badge" :class="badgeClass">
         {{ item.estadoIcone }} {{ item.estadoPublico }}
       </span>
-      <span class="rv-pill">{{ item.tipoConteudoRotulo }}</span>
-      <span class="rv-pill rv-muted">{{ item.idiomaBadge }} · ~{{ item.duracaoMin }} min</span>
-      <span v-if="!item.elegivelTrilhaPrincipal" class="rv-pill rv-warn-pill">
-        Em revisão
+      <span v-if="item.reproducaoPratica" class="rv-badge st-ok">
+        Teste prático registrado
       </span>
+      <span class="rv-pill rv-muted">{{ item.idiomaBadge }} · ~{{ item.duracaoMin }} min</span>
+      <span class="rv-pill">{{ item.tipoConteudoRotulo }}</span>
     </div>
 
     <p v-if="item.ressalvaAntesLink" class="rv-caveat">
@@ -53,7 +53,16 @@ const badgeClass = computed(() => {
       <span class="rv-channel">— {{ item.canal }}</span>
     </div>
 
-    <p class="rv-summary">{{ item.linhaLeitor }}</p>
+    <div class="rv-dates-row">
+      <span><strong>{{ item.partePublicacao }}</strong></span>
+      <span v-if="item.dataRevisaoPtBr">· Revisado em <strong>{{ item.dataRevisaoPtBr }}</strong></span>
+      <span v-else>· Sem data de revisão manual registrada</span>
+    </div>
+
+    <p class="rv-verified">
+      <strong>O que foi verificado:</strong> {{ item.oQueFoiVerificado }}
+      <template v-if="item.oQueAindaVale"> {{ item.oQueAindaVale }}</template>
+    </p>
 
     <p v-if="item.fonteOficial" class="rv-official">
       <strong>Referência oficial vigente:</strong>{{ ' ' }}<a :href="item.fonteOficial.url" target="_blank" rel="noopener">{{ item.fonteOficial.nome }}</a><span v-if="item.fonteOficial.data_consulta_ptbr">{{ ' ' }}(consultada em {{ item.fonteOficial.data_consulta_ptbr }})</span>
@@ -61,32 +70,24 @@ const badgeClass = computed(() => {
 
     <div v-if="!props.mostrarDetalhes" class="rv-footer-link">
       <a :href="withBase('/07-ferramentas/videos-auditados')">
-        Ver mais vídeos de referência no catálogo →
+        Ver mais vídeos de referência por tema →
       </a>
     </div>
 
     <details v-else class="rv-details">
-      <summary>Ver detalhes da referência</summary>
+      <summary>Ver detalhes da verificação</summary>
       <dl class="rv-dl">
-        <div v-if="item.tema">
-          <dt>Seção</dt>
-          <dd>{{ item.tema }}</dd>
+        <div v-if="item.topicoTitulo">
+          <dt>Tema</dt>
+          <dd>{{ item.topicoTitulo }}</dd>
         </div>
         <div v-if="item.servicoContexto">
           <dt>Contexto / serviço</dt>
           <dd>{{ item.servicoContexto }}</dd>
         </div>
         <div>
-          <dt>Trilha principal</dt>
-          <dd>{{ item.elegivelTrilhaPrincipal ? 'Elegível' : 'Não elegível' }} — {{ item.motivoElegibilidade }}</dd>
-        </div>
-        <div>
-          <dt>Reprodução prática</dt>
-          <dd>{{ item.reproducaoPratica ? 'Sim' : `Não${item.notaReproducaoPratica ? ` (${item.notaReproducaoPratica})` : ''}` }}</dd>
-        </div>
-        <div v-if="item.oQueAindaVale">
-          <dt>O que ainda vale</dt>
-          <dd>{{ item.oQueAindaVale }}</dd>
+          <dt>Teste prático</dt>
+          <dd>{{ item.reproducaoPratica ? 'Sim, passos reproduzidos' : `Não registrado${item.notaReproducaoPratica ? ` (${item.notaReproducaoPratica})` : ''}` }}</dd>
         </div>
         <div v-if="item.oQueMudou">
           <dt>O que mudou / atenção</dt>
@@ -100,10 +101,6 @@ const badgeClass = computed(() => {
           <dt>Cobertura analisada</dt>
           <dd>{{ item.coberturaTranscricao }}</dd>
         </div>
-        <div v-if="item.criteriosNaoAvaliados.length > 0">
-          <dt>Critérios sem avaliação</dt>
-          <dd>{{ item.criteriosNaoAvaliados.join(', ') }}</dd>
-        </div>
       </dl>
     </details>
   </article>
@@ -111,7 +108,7 @@ const badgeClass = computed(() => {
 
 <style scoped>
 .rv-card {
-  margin: 0.9rem 0;
+  margin: 0.85rem 0;
   padding: 0.95rem 1.05rem;
   border-radius: 10px;
   background: var(--vp-c-bg-soft);
@@ -130,7 +127,7 @@ const badgeClass = computed(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.5rem;
 }
 
 .rv-badge,
@@ -139,14 +136,14 @@ const badgeClass = computed(() => {
   align-items: center;
   padding: 0.16rem 0.55rem;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
 .rv-badge.st-ok {
   background: rgba(16, 185, 129, 0.15);
-  color: #047857;
+  color: #065f46;
 }
 
 .dark .rv-badge.st-ok {
@@ -155,7 +152,7 @@ const badgeClass = computed(() => {
 
 .rv-badge.st-tri {
   background: rgba(59, 130, 246, 0.14);
-  color: #1d4ed8;
+  color: #1e40af;
 }
 
 .dark .rv-badge.st-tri {
@@ -164,7 +161,7 @@ const badgeClass = computed(() => {
 
 .rv-badge.st-rev {
   background: rgba(245, 158, 11, 0.16);
-  color: #b45309;
+  color: #92400e;
 }
 
 .dark .rv-badge.st-rev {
@@ -173,7 +170,7 @@ const badgeClass = computed(() => {
 
 .rv-badge.st-bad {
   background: rgba(239, 68, 68, 0.15);
-  color: #b91c1c;
+  color: #991b1b;
 }
 
 .dark .rv-badge.st-bad {
@@ -191,16 +188,6 @@ const badgeClass = computed(() => {
   color: var(--vp-c-text-2);
 }
 
-.rv-pill.rv-warn-pill {
-  background: rgba(245, 158, 11, 0.14);
-  border-color: rgba(217, 119, 6, 0.35);
-  color: #b45309;
-}
-
-.dark .rv-pill.rv-warn-pill {
-  color: #fbbf24;
-}
-
 .rv-caveat {
   margin: 0 0 0.5rem !important;
   padding: 0.45rem 0.7rem;
@@ -213,7 +200,7 @@ const badgeClass = computed(() => {
 }
 
 .rv-title-row {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
   line-height: 1.4;
 }
 
@@ -228,14 +215,24 @@ const badgeClass = computed(() => {
 
 .rv-channel {
   margin-left: 0.35rem;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   color: var(--vp-c-text-2);
 }
 
-.rv-summary {
-  margin: 0 0 0.5rem !important;
-  font-size: 0.89rem;
-  line-height: 1.5;
+.rv-dates-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.45rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--vp-c-text-2);
+  margin-bottom: 0.35rem;
+}
+
+.rv-verified {
+  margin: 0 0 0.45rem !important;
+  font-size: 0.86rem;
+  line-height: 1.48;
   color: var(--vp-c-text-1);
 }
 
@@ -248,7 +245,7 @@ const badgeClass = computed(() => {
 
 .rv-footer-link {
   margin-top: 0.35rem;
-  font-size: 0.81rem;
+  font-size: 0.82rem;
 }
 
 .rv-details {
@@ -274,7 +271,7 @@ const badgeClass = computed(() => {
 
 .rv-dl > div {
   display: grid;
-  grid-template-columns: 150px 1fr;
+  grid-template-columns: 140px 1fr;
   gap: 0.45rem;
 }
 

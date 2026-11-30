@@ -71,9 +71,10 @@ const selected = ref(profiles[2])
         type="button"
         class="hw-btn"
         :class="{ active: selected.id === p.id }"
+        :aria-pressed="selected.id === p.id"
         @click="selected = p"
       >
-        {{ p.label }}
+        <span v-if="selected.id === p.id" aria-hidden="true">✓ </span>{{ p.label }}
       </button>
     </div>
 
@@ -109,19 +110,21 @@ const selected = ref(profiles[2])
 }
 
 .hw-btn {
-  padding: 0.4rem 0.75rem;
-  font-size: 0.82rem;
+  min-height: 44px;
+  padding: 0.4rem 0.78rem;
+  font-size: 0.84rem;
+  font-weight: 600;
   border-radius: 8px;
-  border: 1px solid var(--vp-c-border);
+  border: 1.5px solid var(--vp-c-border);
   background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
   cursor: pointer;
 }
 
 .hw-btn.active {
-  background: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
-  color: #fff;
+  background: var(--ipc-solid-bg);
+  border-color: var(--ipc-solid-border);
+  color: var(--ipc-solid-text);
   font-weight: 700;
 }
 

@@ -1,14 +1,14 @@
 ---
 title: Índice Completo da Base de Conhecimento
-description: "Mapa completo e atualizado automaticamente, separando guias na nuvem e gerais da área dedicada de IA local no computador."
+description: "Encontre qualquer guia por busca ou filtro: serviços na nuvem, apps no celular, fluxos mistos com API e a área dedicada de IA local no computador."
 nivel: todos
-ultima_revisao: 2026-11-29
-tags: [indice, mapa-do-site, navegacao]
+ultima_revisao: 2026-11-30
+tags: [indice, mapa-do-site, navegacao, busca]
 ---
 
 # Índice Completo da Base de Conhecimento
 
-Use os filtros abaixo para alternar entre **guias na nuvem e fundamentos gerais**, a área dedicada de **IA local no computador** e os **fluxos mistos com API**. As seções abrem e fecham com um clique e mostram a contagem real de páginas.
+Busque pelo assunto ou filtre abaixo por onde a ferramenta roda: **serviços na nuvem**, **editores no aparelho**, **fluxos mistos com API** ou a área opcional de **IA local no computador**.
 
 Você também pode ir direto para as [Trilhas guiadas](/trilhas/) ou para a [Central de Blueprints e Downloads](/07-ferramentas/central-de-blueprints).
 

@@ -1,12 +1,12 @@
 ---
-title: 12. Avatares Digitais e Influenciadores IA (Sem Paywall)
+title: 12. Avatares Digitais
 description: Tudo o que é possível e impossível em avatares digitais, clones reais, consistência facial com LoRA/ComfyUI, lip-sync, UGC com IA, custos reais e direitos de imagem.
 nivel: todos
-ultima_revisao: 2026-11-29
+ultima_revisao: 2026-11-30
 tags: [avatar-digital, influenciador-ia, lip-sync, comfyui, lora, ugc, etica]
 ---
 
-# 12. Avatares Digitais e Influenciadores IA (Sem Paywall)
+# 12. Avatares Digitais
 
 Outro mercado tomado por cursos caros e promessas irreais é o de *"Avatar de Autoridade Digital"* e *"Influenciador de IA que vende no automático"*. Esta seção separa **o que a tecnologia realmente entrega hoje** do que é puro marketing — entregando de graça tanto o fluxo em **nuvem (SaaS)** quanto o pipeline **100% open-source/local**.
 

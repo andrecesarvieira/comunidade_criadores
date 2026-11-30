@@ -230,9 +230,10 @@ onBeforeUnmount(() => {
 }
 
 .da-zoom-btn {
+  min-height: 44px;
   padding: 0.42rem 0.85rem;
   border-radius: 8px;
-  border: 1px solid var(--vp-c-brand-1);
+  border: 1.5px solid var(--vp-c-brand-1);
   background: var(--vp-c-bg);
   color: var(--vp-c-brand-1);
   font-size: 0.84rem;
@@ -243,8 +244,9 @@ onBeforeUnmount(() => {
 }
 
 .da-zoom-btn:hover {
-  background: var(--vp-c-brand-1);
-  color: #ffffff;
+  background: var(--ipc-solid-bg);
+  border-color: var(--ipc-solid-border);
+  color: var(--ipc-solid-text);
 }
 
 .da-preview {
@@ -342,6 +344,8 @@ onBeforeUnmount(() => {
 
 .da-ctrl-btn,
 .da-close-btn {
+  min-height: 40px;
+  min-width: 40px;
   padding: 0.35rem 0.7rem;
   border-radius: 6px;
   border: 1px solid var(--vp-c-border);
@@ -353,9 +357,9 @@ onBeforeUnmount(() => {
 }
 
 .da-close-btn {
-  background: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
-  color: #ffffff;
+  background: var(--ipc-solid-bg);
+  border-color: var(--ipc-solid-border);
+  color: var(--ipc-solid-text);
 }
 
 .da-zoom-val {

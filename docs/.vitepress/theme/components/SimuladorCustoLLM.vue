@@ -2,7 +2,10 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 
-const tarefasMes = ref(40)
+// Cenário familiar inicial: 4 vídeos/mês × 10 chamadas de API por vídeo = 40 chamadas/mês
+// (matematicamente equivalente à premissa anterior de 40 chamadas/mês)
+const videosPorMes = ref(4)
+const chamadasPorVideo = ref(10)
 const tokensEntradaPorTarefa = ref(4000)
 const tokensSaidaPorTarefa = ref(1500)
 const usarCaching = ref(true)
@@ -10,10 +13,19 @@ const pctContextoFixo = ref(65)
 const chamadasPorSessaoCache = ref(4)
 const cambio = ref(5.8)
 
+const modeloDestaqueId = ref('gpt-6-2-sol')
+const premissasAbertas = ref(false)
 const detalhesAbertos = ref<Record<string, boolean>>({})
 const mostrarLocal = ref(false)
 const recemAtualizado = ref(false)
 let highlightTimer: ReturnType<typeof setTimeout> | null = null
+
+const cenariosRapidos = [
+  { videos: 2, label: '2 vídeos/mês', desc: 'Ritmo quinzenal' },
+  { videos: 4, label: '4 vídeos/mês', desc: '1 por semana' },
+  { videos: 12, label: '12 vídeos/mês', desc: '3 por semana' },
+  { videos: 30, label: '30 vídeos/mês', desc: '1 por dia' }
+]
 
 const toggleDetalhe = (id: string) => {
   detalhesAbertos.value[id] = !detalhesAbertos.value[id]
@@ -179,6 +191,8 @@ const modelosNuvem: ModeloAPI[] = [
   }
 ]
 
+const tarefasMes = computed(() => Math.max(1, videosPorMes.value * chamadasPorVideo.value))
+
 const prefixoTokensPorChamada = computed(() =>
   Math.round(tokensEntradaPorTarefa.value * (pctContextoFixo.value / 100))
 )
@@ -246,15 +260,29 @@ const resultadosNuvem = computed(() =>
   })
 )
 
+const modeloDestaque = computed(
+  () => resultadosNuvem.value.find((r) => r.id === modeloDestaqueId.value) || resultadosNuvem.value[3]
+)
+
+const menorCusto = computed(() =>
+  resultadosNuvem.value.reduce((min, r) => (r.brl < min.brl ? r : min), resultadosNuvem.value[0])
+)
+
+const maiorCusto = computed(() =>
+  resultadosNuvem.value.reduce((max, r) => (r.brl > max.brl ? r : max), resultadosNuvem.value[0])
+)
+
 watch(
   [
-    tarefasMes,
+    videosPorMes,
+    chamadasPorVideo,
     tokensEntradaPorTarefa,
     tokensSaidaPorTarefa,
     usarCaching,
     pctContextoFixo,
     chamadasPorSessaoCache,
-    cambio
+    cambio,
+    modeloDestaqueId
   ],
   () => {
     recemAtualizado.value = true
@@ -286,75 +314,166 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 </script>
 
 <template>
-  <div class="llm-calc">
+  <div id="simulador-de-custo" class="llm-calc">
     <div class="llm-head">
-      <strong>Simulador de Custo de API na Nuvem (Entrada, Cache e Saída)</strong>
+      <strong>Simulador de custos de API na nuvem</strong>
       <p>
-        Compare quanto custaria usar modelos na nuvem por API (cobrança por uso) em reais frente à referência de uma assinatura de chat de <strong>US$ 20/mês</strong>. Tarifas oficiais consultadas em <strong>2026-11-29</strong>.
+        <strong>API</strong> é o acesso cobrado só pelo volume usado (sem mensalidade fixa), diferente de uma assinatura de chat (~US$ 20/mês). Escolha quantos vídeos você produz por mês e veja a estimativa em reais na hora.
       </p>
     </div>
 
-    <div class="llm-controls">
-      <label class="llm-field">
-        <span>Chamadas (tarefas) por mês: <strong>{{ tarefasMes }}</strong></span>
-        <input v-model.number="tarefasMes" type="range" min="4" max="400" step="4" />
-        <small>Ex.: 40 chamadas ≈ 4 vídeos longos por mês com pesquisa, roteiro, revisão e adaptações.</small>
-      </label>
+    <!-- Bloco principal: pergunta (controles) + resposta ao vivo em R$ lado a lado -->
+    <div class="llm-hero-grid">
+      <div class="llm-question-box">
+        <span class="llm-step-label">1. Qual é o seu ritmo de produção?</span>
 
-      <label class="llm-field">
-        <span>Entrada total por chamada: <strong>{{ tokensEntradaPorTarefa.toLocaleString('pt-BR') }} tokens</strong> (~{{ Math.round(tokensEntradaPorTarefa * 0.72).toLocaleString('pt-BR') }} palavras)</span>
-        <input v-model.number="tokensEntradaPorTarefa" type="range" min="1000" max="30000" step="500" />
-        <small>Inclui seu Manual de Tom de Voz, instruções fixas e o texto/pesquisa variável do dia.</small>
-      </label>
+        <div class="llm-presets" role="group" aria-label="Cenários rápidos de produção mensal">
+          <button
+            v-for="c in cenariosRapidos"
+            :key="c.videos"
+            type="button"
+            class="llm-preset-btn"
+            :class="{ active: videosPorMes === c.videos }"
+            :aria-pressed="videosPorMes === c.videos"
+            @click="videosPorMes = c.videos"
+          >
+            <span v-if="videosPorMes === c.videos" aria-hidden="true">✓ </span>{{ c.label }}
+          </button>
+        </div>
 
-      <label class="llm-field">
-        <span>Saída média por chamada: <strong>{{ tokensSaidaPorTarefa.toLocaleString('pt-BR') }} tokens</strong> (~{{ Math.round(tokensSaidaPorTarefa * 0.72).toLocaleString('pt-BR') }} palavras)</span>
-        <input v-model.number="tokensSaidaPorTarefa" type="range" min="300" max="8000" step="100" />
-        <small>Um roteiro de 10 minutos tem ~1.500 palavras (~2.100 tokens). Em modelos com raciocínio ativo, tokens extras de pensamento também entram na saída.</small>
-      </label>
-
-      <div class="llm-toggles">
-        <label class="llm-check">
-          <input v-model="usarCaching" type="checkbox" />
-          <span>Simular <strong>reaproveitamento de cache</strong> (prefixo fixo idêntico dentro da janela do provedor)</span>
-        </label>
-        <label class="llm-fx">
-          <span>Câmbio (R$/US$):</span>
-          <input v-model.number="cambio" type="number" min="4" max="9" step="0.1" />
+        <label class="llm-field" for="sim-videos-range">
+          <span>
+            Produzo <strong>{{ videosPorMes }} {{ videosPorMes === 1 ? 'vídeo' : 'vídeos' }} por mês</strong>
+            ({{ tarefasMes }} chamadas de API/mês)
+          </span>
+          <input
+            id="sim-videos-range"
+            v-model.number="videosPorMes"
+            type="range"
+            min="1"
+            max="40"
+            step="1"
+          />
+          <small>
+            <strong>Hipótese:</strong> {{ chamadasPorVideo }} chamadas de API/vídeo (pesquisa, títulos, capa, roteiro, revisão e cortes) = <strong>{{ tarefasMes }} chamadas/mês</strong>.
+          </small>
         </label>
       </div>
 
-      <div v-if="usarCaching" class="llm-cache-box">
-        <label class="llm-field">
-          <span>Parcela de contexto fixo reutilizável no início do pedido: <strong>{{ pctContextoFixo }}%</strong> ({{ prefixoTokensPorChamada.toLocaleString('pt-BR') }} tokens fixos + {{ variaveisTokensPorChamada.toLocaleString('pt-BR') }} variáveis)</span>
-          <input v-model.number="pctContextoFixo" type="range" min="20" max="85" step="5" />
-        </label>
-        <label class="llm-field">
-          <span>Chamadas seguidas na mesma janela de cache (TTL) por sessão: <strong>{{ chamadasPorSessaoCache }}</strong> (1 gravação + {{ Math.max(0, chamadasPorSessaoCache - 1) }} leituras)</span>
-          <input v-model.number="chamadasPorSessaoCache" type="range" min="1" max="20" step="1" />
-          <small>Só se aplica quando você faz chamadas seguidas com o mesmo prefixo exato dentro do TTL do provedor (ex.: 5 min na Anthropic, 30 min na OpenAI).</small>
-        </label>
+      <!-- Resposta imediata em R$ sempre junto aos controles -->
+      <div
+        class="llm-live-box"
+        :class="{ updated: recemAtualizado }"
+        role="status"
+        aria-live="polite"
+      >
+        <div class="llm-live-head">
+          <span class="llm-step-label">2. Estimativa mensal em reais</span>
+          <label class="llm-model-pick">
+            <span class="sr-only">Modelo exibido no destaque</span>
+            <select v-model="modeloDestaqueId" aria-label="Escolher modelo exibido na estimativa em destaque">
+              <option v-for="m in modelosNuvem" :key="m.id" :value="m.id">
+                {{ m.nome }}
+              </option>
+            </select>
+          </label>
+        </div>
+
+        <div class="llm-live-value">
+          <strong class="llm-live-brl">{{ formatBRL(modeloDestaque.brl) }}<small>/mês</small></strong>
+          <span class="llm-live-usd">{{ formatUSD(modeloDestaque.usd, 2) }}/mês · {{ modeloDestaque.nome }}</span>
+        </div>
+
+        <p class="llm-live-context">
+          Cenário: <strong>{{ videosPorMes }} {{ videosPorMes === 1 ? 'vídeo' : 'vídeos' }}/mês</strong> ({{ tarefasMes }} chamadas · câmbio {{ formatBRL(cambio) }}).
+          <span
+            class="llm-badge"
+            :class="modeloDestaque.usd <= assinaturaMensalUSD ? 'cheap' : 'expensive'"
+          >
+            {{ labelRef20(modeloDestaque.usd, modeloDestaque.diferencaPct) }}
+          </span>
+        </p>
+
+        <p class="llm-live-range">
+          Faixa entre os 9 modelos abaixo: de <strong>{{ formatBRL(menorCusto.brl) }}</strong> ({{ menorCusto.nome }}) até <strong>{{ formatBRL(maiorCusto.brl) }}</strong> ({{ maiorCusto.nome }}). Referência de 1 chat mensal: <strong>{{ formatBRL(assinaturaMensalBRL) }}</strong>.
+        </p>
       </div>
     </div>
 
-    <div
-      class="llm-summary"
-      :class="{ updated: recemAtualizado }"
-      role="status"
-      aria-live="polite"
+    <!-- Botão de ajuste de premissas logo abaixo dos controles + resposta ao vivo -->
+    <button
+      type="button"
+      class="llm-premissas-btn"
+      :aria-expanded="premissasAbertas"
+      aria-controls="llm-premissas-panel"
+      @click="premissasAbertas = !premissasAbertas"
     >
-      <strong>Volume mensal simulado ({{ tarefasMes }} chamadas · câmbio {{ formatBRL(cambio) }}):</strong>
-      {{ formatM(totalEntradaTokens) }} tokens de entrada
-      <template v-if="usarCaching">
-        ({{ formatM(tarefasMes * variaveisTokensPorChamada) }} variáveis +
-        {{ formatM(gravacoesCacheMes * prefixoTokensPorChamada) }} gravação em {{ gravacoesCacheMes }} sessões +
-        {{ formatM(leiturasCacheMes * prefixoTokensPorChamada) }} leitura em {{ leiturasCacheMes }} chamadas)
-      </template>
-      + {{ formatM(totalSaidaTokens) }} tokens de saída.
-      Referência de 1 assinatura de chat: <strong>{{ formatBRL(assinaturaMensalBRL) }}/mês (US$ 20)</strong>.
+      <span>{{ premissasAbertas ? 'Ocultar premissas' : 'Ajustar premissas (chamadas/vídeo, tokens, cache e câmbio)' }}</span>
+      <span aria-hidden="true">{{ premissasAbertas ? '▴' : '▾' }}</span>
+    </button>
+
+    <!-- Premissas técnicas agrupadas sob "Ajustar premissas" -->
+    <div v-if="premissasAbertas" id="llm-premissas-panel" class="llm-premissas-panel">
+      <p class="llm-glossary-inline">
+        <strong>Em linguagem simples:</strong> <strong>token</strong> é um pedaço de palavra (1.000 tokens ≈ 720 palavras em português); <strong>cache</strong> reaproveita instruções fixas enviadas no início de chamadas seguidas pagando menos por elas.
+      </p>
+
+      <div class="llm-controls">
+        <label class="llm-field">
+          <span>Chamadas de API por vídeo: <strong>{{ chamadasPorVideo }}</strong> (total: {{ tarefasMes }}/mês)</span>
+          <input v-model.number="chamadasPorVideo" type="range" min="1" max="30" step="1" />
+          <small>Ex.: 10 chamadas cobrem pesquisa, 2 ideias de título/capa, rascunho de roteiro, revisão, descrição e cortes.</small>
+        </label>
+
+        <label class="llm-field">
+          <span>Entrada total por chamada: <strong>{{ tokensEntradaPorTarefa.toLocaleString('pt-BR') }} tokens</strong> (~{{ Math.round(tokensEntradaPorTarefa * 0.72).toLocaleString('pt-BR') }} palavras)</span>
+          <input v-model.number="tokensEntradaPorTarefa" type="range" min="1000" max="30000" step="500" />
+          <small>Inclui seu Manual de Tom de Voz, instruções fixas e o texto/pesquisa variável do dia.</small>
+        </label>
+
+        <label class="llm-field">
+          <span>Saída média por chamada: <strong>{{ tokensSaidaPorTarefa.toLocaleString('pt-BR') }} tokens</strong> (~{{ Math.round(tokensSaidaPorTarefa * 0.72).toLocaleString('pt-BR') }} palavras)</span>
+          <input v-model.number="tokensSaidaPorTarefa" type="range" min="300" max="8000" step="100" />
+          <small>Um roteiro de 10 minutos tem ~1.500 palavras (~2.100 tokens). Em modelos com raciocínio ativo, tokens extras também entram na saída.</small>
+        </label>
+
+        <div class="llm-toggles">
+          <label class="llm-check">
+            <input v-model="usarCaching" type="checkbox" />
+            <span>Simular <strong>reaproveitamento de cache</strong> (prefixo fixo idêntico dentro da janela do provedor)</span>
+          </label>
+          <label class="llm-fx">
+            <span>Câmbio (R$/US$):</span>
+            <input v-model.number="cambio" type="number" min="4" max="9" step="0.1" />
+          </label>
+        </div>
+
+        <div v-if="usarCaching" class="llm-cache-box">
+          <label class="llm-field">
+            <span>Contexto fixo reutilizável no início do pedido: <strong>{{ pctContextoFixo }}%</strong> ({{ prefixoTokensPorChamada.toLocaleString('pt-BR') }} tokens fixos + {{ variaveisTokensPorChamada.toLocaleString('pt-BR') }} variáveis)</span>
+            <input v-model.number="pctContextoFixo" type="range" min="20" max="85" step="5" />
+          </label>
+          <label class="llm-field">
+            <span>Chamadas seguidas na mesma janela de cache (TTL) por sessão: <strong>{{ chamadasPorSessaoCache }}</strong> (1 gravação + {{ Math.max(0, chamadasPorSessaoCache - 1) }} leituras)</span>
+            <input v-model.number="chamadasPorSessaoCache" type="range" min="1" max="20" step="1" />
+            <small>Só se aplica quando você faz chamadas seguidas com o mesmo prefixo exato dentro do TTL do provedor (ex.: 5 min na Anthropic, 30 min na OpenAI).</small>
+          </label>
+        </div>
+      </div>
+
+      <div class="llm-summary">
+        <strong>Volume mensal simulado ({{ tarefasMes }} chamadas · câmbio {{ formatBRL(cambio) }}):</strong>
+        {{ formatM(totalEntradaTokens) }} tokens de entrada
+        <template v-if="usarCaching">
+          ({{ formatM(tarefasMes * variaveisTokensPorChamada) }} variáveis +
+          {{ formatM(gravacoesCacheMes * prefixoTokensPorChamada) }} gravação em {{ gravacoesCacheMes }} sessões +
+          {{ formatM(leiturasCacheMes * prefixoTokensPorChamada) }} leitura em {{ leiturasCacheMes }} chamadas)
+        </template>
+        + {{ formatM(totalSaidaTokens) }} tokens de saída.
+      </div>
     </div>
 
-    <h4 class="llm-subhead">Serviços de API na nuvem (ordenados por faixa de tarifa)</h4>
+    <h4 class="llm-subhead">Comparação completa por modelo (tarifas oficiais consultadas em 2026-11-29)</h4>
 
     <!-- Versão tabela para telas largas -->
     <div class="llm-desktop-only">
@@ -369,7 +488,11 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="r in resultadosNuvem" :key="`tbl-${r.id}`">
+          <tr
+            v-for="r in resultadosNuvem"
+            :key="`tbl-${r.id}`"
+            :class="{ 'is-featured': r.id === modeloDestaqueId }"
+          >
             <td>
               <strong>{{ r.nome }}</strong>
               <span class="llm-sub">{{ r.provedor }} · {{ r.modalidade }}</span>
@@ -413,7 +536,7 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
         v-for="r in resultadosNuvem"
         :key="`card-${r.id}`"
         class="llm-card"
-        :class="{ flash: recemAtualizado }"
+        :class="{ flash: recemAtualizado, 'is-featured': r.id === modeloDestaqueId }"
       >
         <div class="llm-card-top">
           <div class="llm-card-id">
@@ -453,7 +576,7 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
           class="llm-card-details"
         >
           <p class="llm-det-meta">
-            <strong>Premissas:</strong> {{ tarefasMes }} chamadas/mês ·
+            <strong>Premissas:</strong> {{ videosPorMes }} vídeos × {{ chamadasPorVideo }} chamadas = {{ tarefasMes }} chamadas/mês ·
             {{ formatM(totalEntradaTokens) }} entrada ·
             {{ formatM(totalSaidaTokens) }} saída · câmbio {{ formatBRL(cambio) }}/US$.
           </p>
@@ -494,9 +617,9 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
     <div class="llm-local-box">
       <div class="llm-local-head">
         <div>
-          <strong>Alternativa opcional: executar modelos localmente no seu computador</strong>
+          <strong>Alternativa opcional: rodar modelos localmente no seu computador</strong>
           <p>
-            No <strong>Ollama</strong> (ex.: Qwen3 ou Gemma 3), a tarifa de API é <strong>R$ 0</strong>, mas isso <strong>não representa o custo total</strong>: você precisa de computador compatível (RAM ou placa de vídeo), espaço em disco e energia elétrica.
+            No <strong>Ollama</strong> (ex.: Qwen3 ou Gemma 3), a tarifa de API é <strong>R$ 0</strong>, mas isso <strong>não representa o custo total</strong>: você precisa de computador compatível (RAM ou GPU), espaço em disco e energia elétrica.
           </p>
         </div>
         <button
@@ -520,7 +643,7 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
     </div>
 
     <div class="llm-callout">
-      <strong>Atenção sobre Chat vs. Automação:</strong> a referência de US$ 20/mês vale apenas para comparar uso interativo no chat. Se o seu processo depende de <strong>automação via API</strong> (como fluxos no <strong>n8n</strong>, scripts locais ou bots), uma assinatura de Chat (ChatGPT Plus, Claude Pro ou Gemini Advanced) <strong>não inclui acesso à API</strong> — você continua precisando de chave e cobrança por API separadamente.
+      <strong>Atenção sobre Assinatura de Chat vs. Cobrança por API:</strong> a referência de US$ 20/mês vale apenas para comparar uso interativo no chat. Se o seu processo depende de <strong>automação via API</strong> (como fluxos no <strong>n8n</strong>, scripts ou bots), uma assinatura de Chat (ChatGPT Plus, Claude Pro ou Gemini Advanced) <strong>não inclui acesso à API</strong> — a chave e a cobrança por uso são separadas.
     </div>
 
     <p class="llm-note">
@@ -530,44 +653,226 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 </template>
 
 <style scoped>
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .llm-calc {
-  margin: 1.5rem 0;
-  padding: 1.2rem;
+  margin: 1.25rem 0 1.5rem;
+  padding: 1.15rem;
   border-radius: 12px;
   background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-border);
+  border: 1.5px solid var(--vp-c-border);
   max-width: 100%;
   box-sizing: border-box;
-  scroll-margin-top: 84px;
+}
+
+.llm-head strong {
+  font-size: 1.06rem;
+  color: var(--vp-c-text-1);
 }
 
 .llm-head p {
-  margin: 0.35rem 0 1rem;
+  margin: 0.3rem 0 0.9rem;
   font-size: 0.88rem;
   line-height: 1.5;
   color: var(--vp-c-text-2);
 }
 
-.llm-controls {
+.llm-hero-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 0.9rem;
   margin-bottom: 1rem;
+  align-items: stretch;
+}
+
+.llm-question-box,
+.llm-live-box {
+  padding: 0.95rem 1rem;
+  border-radius: 10px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.llm-live-box {
+  border-left: 4px solid var(--vp-c-brand-1);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.llm-live-box.updated {
+  background: var(--vp-c-brand-soft);
+}
+
+.llm-step-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-brand-1);
+}
+
+.llm-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.llm-preset-btn {
+  min-height: 40px;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--vp-c-border);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.llm-preset-btn:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.llm-preset-btn.active {
+  background: var(--ipc-solid-bg);
+  border-color: var(--ipc-solid-border);
+  color: var(--ipc-solid-text);
+  font-weight: 700;
+}
+
+.llm-live-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.llm-model-pick select {
+  min-height: 36px;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-border);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 0.82rem;
+  font-weight: 600;
+  max-width: 100%;
+}
+
+.llm-live-value {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.llm-live-brl {
+  font-size: clamp(1.65rem, 3.8vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--vp-c-text-1);
+}
+
+.llm-live-brl small {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+}
+
+.llm-live-usd {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+}
+
+.llm-live-context,
+.llm-live-range {
+  margin: 0 !important;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--vp-c-text-2);
+}
+
+.llm-live-context .llm-badge {
+  margin-left: 0.25rem;
+  vertical-align: middle;
+}
+
+.llm-premissas-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-border);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-brand-1);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.llm-premissas-btn:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.llm-premissas-panel {
+  padding: 0.95rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-border);
+}
+
+.llm-glossary-inline {
+  margin: 0 0 0.85rem !important;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--vp-c-text-2);
+}
+
+.llm-controls {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
 }
 
 .llm-field {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.28rem;
   font-size: 0.88rem;
 }
 
 .llm-field input[type='range'] {
   width: 100%;
+  min-height: 32px;
 }
 
 .llm-field small {
   font-size: 0.79rem;
-  line-height: 1.4;
+  line-height: 1.42;
   color: var(--vp-c-text-2);
 }
 
@@ -576,7 +881,7 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   gap: 0.75rem;
   padding: 0.85rem;
   border-radius: 8px;
-  background: var(--vp-c-bg);
+  background: var(--vp-c-bg-soft);
   border: 1px dashed var(--vp-c-border);
 }
 
@@ -586,7 +891,7 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-top: 0.35rem;
+  padding-top: 0.3rem;
 }
 
 .llm-check {
@@ -610,28 +915,23 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 }
 
 .llm-fx input {
-  width: 4.6rem;
+  width: 4.8rem;
+  min-height: 36px;
   padding: 0.28rem 0.45rem;
   border-radius: 6px;
   border: 1px solid var(--vp-c-border);
-  background: var(--vp-c-bg);
+  background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
 }
 
 .llm-summary {
-  padding: 0.7rem 0.85rem;
-  margin-bottom: 1rem;
+  padding: 0.65rem 0.8rem;
   border-radius: 8px;
-  background: var(--vp-c-bg);
+  background: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-divider);
-  border-left: 3px solid var(--vp-c-brand-1);
-  font-size: 0.84rem;
-  line-height: 1.5;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-
-.llm-summary.updated {
-  background: var(--vp-c-brand-soft);
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--vp-c-text-2);
 }
 
 .llm-subhead {
@@ -641,7 +941,6 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   color: var(--vp-c-text-1);
 }
 
-/* Desktop table */
 .llm-desktop-only {
   display: block;
   overflow-x: auto;
@@ -667,6 +966,10 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   vertical-align: top;
 }
 
+.llm-table tr.is-featured {
+  background: var(--vp-c-brand-soft);
+}
+
 .llm-sub {
   display: block;
   font-size: 0.74rem;
@@ -678,7 +981,7 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   display: block;
   font-size: 0.76rem;
   line-height: 1.4;
-  color: #b45309;
+  color: #92400e;
   margin: 0.35rem 0 0;
 }
 
@@ -704,7 +1007,7 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 
 .llm-badge {
   display: inline-block;
-  padding: 0.22rem 0.55rem;
+  padding: 0.2rem 0.52rem;
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 700;
@@ -712,8 +1015,8 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 }
 
 .llm-badge.cheap {
-  background: rgba(16, 185, 129, 0.14);
-  color: #047857;
+  background: rgba(16, 185, 129, 0.15);
+  color: #065f46;
 }
 
 .dark .llm-badge.cheap {
@@ -722,14 +1025,13 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 
 .llm-badge.expensive {
   background: rgba(245, 158, 11, 0.16);
-  color: #b45309;
+  color: #92400e;
 }
 
 .dark .llm-badge.expensive {
   color: #fbbf24;
 }
 
-/* Mobile cards */
 .llm-card {
   padding: 0.9rem;
   border-radius: 10px;
@@ -737,6 +1039,11 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   border: 1px solid var(--vp-c-border);
   margin-bottom: 0.7rem;
   transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.llm-card.is-featured {
+  border-color: var(--vp-c-brand-1);
+  border-left-width: 4px;
 }
 
 .llm-card.flash {
@@ -803,12 +1110,13 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 }
 
 .llm-detail-btn {
-  padding: 0.34rem 0.7rem;
+  min-height: 40px;
+  padding: 0.34rem 0.75rem;
   border-radius: 8px;
-  border: 1px solid var(--vp-c-brand-1);
+  border: 1.5px solid var(--vp-c-brand-1);
   background: transparent;
   color: var(--vp-c-brand-1);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -856,10 +1164,6 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   white-space: nowrap;
 }
 
-.llm-det-total {
-  font-weight: 700;
-}
-
 .llm-det-total dt,
 .llm-det-total dd {
   color: var(--vp-c-text-1);
@@ -872,7 +1176,6 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   color: var(--vp-c-text-2);
 }
 
-/* Local optional block */
 .llm-local-box {
   margin-top: 1rem;
   padding: 0.9rem;
@@ -901,7 +1204,8 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 }
 
 .llm-local-btn {
-  padding: 0.38rem 0.75rem;
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
   border-radius: 8px;
   border: 1px solid var(--vp-c-border);
   background: var(--vp-c-bg-soft);
@@ -948,7 +1252,31 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 
 @media (max-width: 860px) {
   .llm-calc {
-    padding: 0.9rem;
+    padding: 0.8rem;
+  }
+
+  .llm-head p {
+    margin: 0.25rem 0 0.65rem;
+    font-size: 0.84rem;
+    line-height: 1.42;
+  }
+
+  .llm-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .llm-question-box,
+  .llm-live-box {
+    padding: 0.78rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .llm-preset-btn {
+    min-height: 36px;
+    padding: 0.25rem 0.62rem;
+    font-size: 0.8rem;
   }
 
   .llm-desktop-only {
