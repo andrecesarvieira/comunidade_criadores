@@ -10,15 +10,13 @@ tags: [youtube, referencias, brasil, curadoria, gratuito]
 
 O YouTube reúne material gratuito melhor do que a maioria dos cursos pagos — desde que você separe **quem realmente ensina e orienta** de quem usa a plataforma apenas para vender promessas de dinheiro fácil.
 
-## Critérios desta curadoria (Protocolo de 4 Estados)
+## Critérios desta curadoria (Foco Prático)
 
-**Nenhum vídeo individual recebe o selo ✅ Conteúdo auditado apenas pelo título, capa, contagem de palavras ou resumo de IA.**
-
-Os vídeos individuais entram no catálogo [`videos-auditados`](./videos-auditados) (alimentado por `sources/videos-auditados.json` e documentado em `CURADORIA.md`) sob **4 estados públicos**:
-- **✅ Conteúdo auditado:** há evidência registrada sustentando todos os 5 critérios (entrega completa, zero promessa predatória, zero funil agressivo/afiliado disfarçado, honestidade técnica e replicabilidade/atualidade).
-- **🔎 Triagem automática concluída:** passou pelos filtros automatizados sem violação bloqueante, mas ainda aguarda evidência completa ou reprodução prática.
-- **⚠️ Em revisão:** falta transcrição legível ou existe ressalva pendente de decisão editorial.
-- **❌ Reprovado:** descartado com motivo documentado conforme o protocolo.
+Os vídeos individuais entram no catálogo [`videos-auditados`](./videos-auditados) (alimentado por `sources/videos-auditados.json` e documentado em `CURADORIA.md`) como **referências práticas para consulta** — o critério central é ensinar o assunto de verdade, sem promessa predatória de dinheiro fácil:
+- **✅ Conteúdo auditado:** referência com revisão editorial detalhada registrada.
+- **📚 Referência aprovada:** referência pronta para consulta (ensina o assunto na prática, sem promessa predatória nem isca pura de venda).
+- **⚠️ Em revisão:** vídeo mais antigo (>12 meses de interface) ou com ressalva técnica aberta.
+- **❌ Reprovado:** descartado por promessa predatória de renda fácil, propaganda enganosa ou isca pura sem entrega.
 
 ::: info Transparência sobre a lista de canais abaixo
 Os canais abaixo formam um **radar editorial de referência por tema** — eles **NÃO** possuem selo de vídeo auditado no nível do canal (inclusive um mesmo canal pode publicar vídeos didáticos e outros com links comerciais/checkout). Para ver o estado real de cada vídeo individual já inspecionado, consulte [Curadoria de Vídeos do YouTube](./videos-auditados).

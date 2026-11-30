@@ -38,7 +38,7 @@ const badgeClass = computed(() => {
       <span class="rv-pill">{{ item.tipoConteudoRotulo }}</span>
       <span class="rv-pill rv-muted">{{ item.idiomaBadge }} · ~{{ item.duracaoMin }} min</span>
       <span v-if="!item.elegivelTrilhaPrincipal" class="rv-pill rv-warn-pill">
-        Fora da trilha principal
+        Em revisão
       </span>
     </div>
 
@@ -61,12 +61,12 @@ const badgeClass = computed(() => {
 
     <div v-if="!props.mostrarDetalhes" class="rv-footer-link">
       <a :href="withBase('/07-ferramentas/videos-auditados')">
-        Ver os 5 critérios e o histórico no catálogo de vídeos →
+        Ver mais vídeos de referência no catálogo →
       </a>
     </div>
 
     <details v-else class="rv-details">
-      <summary>Ver detalhes da verificação e dos 5 critérios</summary>
+      <summary>Ver detalhes da referência</summary>
       <dl class="rv-dl">
         <div v-if="item.tema">
           <dt>Seção</dt>

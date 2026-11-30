@@ -7,9 +7,13 @@ import test from 'node:test'
 import {
   avaliarJanelaMovel12Meses,
   avaliarRecomendacaoVideo,
-  priorizarCandidatosDescoberta
+  calcularCoberturaPorTema,
+  evaluateMetadataOnly,
+  isOfficialOrEducationalChannel,
+  priorizarCandidatosDescoberta,
+  resolverTopicoVideo
 } from './lib/curadoria-youtube.mjs'
-import { generateDocsPage } from './pipeline-youtube.mjs'
+import { generateDocsPage, runPendingQueue } from './pipeline-youtube.mjs'
 
 test('Janela móvel de 12 meses: antes, exatamente no limite e depois do limite', () => {
   const ref = '2026-11-29'
@@ -72,27 +76,26 @@ test('Janela móvel de 12 meses: data ausente, data malformada e data futura inv
   assert.equal(futura.status, 'data_futura_invalida')
 })
 
-test('Tutoriais operacionais: recente sem reprodução prática não entra; antigo verificado com justificativa entra', () => {
+test('Referências práticas: aprovadas entram no catálogo sem exigir reprodução manual; desatualizados e reprovados ficam fora', () => {
   const ref = '2026-11-29'
 
-  // Tutorial recente (< 12 meses) SEM reprodução prática -> bloqueado da trilha principal
-  const recenteSemTeste = avaliarRecomendacaoVideo(
+  // Referência aprovada recente sem conferência manual -> entra com rótulo honesto "Referência para consulta"
+  const referenciaRecente = avaliarRecomendacaoVideo(
     {
-      videoId: 'tut_recente_sem_teste',
-      estado: 'CONTEUDO_AUDITADO',
+      videoId: 'tut_recente_ref',
+      estado: 'TRIAGEM_AUTOMATICA_CONCLUIDA',
       tipo_conteudo: 'tutorial_operacional',
       data_publicacao: '2026-10-15',
       auditado_em: '2026-11-29',
-      revisao_editorial: { reproducao_pratica: false },
       verificacao_atualidade: null
     },
     ref
   )
-  assert.equal(recenteSemTeste.elegivel_trilha_principal, false)
-  assert.equal(recenteSemTeste.data_verificacao, null)
-  assert.match(recenteSemTeste.linha_leitor, /Passos ainda não conferidos/)
+  assert.equal(referenciaRecente.elegivel_trilha_principal, true)
+  assert.equal(referenciaRecente.data_verificacao, null)
+  assert.equal(referenciaRecente.linha_leitor, 'Publicado em 15/10/2026 · Referência para consulta.')
 
-  // Tutorial recente COM reprodução prática e data de verificação -> elegível
+  // Tutorial recente COM reprodução prática e data de verificação -> exibe data real da conferência
   const recenteVerificado = avaliarRecomendacaoVideo(
     {
       videoId: 'tut_recente_ok',
@@ -115,44 +118,21 @@ test('Tutoriais operacionais: recente sem reprodução prática não entra; anti
     'Publicado em 15/10/2026 · Passos conferidos em 28/11/2026. Testamos a exportação de legendas no plano gratuito, pelo navegador.'
   )
 
-  // Tutorial antigo (> 12 meses) verificado SEM justificativa -> bloqueado
-  const antigoSemJust = avaliarRecomendacaoVideo(
+  // Referência de tutorial > 12 meses ainda disponível mostra aviso transparente de interface
+  const referenciaAntiga = avaliarRecomendacaoVideo(
     {
-      videoId: 'tut_antigo_sem_just',
-      estado: 'CONTEUDO_AUDITADO',
+      videoId: 'tut_antigo_ref',
+      estado: 'TRIAGEM_AUTOMATICA_CONCLUIDA',
       tipo_conteudo: 'tutorial_operacional',
       data_publicacao: '2024-05-10',
-      revisao_editorial: { reproducao_pratica: true },
-      verificacao_atualidade: {
-        data: '2026-11-29',
-        resultado: 'valido',
-        reproducao_pratica: true
-      }
+      verificacao_atualidade: null
     },
     ref
   )
-  assert.equal(antigoSemJust.elegivel_trilha_principal, false)
+  assert.equal(referenciaAntiga.elegivel_trilha_principal, true)
+  assert.match(referenciaAntiga.linha_leitor, /interface pode ter mudado/)
 
-  // Tutorial antigo (> 12 meses) verificado COM justificativa concreta -> elegível
-  const antigoComJust = avaliarRecomendacaoVideo(
-    {
-      videoId: 'tut_antigo_ok',
-      estado: 'CONTEUDO_AUDITADO',
-      tipo_conteudo: 'tutorial_operacional',
-      data_publicacao: '2024-05-10',
-      revisao_editorial: { reproducao_pratica: true },
-      verificacao_atualidade: {
-        data: '2026-11-29',
-        resultado: 'valido',
-        reproducao_pratica: true,
-        justificativa_fora_janela: 'Explica com clareza uma configuração avançada de áudio pouco coberta em vídeos recentes.'
-      }
-    },
-    ref
-  )
-  assert.equal(antigoComJust.elegivel_trilha_principal, true)
-
-  // Tutorial marcado como desatualizado -> retirado da trilha principal
+  // Tutorial marcado como desatualizado -> retirado da listagem ativa
   const desatualizado = avaliarRecomendacaoVideo(
     {
       videoId: 'tut_quebrado',
@@ -204,7 +184,7 @@ test('Fundamentos duradouros permanecem elegíveis independentemente do ano; dat
     },
     ref
   )
-  assert.equal(dataAusente.linha_leitor, 'Data de publicação não confirmada · Passos ainda não conferidos.')
+  assert.equal(dataAusente.linha_leitor, 'Data de publicação não confirmada · Em revisão.')
 
   const dataFutura = avaliarRecomendacaoVideo(
     {
@@ -232,7 +212,7 @@ test('Descoberta prioriza tutoriais operacionais na janela móvel de 12 meses', 
   )
 })
 
-test('Acervo real: casos conhecidos (3Blue1Brown, Creator Insider, Teste A/B 2024) e ausência de verificação retroativa', () => {
+test('Acervo real: casos conhecidos (3Blue1Brown, Creator Insider, referências aprovadas) e ausência de verificação retroativa', () => {
   const db = JSON.parse(readFileSync(resolve('sources/videos-auditados.json'), 'utf8'))
   const ref = db.meta.atualizado_em
 
@@ -253,14 +233,14 @@ test('Acervo real: casos conhecidos (3Blue1Brown, Creator Insider, Teste A/B 202
 
   const abThumb2024 = avaliarRecomendacaoVideo(db.videos._tAvYxg4Kak, ref)
   assert.equal(abThumb2024.estado, 'TRIAGEM_AUTOMATICA_CONCLUIDA')
-  assert.equal(abThumb2024.elegivel_trilha_principal, false)
+  assert.equal(abThumb2024.elegivel_trilha_principal, true)
   assert.equal(abThumb2024.data_verificacao, null)
   assert.match(abThumb2024.linha_leitor, /Interface ainda não conferida/)
   assert.equal(abThumb2024.fonte_oficial?.url, 'https://support.google.com/youtube/answer/16391400')
 
   const recenteOllama = avaliarRecomendacaoVideo(db.videos.fHIrFDwDKhE, ref)
   assert.equal(recenteOllama.janela_12_meses.dentro_janela, true)
-  assert.equal(recenteOllama.elegivel_trilha_principal, false)
+  assert.equal(recenteOllama.elegivel_trilha_principal, true)
   assert.equal(recenteOllama.data_verificacao, null)
 
   // Nenhum registro EM_REVISAO ou REPROVADO recebeu verificação retroativa
@@ -304,11 +284,269 @@ test('Idempotência do catálogo: gerar 2 vezes preserva decisões, datas de ver
     const reprovados = all.filter((v) => v.estado === 'REPROVADO').length
 
     assert.match(catAfter2, new RegExp(`Total de vídeos registrados:\\*\\* ${total}`))
-    assert.match(catAfter2, new RegExp(`Conteúdo auditado \\(5 critérios sustentados por evidência\\):\\*\\* ${auditados}`))
-    assert.match(catAfter2, new RegExp(`Triagem automática concluída \\(aguardando reprodução prática/evidência completa\\):\\*\\* ${triagem}`))
-    assert.match(catAfter2, new RegExp(`Em revisão \\(falta transcrição ou decisão editorial aberta\\):\\*\\* ${revisao}`))
-    assert.match(catAfter2, new RegExp(`Reprovados \\(motivo documentado conforme protocolo\\):\\*\\* ${reprovados}`))
+    assert.match(catAfter2, new RegExp(`\\*\\*${auditados + triagem}\\*\\* \\(${auditados} com auditoria detalhada \\+ ${triagem} referências aprovadas\\)`))
+    assert.match(catAfter2, new RegExp(`Em revisão / arquivo histórico \\(>12 meses ou com ressalva técnica\\):\\*\\* ${revisao}`))
+    assert.match(catAfter2, new RegExp(`Reprovados \\(promessa predatória, propaganda enganosa ou isca pura de venda\\):\\*\\* ${reprovados}`))
   } finally {
     rmSync(tmpDir, { recursive: true, force: true })
+  }
+})
+
+test('Canais oficiais/educacionais usam correspondência exata sem falso positivo por substring', () => {
+  assert.equal(isOfficialOrEducationalChannel('YouTube Creators'), true)
+  assert.equal(isOfficialOrEducationalChannel('n8n'), true)
+  assert.equal(isOfficialOrEducationalChannel('TED'), true)
+  assert.equal(isOfficialOrEducationalChannel('TED-Ed'), true)
+  assert.equal(isOfficialOrEducationalChannel('Google for Developers'), true)
+
+  // Falsos positivos que NÃO podem receber bônus de canal oficial
+  assert.equal(isOfficialOrEducationalChannel('United Top Tech'), false)
+  assert.equal(isOfficialOrEducationalChannel('Canva Course Masters'), false)
+  assert.equal(isOfficialOrEducationalChannel('n8n Mastery Pro'), false)
+  assert.equal(isOfficialOrEducationalChannel(''), false)
+})
+
+test('Triagem prática de metadados bloqueia promessa predatória e funil pesado, mas aceita criadores com links comuns', () => {
+  const hype = evaluateMetadataOnly({
+    titulo: 'Como ficar rico com canal dark',
+    descricao: 'Aprenda a ganhar em dólar dormindo no piloto automático!'
+  })
+  assert.equal(hype.estado, 'REPROVADO')
+  assert.ok(hype.sinais_promessa_irreal.length > 0)
+
+  const funilPesado = evaluateMetadataOnly({
+    titulo: 'Oferta exclusiva',
+    descricao: 'Garanta sua vaga com últimas vagas no meu curso em https://pay.hotmart.com/abc e https://pay.kiwify.com.br/xyz'
+  })
+  assert.equal(funilPesado.estado, 'REPROVADO')
+
+  // Criador que ensina bem e deixa link do próprio curso ou equipamentos na descrição é aceito como referência
+  const criadorComLinks = evaluateMetadataOnly({
+    titulo: 'Tutorial completo de DaVinci Resolve',
+    descricao: 'Meu microfone: https://amzn.to/abc | Meu curso opcional: https://meusite.com/curso'
+  })
+  assert.equal(criadorComLinks.estado, 'TRIAGEM_AUTOMATICA_CONCLUIDA')
+
+  const limpo = evaluateMetadataOnly({
+    titulo: 'Intro to LLMs',
+    descricao: 'Documentação oficial: https://ai.google.dev/gemini-api'
+  })
+  assert.equal(limpo.estado, 'TRIAGEM_AUTOMATICA_CONCLUIDA')
+})
+
+test('Fila automática (--process-pending): reprova hype, aprova referências úteis, preserva revisão humana e aciona circuit-breaker 429', async () => {
+  const db = {
+    meta: { atualizado_em: '2026-11-29' },
+    videos: {
+      humano_protegido: {
+        videoId: 'humano_protegido',
+        titulo: 'Decisão humana',
+        canal: 'Canal X',
+        estado: 'EM_REVISAO',
+        origem_decisao: 'revisao_editorial',
+        palavras_transcricao: 0,
+        verificacao_atualidade: null
+      },
+      hype_meta: {
+        videoId: 'hype_meta',
+        titulo: 'Ganhe dinheiro dormindo com IA',
+        canal: 'Guru',
+        estado: 'EM_REVISAO',
+        origem_decisao: 'triagem_automatica',
+        palavras_transcricao: 0,
+        verificacao_atualidade: null
+      },
+      antigo_nao_oficial: {
+        videoId: 'antigo_nao_oficial',
+        titulo: 'Tutorial antigo 2022',
+        canal: 'Canal Comum',
+        tipo_conteudo: 'tutorial_operacional',
+        data_publicacao: '2022-05-01',
+        estado: 'EM_REVISAO',
+        origem_decisao: 'triagem_automatica',
+        palavras_transcricao: 0,
+        verificacao_atualidade: null
+      },
+      sem_legenda: {
+        videoId: 'sem_legenda',
+        titulo: 'Tutorial prático 2026 sem legenda',
+        canal: 'Canal Comum',
+        tipo_conteudo: 'tutorial_operacional',
+        data_publicacao: '2026-08-01',
+        estado: 'EM_REVISAO',
+        origem_decisao: 'triagem_automatica',
+        palavras_transcricao: 0,
+        verificacao_atualidade: null
+      },
+      recente_ok: {
+        videoId: 'recente_ok',
+        titulo: 'Tutorial 2026 limpo',
+        canal: 'n8n',
+        tipo_conteudo: 'tutorial_operacional',
+        data_publicacao: '2026-10-01',
+        estado: 'EM_REVISAO',
+        origem_decisao: 'triagem_automatica',
+        palavras_transcricao: 0,
+        verificacao_atualidade: null
+      },
+      rate_a: {
+        videoId: 'rate_a',
+        titulo: 'Rate limit 1',
+        canal: 'Canal Comum',
+        tipo_conteudo: 'tutorial_operacional',
+        data_publicacao: '2026-09-10',
+        estado: 'EM_REVISAO',
+        origem_decisao: 'triagem_automatica',
+        palavras_transcricao: 0,
+        verificacao_atualidade: null
+      },
+      rate_b: {
+        videoId: 'rate_b',
+        titulo: 'Rate limit 2',
+        canal: 'Canal Comum',
+        tipo_conteudo: 'tutorial_operacional',
+        data_publicacao: '2026-09-05',
+        estado: 'EM_REVISAO',
+        origem_decisao: 'triagem_automatica',
+        palavras_transcricao: 0,
+        verificacao_atualidade: null
+      },
+      rate_c: {
+        videoId: 'rate_c',
+        titulo: 'Não deve ser chamado após circuit-breaker',
+        canal: 'Canal Comum',
+        tipo_conteudo: 'tutorial_operacional',
+        data_publicacao: '2026-09-01',
+        estado: 'EM_REVISAO',
+        origem_decisao: 'triagem_automatica',
+        palavras_transcricao: 0,
+        verificacao_atualidade: null
+      }
+    }
+  }
+
+  const metaMap = {
+    hype_meta: {
+      videoId: 'hype_meta',
+      titulo: 'Ganhe dinheiro dormindo com IA',
+      canal: 'Guru',
+      data_publicacao: '2026-10-01',
+      descricao: 'Renda passiva automática em 30 minutos por dia!',
+      has_captions: true
+    },
+    antigo_nao_oficial: {
+      videoId: 'antigo_nao_oficial',
+      titulo: 'Tutorial antigo 2022',
+      canal: 'Canal Comum',
+      data_publicacao: '2022-05-01',
+      descricao: 'Descrição limpa',
+      has_captions: true
+    },
+    sem_legenda: {
+      videoId: 'sem_legenda',
+      titulo: 'Tutorial prático 2026 sem legenda',
+      canal: 'Canal Comum',
+      data_publicacao: '2026-08-01',
+      descricao: 'Descrição limpa',
+      has_captions: false
+    },
+    recente_ok: {
+      videoId: 'recente_ok',
+      titulo: 'Tutorial 2026 limpo',
+      canal: 'n8n',
+      data_publicacao: '2026-10-01',
+      descricao: 'Docs oficiais https://docs.n8n.io/',
+      has_captions: true
+    },
+    rate_a: {
+      videoId: 'rate_a',
+      titulo: 'Rate limit 1',
+      canal: 'Canal Comum',
+      data_publicacao: '2026-09-10',
+      descricao: 'Limpo',
+      has_captions: true
+    },
+    rate_b: {
+      videoId: 'rate_b',
+      titulo: 'Rate limit 2',
+      canal: 'Canal Comum',
+      data_publicacao: '2026-09-05',
+      descricao: 'Limpo',
+      has_captions: true
+    },
+    rate_c: {
+      videoId: 'rate_c',
+      titulo: 'Rate limit 3',
+      canal: 'Canal Comum',
+      data_publicacao: '2026-09-01',
+      descricao: 'Limpo',
+      has_captions: true
+    }
+  }
+
+  const fullCalls = []
+  const stats = await runPendingQueue(db, {
+    today: '2026-11-30',
+    limit: 10,
+    delayMs: 0,
+    fetchMetaFn: (id) => metaMap[id],
+    fetchFullFn: async (id) => {
+      fullCalls.push(id)
+      if (id === 'recente_ok') {
+        return {
+          ...metaMap[id],
+          idioma_transcricao: 'en',
+          tipo_legenda: 'manual',
+          transcricao_status: 'obtida',
+          erro_extracao: null,
+          rate_limited_429: false,
+          transcript: Array(80).fill('workflow').join(' ')
+        }
+      }
+      return {
+        ...metaMap[id],
+        idioma_transcricao: 'en',
+        tipo_legenda: 'auto',
+        transcricao_status: 'falha_extracao',
+        erro_extracao: 'HTTP 429 ao baixar legenda json3 (en)',
+        rate_limited_429: true,
+        transcript: ''
+      }
+    }
+  })
+
+  assert.equal(db.videos.humano_protegido.estado, 'EM_REVISAO')
+  assert.equal(db.videos.humano_protegido.origem_decisao, 'revisao_editorial')
+  assert.equal(db.videos.hype_meta.estado, 'REPROVADO')
+  assert.equal(db.videos.antigo_nao_oficial.fora_fila_antigo, true)
+  assert.equal(db.videos.sem_legenda.estado, 'TRIAGEM_AUTOMATICA_CONCLUIDA')
+  assert.equal(db.videos.sem_legenda.transcricao_status, 'legenda_indisponivel')
+  assert.equal(db.videos.recente_ok.estado, 'TRIAGEM_AUTOMATICA_CONCLUIDA')
+  assert.equal(db.videos.recente_ok.palavras_transcricao, 80)
+  assert.equal(db.videos.recente_ok.verificacao_atualidade, null, 'Fila automática nunca cria data de verificação')
+  assert.equal(stats.circuitBreaker429, true)
+  assert.deepEqual(fullCalls, ['recente_ok', 'rate_a', 'rate_b'])
+  assert.equal(stats.reprovadosPorMeta, 1)
+  assert.equal(stats.arquivadosAntigos, 1)
+  assert.equal(stats.semLegendaConfirmada, 1)
+})
+
+test('Cobertura por tema: todos os 16 temas atingem a meta de >= 3 referências aprovadas disponíveis', () => {
+  const db = JSON.parse(readFileSync(resolve('sources/videos-auditados.json'), 'utf8'))
+  const cfg = JSON.parse(readFileSync(resolve('sources/youtube-buscas.json'), 'utf8'))
+  const all = Object.values(db.videos)
+
+  const unmapped = all.filter((v) => !resolverTopicoVideo(v, cfg.buscas))
+  assert.equal(unmapped.length, 0, 'Todos os vídeos do banco devem mapear para um tema')
+
+  const cobertura = calcularCoberturaPorTema(db, cfg, db.meta.atualizado_em)
+  assert.equal(cobertura.length, cfg.buscas.length)
+
+  for (const row of cobertura) {
+    const prontos = row.auditados + row.triagem
+    assert.ok(
+      prontos >= row.meta && row.faltamParaMeta === 0,
+      `Tema "${row.topico}" tem apenas ${prontos} referência(s) aprovada(s) para meta ${row.meta}`
+    )
   }
 })

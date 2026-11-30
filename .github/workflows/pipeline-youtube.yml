@@ -1,12 +1,21 @@
-name: Pipeline Automático de Pesquisa e Auditoria no YouTube
+name: Pipeline Automático de Pesquisa e Fila de Curadoria no YouTube
 
 on:
   schedule:
-    - cron: '0 8 * * 3' # Toda quarta-feira às 08:00 UTC
+    - cron: '0 7 * * *' # Diariamente às 07:00 UTC: drena lote espaçado da fila Em revisão
+    - cron: '0 8 * * 3' # Toda quarta às 08:00 UTC: busca novos candidatos para temas abaixo de 3 vídeos
   workflow_dispatch:
     inputs:
+      modo:
+        description: 'Modo de execução (pending = fila Em revisão, discover = buscar lacunas, both = ambos)'
+        required: false
+        default: 'both'
+      limit:
+        description: 'Máximo de vídeos pendentes processados na fila'
+        required: false
+        default: '12'
       per_query:
-        description: 'Quantidade de vídeos candidatos por busca'
+        description: 'Candidatos por busca no modo discover'
         required: false
         default: '3'
 
@@ -28,18 +37,30 @@ jobs:
       - name: Instalar yt-dlp
         run: python3 -m pip install --quiet yt-dlp
 
-      - name: Executar pesquisa + auditoria de transcrição integral
+      - name: Processar fila incremental de vídeos Em revisão (triagem + legendas espaçadas)
+        if: github.event.schedule == '0 7 * * *' || inputs.modo == 'pending' || inputs.modo == 'both'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/pipeline-youtube.mjs --per-query=${{ inputs.per_query || '3' }} --ai
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node scripts/pipeline-youtube.mjs --process-pending --limit=${{ inputs.limit || '12' }} --delay=5000 --ai
 
-      - name: Commitar vídeos auditados atualizados (se houver mudanças)
+      - name: Buscar novos candidatos para ferramentas e processos abaixo da meta de 3 vídeos
+        if: github.event.schedule == '0 8 * * 3' || inputs.modo == 'discover' || inputs.modo == 'both'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node scripts/pipeline-youtube.mjs --focus-gaps --per-query=${{ inputs.per_query || '3' }} --delay=5000 --ai
+
+      - name: Validar testes de curadoria
+        run: npm run test:curadoria
+
+      - name: Commitar atualizações do banco e catálogo (se houver mudanças)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add sources/videos-auditados.json docs/07-ferramentas/videos-auditados.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore(youtube): atualizar vídeos auditados pela transcrição integral"
+            git commit -m "chore(youtube): processar fila pendente e ampliar cobertura de curadoria"
             git push
           else
             echo "Nenhuma alteração nos vídeos auditados."

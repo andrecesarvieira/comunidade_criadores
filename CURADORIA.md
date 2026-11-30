@@ -1,85 +1,61 @@
-# Protocolo Oficial de Curadoria e Auditoria de Vídeos
+# Critérios de Curadoria de Vídeos de Referência
 
-Neste projeto, **nenhum vídeo recebe selo de auditoria apenas pelo título, capa, contagem de palavras ou resumo de IA**. Toda referência passa por etapas transparentes com **4 estados públicos distintos** — separados da **verificação de atualidade por tipo de conteúdo** — alimentados pela fonte única de verdade `sources/videos-auditados.json`.
+Os vídeos listados neste portal funcionam como **referências práticas para consulta** que complementam os guias escritos. O foco da curadoria é simples e objetivo: **o vídeo precisa ensinar algo útil de verdade**, sem promessas predatórias de dinheiro fácil e sem enganação.
 
-Antes de abrir qualquer vídeo recomendado, o leitor deve conseguir responder imediatamente a três perguntas:
-1. **Quando foi publicado?**
-2. **O que ainda está válido?**
-3. **Alguém conferiu se consigo seguir esses passos hoje?**
+Mantemos o processo leve para que cada ferramenta e etapa de criação tenha **pelo menos 3 referências úteis** disponíveis para o leitor, sem exigir burocracia desnecessária — mas sempre com **transparência sobre data de publicação** e sobre se houve ou não conferência detalhada.
 
 ---
 
-## Os 5 Critérios Obrigatórios (Selo Editorial)
+## O que entra e o que é barrado
 
-Um vídeo só recebe o selo **✅ Conteúdo auditado** quando há **evidência registrada** que sustenta **todos** os 5 critérios abaixo:
+### Entra como referência (`📚 Referência aprovada` ou `✅ Conteúdo auditado`)
+- Vídeos práticos (canais oficiais, educadores ou criadores independentes em PT-BR e EN) que explicam claramente uma ferramenta, conceito ou processo de criação.
+- Ter links de afiliado, equipamentos ou link do próprio curso/newsletter na descrição **não desqualifica** um criador que realmente ensina o assunto no vídeo.
+- Aulas de **fundamentos duradouros** (LLMs, roteiro, storytelling, áudio, composição) valem independentemente do ano de publicação.
+- **Tutoriais de ferramentas** priorizam vídeos publicados nos **últimos 12 meses** (janela móvel); quando um tutorial mais antigo continua útil (especialmente de canal oficial), ele pode aparecer com aviso simples de que a interface pode ter mudado.
 
-1. **Entrega completa sem paywall escondido:** o vídeo realmente ensina do início ao fim o que prometeu, sem reter o passo principal dentro de um curso pago ou comunidade fechada.
-2. **Zero promessa predatória:** não faz promessas irreais de renda fácil (*"ganhe em dólar dormindo"*, *"R$ 10k/mês"*, *"30 minutos por dia"*, *"fique rico com canal dark"*).
-3. **Zero funil agressivo de curso ou afiliado disfarçado:** não usa o vídeo principalmente como isca para checkout de infoproduto (`hotmart`, `kiwify`, `eduzz`, cursos pagos) nem empurra ferramentas caras por comissão omitindo alternativas gratuitas.
-4. **Honestidade técnica:** informa limitações reais, custos envolvidos e requisitos de hardware/créditos quando aplicável.
-5. **Replicável e atual:** o conteúdo ou passo a passo foi verificado conforme o tipo do vídeo (reprodução prática em tutoriais operacionais, conferência conceitual em fundamentos ou confronto com documentação oficial em políticas e preços).
+### É barrado (`❌ Reprovado`)
+- **Promessas predatórias / hype de dinheiro fácil** (*"ganhe em dólar dormindo"*, *"fique rico com canal dark"*, *"R$ 10k/mês no piloto automático"*, *"30 minutos por dia"*).
+- **Isca pura de venda sem entrega real** (vídeo focado em empurrar checkout com urgência artificial sem ensinar o que prometeu).
+- **Propaganda enganosa** (ex.: promete método "100% grátis" e ensina apenas ferramenta paga).
 
 ---
 
-## Os 4 Estados Públicos de Curadoria
+## Estados no banco (`sources/videos-auditados.json`)
 
-| Estado público | Código no banco | Quando é atribuído |
+| Estado público | Código no banco | Significado prático |
 | :--- | :--- | :--- |
-| **✅ Conteúdo auditado** | `CONTEUDO_AUDITADO` | **Somente** por decisão editorial registrada com evidência cobrindo todos os 5 critérios acima. Nunca atribuído automaticamente por regex, IA ou data de publicação. |
-| **🔎 Triagem automática concluída** | `TRIAGEM_AUTOMATICA_CONCLUIDA` | O vídeo passou pelos filtros automatizados sem violação bloqueante, mas ainda falta evidência completa (por exemplo, reprodução prática no Critério 5) para alcançar o selo de auditoria. |
-| **⚠️ Em revisão** | `EM_REVISAO` | Faltam informações (transcrição ausente, parcial ou falha de extração) ou existe ressalva (como links de afiliado/curso na descrição) pendente de decisão editorial. |
-| **❌ Reprovado** | `REPROVADO` | Há motivo documentado conforme os 5 critérios do protocolo. |
-
-> **Separação entre selo editorial e atualidade:** a regra de atualidade e a janela móvel de 12 meses orientam a descoberta e definem se um vídeo pode entrar na **trilha principal de recomendações**, mas **nunca aprovam, reprovam ou substituem uma decisão humana** por conta própria.
+| **✅ Conteúdo auditado** | `CONTEUDO_AUDITADO` | Referência com revisão editorial detalhada registrada (ex.: fundamentos conferidos ou política checada na documentação oficial). |
+| **📚 Referência aprovada** | `TRIAGEM_AUTOMATICA_CONCLUIDA` | Referência pronta para consulta no catálogo e nos guias: passou pela triagem prática (ensina o assunto, sem promessa predatória nem isca enganosa). |
+| **⚠️ Em revisão** | `EM_REVISAO` | Vídeo antigo fora da janela de 12 meses, indisponível ou com ressalva técnica aberta. |
+| **❌ Reprovado** | `REPROVADO` | Descartado por promessa predatória, propaganda enganosa ou isca pura de venda sem entrega real. |
 
 ---
 
-## Regra de Atualidade por Tipo de Conteúdo
+## Transparência de datas (sem verificação falsa)
 
-A prioridade editorial do site são os **serviços de IA na nuvem** (interfaces web, aplicativos, APIs, preços e planos gratuitos, que mudam com frequência), preservando boas aulas de fundamentos de qualquer ano.
-
-### 1. Tutoriais operacionais (`tutorial_operacional`)
-Vídeos que ensinam a usar um serviço, localizar menus, configurar uma API, instalar software ou executar uma tarefa em uma interface.
-
-- **Janela móvel de 12 meses na busca e seleção:** priorizamos candidatos publicados nos últimos **12 meses** a partir da data de referência (janela móvel real — em janeiro, vídeos de dezembro do ano anterior continuam recentes; datas futuras são tratadas como inválidas).
-- **Reprodução prática obrigatória na trilha principal:** nenhum tutorial operacional — nem mesmo recém-publicado — entra na recomendação principal sem **reprodução prática registrada** (`reproducao_pratica: true`) da tarefa prometida, além dos critérios editoriais C1–C4.
-- **Exceção documentada para tutoriais > 12 meses:** um tutorial mais antigo pode ser recomendado apenas quando os passos ainda funcionam, a reprodução prática e a verificação estiverem registradas com data e houver **justificativa concreta** (`justificativa_fora_janela`) explicando por que preferi-lo.
-- **Validade parcial ou caminho quebrado:** se apenas parte do tutorial continua válida, registramos exatamente o que aproveitar e o que mudou. Se o caminho principal deixou de funcionar (`resultado: "desatualizado"`), retiramos o vídeo das recomendações principais, preservamos o histórico e indicamos a fonte oficial atual.
-- **Sem preenchimento artificial:** se nenhum vídeo atender aos critérios, indicamos a documentação oficial vigente ou deixamos a recomendação em aberto.
-
-### 2. Fundamentos e técnicas duradouras (`fundamentos_duradouros`)
-Aulas sobre conceitos de IA, arquitetura de modelos, roteiro, narrativa, áudio, iluminação e técnicas criativas cujo princípio continua aplicável.
-
-- **Idade não exclui nem rebaixa:** avaliamos clareza, precisão e utilidade; uma boa aula de 2024 ou anterior continua elegível para a trilha principal.
-- **Contexto histórico registrado:** registramos quais conceitos foram conferidos e, quando necessário, quais exemplos, modelos ou equipamentos pertencem à época da gravação.
-- **Vídeos mistos:** quando a parte conceitual continua válida mas a demonstração de interface envelheceu, diferenciamos as partes e exibimos a ressalva **antes** do link.
-
-### 3. Políticas, monetização, preços e limites de serviços (`politica_preco_plano`)
-- **Documentação oficial como referência principal:** decisões que afetam gastos, planos gratuitos, elegibilidade ou publicação devem apontar primeiro para a página oficial vigente; o vídeo entra como apoio complementar.
-- **Registro de conferência:** registramos URL oficial consultada, data da consulta e ponto conferido. Se o vídeo divergir da norma atual, descrevemos a diferença em linguagem simples.
-- **Revisão prioritária por mudança:** mudanças conhecidas em políticas, preços, planos ou recursos disparam prioridade de nova revisão (`revisao_prioritaria: true`), mesmo que o vídeo tenha poucas semanas.
+- Todo cartão exibe a **data real de publicação** no YouTube (`Publicado em DD/MM/AAAA`).
+- **Coleta não é conferência:** a data de execução de script (`auditado_em`) ou de build do site nunca aparece como data de conferência prática.
+- Quando não há conferência manual registrada, o cartão mostra honestamente **`Referência para consulta`** (e avisa caso seja um tutorial de interface publicado há mais de 12 meses).
+- Decisões editoriais registradas manualmente (`origem_decisao: "revisao_editorial"`) e o `historico_decisoes` são sempre preservados pelo pipeline.
 
 ---
 
-## Regras de Data e Honestidade no Banco (`sources/videos-auditados.json`)
-
-- **Nunca confundir coleta com verificação:** a data de extração da transcrição, migração do banco, execução de script (`auditado_em`) ou build do site **não conta** como data de verificação de atualidade (`verificacao_atualidade.data`).
-- **Sem verificação retroativa:** registros antigos ou ainda não conferidos permanecem sem `verificacao_atualidade.data` e exibem explicitamente **"Passos ainda não conferidos"** (ou **"Atualidade ainda não conferida"**). Se `data_publicacao` faltar, exibimos **"Data de publicação não confirmada"**.
-- **Preservação de decisões humanas e histórico:** novas buscas podem acrescentar candidatos e enriquecer metadados ausentes, mas nunca sobrescrevem `origem_decisao: "revisao_editorial"`, `verificacao_atualidade` registrada ou `historico_decisoes`.
-
----
-
-## Como funciona o pipeline automatizado e os testes
-
-Os scripts [`scripts/audit-youtube.mjs`](scripts/audit-youtube.mjs) e [`scripts/pipeline-youtube.mjs`](scripts/pipeline-youtube.mjs) compartilham o motor [`scripts/lib/curadoria-youtube.mjs`](scripts/lib/curadoria-youtube.mjs) — a mesma lógica que alimenta o catálogo [`docs/07-ferramentas/videos-auditados.md`](docs/07-ferramentas/videos-auditados.md) e o componente `<RecomendacaoVideo />` nos guias.
+## Comandos do pipeline
 
 ```bash
-# Triar 1 vídeo pela URL (Estágio 1 — sem API key)
+# Triar 1 vídeo pela URL
 npm run audit:video -- "https://www.youtube.com/watch?v=ID_DO_VIDEO"
 
-# Regenerar docs/07-ferramentas/videos-auditados.md preservando decisões humanas e histórico
+# Processar fila de vídeos em revisão / enriquecer com legendas (com proteção contra HTTP 429)
+node scripts/pipeline-youtube.mjs --process-pending --limit=12 --delay=5000
+
+# Buscar novos vídeos focando temas com menos de 3 referências
+node scripts/pipeline-youtube.mjs --focus-gaps --per-query=3
+
+# Regenerar docs/07-ferramentas/videos-auditados.md a partir do banco
 node scripts/pipeline-youtube.mjs --regen
 
-# Executar a suíte de testes da regra de atualidade, janela móvel e idempotência
-node --test scripts/test-curadoria-atualidade.mjs
+# Executar os testes automatizados da curadoria
+npm run test:curadoria
 ```

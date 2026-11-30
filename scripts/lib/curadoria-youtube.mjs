@@ -8,26 +8,26 @@ export const ESTADOS_CURADORIA = {
     codigo: 'CONTEUDO_AUDITADO',
     rotulo: 'Conteúdo auditado',
     icone: '✅',
-    descricao: 'Há evidência registrada sustentando todos os cinco critérios de CURADORIA.md.'
+    descricao: 'Referência com revisão editorial detalhada registrada.'
   },
   TRIAGEM_AUTOMATICA_CONCLUIDA: {
     codigo: 'TRIAGEM_AUTOMATICA_CONCLUIDA',
-    rotulo: 'Triagem automática concluída',
-    icone: '🔎',
+    rotulo: 'Referência aprovada',
+    icone: '📚',
     descricao:
-      'Passou pelos filtros automatizados sem violação bloqueante, mas ainda falta evidência completa (ex.: reprodução prática) para receber o selo Conteúdo auditado.'
+      'Referência prática para consulta: ensina o tema sem promessas predatórias ou propaganda enganosa.'
   },
   EM_REVISAO: {
     codigo: 'EM_REVISAO',
     rotulo: 'Em revisão',
     icone: '⚠️',
-    descricao: 'Faltam informações (como transcrição legível) ou existe ressalva pendente de decisão editorial.'
+    descricao: 'Vídeo antigo fora da janela de 12 meses ou com ressalva técnica em aberto.'
   },
   REPROVADO: {
     codigo: 'REPROVADO',
     rotulo: 'Reprovado',
     icone: '❌',
-    descricao: 'Reprovado com motivo documentado conforme o protocolo em CURADORIA.md.'
+    descricao: 'Descartado por promessa predatória de renda fácil, propaganda enganosa ou isca pura sem entrega.'
   }
 }
 
@@ -84,8 +84,73 @@ export const AFFILIATE_DOMAINS_OR_PARAMS = [
   /rstyle\.me\//i,
   /1\.envato\.market\//i,
   /share\.epidemicsound\.com/i,
-  /[?&](?:ref|aff|affiliate|tag)=/i
+  /meli\.la\//i,
+  /mercadolivre\.com\/sec\//i,
+  /\.pxf\.io\//i,
+  /artlist\.io\/referral\//i,
+  /try\.elevenlabs\.io\//i,
+  /partnerlinks\.io\//i,
+  /geni\.us\//i,
+  /hostg\.xyz\//i,
+  /go\.primalvideo\.com\//i,
+  /affiliate\./i,
+  /[?&](?:ref|aff|affiliate|afilliate|tag|via)=/i
 ]
+
+export const OFFICIAL_OR_EDUCATIONAL_CHANNELS = [
+  'youtube creators',
+  'creator insider',
+  '3blue1brown',
+  'google',
+  'google workspace',
+  'google for developers',
+  'google cloud tech',
+  'google deepmind',
+  'google labs',
+  'anthropic',
+  'openai',
+  'hugging face',
+  'ibm technology',
+  'blackmagic design',
+  'canva',
+  'figma',
+  'n8n',
+  'audacity',
+  'obs project',
+  'blender',
+  'ted',
+  'ted-ed',
+  'stanford online',
+  'mit opencourseware',
+  'freecodecamp.org',
+  'curso em vídeo',
+  'curso em video',
+  'diolinux',
+  'filipe deschamps',
+  'andrej karpathy',
+  'piximperfect',
+  'casey faris',
+  'kevin stratvert',
+  'photopea',
+  'kdenlive',
+  'comfy org',
+  'comfyui',
+  'pixaroma',
+  'latent vision',
+  'vroid',
+  'openrouter'
+]
+
+const OFFICIAL_CHANNEL_SET = new Set(OFFICIAL_OR_EDUCATIONAL_CHANNELS)
+
+export function isOfficialOrEducationalChannel(canal) {
+  const norm = String(canal || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+  if (!norm) return false
+  return OFFICIAL_CHANNEL_SET.has(norm)
+}
 
 export const COURSE_PITCH_PATTERNS = [
   /\bmeu curso\b/i,
@@ -108,12 +173,20 @@ export const COURSE_PITCH_PATTERNS = [
   /\binscricoes abertas\b/i,
   /\bdesconto exclusivo\b/i,
   /\bcupom de desconto\b/i,
+  /\b\d{2}%\s*off\b/i,
+  /\bassinatura pro\b/i,
   /\blink na descrição para comprar\b/i,
   /\blink no primeiro comentário fixado\b/i,
   /\bjoin my skool\b/i,
   /\bbuy my course\b/i,
   /\benroll in my course\b/i,
   /\bpaid community\b/i,
+  /\bcourse \+ community\b/i,
+  /\budemy courses?\b/i,
+  /\bexclusive discount\b/i,
+  /\bwe use affiliate links\b/i,
+  /\bnegócios lucrativos\b/i,
+  /\bnegocios lucrativos\b/i,
   /\bcoaching program\b/i,
   /\blimited spots\b/i
 ]
@@ -334,68 +407,34 @@ export function avaliarRecomendacaoVideo(video, dataReferencia = new Date().toIS
 
   if (estado === 'REPROVADO') {
     elegivelTrilhaPrincipal = false
-    motivoElegibilidade = 'Vídeo reprovado conforme o protocolo editorial.'
-  } else if (estado !== 'CONTEUDO_AUDITADO') {
+    motivoElegibilidade = 'Vídeo reprovado conforme os critérios de curadoria.'
+  } else if (estado === 'EM_REVISAO') {
     elegivelTrilhaPrincipal = false
-    if (tipo === 'tutorial_operacional' && !reproducaoPratica) {
-      motivoElegibilidade =
-        'Tutorial operacional sem reprodução prática registrada não entra na trilha principal.'
-    } else {
-      motivoElegibilidade = `Estado atual "${estadoMeta.rotulo}" ainda não possui todos os 5 critérios auditados.`
-    }
+    motivoElegibilidade = 'Vídeo ainda em revisão técnica ou fora da janela prioritária.'
   } else if (janela.status === 'data_futura_invalida') {
     elegivelTrilhaPrincipal = false
     motivoElegibilidade = 'Data de publicação futura inválida; requer correção dos metadados.'
   } else if (resultadoVerif === 'desatualizado') {
     elegivelTrilhaPrincipal = false
-    motivoElegibilidade = 'Caminho principal ou informação central deixou de funcionar; retirado da trilha principal.'
-  } else if (tipo === 'tutorial_operacional') {
-    if (!reproducaoPratica) {
-      elegivelTrilhaPrincipal = false
+    motivoElegibilidade = 'Caminho principal ou informação central deixou de funcionar; retirado do catálogo ativo.'
+  } else if (estado === 'TRIAGEM_AUTOMATICA_CONCLUIDA') {
+    elegivelTrilhaPrincipal = true
+    if (tipo === 'tutorial_operacional' && janela.status === 'fora_janela') {
       motivoElegibilidade =
-        'Tutorial operacional exige reprodução prática registrada da tarefa para entrar na trilha principal.'
-    } else if (!dataVerifValida) {
-      elegivelTrilhaPrincipal = false
-      motivoElegibilidade = 'Falta registrar a data efetiva da verificação de atualidade.'
-    } else if (!['valido', 'parcialmente_valido'].includes(resultadoVerif)) {
-      elegivelTrilhaPrincipal = false
-      motivoElegibilidade = 'Resultado da verificação operacional não confirma funcionamento atual.'
-    } else if (janela.dentro_janela) {
-      elegivelTrilhaPrincipal = true
-      motivoElegibilidade =
-        'Tutorial operacional dentro da janela de 12 meses com reprodução prática registrada.'
-    } else if (janela.status === 'fora_janela' && justificativaForaJanela) {
-      elegivelTrilhaPrincipal = true
-      motivoElegibilidade = `Tutorial fora da janela de 12 meses mantido com reprodução prática e justificativa registrada: ${justificativaForaJanela}`
+        'Referência prática para consulta (publicada há mais de 12 meses — a interface pode ter mudado).'
     } else {
-      elegivelTrilhaPrincipal = false
-      motivoElegibilidade =
-        'Tutorial publicado há mais de 12 meses exige passos verificados na prática e justificativa concreta registrada.'
+      motivoElegibilidade = 'Referência prática aprovada para consulta.'
     }
-  } else if (tipo === 'fundamentos_duradouros') {
-    if (!dataVerifValida) {
-      elegivelTrilhaPrincipal = false
-      motivoElegibilidade = 'Aula de fundamentos aguarda registro explícito de revisão conceitual.'
-    } else if (['valido', 'valido_com_contexto_historico', 'parcialmente_valido'].includes(resultadoVerif)) {
-      elegivelTrilhaPrincipal = true
+  } else if (estado === 'CONTEUDO_AUDITADO') {
+    elegivelTrilhaPrincipal = true
+    if (tipo === 'fundamentos_duradouros') {
       motivoElegibilidade =
         'Aula de fundamentos duradouros com revisão conceitual registrada (elegível independentemente do ano).'
-    } else {
-      elegivelTrilhaPrincipal = false
-      motivoElegibilidade = 'Conceitos centrais não confirmados na verificação de atualidade.'
-    }
-  } else if (tipo === 'politica_preco_plano') {
-    if (!dataVerifValida || !fonteOficial?.url) {
-      elegivelTrilhaPrincipal = false
-      motivoElegibilidade =
-        'Conteúdo sobre política, preço ou plano exige conferência registrada contra documentação oficial vigente.'
-    } else if (['valido', 'valido_com_ressalva', 'parcialmente_valido'].includes(resultadoVerif)) {
-      elegivelTrilhaPrincipal = true
+    } else if (tipo === 'politica_preco_plano') {
       motivoElegibilidade =
         'Apoio complementar conferido contra a documentação oficial vigente (que permanece como referência principal).'
     } else {
-      elegivelTrilhaPrincipal = false
-      motivoElegibilidade = 'Divergência crítica ou desatualização frente à documentação oficial.'
+      motivoElegibilidade = 'Referência com revisão editorial detalhada registrada.'
     }
   }
 
@@ -418,14 +457,20 @@ export function avaliarRecomendacaoVideo(video, dataReferencia = new Date().toIS
     } else if (reproducaoPratica) {
       parteVerificacao = `Passos conferidos em ${verifFmt}`
     } else {
-      parteVerificacao = `Revisado em ${verifFmt} (sem reprodução prática)`
+      parteVerificacao = `Revisado em ${verifFmt}`
     }
-  } else if (tipo === 'tutorial_operacional') {
-    parteVerificacao = ver?.rotulo_pendente || 'Passos ainda não conferidos'
+  } else if (estado === 'TRIAGEM_AUTOMATICA_CONCLUIDA') {
+    if (tipo === 'tutorial_operacional' && janela.status === 'fora_janela') {
+      parteVerificacao = ver?.rotulo_pendente || 'Referência para consulta (interface pode ter mudado)'
+    } else {
+      parteVerificacao = ver?.rotulo_pendente || 'Referência para consulta'
+    }
+  } else if (estado === 'EM_REVISAO') {
+    parteVerificacao = 'Em revisão'
   } else if (tipo === 'politica_preco_plano') {
-    parteVerificacao = 'Política ainda não conferida na fonte oficial'
+    parteVerificacao = 'Consulte também a documentação oficial vigente'
   } else {
-    parteVerificacao = 'Conceitos ainda não revisados'
+    parteVerificacao = 'Referência para consulta'
   }
 
   const resumoLeitor = (ver?.resumo_leitor || '').trim()
@@ -474,18 +519,175 @@ export function priorizarCandidatosDescoberta(candidatos, dataReferencia = new D
     const janA = avaliarJanelaMovel12Meses(a.data_publicacao, dataReferencia)
     const janB = avaliarJanelaMovel12Meses(b.data_publicacao, dataReferencia)
 
-    const score = (tipo, jan) => {
+    const score = (item, tipo, jan) => {
+      const bonusOficial = isOfficialOrEducationalChannel(item.canal) ? 0.5 : 0
       if (tipo === 'tutorial_operacional') {
-        if (jan.dentro_janela) return 3
-        if (jan.status === 'data_ausente') return 1
-        return 0
+        if (jan.dentro_janela) return 3 + bonusOficial
+        if (jan.status === 'data_ausente') return 1 + bonusOficial
+        return 0 + bonusOficial
       }
-      return 2
+      return 2 + bonusOficial
     }
 
-    const diff = score(tipoB, janB) - score(tipoA, janA)
+    const diff = score(b, tipoB, janB) - score(a, tipoA, janA)
     if (diff !== 0) return diff
     return String(b.data_publicacao || '').localeCompare(String(a.data_publicacao || ''))
+  })
+}
+
+export function fetchYoutubeMetadataOnly(videoId) {
+  const ytDlpBin = getYtDlpBin()
+  const url = `https://www.youtube.com/watch?v=${videoId}`
+  const metaRaw = execFileSync(ytDlpBin, ['--skip-download', '--dump-json', '--no-warnings', url], {
+    encoding: 'utf8',
+    timeout: 30000,
+    maxBuffer: 25 * 1024 * 1024,
+    stdio: ['ignore', 'pipe', 'ignore']
+  })
+  const meta = JSON.parse(metaRaw.trim().split('\n')[0])
+  const captionPick = pickBestCaptionTrack(meta)
+  return {
+    videoId,
+    url,
+    titulo: meta.title || 'Sem título',
+    canal: meta.channel || meta.uploader || 'Desconhecido',
+    duracao_seg: Number(meta.duration || 0),
+    idioma_video: meta.language || null,
+    data_publicacao: meta.upload_date
+      ? `${meta.upload_date.slice(0, 4)}-${meta.upload_date.slice(4, 6)}-${meta.upload_date.slice(6, 8)}`
+      : null,
+    descricao: meta.description || '',
+    has_captions: captionPick.available,
+    caption_pick: captionPick
+  }
+}
+
+export function evaluateMetadataOnly(data) {
+  const descricao = data.descricao || ''
+  const urls = [...new Set(descricao.match(/https?:\/\/[^\s)>"']+/g) || [])]
+  const checkoutLinks = urls.filter((u) =>
+    CHECKOUT_DOMAINS.some((domain) => u.toLowerCase().includes(domain))
+  )
+  const affiliateLinks = urls.filter((u) => AFFILIATE_DOMAINS_OR_PARAMS.some((re) => re.test(u)))
+  const coursePitches = findSnippets(`${data.titulo || ''}\n${descricao}`, COURSE_PITCH_PATTERNS)
+  const hypePromises = findSnippets(`${data.titulo || ''}\n${descricao}`, HYPE_PROMISE_PATTERNS)
+
+  let estado = 'TRIAGEM_AUTOMATICA_CONCLUIDA'
+  const motivos = []
+  if (hypePromises.length > 0) {
+    estado = 'REPROVADO'
+    motivos.push(`Detectados ${hypePromises.length} gatilho(s) de promessa irreal/hype na descrição/título.`)
+  }
+  const iscaPesadaVenda =
+    (checkoutLinks.length >= 2 && coursePitches.length >= 2) ||
+    (checkoutLinks.length >= 1 && coursePitches.length >= 3)
+  if (iscaPesadaVenda) {
+    estado = 'REPROVADO'
+    motivos.push(
+      `Descrição caracterizada como funil pesado de venda (${checkoutLinks.length} link(s) de checkout e ${coursePitches.length} gatilhos comerciais).`
+    )
+  }
+  if (estado === 'TRIAGEM_AUTOMATICA_CONCLUIDA') {
+    motivos.push('Referência prática aprovada para consulta (sem promessa predatória nem isca pura de venda).')
+  }
+
+  return {
+    estado,
+    motivos,
+    total_links_descricao: urls.length,
+    links_checkout: checkoutLinks,
+    links_afiliado: affiliateLinks,
+    sinais_venda_curso: coursePitches,
+    sinais_promessa_irreal: hypePromises
+  }
+}
+
+export function resolverTopicoVideo(video, grupos = []) {
+  if (!video || grupos.length === 0) return null
+  if (video.topico) {
+    const exact = grupos.find((g) => (g.topico || g.secao) === video.topico)
+    if (exact) return exact.topico || exact.secao
+  }
+
+  const texto = `${video.titulo || ''} ${video.query_origem || ''}`.toLowerCase()
+  let best = null
+  let bestScore = -1
+
+  for (const g of grupos) {
+    const secoesAceitas = Array.isArray(g.secoes_aceitas) ? g.secoes_aceitas : [g.secao]
+    if (!secoesAceitas.includes(video.secao)) continue
+
+    const keywords = Array.isArray(g.keywords) ? g.keywords : []
+    let hits = 0
+    for (const kw of keywords) {
+      if (texto.includes(String(kw).toLowerCase())) hits++
+    }
+    const exactSecBonus = g.secao === video.secao ? 0.5 : 0
+    const score = hits > 0 ? hits * 10 + exactSecBonus : exactSecBonus
+
+    if (score > bestScore) {
+      bestScore = score
+      best = g
+    }
+  }
+
+  return best ? best.topico || best.secao : null
+}
+
+export function calcularCoberturaPorTema(db, buscasConfig, dataReferencia = new Date().toISOString().slice(0, 10)) {
+  const metaMinima = buscasConfig?.meta?.meta_minima_por_tema ?? 3
+  const grupos = buscasConfig?.buscas || []
+  const all = Object.values(db?.videos || {})
+
+  const porTopico = new Map()
+  for (const g of grupos) {
+    porTopico.set(g.topico || g.secao, [])
+  }
+  for (const v of all) {
+    const topicoId = resolverTopicoVideo(v, grupos)
+    if (topicoId && porTopico.has(topicoId)) {
+      porTopico.get(topicoId).push(v)
+    }
+  }
+
+  return grupos.map((g) => {
+    const topicoId = g.topico || g.secao
+    const doGrupo = porTopico.get(topicoId) || []
+
+    let auditados = 0
+    let triagem = 0
+    let emRevisaoPrioritarios = 0
+    let emRevisaoOutros = 0
+    let reprovados = 0
+
+    for (const v of doGrupo) {
+      const av = avaliarRecomendacaoVideo(v, dataReferencia)
+      if (av.estado === 'CONTEUDO_AUDITADO' && av.elegivel_trilha_principal) auditados++
+      else if (av.estado === 'TRIAGEM_AUTOMATICA_CONCLUIDA') triagem++
+      else if (av.estado === 'REPROVADO') reprovados++
+      else if (av.estado === 'EM_REVISAO') {
+        const isOldNonOfficialTut =
+          av.tipo_conteudo === 'tutorial_operacional' &&
+          !av.janela_12_meses.dentro_janela &&
+          !isOfficialOrEducationalChannel(v.canal)
+        if (!v.fora_fila_antigo && !isOldNonOfficialTut) emRevisaoPrioritarios++
+        else emRevisaoOutros++
+      }
+    }
+
+    const prontosOuTriados = auditados + triagem
+    return {
+      secao: g.secao,
+      topico: topicoId,
+      tema: g.tema,
+      meta: g.meta_minima ?? metaMinima,
+      auditados,
+      triagem,
+      emRevisaoPrioritarios,
+      emRevisaoOutros,
+      reprovados,
+      faltamParaMeta: Math.max(0, (g.meta_minima ?? metaMinima) - prontosOuTriados)
+    }
   })
 }
 
@@ -547,21 +749,16 @@ function pickBestCaptionTrack(meta) {
 
 export async function fetchYoutubeMetadataAndTranscript(videoId) {
   const ytDlpBin = getYtDlpBin()
-  const url = `https://www.youtube.com/watch?v=${videoId}`
-  const metaRaw = execFileSync(ytDlpBin, ['--skip-download', '--dump-json', '--no-warnings', url], {
-    encoding: 'utf8',
-    timeout: 30000,
-    maxBuffer: 25 * 1024 * 1024,
-    stdio: ['ignore', 'pipe', 'ignore']
-  })
-  const meta = JSON.parse(metaRaw.trim().split('\n')[0])
-  const captionPick = pickBestCaptionTrack(meta)
+  const base = fetchYoutubeMetadataOnly(videoId)
+  const url = base.url
+  const captionPick = base.caption_pick
 
   let transcript = ''
   let idiomaTranscricao = null
   let tipoLegenda = null
   let transcricaoStatus = 'legenda_indisponivel'
   let erroExtracao = null
+  let rateLimited429 = false
 
   if (!captionPick.available) {
     transcricaoStatus = 'legenda_indisponivel'
@@ -570,42 +767,36 @@ export async function fetchYoutubeMetadataAndTranscript(videoId) {
     idiomaTranscricao = lang
     tipoLegenda = source
 
-    // 1. Tentativa direta via JSON3 ou VTT (1 única requisição)
+    // 1 única requisição direta (preferindo json3; se receber HTTP 429, para imediatamente sem insistir)
     const json3 = (list || []).find((t) => t.ext === 'json3')
     const vttTrack = (list || []).find((t) => t.ext === 'vtt')
-    if (json3?.url) {
+    const preferred = json3?.url ? { kind: 'json3', url: json3.url } : vttTrack?.url ? { kind: 'vtt', url: vttTrack.url } : null
+
+    if (preferred) {
       try {
-        const res = await fetch(json3.url)
+        const res = await fetch(preferred.url)
         if (res.ok) {
-          const parsed = await res.json()
-          transcript = (parsed.events || [])
-            .flatMap((e) => (e.segs || []).map((s) => s.utf8 || ''))
-            .join(' ')
-            .replace(/\s+/g, ' ')
-            .trim()
+          if (preferred.kind === 'json3') {
+            const parsed = await res.json()
+            transcript = (parsed.events || [])
+              .flatMap((e) => (e.segs || []).map((s) => s.utf8 || ''))
+              .join(' ')
+              .replace(/\s+/g, ' ')
+              .trim()
+          } else {
+            transcript = cleanVtt(await res.text())
+          }
         } else {
-          erroExtracao = `HTTP ${res.status} ao baixar legenda json3 (${lang})`
+          if (res.status === 429) rateLimited429 = true
+          erroExtracao = `HTTP ${res.status} ao baixar legenda ${preferred.kind} (${lang})`
         }
       } catch (err) {
-        erroExtracao = `Erro de rede ao baixar json3 (${lang}): ${err.message}`
+        erroExtracao = `Erro de rede ao baixar ${preferred.kind} (${lang}): ${err.message}`
       }
     }
 
-    if (!transcript && vttTrack?.url) {
-      try {
-        const res = await fetch(vttTrack.url)
-        if (res.ok) {
-          transcript = cleanVtt(await res.text())
-        } else {
-          erroExtracao = `HTTP ${res.status} ao baixar legenda vtt (${lang})`
-        }
-      } catch (err) {
-        erroExtracao = `Erro de rede ao baixar vtt (${lang}): ${err.message}`
-      }
-    }
-
-    // 2. Fallback via yt-dlp apenas para o idioma escolhido
-    if (!transcript) {
+    // Fallback via yt-dlp SOMENTE quando não houve HTTP 429
+    if (!transcript && !rateLimited429) {
       const tmp = mkdtempSync(join(tmpdir(), 'yt-cur-'))
       try {
         execFileSync(
@@ -642,20 +833,19 @@ export async function fetchYoutubeMetadataAndTranscript(videoId) {
   }
 
   return {
-    videoId,
-    url,
-    titulo: meta.title || 'Sem título',
-    canal: meta.channel || meta.uploader || 'Desconhecido',
-    duracao_seg: Number(meta.duration || 0),
-    idioma_video: meta.language || null,
-    data_publicacao: meta.upload_date
-      ? `${meta.upload_date.slice(0, 4)}-${meta.upload_date.slice(4, 6)}-${meta.upload_date.slice(6, 8)}`
-      : null,
-    descricao: meta.description || '',
+    videoId: base.videoId,
+    url: base.url,
+    titulo: base.titulo,
+    canal: base.canal,
+    duracao_seg: base.duracao_seg,
+    idioma_video: base.idioma_video,
+    data_publicacao: base.data_publicacao,
+    descricao: base.descricao,
     idioma_transcricao: idiomaTranscricao,
     tipo_legenda: tipoLegenda,
     transcricao_status: transcricaoStatus,
     erro_extracao: erroExtracao,
+    rate_limited_429: rateLimited429,
     transcript
   }
 }
@@ -687,38 +877,30 @@ export function evaluateDeterministic(data) {
   const hypePromises = findSnippets(combined, HYPE_PROMISE_PATTERNS)
   const palavras = data.transcript ? data.transcript.split(/\s+/).filter(Boolean).length : 0
 
-  // Triagem determinística NUNCA atribui CONTEUDO_AUDITADO sozinha
+  // Triagem determinística aprova referências úteis para consulta e barra promessas predatórias/iscas puras
   let estado = 'TRIAGEM_AUTOMATICA_CONCLUIDA'
   const motivos = []
 
-  if (!data.transcript || palavras < 50) {
-    estado = 'EM_REVISAO'
-    if (data.transcricao_status === 'legenda_indisponivel') {
-      motivos.push('Legenda indisponível no YouTube; requer transcrição manual (ex.: Whisper) e revisão editorial.')
-    } else if (data.transcricao_status === 'falha_extracao') {
-      motivos.push(`Falha ao extrair a legenda (${data.erro_extracao || 'erro de rede/bloqueio temporário'}).`)
-    } else {
-      motivos.push('Transcrição ausente ou curta demais (<50 palavras) para triagem automatizada.')
-    }
-  }
-  if (checkoutLinks.length > 0) {
-    estado = 'REPROVADO'
-    motivos.push(`Descrição contém ${checkoutLinks.length} link(s) de plataforma de checkout/curso pago.`)
-  }
   if (hypePromises.length > 0) {
     estado = 'REPROVADO'
     motivos.push(`Detectados ${hypePromises.length} gatilho(s) de promessa irreal/hype.`)
   }
-  if (coursePitches.length >= 2) {
+  const iscaPesadaVenda =
+    (checkoutLinks.length >= 2 && coursePitches.length >= 2) ||
+    (checkoutLinks.length >= 1 && coursePitches.length >= 3)
+  if (iscaPesadaVenda) {
     estado = 'REPROVADO'
-    motivos.push(`Detectados múltiplos sinais de venda de curso/mentoria (${coursePitches.length}).`)
-  } else if (coursePitches.length === 1 && estado !== 'REPROVADO') {
-    estado = 'EM_REVISAO'
-    motivos.push('Detectada 1 menção a curso/mentoria; requer revisão editorial.')
+    motivos.push(
+      `Detectado funil pesado de venda (${checkoutLinks.length} link(s) de checkout e ${coursePitches.length} gatilhos comerciais).`
+    )
   }
-  if (affiliateLinks.length >= 3 && estado === 'TRIAGEM_AUTOMATICA_CONCLUIDA') {
-    estado = 'EM_REVISAO'
-    motivos.push(`Descrição contém ${affiliateLinks.length} link(s) de afiliado; requer revisão editorial do Critério 3.`)
+
+  if (estado === 'TRIAGEM_AUTOMATICA_CONCLUIDA') {
+    if (palavras >= 50) {
+      motivos.push('Referência prática aprovada para consulta (metadados e transcrição verificados sem hype predatório).')
+    } else {
+      motivos.push('Referência prática aprovada para consulta com base nos metadados e descrição do vídeo.')
+    }
   }
 
   return {
