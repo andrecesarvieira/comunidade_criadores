@@ -2,7 +2,7 @@
 title: Vídeos de Referência no YouTube (Organizados por Tema e Ferramenta)
 description: "Escolha um tema ou ferramenta para ver vídeos gratuitos do YouTube em português e inglês com data de publicação, data de revisão e o que foi verificado."
 nivel: todos
-ultima_revisao: 2026-12-08
+ultima_revisao: 2026-12-09
 tags: [youtube, brasil, ingles, curadoria, videos-auditados, referencias, tutoriais]
 ---
 
