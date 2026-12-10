@@ -29,7 +29,7 @@ const stale = []
 const missingDate = []
 
 for (const file of walk(docsRoot)) {
-  const rel = relative(process.cwd(), file)
+  const rel = relative(process.cwd(), file).replace(/\\/g, '/')
   if (rel === 'docs/index.md') continue
 
   const content = readFileSync(file, 'utf8')

@@ -258,7 +258,8 @@ export const HYPE_PROMISE_PATTERNS = [
 ]
 
 export function getYtDlpBin() {
-  const localYtDlp = resolve('.tools/yt-dlp')
+  const isWin = process.platform === 'win32'
+  const localYtDlp = resolve(isWin ? '.tools/yt-dlp.exe' : '.tools/yt-dlp')
   return existsSync(localYtDlp) ? localYtDlp : 'yt-dlp'
 }
 
