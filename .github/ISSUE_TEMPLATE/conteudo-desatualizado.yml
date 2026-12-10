@@ -7,7 +7,7 @@ body:
     id: pagina
     attributes:
       label: Página ou arquivo afetado
-      placeholder: Ex. docs/07-ferramentas/index.md ou URL da página
+      placeholder: Ex. docs/01-ecossistema-e-planos/planos-e-limites-brasil.md ou URL da página
     validations:
       required: true
 

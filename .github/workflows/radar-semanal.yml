@@ -27,7 +27,9 @@ jobs:
           node-version: 22
 
       - name: Coletar novidades dos feeds
-        run: node scripts/fetch-radar.mjs --days=${{ inputs.days || '7' }} --out=radar-digest.md
+        env:
+          RADAR_DAYS: ${{ inputs.days || '7' }}
+        run: node scripts/fetch-radar.mjs --days="$RADAR_DAYS" --out=radar-digest.md
 
       - name: Abrir Issue de triagem semanal
         uses: actions/github-script@v7

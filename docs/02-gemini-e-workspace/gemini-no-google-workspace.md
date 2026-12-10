@@ -28,3 +28,7 @@ Mesmo sem assinatura corporativa do Workspace, você pode ativar nas configuraç
 ## Próximo passo
 
 - Quer transformar seus arquivos do Google Docs e Drive em podcasts narrados ou vídeos curtos? Siga para o módulo [03. NotebookLM](/03-notebooklm/).
+
+## Vídeo oficial de referência
+
+<RecomendacaoVideo id="n9j_Tbj7NHQ" />

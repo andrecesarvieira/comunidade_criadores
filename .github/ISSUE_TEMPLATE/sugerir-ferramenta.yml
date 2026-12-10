@@ -1,20 +1,20 @@
-name: Sugerir Ferramenta
-description: Indique uma ferramenta de IA útil para criadores de conteúdo (sem links de afiliado).
+name: Sugerir Ferramenta ou Recurso Google IA
+description: Indique uma ferramenta, recurso do Google Labs ou fluxo oficial do ecossistema IA Google (sem links de afiliado).
 title: "[Ferramenta]: "
 labels: ["ferramenta", "triagem"]
 body:
   - type: input
     id: nome
     attributes:
-      label: Nome da ferramenta
-      placeholder: Ex. CapCut, Audacity + OpenVINO, n8n...
+      label: Nome da ferramenta ou recurso Google
+      placeholder: Ex. Google Flow, Whisk, Opal, Firebase Studio, YouTube Create...
     validations:
       required: true
 
   - type: input
     id: url
     attributes:
-      label: Site oficial (sem link de afiliado)
+      label: Site ou documentação oficial (sem link de afiliado)
       placeholder: https://...
     validations:
       required: true
@@ -22,26 +22,28 @@ body:
   - type: dropdown
     id: categoria
     attributes:
-      label: Categoria
+      label: Categoria no ecossistema Google IA
       options:
-        - Texto e Raciocínio
-        - Imagem e Design
-        - Vídeo e Animação
-        - Áudio e Voz
-        - Automação e Agentes
-        - Open-Source / Local
+        - Gemini App e Workspace
+        - NotebookLM e Pesquisa
+        - Google Flow, Veo e Whisk
+        - Imagem, Voz e Música (Nano Banana, TTS, Lyria)
+        - Google Vids e YouTube IA
+        - Google AI Studio, API e Gemma
+        - Google Labs e Agentes (Opal, Pomelli, Firebase Studio, Jules, Antigravity)
     validations:
       required: true
 
   - type: dropdown
     id: preco
     attributes:
-      label: Modelo de preço
+      label: Modelo de acesso / preço no Brasil
       options:
-        - Gratuito
-        - Freemium
-        - Pago
-        - Open-Source
+        - Gratuito (conta Google)
+        - Google AI Plus / Pro / Ultra
+        - Google Workspace
+        - API sob demanda (Free Tier / Paid Tier)
+        - Modelo aberto (Gemma)
     validations:
       required: true
 

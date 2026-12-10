@@ -49,3 +49,7 @@ No **YouTube Create**, colocar legendas automáticas em português leva menos de
 
 - Adicione uma trilha da **Biblioteca de Áudio oficial** (100% livre de reivindicação no YouTube) ou importe uma faixa criada no [Lyria / Flow Music](/05-imagem-voz-e-musica/musica-e-trilhas-lyria-flow-music) em volume baixo (bem abaixo da voz).
 - Toque em **Exportar** e envie diretamente para o seu canal no **YouTube Studio** (como rascunho ou não listado) para adicionar a capa feita no [Nano Banana 3](/05-imagem-voz-e-musica/playbook-capas-e-imagens-nano-banana) e revisar o selo de IA.
+
+## Vídeo de referência selecionado
+
+<RecomendacaoVideo id="yh-GPRDewQ8" />

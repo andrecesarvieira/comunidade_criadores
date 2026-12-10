@@ -30,3 +30,7 @@ Em vez de escrever parágrafos gigantes tentando descrever o mesmo rosto ou a me
 - **Mantenha vestimenta marcante e simples:** uma jaqueta de cor definida ou acessório constante ajuda o modelo a preservar identidade entre cenas.
 - **Evite mudanças bruscas de iluminação** entre planos consecutivos da mesma sequência.
 - **Guarde seu kit de referências em uma pasta no Google Drive** para reutilizar o mesmo elenco e estilo em vídeos futuros.
+
+## Vídeo de referência selecionado
+
+<RecomendacaoVideo id="oCcU1C8WilI" />

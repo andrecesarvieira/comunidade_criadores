@@ -62,3 +62,8 @@ Você sabia que dá para testar quase todas as ferramentas de IA do Google pagan
 Baixe o arquivo gerado e combine com suas cenas do [Google Flow](/04-google-flow-e-video/playbook-primeiro-video-google-flow) diretamente no [YouTube Create](/06-vids-e-youtube/playbook-youtube-create-celular) ou no [Google Vids](/06-vids-e-youtube/playbook-google-vids-com-veo).
 
 > **Dica de transparência:** quando a narração acompanhar cenas realistas geradas por IA, consulte [Políticas YPP e selo de IA](/06-vids-e-youtube/politicas-youtube-ia-e-monetizacao).
+
+## Vídeos de referência selecionados
+
+<RecomendacaoVideo id="GkUpQOwyUNg" />
+<RecomendacaoVideo id="shpOEg__ICo" />

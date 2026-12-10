@@ -27,7 +27,9 @@ jobs:
           node-version: 22
 
       - name: Verificar páginas desatualizadas
-        run: node scripts/check-stale.mjs --days=${{ inputs.days || '180' }} --out=stale-report.md
+        env:
+          MAX_DAYS: ${{ inputs.days || '180' }}
+        run: node scripts/check-stale.mjs --days="$MAX_DAYS" --out=stale-report.md
 
       - name: Abrir Issue se houver páginas para revisar
         uses: actions/github-script@v7

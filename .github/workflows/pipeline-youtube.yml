@@ -41,13 +41,15 @@ jobs:
         if: github.event.schedule == '0 7 * * *' || inputs.modo == 'pending' || inputs.modo == 'both'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/pipeline-youtube.mjs --process-pending --limit=${{ inputs.limit || '12' }} --delay=5000 --ai
+          PIPELINE_LIMIT: ${{ inputs.limit || '12' }}
+        run: node scripts/pipeline-youtube.mjs --process-pending --limit="$PIPELINE_LIMIT" --delay=5000 --ai
 
       - name: Buscar novos candidatos para objetivos Google abaixo da meta de 3 vídeos
         if: github.event.schedule == '0 8 * * 3' || inputs.modo == 'discover' || inputs.modo == 'both'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/pipeline-youtube.mjs --focus-gaps --per-query=${{ inputs.per_query || '3' }} --delay=5000 --ai
+          PER_QUERY: ${{ inputs.per_query || '3' }}
+        run: node scripts/pipeline-youtube.mjs --focus-gaps --per-query="$PER_QUERY" --delay=5000 --ai
 
       - name: Validar testes de curadoria
         run: npm run test:curadoria

@@ -69,7 +69,7 @@ const badgeClass = computed(() => {
     </p>
 
     <div v-if="!props.mostrarDetalhes" class="rv-footer-link">
-      <a :href="withBase('/07-ferramentas/videos-auditados')">
+      <a :href="withBase('/09-biblioteca/videos-google')">
         Ver mais vídeos de referência por tema →
       </a>
     </div>

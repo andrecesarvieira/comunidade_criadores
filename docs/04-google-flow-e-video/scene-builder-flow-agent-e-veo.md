@@ -40,3 +40,7 @@ Em vez de pedir *"câmera cinematográfica incrível"*, use **1 comando objetivo
 2. **Trave a aparência na imagem antes do vídeo:** gerar uma imagem no Whisk/Nano Banana é barato; regenerar vídeo 5 vezes porque a roupa mudou queima sua franquia.
 3. **Um movimento por clipe de 4s–6s:** prompts cheios de 4 ações simultâneas geram erros físicos e desperdiçam créditos.
 4. **Deixe 1080p/4K apenas para os takes aprovados.**
+
+## Vídeo de referência selecionado
+
+<RecomendacaoVideo id="Qg0VG_qqxww" />

@@ -33,3 +33,8 @@ Em vez de adivinhar qual capa converte melhor:
 
 - **Queda forte nos primeiros 30 segundos:** a abertura não entregou imediatamente o que o título e a capa prometeram. Leve o roteiro da introdução ao seu [Gem no Gemini](/02-gemini-e-workspace/playbook-gems-e-tom-de-voz) para cortar rodeios.
 - **Quedas súbitas no meio do vídeo:** momento lento, repetitivo ou visual estático demais — no próximo vídeo, varie o ritmo visual com cenas curtas do Google Flow ou demonstrações em tela.
+
+## Vídeos oficiais de referência
+
+<RecomendacaoVideo id="jKRiib3Xzoo" />
+<RecomendacaoVideo id="ImqahdmBXo8" />

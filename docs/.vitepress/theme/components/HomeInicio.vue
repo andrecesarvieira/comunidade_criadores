@@ -179,7 +179,7 @@ const recursosSecundarios = [
     </section>
 
     <!-- 4. Novidades e estatísticas sincronizadas -->
-    <NovidadesRecentes :limite="3" :compacto="true" />
+    <NovidadesRecentes :limite="4" />
     <StatsBar />
 
     <!-- 5. Sobre a comunidade -->

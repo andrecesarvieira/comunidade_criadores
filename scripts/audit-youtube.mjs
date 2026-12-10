@@ -94,7 +94,7 @@ async function auditEntry(entry) {
     estado_publico: metaEstado.rotulo,
     atualidade,
     nota_protocolo:
-      'A triagem automática (com ou sem IA) nunca atribui o selo "Conteúdo auditado" nem conta como verificação de atualidade; tutoriais operacionais exigem reprodução prática registrada para entrar na trilha principal.',
+      'A triagem automática (com ou sem IA) nunca atribui o selo "Auditoria detalhada" nem conta como teste prático ou verificação manual de atualidade; referências aprovadas entram para consulta com data real de publicação e rótulo transparente.',
     triagem_deterministica: det,
     analise_semantica_ia: ai
   }

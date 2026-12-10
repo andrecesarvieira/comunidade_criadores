@@ -8,21 +8,16 @@ body:
     attributes:
       label: Seção da base
       options:
-        - 00. Fundamentos
-        - 01. Estratégia e Pesquisa
-        - 02. Texto e Roteiros
-        - 03. Imagem e Design
-        - 04. Vídeo e Animação
-        - 05. Áudio e Voz
-        - 06. Automação e Agentes
-        - 07. Ferramentas e Blueprints
-        - 08. Prompts e Templates
-        - 09. Workflows Práticos
-        - 10. Glossário
-        - 11. Canais Dark
-        - 12. Avatares Digitais
-        - 13. Criação pelo Celular
-        - 14. Provedores e Modelos de IA
+        - 01. Ecossistema e Planos
+        - 02. Gemini e Workspace
+        - 03. NotebookLM
+        - 04. Google Flow, Veo e Whisk
+        - 05. Imagem, Voz e Música
+        - 06. Google Vids e YouTube IA
+        - 07. AI Studio, API e Gemma
+        - 08. Google Labs e Agentes
+        - 09. Biblioteca e Vídeos
+        - Trilhas Guiadas
     validations:
       required: true
 

@@ -32,14 +32,14 @@ tags: [google-flow, veo, whisk, playbook, scene-builder, video-ia, passo-a-passo
 <FluxoEtapas
   titulo="As 6 etapas no Google Flow (clique em qualquer etapa)"
   :colapsavel-no-celular="true"
-  rotulo-ver-etapas="Ver as seis etapas"
+  rotulo-celular="Ver as seis etapas"
   :etapas="[
-    { numero: 1, titulo: 'Quebrar a ideia em 4 cenas', detalhe: '5 min · Gemini', link: '#etapa-1' },
-    { numero: 2, titulo: 'Travar visual e personagem', detalhe: '8 min · Whisk / Nano Banana', link: '#etapa-2' },
-    { numero: 3, titulo: 'Testar 1ª cena no modo leve', detalhe: '8 min · Veo Lite / Flash', link: '#etapa-3' },
-    { numero: 4, titulo: 'Expandir no Scene Builder', detalhe: '10 min · Sequência contínua', link: '#etapa-4' },
-    { numero: 5, titulo: 'Revisar áudio e ritmo', detalhe: '5 min · Som nativo ou Lyria', link: '#etapa-5' },
-    { numero: 6, titulo: 'Exportar e revisar selo IA', detalhe: '5 min · YouTube / SynthID', link: '#etapa-6' }
+    { numero: '1', titulo: 'Quebrar a ideia em 4 cenas', tempo: '5 min', detalhe: 'Gemini', href: '#etapa-1' },
+    { numero: '2', titulo: 'Travar visual e personagem', tempo: '8 min', detalhe: 'Whisk / Nano Banana', href: '#etapa-2' },
+    { numero: '3', titulo: 'Testar 1ª cena no modo leve', tempo: '8 min', detalhe: 'Veo Lite / Flash', href: '#etapa-3' },
+    { numero: '4', titulo: 'Expandir no Scene Builder', tempo: '10 min', detalhe: 'Sequência contínua', href: '#etapa-4' },
+    { numero: '5', titulo: 'Revisar áudio e ritmo', tempo: '5 min', detalhe: 'Som nativo ou Lyria', href: '#etapa-5' },
+    { numero: '6', titulo: 'Exportar e revisar selo IA', tempo: '5 min', detalhe: 'YouTube / SynthID', href: '#etapa-6' }
   ]"
 />
 
@@ -87,3 +87,36 @@ Os modelos recentes do Veo/Omni geram **áudio sincronizado nativamente** (ambie
 
 - Só faça upscale para **1080p ou 4K** nas cenas que realmente entraram na montagem final (economiza créditos).
 - Todo vídeo exportado pelo Google Flow carrega **SynthID** embutido. Ao publicar no YouTube cenas realistas criadas com IA, marque corretamente a opção de conteúdo alterado/sintético seguindo [Políticas YPP e selo de IA](/06-vids-e-youtube/politicas-youtube-ia-e-monetizacao).
+
+## Mapa visual do fluxo completo
+
+<DiagramaAmpliavel
+  titulo="Fluxo ponta a ponta no Google Flow (do roteiro à publicação)"
+  resumo="Ordem recomendada para economizar créditos: valide em texto e imagem antes de gerar clipes em alta resolução."
+>
+
+```mermaid
+flowchart LR
+  S1["1. Gemini: roteiro em 4 cenas (4s-8s)"] --> S2["2. Whisk / Nano Banana 3: travar visual"]
+  S2 --> S3["3. Veo Lite/Flash (720p): validar movimento"]
+  S3 --> S4["4. Scene Builder + Flow Agent: conectar cenas"]
+  S4 --> S5["5. Áudio nativo, AI Studio TTS ou Lyria"]
+  S5 --> S6["6. Upscale 1080p/4K + YouTube Create + selo IA"]
+```
+
+<template #texto>
+<ul>
+  <li><strong>Etapa 1 (Gemini):</strong> dividir a ideia em 4 cenas curtas de 4s a 8s.</li>
+  <li><strong>Etapa 2 (Whisk / Nano Banana 3):</strong> travar personagem, cenário e estilo em imagem antes de gastar créditos de vídeo.</li>
+  <li><strong>Etapa 3 (Veo Lite / Flash em 720p):</strong> validar enquadramento e movimento no modo mais econômico.</li>
+  <li><strong>Etapa 4 (Scene Builder + Flow Agent):</strong> estender cenas e conectar primeiro/último frame com continuidade.</li>
+  <li><strong>Etapa 5 (Áudio):</strong> revisar som nativo ou complementar com narração do Google AI Studio TTS e trilha no Lyria/Flow Music.</li>
+  <li><strong>Etapa 6 (Exportação):</strong> fazer upscale para 1080p/4K só nos takes finais, finalizar no YouTube Create/Vids e declarar conteúdo sintético quando aplicável.</li>
+</ul>
+</template>
+</DiagramaAmpliavel>
+
+## Vídeos de referência selecionados
+
+<RecomendacaoVideo id="M91IJYd3fAA" />
+<RecomendacaoVideo id="0vQ7UEe7rLg" />

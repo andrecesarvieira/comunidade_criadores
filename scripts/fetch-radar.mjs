@@ -68,7 +68,7 @@ async function fetchOne(fonte) {
     const res = await fetch(fonte.feed_url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'IA-para-Criadores-Radar/1.0 (+https://github.com/andrecesarvieira/comunidade_criadores)'
+        'User-Agent': 'Comunidade-IA-Google-Radar/2.0 (+https://github.com/andrecesarvieira/comunidade_criadores)'
       }
     })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)

@@ -28,3 +28,7 @@ Nem todo projeto pode enviar dados para uma API na nuvem. Para esses casos — s
 ## Resumo honesto para iniciantes
 
 Se você está criando conteúdo, estudando ou montando protótipos, **não precisa instalar Gemma localmente**: comece pelo **Gemini**, **NotebookLM**, **Google Flow** e **Google AI Studio** na nuvem. Deixe o Gemma para projetos que realmente exigem operação offline, controle total de pesos ou pesquisa de *fine-tuning*.
+
+## Vídeo de referência selecionado
+
+<RecomendacaoVideo id="rBy0i0cbbew" />

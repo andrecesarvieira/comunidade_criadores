@@ -1,12 +1,12 @@
 {
   "meta": {
     "descricao": "Fila de vídeos candidatos do YouTube para auditoria automática de transcrição integral antes de entrarem na base de conhecimento.",
-    "atualizado_em": "2026-11-28"
+    "atualizado_em": "2026-12-10"
   },
   "videos": [
     {
       "url": "https://www.youtube.com/watch?v=aircAruvnKk",
-      "secao_alvo": "00-fundamentos",
+      "secao_alvo": "01-ecossistema-e-planos",
       "motivo_indicacao": "3Blue1Brown — Explicação visual de redes neurais (referência educacional gratuita)",
       "status": "pendente"
     }

@@ -44,3 +44,8 @@ Anotações:
 ## Próximo passo
 
 - Transforme esse padrão em um assistente permanente no guia [Playbook: Gems e tom de voz](/02-gemini-e-workspace/playbook-gems-e-tom-de-voz) ou copie modelos prontos em [Prompts e Gems prontos](/09-biblioteca/prompts-e-gems-prontos).
+
+## Vídeos de referência selecionados
+
+<RecomendacaoVideo id="LPZh9BOjkQs" />
+<RecomendacaoVideo id="9IBNaIUJzdQ" />

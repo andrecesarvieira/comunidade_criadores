@@ -52,3 +52,8 @@ Cada cena tem seu próprio bloco de roteiro:
 
 - Ajuste o tempo de cada cena acompanhando o áudio, adicione música suave abaixo da voz e revise as legendas/títulos.
 - Exporte em **MP4** para publicar no YouTube ou compartilhe o link colaborativo no Google Drive para revisão da equipe.
+
+## Vídeos de referência selecionados
+
+<RecomendacaoVideo id="qwmu5GlThyw" />
+<RecomendacaoVideo id="svkvtWWl5q0" />

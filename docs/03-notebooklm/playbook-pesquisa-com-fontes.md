@@ -52,3 +52,8 @@ Clique nos números de citação (`[1]`, `[2]`) para conferir o trecho original 
 
 - Clique em **Salvar nas notas** nos melhores trechos e estruture um esqueleto de tópicos.
 - Quando precisar dar o seu tom de voz ao roteiro final, leve o esqueleto para o seu **Gem** no [Gemini](/02-gemini-e-workspace/playbook-gems-e-tom-de-voz) ou gere direto uma prévia em áudio/vídeo no próximo guia: [Audio e Video Overviews](/03-notebooklm/audio-overviews-e-video-overviews).
+
+## Vídeos de referência selecionados
+
+<RecomendacaoVideo id="AmKZCo5Dtn0" />
+<RecomendacaoVideo id="QKa4-0bK5w8" />

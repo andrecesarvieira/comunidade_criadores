@@ -35,9 +35,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TARGET_URL: ${{ inputs.url }}
         run: |
-          if [ -n "${{ inputs.url }}" ]; then
-            node scripts/audit-youtube.mjs "${{ inputs.url }}" --ai --out=audit-report.md
+          if [ -n "$TARGET_URL" ]; then
+            node scripts/audit-youtube.mjs "$TARGET_URL" --ai --out=audit-report.md
           else
             node scripts/audit-youtube.mjs --file=sources/videos-fila.json --ai --out=audit-report.md
           fi

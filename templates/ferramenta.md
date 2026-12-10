@@ -9,9 +9,9 @@ tags: [ferramenta, categoria]
 # Nome da Ferramenta
 
 - **Site oficial:** https://exemplo.com (sem link de afiliado)
-- **Categoria:** Texto / Imagem / Vídeo / Áudio / Automação
-- **Modelo de preço:** Gratuito / Freemium / Pago / Open-Source
-- **Roda localmente?** Sim / Não
+- **Categoria:** Gemini / NotebookLM / Google Flow / Imagem, Voz e Música / Vids e YouTube IA / AI Studio e API / Google Labs e Agentes
+- **Modelo de acesso no Brasil:** Gratuito (conta Google) / Plus, Pro ou Ultra / Workspace / Gemini API / Modelo aberto (Gemma)
+- **Onde roda:** Navegador / App celular / API / Local (Gemma)
 
 ## O que faz bem
 

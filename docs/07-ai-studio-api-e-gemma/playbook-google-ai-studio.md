@@ -54,3 +54,8 @@ Uma das maiores vantagens do AI Studio é subir arquivos diretamente do **Google
 2. **Nunca cole sua chave em arquivos públicos ou repositórios GitHub** — use sempre variável de ambiente (`GEMINI_API_KEY`).
 3. **Atenção à privacidade:** no **Free Tier**, prompts e arquivos podem ser usados para aprimorar produtos do Google. Para dados privados, clientes ou produção profissional, ative o **Paid Tier** com alertas de orçamento no Google Cloud Billing.
 4. Confira custos reais no [Simulador de Custos Google IA](/07-ai-studio-api-e-gemma/simulador-custos-google-planos-vs-api#simulador-de-custo).
+
+## Vídeos oficiais de referência
+
+<RecomendacaoVideo id="Y6ufrXn_cZs" />
+<RecomendacaoVideo id="WN5O4vWCa54" />

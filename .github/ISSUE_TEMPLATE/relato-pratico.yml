@@ -12,16 +12,16 @@ body:
   - type: input
     id: guia
     attributes:
-      label: Qual guia, trilha ou piloto você utilizou?
-      placeholder: Ex. Piloto de Vídeo de 45s pelo Celular (docs/13-criacao-pelo-celular/piloto-video-45s-celular.md)
+      label: Qual guia, trilha ou playbook você utilizou?
+      placeholder: Ex. Primeiro vídeo no Google Flow (docs/04-google-flow-e-video/playbook-primeiro-video-google-flow.md)
     validations:
       required: true
 
   - type: input
     id: ferramenta
     attributes:
-      label: Qual ferramenta, aplicativo, aparelho ou modelo de IA você utilizou?
-      placeholder: Ex. Android intermediário + VN Video Editor + Gemini (app gratuito)
+      label: Qual ferramenta Google, plano ou aparelho você utilizou?
+      placeholder: Ex. Conta Google gratuita + Google Flow + YouTube Create no celular
     validations:
       required: true
 
@@ -29,7 +29,7 @@ body:
     id: data_teste
     attributes:
       label: Data em que você executou o teste
-      placeholder: Ex. 2026-11-29
+      placeholder: Ex. 2026-12-10
     validations:
       required: true
 

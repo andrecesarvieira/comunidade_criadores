@@ -6,7 +6,7 @@ import RecomendacaoVideo from './RecomendacaoVideo.vue'
 
 type LangFilter = 'todos' | 'pt' | 'en'
 
-const selectedEtapa = ref<string>(catalog.etapas[0]?.id || 'planejar-escrever')
+const selectedEtapa = ref<string>(catalog.etapas[0]?.id || 'gemini-pesquisa')
 const selectedObjetivo = ref<string>(
   catalog.objetivos.find((o) => o.etapa === selectedEtapa.value)?.id || catalog.objetivos[0]?.id || 'todos'
 )

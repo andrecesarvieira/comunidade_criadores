@@ -40,3 +40,8 @@ Quando você quer sair do protótipo e construir **aplicativos reais, sites inte
 | Aplicativo web/mobile completo com login e banco na nuvem | **Firebase Studio** |
 | Tarefas assíncronas e PRs automáticos em um repo GitHub | **Jules** |
 | Projetos completos multi-arquivo com agentes e validação ponta a ponta | **Google Antigravity** (ou **Gemini CLI** no terminal) |
+
+## Vídeos de referência selecionados
+
+<RecomendacaoVideo id="DC4nSUX9pCc" />
+<RecomendacaoVideo id="w0bxhdrVkEM" />

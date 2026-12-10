@@ -37,3 +37,8 @@ Clima focado, moderno e acolhedor, com dinâmica estável para não competir com
 - Todas as faixas geradas pela família Lyria recebem marca d'água **SynthID**.
 - Confira os termos de uso vigentes da sua conta/plano antes de distribuir faixas como lançamento musical comercial independente em plataformas de streaming.
 - Para trilha rápida 100% liberada no YouTube sem depender de geração, o próprio **YouTube Create** e o **YouTube Studio** oferecem a **Biblioteca de Áudio oficial** gratuita.
+
+## Vídeos de referência selecionados
+
+<RecomendacaoVideo id="mQUpaaU02DM" />
+<RecomendacaoVideo id="yFmp_UbojCU" />

@@ -9,7 +9,7 @@ tags: [prompt, categoria]
 # Nome do Prompt
 
 - **Objetivo:** descreva o resultado esperado.
-- **Modelos recomendados:** ex.: qualquer LLM moderno (Claude, ChatGPT, Gemini, modelos locais).
+- **Modelos recomendados:** ex.: Gemini App / Gems, Google AI Studio (Gemini 3.8 Flash ou Gemini 4 Hydrogen) ou Gemma aberto.
 - **Quando usar:** contexto ideal de aplicação.
 
 ## Prompt

@@ -77,3 +77,7 @@ No painel de pré-visualização à direita do criador de Gems, envie um pedido 
 1. **Roteirista de Vídeo:** recebe suas anotações do NotebookLM e devolve gancho + tabela de cenas para gravar ou levar ao Google Flow.
 2. **Diretor de Prompts Visuais (Flow + Nano Banana):** transforma cada cena do roteiro em prompts objetivos de câmera, luz, sujeito e estilo.
 3. **Revisor Anti-Robô:** recebe seu rascunho pronto e corta preenchimentos vazios sem trocar suas ideias.
+
+## Vídeo de referência selecionado
+
+<RecomendacaoVideo id="v6aX4B2GGo0" />

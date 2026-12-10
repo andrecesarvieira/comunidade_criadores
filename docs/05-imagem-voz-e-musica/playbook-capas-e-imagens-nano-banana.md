@@ -63,3 +63,7 @@ Crie um **estilo salvo** com sua paleta, iluminação e tipografia preferidas e 
 
 1. **Teste dos 15%:** diminua a imagem na tela até ficar do tamanho de um polegar no celular — se você não ler as palavras em 1 segundo, simplifique.
 2. **Crie 2 variações no Gemini** (mudando apenas a expressão ou a cor de fundo) e coloque ambas para competir no recurso [Testar e Comparar do YouTube Studio](/06-vids-e-youtube/ask-studio-teste-ab-e-retencao).
+
+## Vídeo de referência selecionado
+
+<RecomendacaoVideo id="wrgbg5bB3WM" />

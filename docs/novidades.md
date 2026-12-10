@@ -9,4 +9,4 @@ tags: [novidades, changelog, atualizacoes, google-ia]
 
 Acompanhe aqui o histórico real de mudanças na **Comunidade IA Google** — novos guias, ajustes de planos e tarifas no Brasil e ampliações da curadoria de vídeos.
 
-<NovidadesRecentes :limite="20" />
+<NovidadesRecentes :limite="0" :mostrar-revisados="true" />

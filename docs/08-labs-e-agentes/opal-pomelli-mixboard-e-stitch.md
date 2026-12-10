@@ -30,3 +30,8 @@ O **Google Labs** (`labs.google`) é a incubadora oficial onde o Google lança f
 
 - **O que faz:** transforma descrições em texto ou rascunhos simples em telas de aplicativo e páginas web estruturadas, prontas para iterar e exportar código.
 - **Para quem serve:** quem quer prototipar páginas de captura, dashboards ou aplicativos web antes de levar o projeto para o [Firebase Studio ou Google Antigravity](/08-labs-e-agentes/firebase-studio-jules-e-antigravity).
+
+## Vídeos de referência selecionados
+
+<RecomendacaoVideo id="FOjMM7Z8oFw" />
+<RecomendacaoVideo id="_3rN7PczEak" />
