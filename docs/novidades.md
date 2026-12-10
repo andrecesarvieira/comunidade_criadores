@@ -1,15 +1,12 @@
 ---
-title: Últimas Atualizações e Novidades
-description: "Histórico das principais atualizações editoriais, melhorias de interface, revisões de custos e novos guias publicados no projeto IA para Criadores."
-nivel: todos
-ultima_revisao: 2026-11-29
-tags: [novidades, atualizacoes, changelog, revisoes]
+title: Últimas Atualizações — Comunidade IA Google
+description: "Registro cronológico das novidades, novos guias, revisões de preços no Brasil e atualizações da curadoria de vídeos do universo IA Google."
+ultima_revisao: 2026-12-10
+tags: [novidades, changelog, atualizacoes, google-ia]
 ---
 
-# Últimas Atualizações e Novidades
+# Últimas Atualizações
 
-Acompanhe aqui o que mudou recentemente na base de conhecimento — novos guias, revisões de custos e políticas, atualizações na curadoria de vídeos e melhorias de navegação.
+Acompanhe aqui o histórico real de mudanças na **Comunidade IA Google** — novos guias, ajustes de planos e tarifas no Brasil e ampliações da curadoria de vídeos.
 
-A lista abaixo é alimentada por `sources/novidades.json` (resumo editorial) e pelas datas de `ultima_revisao` registradas em cada guia.
-
-<NovidadesRecentes :limite="0" :mostrar-cabecalho="false" :mostrar-revisados="true" />
+<NovidadesRecentes :limite="20" />

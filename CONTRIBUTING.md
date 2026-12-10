@@ -1,6 +1,6 @@
-# Como Contribuir
+# Como Contribuir — Comunidade IA Google
 
-Obrigado pelo interesse em fortalecer a maior base de conhecimento gratuita sobre IA na criação de conteúdo! Toda contribuição é bem-vinda: novos guias, prompts testados, comparativos de ferramentas, correções de português, atualização de conteúdo antigo ou traduções.
+Obrigado pelo interesse em fortalecer a base de conhecimento aberta e gratuita sobre o universo de Inteligência Artificial do Google! Toda contribuição é bem-vinda: novos guias de Gemini, Google Flow, Veo, Whisk, Nano Banana, NotebookLM, Google Vids, YouTube IA, AI Studio, Gemma ou Google Labs, além de prompts testados, correções de português e atualização de limites/preços no Brasil.
 
 ---
 
@@ -28,16 +28,15 @@ Você não precisa instalar nada nem usar linha de comando:
    - `templates/prompt.md` — prompts prontos para copiar
    - `templates/ferramenta.md` — entrada no catálogo de ferramentas
    - `templates/workflow.md` — fluxo completo passo a passo
-3. Salve o arquivo dentro da pasta correspondente em `docs/` usando nomes em minúsculas e hífens (ex.: `docs/03-imagem-e-design/thumbnails-alto-ctr.md`).
+3. Salve o arquivo dentro da pasta correspondente em `docs/` usando nomes em minúsculas e hífens (ex.: `docs/04-google-flow-e-video/dicas-scene-builder.md`).
 4. Preencha o cabeçalho (frontmatter YAML) no topo do arquivo:
 
 ```yaml
 ---
 title: Título claro e objetivo
 description: Resumo em 1 frase para busca e SEO.
-nivel: iniciante # iniciante | intermediario | avancado | todos
-ultima_revisao: 2026-11-28
-tags: [tag1, tag2]
+ultima_revisao: 2026-12-10
+tags: [google-flow, gemini]
 ---
 ```
 
@@ -49,7 +48,8 @@ tags: [tag1, tag2]
 
 ## Padrões Editoriais
 
-- **Prático acima de teórico:** sempre que possível, inclua exemplos reais (*antes/depois* ou *prompt → resultado*).
-- **Zero spam ou afiliados:** não aceitamos links de afiliado, autopromoção disfarçada ou textos promocionais de ferramentas.
-- **Linguagem clara:** escreva em Português (PT-BR) acessível; explique termos técnicos na primeira menção ou adicione ao `10-glossario`.
-- **Honestidade sobre limites:** mencione custos, limitações e alternativas gratuitas/open-source sempre que existirem.
+- **100% foco no ecossistema IA Google:** o conteúdo é dedicado a ferramentas, modelos e fluxos oficiais do Google (incluindo YouTube IA, Google Workspace, Google Labs e Gemma).
+- **Prático acima de teórico:** sempre que possível, inclua exemplos reais (*prompt → resultado*).
+- **Zero spam ou afiliados:** não aceitamos links de afiliado, autopromoção disfarçada ou promessas irreais.
+- **Linguagem clara:** escreva em Português (PT-BR) acessível; explique termos técnicos na primeira menção ou adicione ao `docs/09-biblioteca/glossario-google-ia.md`.
+- **Honestidade sobre limites:** mencione custos no Brasil, cotas gratuitas e diferenças entre Free Tier e Paid Tier sempre que aplicável.

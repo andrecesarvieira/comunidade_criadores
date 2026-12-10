@@ -239,10 +239,10 @@ test('Acervo real: casos conhecidos (3Blue1Brown, Creator Insider, referências 
   assert.match(abThumb2024.linha_leitor, /Interface ainda não conferida/)
   assert.equal(abThumb2024.fonte_oficial?.url, 'https://support.google.com/youtube/answer/16391400')
 
-  const recenteOllama = avaliarRecomendacaoVideo(db.videos.fHIrFDwDKhE, ref)
-  assert.equal(recenteOllama.janela_12_meses.dentro_janela, true)
-  assert.equal(recenteOllama.elegivel_trilha_principal, true)
-  assert.equal(recenteOllama.data_verificacao, null)
+  const recenteTtsGoogle = avaliarRecomendacaoVideo(db.videos.shpOEg__ICo, ref)
+  assert.equal(recenteTtsGoogle.janela_12_meses.dentro_janela, true)
+  assert.equal(recenteTtsGoogle.elegivel_trilha_principal, true)
+  assert.equal(recenteTtsGoogle.data_verificacao, null)
 
   // Nenhum registro EM_REVISAO ou REPROVADO recebeu verificação retroativa
   for (const v of Object.values(db.videos)) {
@@ -267,9 +267,9 @@ test('Idempotência do catálogo: gerar 2 vezes preserva decisões, datas de ver
 
     // Executa também via CLI --regen duas vezes
     execFileSync(process.execPath, ['scripts/pipeline-youtube.mjs', '--regen'], { stdio: 'ignore' })
-    const catAfter1 = readFileSync(resolve('docs/07-ferramentas/videos-auditados.md'), 'utf8')
+    const catAfter1 = readFileSync(resolve('docs/09-biblioteca/videos-google.md'), 'utf8')
     execFileSync(process.execPath, ['scripts/pipeline-youtube.mjs', '--regen'], { stdio: 'ignore' })
-    const catAfter2 = readFileSync(resolve('docs/07-ferramentas/videos-auditados.md'), 'utf8')
+    const catAfter2 = readFileSync(resolve('docs/09-biblioteca/videos-google.md'), 'utf8')
     assert.equal(catAfter1, catAfter2, 'CLI --regen duas vezes deve ser idempotente')
 
     // Banco intacto (decisões humanas, datas de verificação e histórico preservados)
@@ -533,7 +533,7 @@ test('Fila automática (--process-pending): reprova hype, aprova referências ú
   assert.equal(stats.semLegendaConfirmada, 1)
 })
 
-test('Cobertura por tema: todos os 16 temas atingem a meta de >= 3 referências aprovadas disponíveis', () => {
+test('Cobertura por objetivo Google: todos os 13 objetivos atingem a meta de >= 3 referências aprovadas', () => {
   const db = JSON.parse(readFileSync(resolve('sources/videos-auditados.json'), 'utf8'))
   const cfg = JSON.parse(readFileSync(resolve('sources/youtube-buscas.json'), 'utf8'))
   const all = Object.values(db.videos)

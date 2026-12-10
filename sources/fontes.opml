@@ -1,32 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <opml version="2.0">
   <head>
-    <title>IA para Criadores — Radar de Fontes</title>
-    <dateModified>Sun, 29 Nov 2026 00:45:14 GMT</dateModified>
+    <title>Comunidade IA Google — Radar Oficial de Fontes</title>
+    <dateModified>Thu, 10 Dec 2026 13:58:31 GMT</dateModified>
   </head>
   <body>
-    <outline text="Labs e Modelos" title="Labs e Modelos">
-      <outline type="rss" text="OpenAI News" title="OpenAI News" xmlUrl="https://openai.com/news/rss.xml" htmlUrl="https://openai.com/news/" />
+    <outline text="Google IA e Gemini" title="Google IA e Gemini">
+      <outline type="rss" text="Google AI Blog (The Keyword)" title="Google AI Blog (The Keyword)" xmlUrl="https://blog.google/technology/ai/rss/" htmlUrl="https://blog.google/technology/ai/" />
       <outline type="rss" text="Google DeepMind Blog" title="Google DeepMind Blog" xmlUrl="https://deepmind.google/blog/rss.xml" htmlUrl="https://deepmind.google/discover/blog/" />
-      <outline type="rss" text="Google AI Blog" title="Google AI Blog" xmlUrl="https://blog.google/technology/ai/rss/" htmlUrl="https://blog.google/technology/ai/" />
     </outline>
-    <outline text="Open-Source e Pesquisa" title="Open-Source e Pesquisa">
-      <outline type="rss" text="Hugging Face Blog" title="Hugging Face Blog" xmlUrl="https://huggingface.co/blog/feed.xml" htmlUrl="https://huggingface.co/blog" />
-      <outline type="rss" text="ComfyUI Releases" title="ComfyUI Releases" xmlUrl="https://github.com/comfyanonymous/ComfyUI/releases.atom" htmlUrl="https://github.com/comfyanonymous/ComfyUI" />
-      <outline type="rss" text="Ollama Releases" title="Ollama Releases" xmlUrl="https://github.com/ollama/ollama/releases.atom" htmlUrl="https://github.com/ollama/ollama" />
+    <outline text="AI Studio e APIs" title="AI Studio e APIs">
+      <outline type="rss" text="Google Developers Blog (AI / Gemini)" title="Google Developers Blog (AI / Gemini)" xmlUrl="https://developers.googleblog.com/feeds/posts/default" htmlUrl="https://developers.googleblog.com/" />
     </outline>
-    <outline text="Automação e Agentes" title="Automação e Agentes">
-      <outline type="rss" text="n8n Releases" title="n8n Releases" xmlUrl="https://github.com/n8n-io/n8n/releases.atom" htmlUrl="https://github.com/n8n-io/n8n" />
-      <outline type="rss" text="n8n Blog" title="n8n Blog" xmlUrl="https://blog.n8n.io/rss/" htmlUrl="https://blog.n8n.io/" />
+    <outline text="Workspace e Google Vids" title="Workspace e Google Vids">
+      <outline type="rss" text="Google Workspace Updates" title="Google Workspace Updates" xmlUrl="https://workspaceupdates.googleblog.com/feeds/posts/default" htmlUrl="https://workspaceupdates.googleblog.com/" />
     </outline>
-    <outline text="Análises e Curadoria" title="Análises e Curadoria">
-      <outline type="rss" text="Simon Willison&apos;s Weblog" title="Simon Willison&apos;s Weblog" xmlUrl="https://simonwillison.net/atom/everything/" htmlUrl="https://simonwillison.net/" />
+    <outline text="YouTube IA e Criadores" title="YouTube IA e Criadores">
+      <outline type="rss" text="YouTube Official Blog" title="YouTube Official Blog" xmlUrl="https://blog.youtube/rss/" htmlUrl="https://blog.youtube/" />
     </outline>
-    <outline text="Comunidades Práticas" title="Comunidades Práticas">
-      <outline type="rss" text="r/LocalLLaMA" title="r/LocalLLaMA" xmlUrl="https://www.reddit.com/r/LocalLLaMA/top/.rss?t=week" htmlUrl="https://www.reddit.com/r/LocalLLaMA/" />
-      <outline type="rss" text="r/comfyui" title="r/comfyui" xmlUrl="https://www.reddit.com/r/comfyui/top/.rss?t=week" htmlUrl="https://www.reddit.com/r/comfyui/" />
-      <outline type="rss" text="r/aivideo" title="r/aivideo" xmlUrl="https://www.reddit.com/r/aivideo/top/.rss?t=week" htmlUrl="https://www.reddit.com/r/aivideo/" />
-      <outline type="rss" text="r/n8n" title="r/n8n" xmlUrl="https://www.reddit.com/r/n8n/top/.rss?t=week" htmlUrl="https://www.reddit.com/r/n8n/" />
+    <outline text="Construtores e Agentes" title="Construtores e Agentes">
+      <outline type="rss" text="Firebase Blog" title="Firebase Blog" xmlUrl="https://firebase.blog/rss.xml" htmlUrl="https://firebase.blog/" />
     </outline>
   </body>
 </opml>

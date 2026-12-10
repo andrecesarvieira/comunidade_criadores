@@ -2,40 +2,39 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 
-// Cenário familiar inicial: 4 vídeos/mês × 10 chamadas de API por vídeo = 40 chamadas/mês
-// (matematicamente equivalente à premissa anterior de 40 chamadas/mês)
-const videosPorMes = ref(4)
-const chamadasPorVideo = ref(10)
+const projetosPorMes = ref(4)
+const chamadasPorProjeto = ref(10)
 const tokensEntradaPorTarefa = ref(4000)
 const tokensSaidaPorTarefa = ref(1500)
 const usarCaching = ref(true)
+const usarBatch = ref(false)
 const pctContextoFixo = ref(65)
-const chamadasPorSessaoCache = ref(4)
+const chamadasPorSessaoCache = ref(5)
 const cambio = ref(5.8)
 
-const modeloDestaqueId = ref('gpt-6-2-sol')
 const premissasAbertas = ref(false)
+const modeloDestaqueId = ref('gemini-4-hydrogen')
 const detalhesAbertos = ref<Record<string, boolean>>({})
-const mostrarLocal = ref(false)
 const recemAtualizado = ref(false)
 let highlightTimer: ReturnType<typeof setTimeout> | null = null
 
 const cenariosRapidos = [
-  { videos: 2, label: '2 vídeos/mês', desc: 'Ritmo quinzenal' },
-  { videos: 4, label: '4 vídeos/mês', desc: '1 por semana' },
-  { videos: 12, label: '12 vídeos/mês', desc: '3 por semana' },
-  { videos: 30, label: '30 vídeos/mês', desc: '1 por dia' }
+  { projetos: 2, label: '2 projetos/mês' },
+  { projetos: 4, label: '4 projetos/mês' },
+  { projetos: 12, label: '12 projetos/mês' },
+  { projetos: 30, label: '30 projetos/mês' }
 ]
 
 const toggleDetalhe = (id: string) => {
   detalhesAbertos.value[id] = !detalhesAbertos.value[id]
 }
 
-interface ModeloAPI {
+interface ModeloGoogleAPI {
   id: string
   nome: string
-  provedor: string
+  linha: string
   modalidade: string
+  freeTier: string
   inputPor1M: number
   cacheWritePor1M: number
   cacheReadPor1M: number
@@ -47,151 +46,98 @@ interface ModeloAPI {
   dataConsulta: string
 }
 
-const modelosNuvem: ModeloAPI[] = [
+const planosBrasil = [
+  { nome: 'Gratuito', brl: 0, detalhe: 'Gemini padrão · 50 créditos/dia Flow · 50 fontes NotebookLM' },
+  { nome: 'Google AI Plus', brl: 24.99, detalhe: '+~200 créditos/mês Flow · 100 fontes NotebookLM' },
+  { nome: 'Google AI Pro', brl: 96.99, detalhe: 'Gemini 4 Pro/Neon · ~1.000 créditos/mês Flow · 300 fontes · Workspace' },
+  { nome: 'Google AI Ultra', brl: 779.9, detalhe: 'Uso intensivo · 10.000+ créditos Flow (4K) · 500–600 fontes' }
+]
+
+const modelosGoogle: ModeloGoogleAPI[] = [
   {
-    id: 'deepseek-v4-flash',
-    nome: 'DeepSeek V4.1 Flash',
-    provedor: 'DeepSeek API',
-    modalidade: 'Off-Peak (em horário Peak as tarifas dobram)',
-    inputPor1M: 0.15,
-    cacheWritePor1M: 0.15,
-    cacheReadPor1M: 0.003,
-    outputPor1M: 0.6,
-    minPrefixTokens: 64,
-    notaCache: 'Cache automático: gravação 1× (US$ 0,15) · leitura US$ 0,003/1M',
-    fonteNome: 'DeepSeek Pricing',
-    fonteUrl: 'https://api-docs.deepseek.com/quick_start/pricing',
-    dataConsulta: '2026-11-29'
-  },
-  {
-    id: 'deepseek-v4-pro',
-    nome: 'DeepSeek V4 Pro',
-    provedor: 'DeepSeek API',
-    modalidade: 'Off-Peak (em horário Peak as tarifas dobram)',
-    inputPor1M: 0.66,
-    cacheWritePor1M: 0.66,
-    cacheReadPor1M: 0.022,
-    outputPor1M: 1.98,
-    minPrefixTokens: 64,
-    notaCache: 'Cache automático: gravação 1× (US$ 0,66) · leitura US$ 0,022/1M',
-    fonteNome: 'DeepSeek Pricing',
-    fonteUrl: 'https://api-docs.deepseek.com/quick_start/pricing',
-    dataConsulta: '2026-11-29'
+    id: 'gemini-3-6-flash-lite',
+    nome: 'Gemini 3.6 Flash-Lite',
+    linha: 'Gemini API · Leve e rápido',
+    modalidade: 'Standard (Free Tier disponível)',
+    freeTier: 'Sim (rate-limited)',
+    inputPor1M: 0.3,
+    cacheWritePor1M: 0.3,
+    cacheReadPor1M: 0.03,
+    outputPor1M: 2.5,
+    minPrefixTokens: 1024,
+    notaCache: 'Ideal para rascunhos em lote, classificação e tarefas rápidas; Batch API reduz em 50%',
+    fonteNome: 'Gemini API Pricing',
+    fonteUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
+    dataConsulta: '2026-12-10'
   },
   {
     id: 'gemini-3-8-flash',
     nome: 'Gemini 3.8 Flash',
-    provedor: 'Google Gemini API',
-    modalidade: 'Paid Tier — tarifa introdutória até 31/12/2026',
+    linha: 'Gemini API · Custo-benefício',
+    modalidade: 'Tarifa promocional até 31/12/2026 (padrão US$ 1,50 / US$ 7,50 em 2027)',
+    freeTier: 'Sim (rate-limited)',
     inputPor1M: 0.75,
     cacheWritePor1M: 0.75,
     cacheReadPor1M: 0.075,
     outputPor1M: 3.75,
-    minPrefixTokens: 1024,
-    notaCache:
-      'Cache implícito sem taxa extra de gravação (explícito cobra ~US$ 0,50/1M/h); em 01/01/2027 sobe para US$ 1,50 / US$ 0,15 / US$ 7,50',
+    minPrefixTokens: 2048,
+    notaCache: 'Cache implícito/explícito com leitura reduzida; em 01/01/2027 migra para US$ 1,50 / US$ 7,50',
     fonteNome: 'Gemini API Pricing',
     fonteUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-    dataConsulta: '2026-11-29'
+    dataConsulta: '2026-12-10'
   },
   {
-    id: 'gpt-6-2-sol',
-    nome: 'GPT-6.2 Sol',
-    provedor: 'OpenAI API',
-    modalidade: 'Standard (prompts ≤272K tokens; TTL 30 min)',
-    inputPor1M: 2.0,
-    cacheWritePor1M: 2.5,
-    cacheReadPor1M: 0.1,
-    outputPor1M: 10.0,
-    minPrefixTokens: 1024,
-    notaCache:
-      'Gravação 1,25× (US$ 2,50 em TTL 30m; US$ 5,00 em TTL 12h) · leitura 0,05× (US$ 0,10/1M)',
-    fonteNome: 'OpenAI API Pricing',
-    fonteUrl: 'https://developers.openai.com/api/docs/pricing',
-    dataConsulta: '2026-11-29'
+    id: 'gemini-4-hydrogen',
+    nome: 'Gemini 4 Hydrogen',
+    linha: 'Família Gemini 4 · Equilíbrio',
+    modalidade: 'Standard (Free Tier disponível)',
+    freeTier: 'Sim (rate-limited)',
+    inputPor1M: 1.5,
+    cacheWritePor1M: 1.5,
+    cacheReadPor1M: 0.075,
+    outputPor1M: 7.5,
+    minPrefixTokens: 2048,
+    notaCache: 'Leitura de cache a US$ 0,075/1M tokens; ótimo equilíbrio entre qualidade de roteiro e custo',
+    fonteNome: 'Gemini API Pricing',
+    fonteUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
+    dataConsulta: '2026-12-10'
   },
   {
-    id: 'claude-sonnet-5-5',
-    nome: 'Claude Sonnet 5.5',
-    provedor: 'Anthropic API',
-    modalidade: 'Standard (TTL 5 min)',
-    inputPor1M: 2.0,
-    cacheWritePor1M: 2.5,
-    cacheReadPor1M: 0.1,
-    outputPor1M: 10.0,
-    minPrefixTokens: 1024,
-    notaCache:
-      'Gravação 1,25× (US$ 2,50 em TTL 5m; US$ 4,00 em TTL 1h) · leitura 0,05× (US$ 0,10/1M)',
-    fonteNome: 'Anthropic Pricing',
-    fonteUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-    dataConsulta: '2026-11-29'
+    id: 'gemini-4-neon',
+    nome: 'Gemini 4 Neon',
+    linha: 'Família Gemini 4 · Raciocínio avançado',
+    modalidade: 'Paid Tier (sem Free Tier)',
+    freeTier: 'Não (Paid Tier)',
+    inputPor1M: 3.0,
+    cacheWritePor1M: 3.0,
+    cacheReadPor1M: 0.15,
+    outputPor1M: 15.0,
+    minPrefixTokens: 4096,
+    notaCache: 'Raciocínio profundo para pesquisa complexa, código e arquitetura; prefixo mínimo ≥ 4.096 tokens',
+    fonteNome: 'Gemini API Pricing',
+    fonteUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
+    dataConsulta: '2026-12-10'
   },
   {
     id: 'gemini-4-carbon',
     nome: 'Gemini 4 Carbon',
-    provedor: 'Google Gemini API',
-    modalidade: 'Paid Tier — promocional até 30/11/2026 (dobra em 01/12/2026)',
-    inputPor1M: 2.0,
-    cacheWritePor1M: 2.0,
-    cacheReadPor1M: 0.1,
-    outputPor1M: 10.0,
-    minPrefixTokens: 4096,
-    notaCache:
-      'Cache implícito exige prefixo ≥4.096 tokens (leitura US$ 0,10/1M); em 01/12/2026 sobe para US$ 4,00 / US$ 0,20 / US$ 20,00',
-    fonteNome: 'Gemini API Pricing',
-    fonteUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-    dataConsulta: '2026-11-29'
-  },
-  {
-    id: 'grok-4-7',
-    nome: 'Grok 4.7',
-    provedor: 'xAI API',
-    modalidade: 'Standard (<200K tokens; acima dobra)',
-    inputPor1M: 2.0,
-    cacheWritePor1M: 2.0,
-    cacheReadPor1M: 0.5,
-    outputPor1M: 6.0,
-    minPrefixTokens: 1024,
-    notaCache: 'Cache nativo: gravação 1× (US$ 2,00) · leitura US$ 0,50/1M',
-    fonteNome: 'xAI Docs (tarifa pública)',
-    fonteUrl: 'https://console.x.ai',
-    dataConsulta: '2026-11-29'
-  },
-  {
-    id: 'claude-opus-5-5',
-    nome: 'Claude Opus 5.5',
-    provedor: 'Anthropic API',
-    modalidade: 'Standard (TTL 5 min)',
+    linha: 'Família Gemini 4 · Flagship multimodal',
+    modalidade: 'Paid Tier (tarifa padrão desde 01/12/2026)',
+    freeTier: 'Não (Paid Tier)',
     inputPor1M: 4.0,
-    cacheWritePor1M: 5.0,
+    cacheWritePor1M: 4.0,
     cacheReadPor1M: 0.2,
     outputPor1M: 20.0,
-    minPrefixTokens: 1024,
-    notaCache:
-      'Gravação 1,25× (US$ 5,00 em TTL 5m; US$ 8,00 em TTL 1h) · leitura 0,05× (US$ 0,20/1M)',
-    fonteNome: 'Anthropic Pricing',
-    fonteUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-    dataConsulta: '2026-11-29'
-  },
-  {
-    id: 'claude-fable-5-2',
-    nome: 'Claude Fable 5.2',
-    provedor: 'Anthropic API',
-    modalidade: 'Flagship (TTL 5 min)',
-    inputPor1M: 8.0,
-    cacheWritePor1M: 10.0,
-    cacheReadPor1M: 0.2,
-    outputPor1M: 40.0,
-    minPrefixTokens: 1024,
-    notaCache:
-      'Gravação 1,25× (US$ 10,00 em TTL 5m; US$ 16,00 em TTL 1h) · leitura 0,025× (US$ 0,20/1M)',
-    fonteNome: 'Anthropic Pricing',
-    fonteUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
-    dataConsulta: '2026-11-29'
+    minPrefixTokens: 4096,
+    notaCache: 'Topo de linha multimodal; leitura de cache a US$ 0,20/1M tokens (prefixo ≥ 4.096 tokens)',
+    fonteNome: 'Gemini API Pricing',
+    fonteUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
+    dataConsulta: '2026-12-10'
   }
 ]
 
-const tarefasMes = computed(() => Math.max(1, videosPorMes.value * chamadasPorVideo.value))
+const tarefasMes = computed(() => Math.max(1, projetosPorMes.value * chamadasPorProjeto.value))
+const fatorBatch = computed(() => (usarBatch.value ? 0.5 : 1))
 
 const prefixoTokensPorChamada = computed(() =>
   Math.round(tokensEntradaPorTarefa.value * (pctContextoFixo.value / 100))
@@ -208,14 +154,12 @@ const leiturasCacheMes = computed(() =>
   usarCaching.value ? Math.max(0, tarefasMes.value - gravacoesCacheMes.value) : 0
 )
 
-const assinaturaMensalUSD = 20
-const assinaturaMensalBRL = computed(() => assinaturaMensalUSD * cambio.value)
+const planoProBRL = 96.99
 
-const resultadosNuvem = computed(() =>
-  modelosNuvem.map((m) => {
+const resultados = computed(() =>
+  modelosGoogle.map((m) => {
     const cacheElegivel =
       usarCaching.value &&
-      m.inputPor1M > 0 &&
       prefixoTokensPorChamada.value >= m.minPrefixTokens &&
       leiturasCacheMes.value > 0
 
@@ -229,20 +173,20 @@ const resultadosNuvem = computed(() =>
       leituraTokens = leiturasCacheMes.value * prefixoTokensPorChamada.value
     }
 
-    const custoEntradaComumUSD = (entradaComumTokens / 1_000_000) * m.inputPor1M
-    const custoGravacaoUSD = (gravacaoTokens / 1_000_000) * m.cacheWritePor1M
-    const custoLeituraUSD = (leituraTokens / 1_000_000) * m.cacheReadPor1M
-    const custoSaidaUSD = (totalSaidaTokens.value / 1_000_000) * m.outputPor1M
+    const custoEntradaComumUSD = (entradaComumTokens / 1_000_000) * m.inputPor1M * fatorBatch.value
+    const custoGravacaoUSD = (gravacaoTokens / 1_000_000) * m.cacheWritePor1M * fatorBatch.value
+    const custoLeituraUSD = (leituraTokens / 1_000_000) * m.cacheReadPor1M * fatorBatch.value
+    const custoSaidaUSD = (totalSaidaTokens.value / 1_000_000) * m.outputPor1M * fatorBatch.value
 
     const usd = custoEntradaComumUSD + custoGravacaoUSD + custoLeituraUSD + custoSaidaUSD
     const brl = usd * cambio.value
-    const diferencaPct = Math.round((1 - usd / assinaturaMensalUSD) * 100)
+    const diferencaProPct = Math.round((1 - brl / planoProBRL) * 100)
 
     const motivoSemCache =
       usarCaching.value && !cacheElegivel
         ? prefixoTokensPorChamada.value < m.minPrefixTokens
-          ? `Prefixo (${prefixoTokensPorChamada.value.toLocaleString('pt-BR')} tok) abaixo do mínimo (${m.minPrefixTokens.toLocaleString('pt-BR')} tok) — cobrado como entrada comum`
-          : 'Sem reuso na sessão (1 chamada/sessão) — cobrado como entrada comum'
+          ? `Prefixo (${prefixoTokensPorChamada.value.toLocaleString('pt-BR')} tok) abaixo do mínimo (${m.minPrefixTokens.toLocaleString('pt-BR')} tok)`
+          : 'Sem reuso na sessão (1 chamada/sessão)'
         : ''
 
     return {
@@ -255,30 +199,31 @@ const resultadosNuvem = computed(() =>
       custoSaidaUSD,
       usd,
       brl,
-      diferencaPct
+      diferencaProPct
     }
   })
 )
 
 const modeloDestaque = computed(
-  () => resultadosNuvem.value.find((r) => r.id === modeloDestaqueId.value) || resultadosNuvem.value[3]
+  () => resultados.value.find((r) => r.id === modeloDestaqueId.value) || resultados.value[2]
 )
 
 const menorCusto = computed(() =>
-  resultadosNuvem.value.reduce((min, r) => (r.brl < min.brl ? r : min), resultadosNuvem.value[0])
+  resultados.value.reduce((min, r) => (r.brl < min.brl ? r : min), resultados.value[0])
 )
 
 const maiorCusto = computed(() =>
-  resultadosNuvem.value.reduce((max, r) => (r.brl > max.brl ? r : max), resultadosNuvem.value[0])
+  resultados.value.reduce((max, r) => (r.brl > max.brl ? r : max), resultados.value[0])
 )
 
 watch(
   [
-    videosPorMes,
-    chamadasPorVideo,
+    projetosPorMes,
+    chamadasPorProjeto,
     tokensEntradaPorTarefa,
     tokensSaidaPorTarefa,
     usarCaching,
+    usarBatch,
     pctContextoFixo,
     chamadasPorSessaoCache,
     cambio,
@@ -306,61 +251,60 @@ const formatUSD = (v: number, digits = 2) =>
 const formatM = (tokens: number) =>
   `${(tokens / 1_000_000).toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}M`
 
-const labelRef20 = (usd: number, diferencaPct: number) => {
-  if (usd > assinaturaMensalUSD) return 'Acima de US$ 20/mês'
-  if (diferencaPct >= 100 && usd > 0) return '>99% menor que US$ 20'
-  return `${diferencaPct}% menor que US$ 20`
+const labelRefPro = (brl: number, diferencaPct: number) => {
+  if (brl > planoProBRL) return 'Acima do AI Pro (R$ 96,99)'
+  if (diferencaPct >= 100 && brl > 0) return '>99% menor que o AI Pro'
+  return `${diferencaPct}% menor que o AI Pro`
 }
 </script>
 
 <template>
   <div id="simulador-de-custo" class="llm-calc">
     <div class="llm-head">
-      <strong>Simulador de custos de API na nuvem</strong>
+      <strong>Simulador de custos Google IA (Gemini API vs. Planos no Brasil)</strong>
       <p>
-        <strong>API</strong> é o acesso cobrado só pelo volume usado (sem mensalidade fixa), diferente de uma assinatura de chat (~US$ 20/mês). Escolha quantos vídeos você produz por mês e veja a estimativa em reais na hora.
+        <strong>Gemini API</strong> cobra só pelos tokens usados (sem mensalidade fixa), diferente dos planos pessoais <strong>Google AI Plus (R$ 24,99)</strong>, <strong>Pro (R$ 96,99)</strong> e <strong>Ultra (R$ 779,90)</strong> que incluem app Gemini, NotebookLM e créditos do Google Flow.
       </p>
     </div>
 
-    <!-- Bloco principal: pergunta (controles) + resposta ao vivo em R$ lado a lado -->
     <div class="llm-hero-grid">
       <div class="llm-question-box">
-        <span class="llm-step-label">1. Qual é o seu ritmo de produção?</span>
+        <span class="llm-step-label">1. Qual é o seu ritmo mensal?</span>
 
         <div class="llm-presets" role="group" aria-label="Cenários rápidos de produção mensal">
           <button
             v-for="c in cenariosRapidos"
-            :key="c.videos"
+            :key="c.projetos"
             type="button"
             class="llm-preset-btn"
-            :class="{ active: videosPorMes === c.videos }"
-            :aria-pressed="videosPorMes === c.videos"
-            @click="videosPorMes = c.videos"
+            :class="{ active: projetosPorMes === c.projetos }"
+            :aria-pressed="projetosPorMes === c.projetos"
+            @click="projetosPorMes = c.projetos"
           >
-            <span v-if="videosPorMes === c.videos" aria-hidden="true">✓ </span>{{ c.label }}
+            <span v-if="projetosPorMes === c.projetos" aria-hidden="true">✓ </span>{{ c.label }}
           </button>
         </div>
 
         <label class="llm-field" for="sim-videos-range">
           <span>
-            Produzo <strong>{{ videosPorMes }} {{ videosPorMes === 1 ? 'vídeo' : 'vídeos' }} por mês</strong>
+            Produzo <strong>{{ projetosPorMes }} {{ projetosPorMes === 1 ? 'projeto' : 'projetos' }} por mês</strong>
             ({{ tarefasMes }} chamadas de API/mês)
           </span>
           <input
             id="sim-videos-range"
-            v-model.number="videosPorMes"
+            v-model.number="projetosPorMes"
             type="range"
             min="1"
             max="40"
             step="1"
           />
           <small>
-            <strong>Hipótese:</strong> {{ chamadasPorVideo }} chamadas de API/vídeo (pesquisa, títulos, capa, roteiro, revisão e cortes) = <strong>{{ tarefasMes }} chamadas/mês</strong>.
+            <strong>Hipótese:</strong> {{ chamadasPorProjeto }} chamadas/projeto (pesquisa, roteiro, revisão, títulos, descrição e prompts de Flow/Nano Banana) = <strong>{{ tarefasMes }} chamadas/mês</strong>.
           </small>
         </label>
       </div>
 
-      <!-- Resposta imediata em R$ sempre junto aos controles -->
+      <!-- Resposta imediata em R$ junto aos controles -->
       <div
         class="llm-live-box"
         :class="{ updated: recemAtualizado }"
@@ -368,11 +312,11 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
         aria-live="polite"
       >
         <div class="llm-live-head">
-          <span class="llm-step-label">2. Estimativa mensal em reais</span>
+          <span class="llm-step-label">2. Estimativa mensal via API</span>
           <label class="llm-model-pick">
-            <span class="sr-only">Modelo exibido no destaque</span>
-            <select v-model="modeloDestaqueId" aria-label="Escolher modelo exibido na estimativa em destaque">
-              <option v-for="m in modelosNuvem" :key="m.id" :value="m.id">
+            <span class="sr-only">Modelo Google exibido no destaque</span>
+            <select v-model="modeloDestaqueId" aria-label="Escolher modelo Gemini exibido no destaque">
+              <option v-for="m in modelosGoogle" :key="m.id" :value="m.id">
                 {{ m.nome }}
               </option>
             </select>
@@ -385,22 +329,21 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
         </div>
 
         <p class="llm-live-context">
-          Cenário: <strong>{{ videosPorMes }} {{ videosPorMes === 1 ? 'vídeo' : 'vídeos' }}/mês</strong> ({{ tarefasMes }} chamadas · câmbio {{ formatBRL(cambio) }}).
+          Cenário: <strong>{{ projetosPorMes }} {{ projetosPorMes === 1 ? 'projeto' : 'projetos' }}/mês</strong> ({{ tarefasMes }} chamadas · câmbio {{ formatBRL(cambio) }}).
           <span
             class="llm-badge"
-            :class="modeloDestaque.usd <= assinaturaMensalUSD ? 'cheap' : 'expensive'"
+            :class="modeloDestaque.brl <= planoProBRL ? 'cheap' : 'expensive'"
           >
-            {{ labelRef20(modeloDestaque.usd, modeloDestaque.diferencaPct) }}
+            {{ labelRefPro(modeloDestaque.brl, modeloDestaque.diferencaProPct) }}
           </span>
         </p>
 
         <p class="llm-live-range">
-          Faixa entre os 9 modelos abaixo: de <strong>{{ formatBRL(menorCusto.brl) }}</strong> ({{ menorCusto.nome }}) até <strong>{{ formatBRL(maiorCusto.brl) }}</strong> ({{ maiorCusto.nome }}). Referência de 1 chat mensal: <strong>{{ formatBRL(assinaturaMensalBRL) }}</strong>.
+          Faixa entre os 5 modelos Gemini abaixo: de <strong>{{ formatBRL(menorCusto.brl) }}</strong> ({{ menorCusto.nome }}) até <strong>{{ formatBRL(maiorCusto.brl) }}</strong> ({{ maiorCusto.nome }}).
         </p>
       </div>
     </div>
 
-    <!-- Botão de ajuste de premissas logo abaixo dos controles + resposta ao vivo -->
     <button
       type="button"
       class="llm-premissas-btn"
@@ -408,39 +351,39 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
       aria-controls="llm-premissas-panel"
       @click="premissasAbertas = !premissasAbertas"
     >
-      <span>{{ premissasAbertas ? 'Ocultar premissas' : 'Ajustar premissas (chamadas/vídeo, tokens, cache e câmbio)' }}</span>
+      <span>{{ premissasAbertas ? 'Ocultar premissas' : 'Ajustar premissas (chamadas, tokens, cache, Batch 50% e câmbio)' }}</span>
       <span aria-hidden="true">{{ premissasAbertas ? '▴' : '▾' }}</span>
     </button>
 
-    <!-- Premissas técnicas agrupadas sob "Ajustar premissas" -->
     <div v-if="premissasAbertas" id="llm-premissas-panel" class="llm-premissas-panel">
       <p class="llm-glossary-inline">
-        <strong>Em linguagem simples:</strong> <strong>token</strong> é um pedaço de palavra (1.000 tokens ≈ 720 palavras em português); <strong>cache</strong> reaproveita instruções fixas enviadas no início de chamadas seguidas pagando menos por elas.
+        <strong>Em linguagem simples:</strong> <strong>token</strong> é um pedaço de palavra (1.000 tokens ≈ 720 palavras em português); <strong>cache</strong> reaproveita instruções fixas pagando uma fração; <strong>Batch API</strong> processa em lote assíncrono com <strong>50% de desconto</strong>.
       </p>
 
       <div class="llm-controls">
         <label class="llm-field">
-          <span>Chamadas de API por vídeo: <strong>{{ chamadasPorVideo }}</strong> (total: {{ tarefasMes }}/mês)</span>
-          <input v-model.number="chamadasPorVideo" type="range" min="1" max="30" step="1" />
-          <small>Ex.: 10 chamadas cobrem pesquisa, 2 ideias de título/capa, rascunho de roteiro, revisão, descrição e cortes.</small>
+          <span>Chamadas de API por projeto: <strong>{{ chamadasPorProjeto }}</strong> (total: {{ tarefasMes }}/mês)</span>
+          <input v-model.number="chamadasPorProjeto" type="range" min="1" max="30" step="1" />
         </label>
 
         <label class="llm-field">
-          <span>Entrada total por chamada: <strong>{{ tokensEntradaPorTarefa.toLocaleString('pt-BR') }} tokens</strong> (~{{ Math.round(tokensEntradaPorTarefa * 0.72).toLocaleString('pt-BR') }} palavras)</span>
+          <span>Entrada média por chamada: <strong>{{ tokensEntradaPorTarefa.toLocaleString('pt-BR') }} tokens</strong> (~{{ Math.round(tokensEntradaPorTarefa * 0.72).toLocaleString('pt-BR') }} palavras)</span>
           <input v-model.number="tokensEntradaPorTarefa" type="range" min="1000" max="30000" step="500" />
-          <small>Inclui seu Manual de Tom de Voz, instruções fixas e o texto/pesquisa variável do dia.</small>
         </label>
 
         <label class="llm-field">
           <span>Saída média por chamada: <strong>{{ tokensSaidaPorTarefa.toLocaleString('pt-BR') }} tokens</strong> (~{{ Math.round(tokensSaidaPorTarefa * 0.72).toLocaleString('pt-BR') }} palavras)</span>
           <input v-model.number="tokensSaidaPorTarefa" type="range" min="300" max="8000" step="100" />
-          <small>Um roteiro de 10 minutos tem ~1.500 palavras (~2.100 tokens). Em modelos com raciocínio ativo, tokens extras também entram na saída.</small>
         </label>
 
         <div class="llm-toggles">
           <label class="llm-check">
             <input v-model="usarCaching" type="checkbox" />
-            <span>Simular <strong>reaproveitamento de cache</strong> (prefixo fixo idêntico dentro da janela do provedor)</span>
+            <span>Simular <strong>Context Caching</strong> (reaproveitamento de prefixo fixo)</span>
+          </label>
+          <label class="llm-check">
+            <input v-model="usarBatch" type="checkbox" />
+            <span>Simular <strong>Batch API</strong> (50% de desconto em processamento assíncrono)</span>
           </label>
           <label class="llm-fx">
             <span>Câmbio (R$/US$):</span>
@@ -450,67 +393,66 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 
         <div v-if="usarCaching" class="llm-cache-box">
           <label class="llm-field">
-            <span>Contexto fixo reutilizável no início do pedido: <strong>{{ pctContextoFixo }}%</strong> ({{ prefixoTokensPorChamada.toLocaleString('pt-BR') }} tokens fixos + {{ variaveisTokensPorChamada.toLocaleString('pt-BR') }} variáveis)</span>
+            <span>Contexto fixo reutilizável: <strong>{{ pctContextoFixo }}%</strong> ({{ prefixoTokensPorChamada.toLocaleString('pt-BR') }} fixos + {{ variaveisTokensPorChamada.toLocaleString('pt-BR') }} variáveis)</span>
             <input v-model.number="pctContextoFixo" type="range" min="20" max="85" step="5" />
           </label>
           <label class="llm-field">
-            <span>Chamadas seguidas na mesma janela de cache (TTL) por sessão: <strong>{{ chamadasPorSessaoCache }}</strong> (1 gravação + {{ Math.max(0, chamadasPorSessaoCache - 1) }} leituras)</span>
+            <span>Chamadas seguidas por sessão de cache: <strong>{{ chamadasPorSessaoCache }}</strong> (1 gravação + {{ Math.max(0, chamadasPorSessaoCache - 1) }} leituras)</span>
             <input v-model.number="chamadasPorSessaoCache" type="range" min="1" max="20" step="1" />
-            <small>Só se aplica quando você faz chamadas seguidas com o mesmo prefixo exato dentro do TTL do provedor (ex.: 5 min na Anthropic, 30 min na OpenAI).</small>
           </label>
         </div>
       </div>
 
       <div class="llm-summary">
-        <strong>Volume mensal simulado ({{ tarefasMes }} chamadas · câmbio {{ formatBRL(cambio) }}):</strong>
-        {{ formatM(totalEntradaTokens) }} tokens de entrada
-        <template v-if="usarCaching">
-          ({{ formatM(tarefasMes * variaveisTokensPorChamada) }} variáveis +
-          {{ formatM(gravacoesCacheMes * prefixoTokensPorChamada) }} gravação em {{ gravacoesCacheMes }} sessões +
-          {{ formatM(leiturasCacheMes * prefixoTokensPorChamada) }} leitura em {{ leiturasCacheMes }} chamadas)
-        </template>
-        + {{ formatM(totalSaidaTokens) }} tokens de saída.
+        <strong>Volume simulado ({{ tarefasMes }} chamadas · câmbio {{ formatBRL(cambio) }}):</strong>
+        {{ formatM(totalEntradaTokens) }} entrada + {{ formatM(totalSaidaTokens) }} saída
+        <span v-if="usarBatch"> · <strong>Batch API (-50%) ativo</strong></span>.
       </div>
     </div>
 
-    <h4 class="llm-subhead">Comparação completa por modelo (tarifas oficiais consultadas em 2026-11-29)</h4>
+    <!-- Comparativo rápido dos planos pessoais Google no Brasil -->
+    <div class="llm-plans-strip" role="region" aria-label="Referência de planos pessoais Google AI no Brasil">
+      <div v-for="p in planosBrasil" :key="p.nome" class="llm-plan-chip">
+        <strong>{{ p.nome }} · {{ formatBRL(p.brl) }}/mês</strong>
+        <span>{{ p.detalhe }}</span>
+      </div>
+    </div>
 
-    <!-- Versão tabela para telas largas -->
+    <h4 class="llm-subhead">Comparação por modelo na Gemini API (tarifas consultadas em 2026-12-10)</h4>
+
     <div class="llm-desktop-only">
       <table class="llm-table">
         <thead>
           <tr>
-            <th>Modelo (Provedor e Modalidade)</th>
-            <th>Tarifas / 1M (Entr. · Grav. · Leit. · Saída)</th>
+            <th>Modelo Google</th>
+            <th>Tarifas / 1M (Entr. · Leitura Cache · Saída)</th>
             <th>Composição (US$)</th>
             <th>Estimativa / mês</th>
-            <th>Ref. US$ 20 (chat)</th>
+            <th>Ref. AI Pro (R$ 96,99)</th>
           </tr>
         </thead>
         <tbody>
           <tr
-            v-for="r in resultadosNuvem"
+            v-for="r in resultados"
             :key="`tbl-${r.id}`"
             :class="{ 'is-featured': r.id === modeloDestaqueId }"
           >
             <td>
               <strong>{{ r.nome }}</strong>
-              <span class="llm-sub">{{ r.provedor }} · {{ r.modalidade }}</span>
+              <span class="llm-sub">{{ r.linha }} · {{ r.modalidade }}</span>
               <span class="llm-sub">
-                Fonte: <a :href="r.fonteUrl" target="_blank" rel="noopener">{{ r.fonteNome }}</a> ({{ r.dataConsulta }})
+                Free Tier: {{ r.freeTier }} · Fonte: <a :href="r.fonteUrl" target="_blank" rel="noopener">{{ r.fonteNome }}</a>
               </span>
               <span v-if="r.motivoSemCache" class="llm-warn">{{ r.motivoSemCache }}</span>
             </td>
             <td class="llm-rates">
               <span>Entr.: {{ formatUSD(r.inputPor1M, 2) }}</span>
-              <span>Grav.: {{ formatUSD(r.cacheWritePor1M, 2) }}</span>
-              <span>Leit.: {{ formatUSD(r.cacheReadPor1M, 3) }}</span>
+              <span>Cache leit.: {{ formatUSD(r.cacheReadPor1M, 3) }}</span>
               <span>Saída: {{ formatUSD(r.outputPor1M, 2) }}</span>
             </td>
             <td class="llm-breakdown">
               <span>Entr.: {{ formatUSD(r.custoEntradaComumUSD, 3) }}</span>
-              <span>Grav.: {{ formatUSD(r.custoGravacaoUSD, 3) }}</span>
-              <span>Leit.: {{ formatUSD(r.custoLeituraUSD, 3) }}</span>
+              <span>Cache: {{ formatUSD(r.custoGravacaoUSD + r.custoLeituraUSD, 3) }}</span>
               <span>Saída: {{ formatUSD(r.custoSaidaUSD, 3) }}</span>
             </td>
             <td class="llm-price" :class="{ flash: recemAtualizado }">
@@ -518,11 +460,8 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
               <span class="llm-sub">{{ formatUSD(r.usd, 2) }}</span>
             </td>
             <td>
-              <span
-                class="llm-badge"
-                :class="r.usd <= assinaturaMensalUSD ? 'cheap' : 'expensive'"
-              >
-                {{ labelRef20(r.usd, r.diferencaPct) }}
+              <span class="llm-badge" :class="r.brl <= planoProBRL ? 'cheap' : 'expensive'">
+                {{ labelRefPro(r.brl, r.diferencaProPct) }}
               </span>
             </td>
           </tr>
@@ -530,38 +469,33 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
       </table>
     </div>
 
-    <!-- Versão em cartões para celular/tablet (sem rolagem horizontal) -->
     <div class="llm-mobile-only">
       <article
-        v-for="r in resultadosNuvem"
+        v-for="r in resultados"
         :key="`card-${r.id}`"
         class="llm-card"
-        :class="{ flash: recemAtualizado, 'is-featured': r.id === modeloDestaqueId }"
+        :class="{ 'is-featured': r.id === modeloDestaqueId }"
       >
         <div class="llm-card-top">
-          <div class="llm-card-id">
-            <strong class="llm-card-name">{{ r.nome }}</strong>
-            <span class="llm-card-prov">{{ r.provedor }} · {{ r.modalidade }}</span>
+          <div class="llm-card-title">
+            <strong>{{ r.nome }}</strong>
+            <span class="llm-sub">{{ r.linha }} · Free Tier: {{ r.freeTier }}</span>
           </div>
-          <div class="llm-card-cost">
-            <strong class="llm-card-brl">{{ formatBRL(r.brl) }}</strong>
-            <span class="llm-card-usd">{{ formatUSD(r.usd, 2) }}/mês</span>
+          <div class="llm-card-cost" :class="{ flash: recemAtualizado }">
+            <strong>{{ formatBRL(r.brl) }}</strong>
+            <span>{{ formatUSD(r.usd, 2) }}/mês</span>
           </div>
         </div>
 
         <div class="llm-card-foot">
-          <span
-            class="llm-badge"
-            :class="r.usd <= assinaturaMensalUSD ? 'cheap' : 'expensive'"
-          >
-            {{ labelRef20(r.usd, r.diferencaPct) }}
+          <span class="llm-badge" :class="r.brl <= planoProBRL ? 'cheap' : 'expensive'">
+            {{ labelRefPro(r.brl, r.diferencaProPct) }}
           </span>
-
           <button
             type="button"
-            class="llm-detail-btn"
+            class="llm-det-btn"
             :aria-expanded="Boolean(detalhesAbertos[r.id])"
-            :aria-controls="`calc-detail-${r.id}`"
+            :aria-controls="`det-${r.id}`"
             @click="toggleDetalhe(r.id)"
           >
             {{ detalhesAbertos[r.id] ? 'Ocultar cálculo' : 'Ver cálculo' }}
@@ -570,29 +504,15 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 
         <p v-if="r.motivoSemCache" class="llm-warn">{{ r.motivoSemCache }}</p>
 
-        <div
-          v-if="detalhesAbertos[r.id]"
-          :id="`calc-detail-${r.id}`"
-          class="llm-card-details"
-        >
-          <p class="llm-det-meta">
-            <strong>Premissas:</strong> {{ videosPorMes }} vídeos × {{ chamadasPorVideo }} chamadas = {{ tarefasMes }} chamadas/mês ·
-            {{ formatM(totalEntradaTokens) }} entrada ·
-            {{ formatM(totalSaidaTokens) }} saída · câmbio {{ formatBRL(cambio) }}/US$.
-          </p>
-
+        <div v-if="detalhesAbertos[r.id]" :id="`det-${r.id}`" class="llm-det-panel">
           <dl class="llm-det-list">
             <div>
               <dt>Entrada comum ({{ formatUSD(r.inputPor1M, 2) }}/1M)</dt>
               <dd>{{ formatUSD(r.custoEntradaComumUSD, 3) }}</dd>
             </div>
             <div>
-              <dt>Gravação de cache ({{ formatUSD(r.cacheWritePor1M, 2) }}/1M)</dt>
-              <dd>{{ formatUSD(r.custoGravacaoUSD, 3) }}</dd>
-            </div>
-            <div>
-              <dt>Leitura de cache ({{ formatUSD(r.cacheReadPor1M, 3) }}/1M)</dt>
-              <dd>{{ formatUSD(r.custoLeituraUSD, 3) }}</dd>
+              <dt>Cache (gravação + leitura)</dt>
+              <dd>{{ formatUSD(r.custoGravacaoUSD + r.custoLeituraUSD, 3) }}</dd>
             </div>
             <div>
               <dt>Saída ({{ formatUSD(r.outputPor1M, 2) }}/1M)</dt>
@@ -603,52 +523,23 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
               <dd>{{ formatUSD(r.usd, 2) }} ({{ formatBRL(r.brl) }})</dd>
             </div>
           </dl>
-
           <p class="llm-det-note">{{ r.notaCache }}.</p>
-          <p class="llm-det-note">
-            Estimativa sujeita a variação de câmbio, tamanho real dos prompts e tokens extras de raciocínio.
-            Fonte: <a :href="r.fonteUrl" target="_blank" rel="noopener">{{ r.fonteNome }}</a> ({{ r.dataConsulta }}).
-          </p>
         </div>
       </article>
     </div>
 
-    <!-- Opção local separada e opcional -->
-    <div class="llm-local-box">
-      <div class="llm-local-head">
-        <div>
-          <strong>Alternativa opcional: rodar modelos localmente no seu computador</strong>
-          <p>
-            No <strong>Ollama</strong> (ex.: Qwen3 ou Gemma 3), a tarifa de API é <strong>R$ 0</strong>, mas isso <strong>não representa o custo total</strong>: você precisa de computador compatível (RAM ou GPU), espaço em disco e energia elétrica.
-          </p>
-        </div>
-        <button
-          type="button"
-          class="llm-local-btn"
-          :aria-expanded="mostrarLocal"
-          aria-controls="llm-local-panel"
-          @click="mostrarLocal = !mostrarLocal"
-        >
-          {{ mostrarLocal ? 'Ocultar opção local' : 'Ver detalhes da opção local' }}
-        </button>
-      </div>
-
-      <div v-if="mostrarLocal" id="llm-local-panel" class="llm-local-panel">
-        <ul>
-          <li><strong>Tarifa por token / API:</strong> R$ 0 (o modelo roda na sua máquina, sem enviar textos pela internet).</li>
-          <li><strong>Custos reais que não aparecem na tarifa:</strong> investimento em computador/GPU (se você ainda não tiver), consumo de energia elétrica durante o uso e tempo de configuração.</li>
-          <li><strong>Quando considerar:</strong> se você já tem equipamento compatível ou precisa de privacidade offline. Veja requisitos e guias em <a :href="withBase('/ia-local/')">IA local no computador</a>.</li>
-        </ul>
-      </div>
+    <div class="llm-media-ref">
+      <strong>Referência para mídia multimodal na API Google (além de texto):</strong>
+      <ul>
+        <li><strong>Narração (Gemini Flash/Pro TTS):</strong> ~US$ 0,01 a US$ 0,027 por minuto de áudio gerado (ou R$ 0 para testar no Free Tier do Google AI Studio).</li>
+        <li><strong>Imagens (Nano Banana / Gemini Image):</strong> ~US$ 0,034 a US$ 0,15 por imagem (0,5K a 4K).</li>
+        <li><strong>Vídeo + áudio nativo (Gemini Omni Flash / Genie 4):</strong> US$ 17,50/1M tokens de saída (~US$ 0,07–0,10 por segundo em 720p). Para criação visual manual, os <strong>créditos do Google Flow</strong> (50/dia grátis ou planos Plus/Pro/Ultra) costumam ser mais previsíveis.</li>
+      </ul>
     </div>
 
     <div class="llm-callout">
-      <strong>Atenção sobre Assinatura de Chat vs. Cobrança por API:</strong> a referência de US$ 20/mês vale apenas para comparar uso interativo no chat. Se o seu processo depende de <strong>automação via API</strong> (como fluxos no <strong>n8n</strong>, scripts ou bots), uma assinatura de Chat (ChatGPT Plus, Claude Pro ou Gemini Advanced) <strong>não inclui acesso à API</strong> — a chave e a cobrança por uso são separadas.
+      <strong>Atenção — Planos Google AI (Plus/Pro/Ultra) vs. Gemini API:</strong> a assinatura pessoal (Google AI Pro por R$ 96,99/mês) cobre o app <strong>Gemini</strong>, <strong>NotebookLM</strong>, <strong>Workspace pessoal</strong> e créditos do <strong>Google Flow</strong>, mas <strong>não substitui o faturamento da Gemini API</strong> para automações e apps externos. Já o <strong>Free Tier do AI Studio</strong> é gratuito, porém seus envios podem ser usados para aprimorar produtos do Google (prefira Paid Tier para dados sensíveis). Veja detalhes em <a :href="withBase('/01-ecossistema-e-planos/privacidade-synthid-e-etica')">Privacidade, SynthID e ética</a>.
     </div>
-
-    <p class="llm-note">
-      Tarifas verificadas em 2026-11-29 para o plano padrão sem sobretaxa de contexto longo (&gt;200K–272K tokens), sem armazenamento de cache explícito por hora no Gemini e sem contabilizar <em>thinking tokens</em> extras em modos de raciocínio profundo. Sempre confira a tabela oficial antes de rodar lotes grandes.
-    </p>
   </div>
 </template>
 
@@ -691,7 +582,7 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 0.9rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
   align-items: stretch;
 }
 
@@ -703,12 +594,12 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   border: 1px solid var(--vp-c-border);
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.65rem;
 }
 
 .llm-live-box {
   border-left: 4px solid var(--vp-c-brand-1);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.25s ease;
 }
 
 .llm-live-box.updated {
@@ -732,7 +623,7 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 
 .llm-preset-btn {
   min-height: 40px;
-  padding: 0.32rem 0.72rem;
+  padding: 0.3rem 0.72rem;
   border-radius: 999px;
   border: 1.5px solid var(--vp-c-border);
   background: var(--vp-c-bg-soft);
@@ -806,11 +697,6 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   color: var(--vp-c-text-2);
 }
 
-.llm-live-context .llm-badge {
-  margin-left: 0.25rem;
-  vertical-align: middle;
-}
-
 .llm-premissas-btn {
   display: flex;
   width: 100%;
@@ -819,7 +705,7 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   gap: 0.5rem;
   min-height: 44px;
   padding: 0.5rem 0.9rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.95rem;
   border-radius: 8px;
   border: 1px solid var(--vp-c-border);
   background: var(--vp-c-bg);
@@ -854,8 +740,8 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 
 .llm-controls {
   display: grid;
-  gap: 0.85rem;
-  margin-bottom: 0.85rem;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
 }
 
 .llm-field {
@@ -889,9 +775,8 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-top: 0.3rem;
+  gap: 0.75rem 1.1rem;
+  padding-top: 0.25rem;
 }
 
 .llm-check {
@@ -903,21 +788,17 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   cursor: pointer;
 }
 
-.llm-check input {
-  margin-top: 0.2rem;
-}
-
 .llm-fx {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   font-size: 0.84rem;
 }
 
 .llm-fx input {
-  width: 4.8rem;
+  width: 72px;
   min-height: 36px;
-  padding: 0.28rem 0.45rem;
+  padding: 0.2rem 0.45rem;
   border-radius: 6px;
   border: 1px solid var(--vp-c-border);
   background: var(--vp-c-bg-soft);
@@ -925,17 +806,43 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 }
 
 .llm-summary {
-  padding: 0.65rem 0.8rem;
+  padding: 0.6rem 0.8rem;
   border-radius: 8px;
   background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
   font-size: 0.82rem;
-  line-height: 1.48;
+  color: var(--vp-c-text-2);
+}
+
+.llm-plans-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.llm-plan-chip {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.llm-plan-chip strong {
+  font-size: 0.82rem;
+  color: var(--vp-c-text-1);
+}
+
+.llm-plan-chip span {
+  font-size: 0.75rem;
+  line-height: 1.38;
   color: var(--vp-c-text-2);
 }
 
 .llm-subhead {
-  margin: 0 0 0.75rem !important;
+  margin: 0.4rem 0 0.65rem !important;
   font-size: 0.94rem;
   font-weight: 700;
   color: var(--vp-c-text-1);
@@ -943,7 +850,6 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 
 .llm-desktop-only {
   display: block;
-  overflow-x: auto;
 }
 
 .llm-mobile-only {
@@ -954,16 +860,27 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   display: table !important;
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82rem;
-  margin: 0;
+  font-size: 0.84rem;
+  background: var(--vp-c-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-border);
+  margin: 0 !important;
 }
 
 .llm-table th,
 .llm-table td {
-  padding: 0.55rem 0.6rem;
+  padding: 0.65rem 0.7rem;
   border-bottom: 1px solid var(--vp-c-divider);
   text-align: left;
   vertical-align: top;
+}
+
+.llm-table th {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
 }
 
 .llm-table tr.is-featured {
@@ -972,110 +889,78 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 
 .llm-sub {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   color: var(--vp-c-text-2);
   margin-top: 0.15rem;
-}
-
-.llm-warn {
-  display: block;
-  font-size: 0.76rem;
-  line-height: 1.4;
-  color: #92400e;
-  margin: 0.35rem 0 0;
-}
-
-.dark .llm-warn {
-  color: #fbbf24;
 }
 
 .llm-rates span,
 .llm-breakdown span {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   white-space: nowrap;
 }
 
-.llm-price {
-  white-space: nowrap;
-  transition: background-color 0.25s ease;
+.llm-price strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--vp-c-text-1);
 }
 
-.llm-price.flash {
-  background: var(--vp-c-brand-soft);
+.llm-warn {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.76rem;
+  color: #b45309;
+}
+
+.dark .llm-warn {
+  color: #fcd34d;
 }
 
 .llm-badge {
   display: inline-block;
-  padding: 0.2rem 0.52rem;
-  border-radius: 999px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  line-height: 1.3;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
 }
 
 .llm-badge.cheap {
   background: rgba(16, 185, 129, 0.15);
-  color: #065f46;
+  color: #047857;
 }
 
 .dark .llm-badge.cheap {
-  color: #34d399;
+  color: #6ee7b7;
 }
 
 .llm-badge.expensive {
-  background: rgba(245, 158, 11, 0.16);
-  color: #92400e;
+  background: rgba(239, 68, 68, 0.14);
+  color: #b91c1c;
 }
 
 .dark .llm-badge.expensive {
-  color: #fbbf24;
+  color: #fca5a5;
 }
 
 .llm-card {
-  padding: 0.9rem;
+  padding: 0.85rem 0.9rem;
   border-radius: 10px;
   background: var(--vp-c-bg);
   border: 1px solid var(--vp-c-border);
-  margin-bottom: 0.7rem;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  margin-bottom: 0.6rem;
 }
 
 .llm-card.is-featured {
-  border-color: var(--vp-c-brand-1);
-  border-left-width: 4px;
-}
-
-.llm-card.flash {
   border-color: var(--vp-c-brand-1);
 }
 
 .llm-card-top {
   display: flex;
   justify-content: space-between;
+  gap: 0.6rem;
   align-items: flex-start;
-  gap: 0.65rem;
-}
-
-.llm-card-id {
-  min-width: 0;
-  flex: 1;
-}
-
-.llm-card-name {
-  display: block;
-  font-size: 0.96rem;
-  line-height: 1.3;
-  color: var(--vp-c-text-1);
-  overflow-wrap: anywhere;
-}
-
-.llm-card-prov {
-  display: block;
-  font-size: 0.78rem;
-  line-height: 1.35;
-  color: var(--vp-c-text-2);
-  margin-top: 0.15rem;
 }
 
 .llm-card-cost {
@@ -1083,85 +968,64 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   flex-shrink: 0;
 }
 
-.llm-card-brl {
+.llm-card-cost strong {
   display: block;
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: var(--vp-c-brand-1);
-  line-height: 1.2;
+  font-size: 1.05rem;
 }
 
-.llm-card-usd {
-  display: block;
+.llm-card-cost span {
   font-size: 0.76rem;
   color: var(--vp-c-text-2);
-  margin-top: 0.1rem;
 }
 
 .llm-card-foot {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 0.5rem;
-  margin-top: 0.65rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--vp-c-divider);
+  margin-top: 0.6rem;
 }
 
-.llm-detail-btn {
-  min-height: 40px;
-  padding: 0.34rem 0.75rem;
-  border-radius: 8px;
-  border: 1.5px solid var(--vp-c-brand-1);
-  background: transparent;
-  color: var(--vp-c-brand-1);
-  font-size: 0.82rem;
-  font-weight: 700;
+.llm-det-btn {
+  min-height: 36px;
+  padding: 0.25rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-border);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 0.78rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.llm-detail-btn:hover {
-  background: var(--vp-c-brand-soft);
-}
-
-.llm-card-details {
-  margin-top: 0.75rem;
-  padding-top: 0.7rem;
-  border-top: 1px dashed var(--vp-c-border);
-  font-size: 0.82rem;
-  line-height: 1.45;
-}
-
-.llm-det-meta {
-  margin: 0 0 0.55rem !important;
-  color: var(--vp-c-text-2);
+.llm-det-panel {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 .llm-det-list {
-  margin: 0 0 0.55rem;
-  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.82rem;
 }
 
 .llm-det-list > div {
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.25rem 0;
-  border-bottom: 1px solid var(--vp-c-divider);
 }
 
 .llm-det-list dt {
   margin: 0;
   color: var(--vp-c-text-2);
-  font-weight: 500;
 }
 
 .llm-det-list dd {
   margin: 0;
   font-weight: 600;
-  color: var(--vp-c-text-1);
-  white-space: nowrap;
 }
 
 .llm-det-total dt,
@@ -1171,83 +1035,34 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
 }
 
 .llm-det-note {
-  margin: 0.35rem 0 0 !important;
+  margin: 0.4rem 0 0 !important;
   font-size: 0.77rem;
   color: var(--vp-c-text-2);
 }
 
-.llm-local-box {
+.llm-media-ref {
   margin-top: 1rem;
-  padding: 0.9rem;
+  padding: 0.85rem 0.95rem;
   border-radius: 10px;
   background: var(--vp-c-bg);
   border: 1px solid var(--vp-c-border);
-}
-
-.llm-local-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.llm-local-head > div {
-  flex: 1 1 240px;
-}
-
-.llm-local-head p {
-  margin: 0.25rem 0 0 !important;
-  font-size: 0.84rem;
-  line-height: 1.45;
-  color: var(--vp-c-text-2);
-}
-
-.llm-local-btn {
-  min-height: 44px;
-  padding: 0.4rem 0.8rem;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-border);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.llm-local-btn:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-}
-
-.llm-local-panel {
-  margin-top: 0.7rem;
-  padding-top: 0.7rem;
-  border-top: 1px solid var(--vp-c-divider);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   line-height: 1.5;
 }
 
-.llm-local-panel ul {
-  margin: 0 !important;
-  padding-left: 1.1rem;
+.llm-media-ref ul {
+  margin: 0.45rem 0 0 !important;
+  padding-left: 1.15rem;
 }
 
 .llm-callout {
-  margin-top: 0.9rem;
+  margin-top: 0.85rem;
   padding: 0.75rem 0.9rem;
   border-radius: 8px;
   background: var(--vp-c-bg);
   border-left: 3px solid #f59e0b;
   font-size: 0.83rem;
   line-height: 1.5;
-}
-
-.llm-note {
-  margin: 0.75rem 0 0;
-  font-size: 0.77rem;
-  line-height: 1.45;
-  color: var(--vp-c-text-2);
 }
 
 @media (max-width: 860px) {
@@ -1279,6 +1094,10 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
     font-size: 0.8rem;
   }
 
+  .llm-plans-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .llm-desktop-only {
     display: none;
   }
@@ -1288,13 +1107,9 @@ const labelRef20 = (usd: number, diferencaPct: number) => {
   }
 }
 
-@media (max-width: 420px) {
-  .llm-card-top {
-    flex-direction: column;
-  }
-
-  .llm-card-cost {
-    text-align: left;
+@media (max-width: 480px) {
+  .llm-plans-strip {
+    grid-template-columns: 1fr;
   }
 }
 </style>

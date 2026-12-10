@@ -1,376 +1,325 @@
 {
   "meta": {
-    "descricao": "Configuração de buscas automatizadas no YouTube (PT-BR e EN) por ferramenta e processo de criação, priorizando serviços de IA na nuvem, canais oficiais/educacionais, janela móvel de 12 meses para tutoriais operacionais e meta mínima de 3 vídeos explicativos por tema.",
+    "descricao": "Configuração de buscas automatizadas no YouTube (PT-BR e EN) 100% focada no ecossistema IA do Google (Objetivo -> Ferramenta), priorizando canais oficiais/educacionais, janela móvel de 12 meses para tutoriais e meta mínima de 3 vídeos por objetivo.",
     "meta_minima_por_tema": 3,
-    "min_duracao_seg": 240,
+    "min_duracao_seg": 200,
     "max_duracao_seg": 7200,
     "janela_tutoriais_meses": 12,
-    "prioridade_editorial": "servicos_ia_nuvem",
-    "atualizado_em": "2026-11-30"
+    "prioridade_editorial": "ecossistema_ia_google",
+    "atualizado_em": "2026-12-10"
   },
+  "etapas": [
+    {
+      "id": "gemini-pesquisa",
+      "titulo": "Gemini e NotebookLM",
+      "descricao": "Gems, Canvas, Deep Research, Gemini Live, Workspace, fundamentos de LLMs e pesquisa fiel a fontes no NotebookLM."
+    },
+    {
+      "id": "flow-imagem-audio",
+      "titulo": "Flow, Imagem e Voz",
+      "descricao": "Vídeos cinematográficos no Google Flow/Veo, consistência com Whisk, imagens no Nano Banana, narração no AI Studio TTS e música no Lyria."
+    },
+    {
+      "id": "vids-youtube",
+      "titulo": "Vids e YouTube IA",
+      "descricao": "Google Vids com Veo, edição e legendas no YouTube Create, Ask Studio, Teste A/B e políticas oficiais YPP."
+    },
+    {
+      "id": "studio-labs-agentes",
+      "titulo": "AI Studio, Labs e Agentes",
+      "descricao": "Google AI Studio, Gemini API, experimentos do Google Labs (Opal, Pomelli, Stitch), Firebase Studio, Jules, Antigravity e Gemma."
+    }
+  ],
   "buscas": [
     {
-      "secao": "00-fundamentos",
-      "topico": "fundamentos-llms-prompts",
-      "tema": "00. Fundamentos: Como LLMs funcionam e Engenharia de Prompt",
+      "secao": "02-gemini-e-workspace",
+      "topico": "gems-canvas-live",
+      "etapa": "gemini-pesquisa",
+      "objetivo": "Usar Gemini no dia a dia (Gems, Canvas e Live)",
+      "ferramenta": "Gemini App e Google Workspace",
+      "tema": "Usar Gemini no dia a dia → Gemini App, Gems, Canvas e Workspace",
+      "tipo_conteudo": "tutorial_operacional",
+      "meta_minima": 3,
+      "keywords": [
+        "gemini gems",
+        "gemini canvas",
+        "deep research",
+        "gemini live",
+        "google workspace gemini"
+      ],
+      "queries": [
+        "Google Gemini tutorial Gems Canvas Deep Research 2026",
+        "como usar Google Gemini Gems Canvas tutorial portugues 2026",
+        "Google Workspace Gemini Docs Gmail tutorial official",
+        "Gemini Live tutorial features 2026"
+      ]
+    },
+    {
+      "secao": "03-notebooklm",
+      "topico": "notebooklm-fontes-overviews",
+      "etapa": "gemini-pesquisa",
+      "objetivo": "Pesquisar fontes e criar podcasts ou vídeos",
+      "ferramenta": "NotebookLM (Audio e Video Overviews)",
+      "tema": "Pesquisar fontes e criar podcasts/vídeos → NotebookLM",
+      "tipo_conteudo": "tutorial_operacional",
+      "meta_minima": 3,
+      "keywords": [
+        "notebooklm",
+        "notebook lm",
+        "video overviews",
+        "audio overviews"
+      ],
+      "queries": [
+        "Google Workspace NotebookLM official tutorial",
+        "NotebookLM Video Overviews tutorial 2026",
+        "NotebookLM tutorial completo portugues 2026"
+      ]
+    },
+    {
+      "secao": "01-ecossistema-e-planos",
+      "topico": "fundamentos-gemini-prompts",
+      "etapa": "gemini-pesquisa",
+      "objetivo": "Entender LLMs e escrever bons prompts",
+      "ferramenta": "Fundamentos de IA e Engenharia de Prompt",
+      "tema": "Entender LLMs e escrever bons prompts → Fundamentos",
       "tipo_conteudo": "fundamentos_duradouros",
       "meta_minima": 3,
       "keywords": [
         "large language model",
         "llm",
         "transformer",
-        "deep learning",
         "engenharia de prompt",
         "prompt engineering",
-        "3blue1brown",
-        "karpathy"
+        "3blue1brown"
       ],
       "queries": [
         "how large language models work explained 3blue1brown",
-        "Andrej Karpathy intro to large language models",
-        "IBM Technology large language models prompt engineering explained",
-        "Google Cloud Tech generative AI prompt engineering explained",
-        "engenharia de prompt na pratica explicacao tecnica portugues"
+        "Google Cloud Tech prompt engineering generative AI explained"
       ]
     },
     {
-      "secao": "14-provedores-e-modelos-de-ia",
-      "topico": "google-ai-studio-gemini",
-      "tema": "01. Ferramenta (Nuvem): Google AI Studio e API Gemini",
+      "secao": "04-google-flow-e-video",
+      "topico": "google-flow-veo",
+      "etapa": "flow-imagem-audio",
+      "objetivo": "Criar vídeos cinematográficos com áudio nativo",
+      "ferramenta": "Google Flow e Veo (Scene Builder)",
+      "tema": "Criar vídeos cinematográficos → Google Flow e Veo",
+      "tipo_conteudo": "tutorial_operacional",
+      "meta_minima": 3,
+      "keywords": [
+        "google flow",
+        "veo 3",
+        "veo 3.1",
+        "scene builder",
+        "flow ai",
+        "gemini omni"
+      ],
+      "queries": [
+        "Google Flow AI filmmaking tutorial Veo Scene Builder 2026",
+        "como usar Google Flow Veo tutorial completo portugues 2026",
+        "Google Veo 3 tutorial consistent video audio Flow",
+        "Google Labs Flow tutorial beginners"
+      ]
+    },
+    {
+      "secao": "05-imagem-voz-e-musica",
+      "topico": "whisk-nano-banana",
+      "etapa": "flow-imagem-audio",
+      "objetivo": "Criar capas, imagens e consistência visual",
+      "ferramenta": "Nano Banana 3 e Whisk",
+      "tema": "Criar capas e consistência visual → Nano Banana 3 e Whisk",
+      "tipo_conteudo": "tutorial_operacional",
+      "meta_minima": 3,
+      "keywords": [
+        "nano banana",
+        "google whisk",
+        "whisk ai",
+        "imagen",
+        "gemini image"
+      ],
+      "queries": [
+        "Google Nano Banana tutorial image editing Gemini 2026",
+        "como usar Nano Banana Google criar imagens tutorial portugues 2026",
+        "Google Whisk AI tutorial consistent characters Flow 2026",
+        "Google Labs Whisk tutorial portugues"
+      ]
+    },
+    {
+      "secao": "05-imagem-voz-e-musica",
+      "topico": "narracao-ai-studio-tts",
+      "etapa": "flow-imagem-audio",
+      "objetivo": "Narração por IA (voz sintética natural)",
+      "ferramenta": "Google AI Studio (Gemini TTS)",
+      "tema": "Narração por IA (voz sintética) → Google AI Studio TTS",
+      "tipo_conteudo": "tutorial_operacional",
+      "meta_minima": 3,
+      "keywords": [
+        "text to speech",
+        "tts",
+        "narração",
+        "narracao",
+        "voz",
+        "speech",
+        "ai voices"
+      ],
+      "queries": [
+        "Google AI Studio text to speech voice tutorial",
+        "como criar narracao com Google AI Studio gratis portugues 2026"
+      ]
+    },
+    {
+      "secao": "05-imagem-voz-e-musica",
+      "topico": "lyria-flow-music",
+      "etapa": "flow-imagem-audio",
+      "objetivo": "Criar músicas, trilhas e stems com IA",
+      "ferramenta": "Lyria 3, Flow Music e MusicFX",
+      "tema": "Criar músicas e trilhas → Lyria, Flow Music e MusicFX",
+      "tipo_conteudo": "tutorial_operacional",
+      "meta_minima": 3,
+      "keywords": [
+        "lyria",
+        "musicfx",
+        "music fx",
+        "flow music",
+        "google music ai"
+      ],
+      "queries": [
+        "Google Lyria 3 Gemini music generation tutorial 2026",
+        "Google Flow Music Lyria tutorial",
+        "Google MusicFX tutorial criar musica IA gratis portugues",
+        "Google DeepMind Lyria music tutorial"
+      ]
+    },
+    {
+      "secao": "06-vids-e-youtube",
+      "topico": "google-vids-workspace",
+      "etapa": "vids-youtube",
+      "objetivo": "Criar vídeos explicativos e apresentações",
+      "ferramenta": "Google Vids (com Veo)",
+      "tema": "Criar vídeos explicativos → Google Vids",
+      "tipo_conteudo": "tutorial_operacional",
+      "meta_minima": 3,
+      "keywords": [
+        "google vids",
+        "vids workspace"
+      ],
+      "queries": [
+        "Google Vids tutorial beginners AI video Veo 2026",
+        "Google Workspace Google Vids official tutorial",
+        "como usar Google Vids tutorial portugues 2026"
+      ]
+    },
+    {
+      "secao": "06-vids-e-youtube",
+      "topico": "youtube-create-celular",
+      "etapa": "vids-youtube",
+      "objetivo": "Editar, limpar áudio e legendar no celular",
+      "ferramenta": "YouTube Create (R$ 0)",
+      "tema": "Editar e legendar no celular → YouTube Create",
+      "tipo_conteudo": "tutorial_operacional",
+      "meta_minima": 3,
+      "keywords": [
+        "youtube create",
+        "audio cleanup",
+        "youtube create app"
+      ],
+      "queries": [
+        "YouTube Create app tutorial how to edit video captions",
+        "como usar YouTube Create celular editar legendar gratis portugues 2026",
+        "YouTube Create app beginner tutorial 2026"
+      ]
+    },
+    {
+      "secao": "06-vids-e-youtube",
+      "topico": "youtube-studio-ia-ypp",
+      "etapa": "vids-youtube",
+      "objetivo": "Crescer e monetizar com segurança no YouTube",
+      "ferramenta": "Ask Studio, Teste A/B e Políticas YPP",
+      "tema": "Crescer e monetizar no YouTube → Ask Studio, Teste A/B e YPP",
+      "tipo_conteudo": "politica_preco_plano",
+      "meta_minima": 3,
+      "keywords": [
+        "ask studio",
+        "reused content",
+        "ai disclosure",
+        "a/b testing",
+        "teste de miniatura",
+        "creator insider",
+        "youtube creators",
+        "monetization"
+      ],
+      "queries": [
+        "Creator Insider YouTube Ask Studio AI tools",
+        "YouTube Creators A/B testing titles thumbnails official",
+        "Creator Insider YouTube reused content monetization policy"
+      ]
+    },
+    {
+      "secao": "07-ai-studio-api-e-gemma",
+      "topico": "google-ai-studio-api",
+      "etapa": "studio-labs-agentes",
+      "objetivo": "Dominar o laboratório técnico e API Gemini",
+      "ferramenta": "Google AI Studio e Gemini API",
+      "tema": "Laboratório técnico e API → Google AI Studio e Gemini API",
       "tipo_conteudo": "tutorial_operacional",
       "meta_minima": 3,
       "keywords": [
         "google ai studio",
-        "ai studio",
         "gemini api",
-        "google ai pro",
-        "nanobanana"
+        "google for developers",
+        "google cloud tech",
+        "ai studio build"
       ],
       "queries": [
         "Google for Developers Google AI Studio tutorial",
-        "Google AI Studio complete tutorial beginners 2026",
-        "como usar Google AI Studio gratis tutorial completo portugues 2026",
-        "Google AI Studio Gemini API key tutorial free tier"
+        "Google AI Studio Build apps tutorial 2026",
+        "como usar Google AI Studio gratis tutorial completo portugues 2026"
       ]
     },
     {
-      "secao": "14-provedores-e-modelos-de-ia",
-      "topico": "notebooklm-pesquisa",
-      "tema": "02. Ferramenta (Nuvem): NotebookLM para pesquisa e fontes",
+      "secao": "08-labs-e-agentes",
+      "topico": "google-labs-opal-pomelli",
+      "etapa": "studio-labs-agentes",
+      "objetivo": "Criar mini-apps, campanhas e telas sem código",
+      "ferramenta": "Google Labs (Opal, Pomelli e Stitch)",
+      "tema": "Mini-apps e design sem código → Opal, Pomelli e Stitch",
       "tipo_conteudo": "tutorial_operacional",
       "meta_minima": 3,
       "keywords": [
-        "notebooklm",
-        "notebook lm"
+        "google opal",
+        "opal ai",
+        "google pomelli",
+        "google stitch",
+        "mixboard"
       ],
       "queries": [
-        "Google Workspace NotebookLM official tutorial",
-        "Kevin Stratvert NotebookLM tutorial",
-        "NotebookLM Google tutorial completo como usar portugues 2026",
-        "NotebookLM research workflow tutorial beginners 2026"
+        "Google Opal AI mini apps tutorial 2026",
+        "Google Stitch UI design AI tutorial 2026",
+        "Google Pomelli marketing AI tutorial 2026",
+        "Google Labs Opal Stitch tutorial portugues"
       ]
     },
     {
-      "secao": "14-provedores-e-modelos-de-ia",
-      "topico": "apis-openrouter-caching",
-      "tema": "03. Processo & APIs: OpenRouter, múltiplos modelos e Prompt Caching",
+      "secao": "08-labs-e-agentes",
+      "topico": "firebase-jules-antigravity-gemma",
+      "etapa": "studio-labs-agentes",
+      "objetivo": "Construir apps, agentes e usar Gemma aberto",
+      "ferramenta": "Firebase Studio, Jules, Antigravity e Gemma",
+      "tema": "Apps, agentes e aberto → Firebase Studio, Jules, Antigravity e Gemma",
       "tipo_conteudo": "tutorial_operacional",
       "meta_minima": 3,
       "keywords": [
-        "openrouter",
-        "open router",
-        "prompt caching",
-        "multiple llms",
-        "varios modelos"
+        "firebase studio",
+        "google jules",
+        "google antigravity",
+        "gemini cli",
+        "gemma"
       ],
       "queries": [
-        "OpenRouter API tutorial free models beginners 2026",
-        "IBM Technology prompt caching explained",
-        "Hugging Face prompt caching explained",
-        "como usar OpenRouter API varios modelos ia portugues"
-      ]
-    },
-    {
-      "secao": "01-estrategia-pesquisa",
-      "topico": "estrategia-analytics-seo",
-      "tema": "04. Processo: YouTube Analytics, Teste A/B, Retenção e SEO",
-      "tipo_conteudo": "tutorial_operacional",
-      "meta_minima": 3,
-      "secoes_aceitas": [
-        "01-estrategia-pesquisa",
-        "11-canais-dark"
-      ],
-      "keywords": [
-        "analytics",
-        "a/b testing",
-        "ab thumbnail",
-        "teste a/b",
-        "teste de miniatura",
-        "testar e comparar",
-        "retencao",
-        "retenção",
-        "retention",
-        "ctr",
-        "seo",
-        "geo",
-        "titles & thumbnails",
-        "métricas"
-      ],
-      "queries": [
-        "YouTube Creators analytics retention tutorial official",
-        "YouTube Creators A/B testing titles thumbnails",
-        "Creator Insider YouTube Studio analytics update",
-        "como analisar metricas youtube studio retencao tutorial portugues"
-      ]
-    },
-    {
-      "secao": "02-texto-e-roteiros",
-      "topico": "roteiro-storytelling",
-      "tema": "05. Processo: Roteiro, gancho e storytelling para vídeo",
-      "tipo_conteudo": "fundamentos_duradouros",
-      "meta_minima": 3,
-      "keywords": [
-        "roteiro",
-        "script",
-        "storytelling",
-        "story",
-        "histórias",
-        "historias"
-      ],
-      "queries": [
-        "TED storytelling structure great story talk",
-        "YouTube Creators writing scripts audience engagement",
-        "how to write a YouTube script storytelling structure",
-        "como estruturar roteiro video youtube narrativa retencao portugues"
-      ]
-    },
-    {
-      "secao": "03-imagem-e-design",
-      "topico": "capas-photopea-canva",
-      "tema": "06. Ferramentas: Capas e Thumbnails no Photopea e Canva (grátis)",
-      "tipo_conteudo": "tutorial_operacional",
-      "meta_minima": 3,
-      "keywords": [
-        "thumbnail",
-        "photopea",
-        "canva",
-        "photoshop",
-        "capa",
-        "miniatura"
-      ],
-      "queries": [
-        "Photopea tutorial criar thumbnail youtube gratis portugues",
-        "Photopea beginner tutorial free online photo editor",
-        "Canva official tutorial YouTube thumbnail design",
-        "PiXimperfect thumbnail design tutorial",
-        "como fazer thumbnail no Canva gratis tutorial portugues 2026"
-      ]
-    },
-    {
-      "secao": "13-criacao-pelo-celular",
-      "topico": "criacao-celular-edicao",
-      "tema": "07. Processo (Celular): Edição no VN / Edits e gravação mobile",
-      "tipo_conteudo": "tutorial_operacional",
-      "meta_minima": 3,
-      "secoes_aceitas": [
-        "13-criacao-pelo-celular",
-        "05-audio-e-voz"
-      ],
-      "keywords": [
-        "celular",
-        "smartphone",
-        "vn video editor",
-        "edits instagram",
-        "mobile"
-      ],
-      "queries": [
-        "VN Video Editor tutorial completo celular portugues 2026",
-        "VN Video Editor beginner tutorial mobile editing",
-        "Instagram Edits app tutorial completo edicao celular portugues",
-        "como gravar video com celular iluminacao natural audio limpo tutorial"
-      ]
-    },
-    {
-      "secao": "04-video-e-animacao",
-      "topico": "edicao-davinci-resolve",
-      "tema": "08. Ferramenta: Edição de vídeo no DaVinci Resolve (grátis)",
-      "tipo_conteudo": "tutorial_operacional",
-      "meta_minima": 3,
-      "secoes_aceitas": [
-        "04-video-e-animacao",
-        "11-canais-dark"
-      ],
-      "keywords": [
-        "davinci resolve",
-        "davinci",
-        "resolve 19",
-        "resolve 20",
-        "resolve 21"
-      ],
-      "queries": [
-        "Blackmagic Design DaVinci Resolve official beginner training",
-        "Casey Faris DaVinci Resolve beginners tutorial free",
-        "DaVinci Resolve tutorial completo iniciantes gratis portugues 2026",
-        "DaVinci Resolve free editing beginners guide 2026"
-      ]
-    },
-    {
-      "secao": "04-video-e-animacao",
-      "topico": "gravacao-obs-studio",
-      "tema": "09. Ferramenta: Gravação de tela e filtros de áudio no OBS Studio",
-      "tipo_conteudo": "tutorial_operacional",
-      "meta_minima": 3,
-      "keywords": [
-        "obs studio",
-        "obs",
-        "microfone",
-        "gravacao de tela",
-        "gravação de tela"
-      ],
-      "queries": [
-        "Kevin Stratvert OBS Studio tutorial beginners",
-        "OBS Studio complete beginner recording guide 2026",
-        "OBS Studio configuracao gravar tela tutorial portugues 2026",
-        "OBS Studio filtros microfone ruido tutorial portugues"
-      ]
-    },
-    {
-      "secao": "05-audio-e-voz",
-      "topico": "audio-audacity-mixagem",
-      "tema": "10. Ferramenta & Processo: Áudio no Audacity, acústica e loudness (-14 LUFS)",
-      "tipo_conteudo": "tutorial_operacional",
-      "meta_minima": 3,
-      "keywords": [
-        "audacity",
-        "loudness",
-        "lufs",
-        "audio levels",
-        "sound mixing",
-        "barulhento",
-        "voz",
-        "tratamento de áudio"
-      ],
-      "queries": [
-        "Audacity official tutorial voice editing noise reduction",
-        "Kevin Stratvert Audacity tutorial beginners",
-        "como melhorar audio voz Audacity tutorial portugues 2026",
-        "audio loudness LUFS YouTube dialogue music mixing explained"
-      ]
-    },
-    {
-      "secao": "05-audio-e-voz",
-      "topico": "legendas-whisper-acessibilidade",
-      "tema": "11. Ferramenta & Processo: Legendas automáticas (Whisper / YouTube Studio)",
-      "tipo_conteudo": "tutorial_operacional",
-      "meta_minima": 3,
-      "keywords": [
-        "whisper",
-        "legenda",
-        "subtitles",
-        "captions",
-        "transcrição",
-        "transcricao"
-      ],
-      "queries": [
-        "YouTube Creators add subtitles captions official tutorial",
-        "Subtitle Edit Whisper automatic captions free tutorial",
-        "como gerar legendas automaticas gratis Whisper tutorial portugues",
-        "Faster Whisper transcription subtitles free tutorial"
-      ]
-    },
-    {
-      "secao": "11-canais-dark",
-      "topico": "politicas-monetizacao-ypp",
-      "tema": "12. Políticas Oficiais: Monetização YouTube (YPP), Conteúdo Reutilizado e selo IA",
-      "tipo_conteudo": "politica_preco_plano",
-      "meta_minima": 3,
-      "keywords": [
-        "reused content",
-        "conteúdo reutilizado",
-        "conteudo reutilizado",
-        "ai disclosure",
-        "altered",
-        "synthetic",
-        "monetization",
-        "monetizacao",
-        "monetização",
-        "inauthentic",
-        "policy"
-      ],
-      "queries": [
-        "Creator Insider YouTube reused content inauthentic policy",
-        "YouTube Creators altered synthetic AI content disclosure policy",
-        "Creator Insider YouTube monetization policy update",
-        "YouTube Creators copyright fair use official explained"
-      ]
-    },
-    {
-      "secao": "06-automacao-e-agentes",
-      "topico": "automacao-n8n-agentes",
-      "tema": "13. Ferramenta: Automação e fluxos com IA no n8n",
-      "tipo_conteudo": "tutorial_operacional",
-      "meta_minima": 3,
-      "keywords": [
-        "n8n",
-        "automação",
-        "automacao",
-        "workflow",
-        "agentes ia"
-      ],
-      "queries": [
-        "n8n official beginner course tutorial workflow",
-        "n8n official AI agent workflow tutorial",
-        "n8n tutorial iniciantes automacao ia portugues 2026",
-        "n8n self hosted free workflow tutorial beginners"
-      ]
-    },
-    {
-      "secao": "00-fundamentos",
-      "topico": "ia-local-ollama-comfyui",
-      "tema": "14. IA Local (Secundário): Ollama (LLMs) e ComfyUI no próprio PC",
-      "tipo_conteudo": "tutorial_operacional",
-      "meta_minima": 3,
-      "secoes_aceitas": [
-        "00-fundamentos",
-        "03-imagem-e-design"
-      ],
-      "keywords": [
-        "ollama",
-        "ia local",
-        "local llm",
-        "lm studio",
-        "comfyui",
-        "vram"
-      ],
-      "queries": [
-        "IBM Technology Ollama local LLM explained",
-        "Kevin Stratvert Ollama free local AI tutorial",
-        "ComfyUI official beginner tutorial workflow",
-        "Pixaroma ComfyUI beginner tutorial nodes"
-      ]
-    },
-    {
-      "secao": "12-avatares-digitais",
-      "topico": "avatares-personagens-vtuber",
-      "tema": "15. Processo (Avançado): Personagens consistentes, lip-sync e VTuber",
-      "tipo_conteudo": "tutorial_operacional",
-      "meta_minima": 3,
-      "keywords": [
-        "avatar",
-        "ip adapter",
-        "consistent character",
-        "lip sync",
-        "lip-sync",
-        "lora",
-        "vtuber",
-        "vroid",
-        "vseeface"
-      ],
-      "queries": [
-        "ComfyUI consistent character IP Adapter workflow tutorial",
-        "VRoid Studio official beginner tutorial free avatar",
-        "VSeeFace OBS Studio free vtuber setup tutorial",
-        "open source lip sync avatar tutorial free"
+        "Firebase Studio AI app builder tutorial 2026",
+        "Google Antigravity IDE agent tutorial 2026",
+        "Google Jules AI coding agent GitHub tutorial",
+        "Google Gemma open model tutorial 2026"
       ]
     }
   ]

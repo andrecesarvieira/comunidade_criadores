@@ -1,0 +1,6 @@
+Plano_Google_IA,Preco_Mensal_BRL,Modelos_Gemini,Fontes_NotebookLM,Creditos_Google_Flow,Workspace_Pessoal,Ideal_Para
+Gratuito,0.00,Padrao com cota,50 por notebook,50 creditos por dia (Lite/Flash),Nao (somente extensoes basicas),Testes iniciais e aprendizado
+Google AI Plus,24.99,Intermediarios e cota ampliada,100 por notebook (2x Audio Overviews),+~200 creditos/mes,Armazenamento expandido,Uso frequente com baixo custo
+Google AI Pro,96.99,Avancados (Pro/Neon ~4x cota),300 por notebook + prioridade,~1000 creditos/mes,Sim (Gmail e Docs pessoais),Criadores semanais e produtividade
+Google AI Ultra,779.90,Fronteira (5x a 20x Pro),500 a 600 por notebook,10000 a 25000+ creditos/mes (4K),Sim + 20 TB+ armazenamento,Producao pesada de video 4K e pesquisa massiva
+Gemini API (Paid Tier),Sob demanda,Gemini 4 / Flash / TTS / Omni / Genie 4,Nao aplicavel,Nao aplicavel (API cobra por token/seg),Privacidade comercial garantida,Automacoes scripts apps e Batch API (-50%)

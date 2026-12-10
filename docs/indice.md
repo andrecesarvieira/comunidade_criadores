@@ -1,15 +1,14 @@
 ---
-title: Índice Completo da Base de Conhecimento
-description: "Encontre qualquer guia por busca ou filtro: serviços na nuvem, apps no celular, fluxos mistos com API e a área dedicada de IA local no computador."
-nivel: todos
-ultima_revisao: 2026-11-30
-tags: [indice, mapa-do-site, navegacao, busca]
+title: Índice Completo da Comunidade IA Google
+description: "Busque um guia ou filtre por área do universo Google IA: Gemini e NotebookLM, Google Flow e mídia, Planos e YouTube, ou AI Studio, Google Labs e Agentes."
+ultima_revisao: 2026-12-10
+tags: [indice, mapa, google-ia, gemini, flow, notebooklm, ai-studio]
 ---
 
-# Índice Completo da Base de Conhecimento
+# Índice Completo da Comunidade IA Google
 
-Busque pelo assunto ou filtre abaixo por onde a ferramenta roda: **serviços na nuvem**, **editores no aparelho**, **fluxos mistos com API** ou a área opcional de **IA local no computador**.
+Use a busca abaixo ou filtre por área para encontrar qualquer guia sobre **Gemini**, **NotebookLM**, **Google Flow**, **Nano Banana**, **Google Vids**, **YouTube IA**, **Google AI Studio**, **Gemma** e **Google Labs**.
 
-Você também pode ir direto para as [Trilhas guiadas](/trilhas/) ou para a [Central de Blueprints e Downloads](/07-ferramentas/central-de-blueprints).
+Você também pode ir direto para as [5 Trilhas guiadas](/trilhas/) ou para o [Catálogo de Ferramentas Google por Objetivo](/09-biblioteca/catalogo-ferramentas-google).
 
 <IndiceCompleto />

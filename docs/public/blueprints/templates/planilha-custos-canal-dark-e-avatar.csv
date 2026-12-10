@@ -1,7 +1,0 @@
-Stack,Tipo_Operacao,Videos_Mes,Duracao_Min,Custo_LLM_BRL,Custo_Voz_BRL,Custo_Imagem_Video_BRL,Custo_Editor_BRL,Custo_Total_Mes_BRL,Custo_Por_Video_BRL,Views_BreakEven_BR_RPM10,Views_BreakEven_EUA_RPM35
-Canal_Dark_Zero_Custo,Voz_Propria_Imagens_Gratis_DaVinci,8,10,0,0,0,0,0,0,0,0
-Canal_Dark_Hibrido_Sustentavel,1_LLM_Pro_Mais_Stack_Gratis,8,10,115,0,35,0,150,18.75,15000,4286
-Canal_Dark_TTS_E_Video_IA_Nuvem,LLM_ElevenLabs_Runway_Kling,8,10,115,130,380,60,685,85.63,68500,19572
-Avatar_Digital_SaaS_Basico,HeyGen_Creator_Mais_ElevenLabs,8,5,115,130,175,0,420,52.50,42000,12000
-Avatar_Digital_SaaS_Escala,HeyGen_Team_Mais_Broll_IA,16,8,115,280,650,60,1105,69.06,110500,31572
-Avatar_Local_GPU_Alugada,ComfyUI_RunPod_8h_Mes_Mais_LLM_Gratis,8,8,0,0,28,0,28,3.50,2800,800

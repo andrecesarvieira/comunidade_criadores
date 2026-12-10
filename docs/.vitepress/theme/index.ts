@@ -3,8 +3,6 @@ import type { Theme } from 'vitepress'
 import './custom.css'
 import HomeInicio from './components/HomeInicio.vue'
 import StatsBar from './components/StatsBar.vue'
-import CalculadoraCanal from './components/CalculadoraCanal.vue'
-import SimuladorHardware from './components/SimuladorHardware.vue'
 import SimuladorCustoLLM from './components/SimuladorCustoLLM.vue'
 import IndiceCompleto from './components/IndiceCompleto.vue'
 import FluxoEtapas from './components/FluxoEtapas.vue'
@@ -20,8 +18,6 @@ export default {
   enhanceApp({ app }) {
     app.component('HomeInicio', HomeInicio)
     app.component('StatsBar', StatsBar)
-    app.component('CalculadoraCanal', CalculadoraCanal)
-    app.component('SimuladorHardware', SimuladorHardware)
     app.component('SimuladorCustoLLM', SimuladorCustoLLM)
     app.component('IndiceCompleto', IndiceCompleto)
     app.component('FluxoEtapas', FluxoEtapas)

@@ -1,8 +1,8 @@
 {
   "name": "comunidade_criadores",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Base de conhecimento aberta e gratuita sobre o uso de Inteligência Artificial na criação de conteúdo.",
+  "description": "Comunidade IA Google — Base de conhecimento aberta, gratuita e prática dedicada ao ecossistema de IA do Google (Gemini, Flow, Veo, Whisk, Nano Banana, NotebookLM, Vids, YouTube IA, AI Studio, Gemma e Google Labs).",
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",

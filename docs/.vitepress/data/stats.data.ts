@@ -59,7 +59,6 @@ export default {
       totalTrilhas = (txt.match(/^##\s+\d+\./gm) || []).length
     }
 
-    // Mesma função única usada pela página de curadoria (sem divergência de rótulos ou números)
     let resumoVideos = {
       totalBanco: 0,
       disponiveisConsulta: 0,
@@ -78,18 +77,15 @@ export default {
     const blueprintsDir = resolve(docsDir, 'public/blueprints')
     const totalBlueprints = walkFiles(blueprintsDir).length
 
-    const promptsDir = resolve(docsDir, '08-prompts-e-templates')
-    const promptFiles = walkFiles(promptsDir).filter(
-      (f) => f.endsWith('.md') && !f.endsWith('index.md')
-    )
     let totalPrompts = 0
-    for (const pf of promptFiles) {
-      const txt = readFileSync(pf, 'utf8')
-      totalPrompts += (txt.match(/^##\s+\d+\./gm) || []).length
+    const promptsFile = resolve(docsDir, '09-biblioteca/prompts-e-gems-prontos.md')
+    if (existsSync(promptsFile)) {
+      const txt = readFileSync(promptsFile, 'utf8')
+      totalPrompts = (txt.match(/^##\s+\d+\./gm) || []).length
     }
 
     let totalTermosGlossario = 0
-    const glossarioPath = resolve(docsDir, '10-glossario/index.md')
+    const glossarioPath = resolve(docsDir, '09-biblioteca/glossario-google-ia.md')
     if (existsSync(glossarioPath)) {
       const txt = readFileSync(glossarioPath, 'utf8')
       totalTermosGlossario = (txt.match(/^- \*\*.+?\*\*/gm) || []).length

@@ -36,6 +36,10 @@ const secaoFilter = getArg('--secao=', '')
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean)
+const topicoFilter = getArg('--topico=', '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean)
 const forceReaudit = args.includes('--force')
 const retryMissing = args.includes('--retry-missing')
 const processPending = args.includes('--process-pending')
@@ -47,7 +51,7 @@ const useAi = args.includes('--ai')
 const ytDlpBin = getYtDlpBin()
 const buscasPath = resolve('sources/youtube-buscas.json')
 const dbPath = resolve('sources/videos-auditados.json')
-const docOutPath = resolve('docs/07-ferramentas/videos-auditados.md')
+const docOutPath = resolve('docs/09-biblioteca/videos-google.md')
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -122,16 +126,16 @@ export function generateDocsPage(db, options = {}) {
 
   const lines = [
     '---',
-    'title: Vídeos de Referência no YouTube (Organizados por Tema e Ferramenta)',
-    'description: "Escolha um tema ou ferramenta para ver vídeos gratuitos do YouTube em português e inglês com data de publicação, data de revisão e o que foi verificado."',
+    'title: Curadoria de Vídeos Google IA no YouTube (Objetivo → Ferramenta)',
+    'description: "Escolha a etapa e o objetivo (ex.: criar vídeo no Google Flow, narração por IA no AI Studio, NotebookLM, Nano Banana 3) para ver vídeos gratuitos do universo Google IA com data de publicação e o que foi conferido."',
     'nivel: todos',
     `ultima_revisao: ${refDate}`,
-    'tags: [youtube, brasil, ingles, curadoria, videos-auditados, referencias, tutoriais]',
+    'tags: [youtube, google-ia, gemini, flow, veo, whisk, notebooklm, nano-banana, ai-studio, videos]',
     '---',
     '',
-    '# Vídeos de Referência no YouTube',
+    '# Vídeos de Referência — Universo IA Google',
     '',
-    'Escolha o tema abaixo para ver vídeos com **idioma**, **duração**, **publicação**, **revisão** e **o que foi conferido**.',
+    'Escolha a etapa e o objetivo abaixo para ver **qual ferramenta Google usar** e os vídeos com **idioma**, **duração**, **publicação**, **revisão** e **o que foi conferido**.',
     '',
     '<CatalogoVideos />',
     '',
@@ -160,9 +164,9 @@ export function generateDocsPage(db, options = {}) {
     const temasAtendidos = cobertura.filter((c) => c.faltamParaMeta === 0).length
     lines.push(
       '<details>',
-      `<summary>Ver metas de cobertura por ferramenta e processo (${temasAtendidos}/${cobertura.length} temas com 3+ referências)</summary>`,
+      `<summary>Ver metas de cobertura por objetivo e ferramenta (${temasAtendidos}/${cobertura.length} objetivos com 3+ referências)</summary>`,
       '',
-      '| Tema / Processo | Meta | ✅ Auditoria detalhada | 📚 Referências aprovadas | Total disponível | Status |',
+      '| Objetivo → Ferramenta | Meta | ✅ Auditoria detalhada | 📚 Referências aprovadas | Total disponível | Status |',
       '| :--- | :---: | :---: | :---: | :---: | :--- |'
     )
     for (const c of cobertura) {
@@ -449,6 +453,7 @@ async function main() {
   )
   const gruposAlvo = config.buscas.filter((grupo) => {
     if (secaoFilter.length > 0 && !secaoFilter.includes(grupo.secao)) return false
+    if (topicoFilter.length > 0 && !topicoFilter.includes(grupo.topico || grupo.secao)) return false
     if (focusGaps) {
       const topicoId = grupo.topico || grupo.secao
       const cov = covByTopico.get(topicoId)
@@ -514,8 +519,13 @@ async function main() {
         continue
       }
 
-      // Pré-triagem de metadados e janela de 12 meses ANTES de baixar legenda
+      // Pré-triagem de metadados, idioma (PT/EN) e janela de 12 meses ANTES de baixar legenda
       const meta = fetchYoutubeMetadataOnly(cand.videoId)
+      const langNorm = String(meta.idioma_video || '').toLowerCase()
+      if (langNorm && !langNorm.startsWith('pt') && !langNorm.startsWith('en')) {
+        console.log(`⏭️  Idioma fora do escopo (${meta.idioma_video}): ${meta.titulo}`)
+        continue
+      }
       const tipo = existing?.tipo_conteudo || cand.tipo_conteudo || inferTipoConteudo(meta)
       const jan = avaliarJanelaMovel12Meses(meta.data_publicacao, today)
       const detMeta = evaluateMetadataOnly(meta)

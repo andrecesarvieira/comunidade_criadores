@@ -1,48 +1,40 @@
 {
   "meta": {
-    "descricao": "Registro editorial das atualizações recentes do projeto IA para Criadores (exibido de forma resumida na página inicial e completo em /novidades).",
-    "atualizado_em": "2026-11-29"
+    "descricao": "Registro editorial das atualizações recentes da Comunidade IA Google (exibido de forma resumida na página inicial e completo em /novidades).",
+    "atualizado_em": "2026-12-10"
   },
   "atualizacoes": [
     {
-      "id": "curadoria-atualidade-videos",
-      "data": "2026-11-29",
-      "categoria": "Curadoria",
-      "titulo": "Regra de atualidade e conferência de vídeos do YouTube",
-      "resumo": "Os cartões de vídeo agora mostram data de publicação, o que ainda vale e se os passos foram conferidos na prática, com janela móvel de 12 meses para tutoriais e links oficiais priorizados.",
-      "link": "/07-ferramentas/videos-auditados"
+      "id": "nova-fase-comunidade-ia-google",
+      "data": "2026-12-10",
+      "categoria": "Arquitetura",
+      "titulo": "Reestruturação completa: foco exclusivo no universo IA Google",
+      "resumo": "O projeto passa a ser a Comunidade IA Google — cobrindo em 9 módulos práticos Gemini, Google Flow, Veo, Whisk, Nano Banana 3, NotebookLM, Lyria, Google Vids, YouTube IA, Google AI Studio, Gemma e Google Labs.",
+      "link": "/01-ecossistema-e-planos/"
     },
     {
-      "id": "nuvem-primeiro-e-ia-local",
-      "data": "2026-11-29",
-      "categoria": "Navegação",
-      "titulo": "Separação clara entre serviços na nuvem e área de IA local",
-      "resumo": "A página inicial, o índice filtrável e o catálogo por tarefa agora começam por serviços online, com uma área dedicada para quem quer instalar e rodar modelos no próprio computador.",
-      "link": "/ia-local/"
-    },
-    {
-      "id": "fluxogramas-e-simulador-celular",
-      "data": "2026-11-29",
-      "categoria": "Interface",
-      "titulo": "Fluxogramas clicáveis e simulador de custos adaptado ao celular",
-      "resumo": "Os 25 diagramas foram revisados (etapas clicáveis ou ampliação acessível com versão em texto) e o simulador de API passou a exibir cartões sem rolagem horizontal no celular.",
-      "link": "/14-provedores-e-modelos-de-ia/agregadores-apis-e-chat-vs-api"
-    },
-    {
-      "id": "piloto-celular-45s",
-      "data": "2026-11-29",
+      "id": "guia-google-flow-whisk-veo",
+      "data": "2026-12-10",
       "categoria": "Guias",
-      "titulo": "Novo piloto prático: vídeo autoral de 45s pelo celular (R$ 0)",
-      "resumo": "Passo a passo completo para planejar, gravar, editar e revisar seu primeiro vídeo no smartphone usando apps gratuitos, indicando quais exigem criar conta.",
-      "link": "/13-criacao-pelo-celular/piloto-video-45s-celular"
+      "titulo": "Novo módulo dedicado a Google Flow, Veo e Whisk",
+      "resumo": "Playbook em 6 etapas clicáveis para criar seu primeiro vídeo no Google Flow, controlar câmera no Scene Builder, economizar créditos e manter consistência visual com o Whisk.",
+      "link": "/04-google-flow-e-video/playbook-primeiro-video-google-flow"
     },
     {
-      "id": "revisao-custos-limites-apis",
-      "data": "2026-11-29",
+      "id": "simulador-google-planos-vs-api",
+      "data": "2026-12-10",
       "categoria": "Custos",
-      "titulo": "Revisão de limites de gasto em APIs, tarifas de cache e cálculos de canal",
-      "resumo": "Atualizamos as tarifas oficiais de API (separando entrada, gravação e leitura de cache), a diferença entre alerta e bloqueio de cobrança e o cálculo demonstrado de terceirização.",
-      "link": "/14-provedores-e-modelos-de-ia/privacidade-termos-de-uso-e-custos-ocultos-ias"
+      "titulo": "Simulador de custos 100% Google (Planos no Brasil vs. Gemini API)",
+      "resumo": "Compare em reais os planos Gratuito (R$ 0), Plus (R$ 24,99), Pro (R$ 96,99) e Ultra (R$ 779,90) com a Gemini API (Gemini 4 Hydrogen/Neon/Carbon, 3.8 Flash, Caching e Batch API -50%).",
+      "link": "/07-ai-studio-api-e-gemma/simulador-custos-google-planos-vs-api#simulador-de-custo"
+    },
+    {
+      "id": "curadoria-videos-google-por-objetivo",
+      "data": "2026-12-10",
+      "categoria": "Curadoria",
+      "titulo": "Curadoria de vídeos do YouTube reorganizada 100% para objetivos Google",
+      "resumo": "Navegação por Etapas → Objetivo → Ferramenta Google (incluindo Google Flow, Whisk, Nano Banana, Narração por IA no AI Studio, NotebookLM, Google Vids, YouTube Create, Opal, Firebase Studio, Gemma e Antigravity).",
+      "link": "/09-biblioteca/videos-google"
     }
   ]
 }

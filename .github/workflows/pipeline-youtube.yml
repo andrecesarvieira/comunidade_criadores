@@ -1,9 +1,9 @@
-name: Pipeline Automático de Pesquisa e Fila de Curadoria no YouTube
+name: Pipeline Automático de Pesquisa e Fila de Curadoria no YouTube (Google IA)
 
 on:
   schedule:
     - cron: '0 7 * * *' # Diariamente às 07:00 UTC: drena lote espaçado da fila Em revisão
-    - cron: '0 8 * * 3' # Toda quarta às 08:00 UTC: busca novos candidatos para temas abaixo de 3 vídeos
+    - cron: '0 8 * * 3' # Toda quarta às 08:00 UTC: busca novos candidatos para objetivos Google abaixo de 3 vídeos
   workflow_dispatch:
     inputs:
       modo:
@@ -37,18 +37,16 @@ jobs:
       - name: Instalar yt-dlp
         run: python3 -m pip install --quiet yt-dlp
 
-      - name: Processar fila incremental de vídeos Em revisão (triagem + legendas espaçadas)
+      - name: Processar fila incremental de vídeos Em revisão
         if: github.event.schedule == '0 7 * * *' || inputs.modo == 'pending' || inputs.modo == 'both'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: node scripts/pipeline-youtube.mjs --process-pending --limit=${{ inputs.limit || '12' }} --delay=5000 --ai
 
-      - name: Buscar novos candidatos para ferramentas e processos abaixo da meta de 3 vídeos
+      - name: Buscar novos candidatos para objetivos Google abaixo da meta de 3 vídeos
         if: github.event.schedule == '0 8 * * 3' || inputs.modo == 'discover' || inputs.modo == 'both'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: node scripts/pipeline-youtube.mjs --focus-gaps --per-query=${{ inputs.per_query || '3' }} --delay=5000 --ai
 
       - name: Validar testes de curadoria
@@ -58,9 +56,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add sources/videos-auditados.json docs/07-ferramentas/videos-auditados.md
+          git add sources/videos-auditados.json docs/09-biblioteca/videos-google.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore(youtube): processar fila pendente e ampliar cobertura de curadoria"
+            git commit -m "chore(youtube): atualizar curadoria de vídeos Google IA"
             git push
           else
             echo "Nenhuma alteração nos vídeos auditados."

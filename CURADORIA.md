@@ -1,8 +1,8 @@
-# Critérios de Curadoria de Vídeos de Referência
+# Critérios de Curadoria de Vídeos de Referência — Comunidade IA Google
 
-Os vídeos listados neste portal funcionam como **referências práticas para consulta** que complementam os guias escritos. O foco da curadoria é simples e objetivo: **o vídeo precisa ensinar algo útil de verdade**, sem promessas predatórias de dinheiro fácil e sem enganação.
+Os vídeos listados neste portal funcionam como **referências práticas para consulta** dedicadas ao ecossistema de IA do Google (**Gemini, Google Flow, Veo, Whisk, Nano Banana, NotebookLM, Lyria, Google Vids, YouTube IA, Google AI Studio, Gemma e Google Labs**). O foco da curadoria é simples e objetivo: **o vídeo precisa ensinar algo útil de verdade**, sem promessas predatórias de dinheiro fácil e sem enganação.
 
-Mantemos o processo leve para que cada ferramenta e etapa de criação tenha **pelo menos 3 referências úteis** disponíveis para o leitor, sem exigir burocracia desnecessária — mas sempre com **transparência sobre data de publicação** e sobre se houve ou não conferência detalhada.
+Mantemos o processo leve para que cada objetivo Google tenha **pelo menos 3 referências úteis** disponíveis para o leitor, sempre com **transparência sobre data de publicação** e sobre se houve ou não conferência detalhada.
 
 ---
 
@@ -53,7 +53,7 @@ node scripts/pipeline-youtube.mjs --process-pending --limit=12 --delay=5000
 # Buscar novos vídeos focando temas com menos de 3 referências
 node scripts/pipeline-youtube.mjs --focus-gaps --per-query=3
 
-# Regenerar docs/07-ferramentas/videos-auditados.md a partir do banco
+# Regenerar docs/09-biblioteca/videos-google.md a partir do banco
 node scripts/pipeline-youtube.mjs --regen
 
 # Executar os testes automatizados da curadoria

@@ -1,321 +1,205 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
-import { data as indiceData, type IndexPageItem, type IndexSection } from '../../data/indice.data'
+import { data as indice, type AreaGoogle } from '../../data/indice.data'
 
-type FilterKey = 'todos' | 'nuvem_geral' | 'local' | 'misto'
+type Filtro = 'tudo' | AreaGoogle
 
-const activeFilter = ref<FilterKey>('todos')
-const searchQuery = ref('')
-const expanded = ref<Record<string, boolean>>({
-  '00-fundamentos': true,
-  '02-texto-e-roteiros': true,
-  '07-ferramentas': true,
-  '09-workflows-praticos': true,
-  '13-criacao-pelo-celular': true,
-  'ia-local': true
-})
+const filtro = ref<Filtro>('tudo')
+const busca = ref('')
+const expandAll = ref(true)
 
-const normalize = (txt: string) =>
-  txt
+const areaLabels: Record<AreaGoogle, string> = {
+  criacao: 'Flow, Imagem e Voz',
+  pesquisa: 'Gemini e NotebookLM',
+  planos_youtube: 'Planos, Vids e YouTube',
+  construtores: 'AI Studio, Labs e Agentes'
+}
+
+const normalize = (s: string) =>
+  s
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
     .trim()
 
-const queryTokens = computed(() =>
-  normalize(searchQuery.value)
-    .split(' ')
-    .filter((t) => t.length >= 2 && !['de', 'da', 'do', 'no', 'na', 'para', 'pelo', 'pela', 'com', 'um', 'uma', 'como'].includes(t))
+const termosBusca = computed(() =>
+  normalize(busca.value)
+    .split(/\s+/)
+    .filter((w) => w.length >= 2)
 )
 
-const hasSearch = computed(() => queryTokens.value.length > 0)
-
-const matchesItem = (item: IndexPageItem) => {
-  if (!hasSearch.value) return true
-  const hay = normalize(`${item.title} ${item.description} ${item.tags.join(' ')} ${item.sectionTitle}`)
-  return queryTokens.value.every((tok) => hay.includes(tok))
+const matchesQuery = (text: string) => {
+  if (termosBusca.value.length === 0) return true
+  const hay = normalize(text)
+  return termosBusca.value.every((t) => hay.includes(t))
 }
 
-const isExpanded = (folder: string) => {
-  if (hasSearch.value || activeFilter.value === 'local' || activeFilter.value === 'misto') return true
-  return Boolean(expanded.value[folder])
-}
+const visibleSections = computed(() => {
+  return indice.sections
+    .filter((s) => filtro.value === 'tudo' || s.area === filtro.value)
+    .map((s) => {
+      const sectionMatches = matchesQuery(s.title)
+      const items =
+        termosBusca.value.length === 0 || sectionMatches
+          ? s.items
+          : s.items.filter((i) => matchesQuery(`${i.title} ${i.description} ${i.tags.join(' ')} ${s.title}`))
+      return { ...s, items }
+    })
+    .filter((s) => termosBusca.value.length === 0 || s.items.length > 0 || matchesQuery(s.title))
+})
 
-const toggleSection = (folder: string) => {
-  expanded.value[folder] = !expanded.value[folder]
-}
+const totalExibido = computed(() =>
+  visibleSections.value.reduce((acc, s) => acc + s.items.length + 1, 0)
+)
 
-const allSectionFolders = computed(() => [
-  ...indiceData.nuvemGeralSections.map((s) => s.folder),
-  indiceData.localSection.folder
-])
-
-const expandAll = () => {
-  for (const f of allSectionFolders.value) expanded.value[f] = true
-}
-
-const collapseAll = () => {
-  for (const f of allSectionFolders.value) expanded.value[f] = false
-}
-
-const openGlobalSearch = () => {
+const abrirBuscaSite = () => {
   if (typeof document === 'undefined') return
-  const btn = document.querySelector<HTMLButtonElement>(
-    '#local-search .DocSearch-Button, .VPNavBarSearch button'
-  )
+  const btn = document.querySelector<HTMLButtonElement>('.VPNavBarSearch button, .DocSearch-Button')
   if (btn) {
     btn.click()
-    if (searchQuery.value.trim()) {
+    if (busca.value.trim()) {
       setTimeout(() => {
-        const inp = document.querySelector<HTMLInputElement>('#localsearch-input')
-        if (inp) {
-          inp.value = searchQuery.value.trim()
-          inp.dispatchEvent(new Event('input', { bubbles: true }))
+        const input = document.querySelector<HTMLInputElement>('.VPLocalSearchBox input.search-input')
+        if (input) {
+          input.value = busca.value.trim()
+          input.dispatchEvent(new Event('input', { bubbles: true }))
         }
       }, 120)
     }
   }
 }
-
-const filteredNuvemSections = computed<IndexSection[]>(() => {
-  if (activeFilter.value === 'local') return []
-  return indiceData.nuvemGeralSections
-    .map((sec) => {
-      let items = sec.items
-      if (activeFilter.value === 'misto') {
-        items = items.filter((i) => i.categoria === 'misto')
-      }
-      if (hasSearch.value) {
-        const secMatches = queryTokens.value.every((tok) => normalize(sec.title).includes(tok))
-        items = secMatches ? items : items.filter(matchesItem)
-      }
-      return { ...sec, items }
-    })
-    .filter((sec) => {
-      if (activeFilter.value === 'misto' || hasSearch.value) {
-        if (sec.items.length > 0) return true
-        return hasSearch.value && queryTokens.value.every((tok) => normalize(sec.title).includes(tok))
-      }
-      return true
-    })
-})
-
-const filteredLocalItems = computed(() => {
-  if (activeFilter.value === 'misto' || activeFilter.value === 'nuvem_geral') return []
-  if (!hasSearch.value) return indiceData.localSection.items
-  const hubMatches = queryTokens.value.every((tok) => normalize(indiceData.localSection.title).includes(tok))
-  return hubMatches ? indiceData.localSection.items : indiceData.localSection.items.filter(matchesItem)
-})
-
-const showLocalBlock = computed(() => {
-  if (activeFilter.value !== 'todos' && activeFilter.value !== 'local') return false
-  if (!hasSearch.value) return true
-  const hubMatches = queryTokens.value.every((tok) => normalize(indiceData.localSection.title).includes(tok))
-  return hubMatches || filteredLocalItems.value.length > 0
-})
-
-const totalMatches = computed(() => {
-  const nuvemItems = filteredNuvemSections.value.reduce((acc, s) => acc + s.items.length, 0)
-  return nuvemItems + filteredLocalItems.value.length
-})
-
-const categoryLabel = (cat: string) => {
-  if (cat === 'nuvem') return 'Nuvem'
-  if (cat === 'aparelho') return 'Editor no aparelho'
-  if (cat === 'misto') return 'App + Nuvem / API'
-  if (cat === 'local') return 'IA local no PC'
-  return ''
-}
-
-const filters: Array<{ key: FilterKey; label: string; count: number }> = [
-  { key: 'todos', label: 'Tudo', count: indiceData.counts.totalPaginas },
-  { key: 'nuvem_geral', label: 'Nuvem e guias gerais', count: indiceData.counts.nuvemGeral },
-  { key: 'local', label: 'IA local no computador', count: indiceData.counts.local },
-  { key: 'misto', label: 'App + Nuvem e APIs', count: indiceData.counts.misto }
-]
 </script>
 
 <template>
   <div class="idx-root">
-    <div class="idx-search-panel" role="search" aria-label="Buscar um guia">
+    <!-- Campo de busca junto aos filtros com escopo explícito -->
+    <div class="idx-search-card" role="search" aria-label="Buscar guias da Comunidade IA Google">
+      <label for="idx-search-input" class="idx-search-label">Buscar um guia</label>
       <div class="idx-search-row">
-        <label for="idx-search-input" class="idx-search-label">Buscar um guia</label>
-        <div class="idx-search-controls">
-          <input
-            id="idx-search-input"
-            v-model="searchQuery"
-            type="search"
-            class="idx-search-input"
-            placeholder="Ex.: legendar vídeo pelo celular, fazer capa para YouTube, áudio..."
-            autocomplete="off"
-          />
-          <button
-            type="button"
-            class="idx-global-btn"
-            @click="openGlobalSearch"
-          >
-            Buscar em todo o site
-          </button>
-        </div>
-        <p class="idx-search-scope">
-          O campo acima filtra <strong>títulos, resumos e temas desta lista</strong> na hora. Para procurar dentro de todos os textos e etapas, clique em <strong>Buscar em todo o site</strong>.
-        </p>
+        <input
+          id="idx-search-input"
+          v-model="busca"
+          type="search"
+          class="idx-search-input"
+          placeholder="Ex.: Google Flow, narração, Nano Banana, NotebookLM, planos..."
+          autocomplete="off"
+        />
+        <button type="button" class="idx-site-search-btn" @click="abrirBuscaSite">
+          Buscar em todo o site
+        </button>
       </div>
+      <p class="idx-search-scope">
+        O campo acima filtra <strong>títulos, resumos e temas desta lista</strong> na hora. Para procurar dentro de todos os textos e etapas, clique em <strong>Buscar em todo o site</strong>.
+      </p>
     </div>
 
-    <div class="idx-toolbar" role="region" aria-label="Filtros do índice">
-      <div class="idx-filters" role="group" aria-label="Filtrar por onde a ferramenta roda">
+    <!-- Filtros acessíveis por área do universo Google -->
+    <div class="idx-controls" role="region" aria-label="Filtrar páginas por área do universo Google">
+      <div class="idx-pills" role="group" aria-label="Área do conteúdo">
         <button
-          v-for="f in filters"
-          :key="f.key"
           type="button"
           class="idx-pill"
-          :class="{ active: activeFilter === f.key }"
-          :aria-pressed="activeFilter === f.key"
-          @click="activeFilter = f.key"
+          :class="{ active: filtro === 'tudo' }"
+          :aria-pressed="filtro === 'tudo'"
+          @click="filtro = 'tudo'"
         >
-          <span v-if="activeFilter === f.key" class="idx-check" aria-hidden="true">✓</span>
-          <span>{{ f.label }} ({{ f.count }})</span>
+          <span v-if="filtro === 'tudo'" class="idx-check" aria-hidden="true">✓</span>
+          Tudo ({{ indice.counts.totalPaginas }})
+        </button>
+        <button
+          type="button"
+          class="idx-pill"
+          :class="{ active: filtro === 'pesquisa' }"
+          :aria-pressed="filtro === 'pesquisa'"
+          @click="filtro = 'pesquisa'"
+        >
+          <span v-if="filtro === 'pesquisa'" class="idx-check" aria-hidden="true">✓</span>
+          Gemini e NotebookLM ({{ indice.counts.pesquisa }})
+        </button>
+        <button
+          type="button"
+          class="idx-pill"
+          :class="{ active: filtro === 'criacao' }"
+          :aria-pressed="filtro === 'criacao'"
+          @click="filtro = 'criacao'"
+        >
+          <span v-if="filtro === 'criacao'" class="idx-check" aria-hidden="true">✓</span>
+          Flow, Imagem e Voz ({{ indice.counts.criacao }})
+        </button>
+        <button
+          type="button"
+          class="idx-pill"
+          :class="{ active: filtro === 'planos_youtube' }"
+          :aria-pressed="filtro === 'planos_youtube'"
+          @click="filtro = 'planos_youtube'"
+        >
+          <span v-if="filtro === 'planos_youtube'" class="idx-check" aria-hidden="true">✓</span>
+          Planos, Vids e YouTube ({{ indice.counts.planos_youtube }})
+        </button>
+        <button
+          type="button"
+          class="idx-pill"
+          :class="{ active: filtro === 'construtores' }"
+          :aria-pressed="filtro === 'construtores'"
+          @click="filtro = 'construtores'"
+        >
+          <span v-if="filtro === 'construtores'" class="idx-check" aria-hidden="true">✓</span>
+          AI Studio, Labs e Agentes ({{ indice.counts.construtores }})
         </button>
       </div>
 
-      <div v-if="!hasSearch && activeFilter !== 'local' && activeFilter !== 'misto'" class="idx-bulk">
-        <button type="button" class="idx-link-btn" @click="expandAll">Expandir tudo</button>
+      <div class="idx-actions">
+        <span class="idx-count" aria-live="polite">
+          {{ totalExibido }} {{ totalExibido === 1 ? 'página exibida' : 'páginas exibidas' }}
+        </span>
         <span aria-hidden="true">·</span>
-        <button type="button" class="idx-link-btn" @click="collapseAll">Recolher tudo</button>
+        <button type="button" class="idx-text-btn" @click="expandAll = true">Expandir tudo</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="idx-text-btn" @click="expandAll = false">Recolher tudo</button>
       </div>
     </div>
 
-    <p v-if="hasSearch" class="idx-search-status" role="status" aria-live="polite">
-      <template v-if="totalMatches > 0">
-        Encontrado(s) <strong>{{ totalMatches }}</strong> guia(s) na lista para “{{ searchQuery.trim() }}”.
-      </template>
-      <template v-else>
-        Nenhum título corresponde exatamente a “{{ searchQuery.trim() }}”.
-        <button type="button" class="idx-link-btn" @click="openGlobalSearch">
-          Procurar dentro dos textos completos →
-        </button>
-      </template>
-    </p>
-
-    <div v-if="filteredNuvemSections.length > 0" class="idx-group">
-      <h2 class="idx-group-title">
-        {{ activeFilter === 'misto' ? 'Guias que combinam app/computador com serviços na nuvem e APIs' : 'Guias na nuvem, celular e fundamentos gerais' }}
-      </h2>
-
-      <div class="idx-list-stack">
-        <section
-          v-for="sec in filteredNuvemSections"
-          :key="sec.folder"
-          class="idx-sec"
-          :class="{ compact: sec.items.length === 0 }"
-        >
-          <template v-if="sec.items.length === 0">
-            <div class="idx-compact-row">
-              <a :href="withBase(sec.link)" class="idx-compact-link">{{ sec.title }}</a>
-              <span class="idx-count">1 página</span>
-            </div>
-          </template>
-
-          <template v-else>
-            <div class="idx-sec-head">
-              <button
-                type="button"
-                class="idx-toggle"
-                :aria-expanded="isExpanded(sec.folder)"
-                :aria-controls="`sec-panel-${sec.folder}`"
-                @click="toggleSection(sec.folder)"
-              >
-                <span class="idx-chevron" :class="{ open: isExpanded(sec.folder) }" aria-hidden="true">▸</span>
-                <span class="idx-sec-title">{{ sec.title }}</span>
-                <span class="idx-count">
-                  {{ activeFilter === 'misto' || hasSearch ? `${sec.items.length} guia(s)` : `${sec.items.length + 1} páginas` }}
-                </span>
-              </button>
-            </div>
-
-            <ul
-              v-show="isExpanded(sec.folder)"
-              :id="`sec-panel-${sec.folder}`"
-              class="idx-items"
-            >
-              <li v-if="activeFilter !== 'misto' && !hasSearch">
-                <a :href="withBase(sec.link)" class="idx-item-link">
-                  <strong>Visão geral da seção</strong>
-                </a>
-              </li>
-              <li v-for="item in sec.items" :key="item.link">
-                <a :href="withBase(item.link)" class="idx-item-link">
-                  <span>{{ item.title }}</span>
-                  <span
-                    v-if="categoryLabel(item.categoria)"
-                    class="idx-badge"
-                    :class="`cat-${item.categoria}`"
-                  >
-                    {{ categoryLabel(item.categoria) }}
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </template>
-        </section>
-      </div>
+    <div v-if="visibleSections.length === 0" class="idx-empty">
+      <p>Nenhum título desta lista corresponde a <strong>“{{ busca }}”</strong>.</p>
+      <button type="button" class="idx-site-search-btn" @click="abrirBuscaSite">
+        Procurar “{{ busca }}” dentro de todos os textos do site →
+      </button>
     </div>
 
-    <div v-if="showLocalBlock" class="idx-group idx-local-group">
-      <h2 class="idx-group-title">Área dedicada: IA local no computador</h2>
-      <p class="idx-group-desc">
-        Guias opcionais para instalar e rodar modelos de texto, imagem, áudio e transcrição na própria máquina (exigem espaço em disco e hardware compatível — diferente de editores comuns como DaVinci ou VN).
-      </p>
-
-      <section class="idx-sec idx-sec-local">
-        <div class="idx-sec-head">
-          <button
-            type="button"
-            class="idx-toggle"
-            :aria-expanded="isExpanded(indiceData.localSection.folder)"
-            aria-controls="sec-panel-ia-local"
-            @click="toggleSection(indiceData.localSection.folder)"
-          >
-            <span class="idx-chevron" :class="{ open: isExpanded(indiceData.localSection.folder) }" aria-hidden="true">▸</span>
-            <span class="idx-sec-title">{{ indiceData.localSection.title }}</span>
-            <span class="idx-count">{{ filteredLocalItems.length + (hasSearch ? 0 : 1) }} página(s)</span>
-          </button>
-        </div>
-
-        <ul
-          v-show="isExpanded(indiceData.localSection.folder)"
-          id="sec-panel-ia-local"
-          class="idx-items"
-        >
-          <li v-if="!hasSearch">
-            <a :href="withBase(indiceData.localSection.link)" class="idx-item-link">
-              <strong>Ponto de partida: o que instalar e como verificar seu equipamento</strong>
-              <span class="idx-badge cat-local">IA local no PC</span>
-            </a>
+    <section v-else class="idx-group">
+      <details
+        v-for="sec in visibleSections"
+        :key="`${sec.folder}-${expandAll}-${termosBusca.length > 0}`"
+        class="idx-card"
+        :open="expandAll || termosBusca.length > 0"
+      >
+        <summary class="idx-summary">
+          <span class="idx-sec-title">{{ sec.title }}</span>
+          <span class="idx-sec-meta">{{ sec.items.length + 1 }} {{ sec.items.length === 0 ? 'página' : 'páginas' }}</span>
+        </summary>
+        <ul class="idx-list">
+          <li>
+            <a :href="withBase(sec.link)" class="idx-hub-link">Visão geral: {{ sec.title }}</a>
+            <span class="idx-tag">{{ areaLabels[sec.area] }}</span>
           </li>
-          <li v-for="item in filteredLocalItems" :key="item.link">
-            <a :href="withBase(item.link)" class="idx-item-link">
-              <span>{{ item.title }}</span>
-              <span class="idx-badge cat-local">IA local no PC</span>
-            </a>
+          <li v-for="item in sec.items" :key="item.link">
+            <a :href="withBase(item.link)">{{ item.title }}</a>
+            <span v-if="item.isPlaybook" class="idx-tag is-playbook">Playbook</span>
           </li>
         </ul>
-      </section>
-    </div>
+      </details>
+    </section>
   </div>
 </template>
 
 <style scoped>
 .idx-root {
-  margin-top: 1.15rem;
+  margin-top: 1.25rem;
 }
 
-.idx-search-panel {
-  padding: 0.95rem 1rem;
+.idx-search-card {
+  padding: 0.95rem 1.05rem;
   border-radius: 12px;
   background: var(--vp-c-bg-soft);
   border: 1.5px solid var(--vp-c-border);
@@ -324,16 +208,16 @@ const filters: Array<{ key: FilterKey; label: string; count: number }> = [
 
 .idx-search-label {
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--vp-c-text-1);
   margin-bottom: 0.45rem;
 }
 
-.idx-search-controls {
+.idx-search-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 .idx-search-input {
@@ -349,65 +233,58 @@ const filters: Array<{ key: FilterKey; label: string; count: number }> = [
 
 .idx-search-input:focus {
   border-color: var(--vp-c-brand-1);
+  outline: none;
 }
 
-.idx-global-btn {
+.idx-site-search-btn {
   min-height: 44px;
   padding: 0.5rem 0.95rem;
   border-radius: 8px;
   border: 1.5px solid var(--ipc-solid-border);
   background: var(--ipc-solid-bg);
   color: var(--ipc-solid-text);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 0.15s ease;
 }
 
-.idx-global-btn:hover {
+.idx-site-search-btn:hover {
   background: var(--ipc-solid-bg-hover);
 }
 
 .idx-search-scope {
   margin: 0.5rem 0 0 !important;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.45;
   color: var(--vp-c-text-2);
 }
 
-.idx-search-status {
-  margin: 0 0 1rem !important;
-  font-size: 0.88rem;
-  color: var(--vp-c-text-2);
-}
-
-.idx-toolbar {
+.idx-controls {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 0.75rem;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.25rem;
 }
 
-.idx-filters {
+.idx-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 .idx-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  min-height: 44px;
-  padding: 0.42rem 0.85rem;
+  min-height: 42px;
+  padding: 0.4rem 0.9rem;
   border-radius: 999px;
   border: 1.5px solid var(--vp-c-border);
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
@@ -422,204 +299,139 @@ const filters: Array<{ key: FilterKey; label: string; count: number }> = [
   border-color: var(--ipc-solid-border);
   color: var(--ipc-solid-text);
   font-weight: 700;
-  box-shadow: 0 0 0 1px var(--ipc-solid-border);
 }
 
 .idx-check {
   font-weight: 800;
-  font-size: 0.88rem;
-  line-height: 1;
 }
 
-.idx-bulk {
+.idx-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
   font-size: 0.84rem;
   color: var(--vp-c-text-2);
 }
 
-.idx-link-btn {
+.idx-count {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.idx-text-btn {
   background: none;
   border: 0;
+  padding: 0.2rem 0.25rem;
   min-height: 36px;
-  padding: 0.25rem 0.35rem;
   color: var(--vp-c-brand-1);
-  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   text-decoration: underline;
-  text-underline-offset: 2px;
+}
+
+.idx-empty {
+  padding: 1.1rem;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+  margin-bottom: 1.5rem;
+}
+
+.idx-empty p {
+  margin: 0 0 0.75rem !important;
+  font-size: 0.92rem;
 }
 
 .idx-group {
-  margin-bottom: 1.85rem;
+  margin-bottom: 1.5rem;
 }
 
-.idx-group-title {
-  margin: 0 0 0.7rem !important;
-  padding: 0 !important;
-  border: 0 !important;
-  font-size: 1.12rem !important;
-  font-weight: 700;
-}
-
-.idx-group-desc {
-  margin: -0.3rem 0 0.8rem;
-  font-size: 0.88rem;
-  color: var(--vp-c-text-2);
-}
-
-.idx-list-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.idx-sec {
+.idx-card {
+  border: 1px solid var(--vp-c-border);
   border-radius: 10px;
   background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-border);
+  margin-bottom: 0.65rem;
   overflow: hidden;
 }
 
-.idx-sec-local {
-  border-color: var(--vp-c-brand-soft);
-}
-
-.idx-compact-row {
+.idx-summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  min-height: 48px;
-}
-
-.idx-compact-link {
-  font-weight: 700;
-  font-size: 0.96rem;
-  color: var(--vp-c-text-1);
-  text-decoration: none;
-}
-
-.idx-compact-link:hover {
-  color: var(--vp-c-brand-1);
-  text-decoration: underline;
-}
-
-.idx-toggle {
-  width: 100%;
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.75rem 1rem;
-  background: transparent;
-  border: 0;
-  text-align: left;
+  padding: 0.78rem 1rem;
   cursor: pointer;
+  font-weight: 700;
   color: var(--vp-c-text-1);
+  list-style: none;
 }
 
-.idx-toggle:hover {
-  background: var(--vp-c-bg-elv);
+.idx-summary::-webkit-details-marker {
+  display: none;
 }
 
-.idx-chevron {
-  display: inline-block;
-  font-size: 0.85rem;
+.idx-summary::before {
+  content: '▸';
   color: var(--vp-c-text-2);
-  transition: transform 0.15s ease;
+  margin-right: 0.35rem;
   flex-shrink: 0;
 }
 
-.idx-chevron.open {
-  transform: rotate(90deg);
+.idx-card[open] > .idx-summary::before {
+  content: '▾';
 }
 
 .idx-sec-title {
-  font-size: 0.96rem;
-  font-weight: 700;
   flex: 1;
   line-height: 1.35;
 }
 
-.idx-count {
+.idx-sec-meta {
   font-size: 0.78rem;
+  font-weight: 600;
   color: var(--vp-c-text-2);
   white-space: nowrap;
 }
 
-.idx-items {
-  list-style: none !important;
+.idx-list {
   margin: 0 !important;
-  padding: 0.35rem 1rem 0.85rem 2.05rem !important;
+  padding: 0.45rem 1rem 0.85rem 1.8rem !important;
   border-top: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
 }
 
-.idx-items li {
-  margin: 0.38rem 0;
-}
-
-.idx-item-link {
-  display: inline-flex;
+.idx-list li {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.92rem;
+  gap: 0.4rem;
+  margin: 0.4rem 0;
   line-height: 1.45;
-  text-decoration: none;
-  padding: 0.15rem 0;
 }
 
-.idx-item-link:hover {
-  text-decoration: underline;
+.idx-hub-link {
+  font-weight: 700;
 }
 
-.idx-badge {
-  display: inline-block;
+.idx-tag {
   font-size: 0.72rem;
   font-weight: 700;
   padding: 0.1rem 0.48rem;
   border-radius: 999px;
-  white-space: nowrap;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+  color: var(--vp-c-text-2);
 }
 
-.idx-badge.cat-nuvem {
-  background: rgba(16, 185, 129, 0.15);
-  color: #065f46;
-}
-
-.dark .idx-badge.cat-nuvem {
-  color: #34d399;
-}
-
-.idx-badge.cat-aparelho {
-  background: rgba(100, 116, 139, 0.16);
-  color: var(--vp-c-text-1);
-}
-
-.idx-badge.cat-misto {
-  background: rgba(245, 158, 11, 0.16);
-  color: #92400e;
-}
-
-.dark .idx-badge.cat-misto {
-  color: #fbbf24;
-}
-
-.idx-badge.cat-local {
+.idx-tag.is-playbook {
   background: var(--vp-c-brand-soft);
+  border-color: transparent;
   color: var(--vp-c-brand-1);
 }
 
-@media (max-width: 640px) {
-  .idx-items {
-    padding-left: 1.05rem !important;
-  }
-
-  .idx-global-btn {
+@media (max-width: 600px) {
+  .idx-site-search-btn {
     width: 100%;
   }
 }

@@ -1,287 +1,302 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
+import NovidadesRecentes from './NovidadesRecentes.vue'
+import StatsBar from './StatsBar.vue'
 
-const projectPaths = [
+interface ProjetoPrincipal {
+  badge: string
+  titulo: string
+  resultado: string
+  tempo: string
+  custo: string
+  cta: string
+  link: string
+}
+
+interface TarefaRapida {
+  titulo: string
+  meta: string
+  resumo: string
+  link: string
+}
+
+const projetosPrincipais: ProjetoPrincipal[] = [
   {
-    id: 'celular-45s',
-    badge: 'Celular · App no aparelho + Nuvem',
-    title: 'Gravar um vídeo de 45 segundos no celular',
-    resultado: '1 vídeo vertical pronto (~45 segundos de duração)',
-    tempo: 'Cerca de 45 minutos de atividade (roteiro, gravação e edição)',
-    custo: 'R$ 0 (apps grátis no celular + chat no navegador)',
-    action: 'Começar o vídeo de 45s',
-    link: '/13-criacao-pelo-celular/piloto-video-45s-celular'
+    badge: 'Google Flow · Veo + Whisk',
+    titulo: 'Criar um vídeo cinematográfico no Google Flow',
+    resultado: '1 cena ou mini-filme com visual consistente e áudio nativo',
+    tempo: '30 a 45 minutos (roteiro no Gemini, Whisk e Scene Builder)',
+    custo: 'R$ 0 para testar (50 créditos/dia grátis) ou planos Plus/Pro/Ultra',
+    cta: 'Começar no Google Flow',
+    link: '/04-google-flow-e-video/playbook-primeiro-video-google-flow'
   },
   {
-    id: 'youtube-longo',
-    badge: 'YouTube · Serviços na nuvem + Editor gratuito',
-    title: 'Produzir um vídeo longo para o YouTube',
-    resultado: '1 vídeo longo publicado com capa, descrição e capítulos',
-    tempo: '2h30 a 3h nas primeiras vezes (6 etapas guiadas)',
-    custo: 'R$ 0 (contas gratuitas na nuvem + editor comum)',
-    action: 'Abrir guia em 6 etapas',
-    link: '/09-workflows-praticos/do-tema-ao-video-youtube'
+    badge: 'NotebookLM · Pesquisa para Mídia',
+    titulo: 'Transformar documentos em podcast ou vídeo curto',
+    resultado: 'Resumo fiel às fontes + Audio Overview ou AI Short (~60s)',
+    tempo: '15 a 25 minutos (subir PDFs/links e gerar a peça)',
+    custo: 'R$ 0 (até 50 fontes/notebook grátis; 100 a 600 nos planos pagos)',
+    cta: 'Abrir guia do NotebookLM',
+    link: '/03-notebooklm/audio-overviews-e-video-overviews'
   }
 ]
 
-const quickTasks = [
+const tarefasRapidas: TarefaRapida[] = [
   {
-    title: 'Escrever um roteiro',
-    meta: '10 min · Navegador',
-    desc: 'Estruturar fala e visual em 2 colunas sem soar robótico.',
-    link: '/02-texto-e-roteiros/roteiros-youtube-e-videos-curtos'
+    titulo: 'Criar um Gem no Gemini',
+    meta: '10 min · Gemini App',
+    resumo: 'Configure um assistente fixo com seu tom de voz e regras.',
+    link: '/02-gemini-e-workspace/playbook-gems-e-tom-de-voz'
   },
   {
-    title: 'Fazer uma capa',
-    meta: '15 min · Navegador',
-    desc: 'Montar thumbnail legível no Photopea grátis, sem instalar nada.',
-    link: '/03-imagem-e-design/playbook-thumbnail-photopea'
+    titulo: 'Fazer capa no Nano Banana 3',
+    meta: '15 min · Imagem Google',
+    resumo: 'Gere e edite thumbnails com Select, Restyle, Erase e estilos.',
+    link: '/05-imagem-voz-e-musica/playbook-capas-e-imagens-nano-banana'
   },
   {
-    title: 'Legendar um vídeo',
-    meta: '10 min · Celular ou nuvem',
-    desc: 'Gerar e revisar legendas automáticas sem marca d’água.',
-    link: '/13-criacao-pelo-celular/playbook-edicao-legendas-e-thumbnails-celular#como-legendar-video-pelo-celular'
+    titulo: 'Narração por IA grátis',
+    meta: '10 min · Google AI Studio',
+    resumo: 'Gere voz natural com controle de entonação no Gemini TTS.',
+    link: '/05-imagem-voz-e-musica/playbook-narracao-google-ai-studio-tts'
   },
   {
-    title: 'Escolher uma ferramenta',
-    meta: 'Por tarefa · Nuvem',
-    desc: 'Qual serviço abrir grátis para escrever, criar capa, legendar ou limpar áudio.',
-    link: '/07-ferramentas/catalogo-gratuito-e-freemium'
+    titulo: 'Escolher ferramenta Google',
+    meta: 'Por objetivo · 100% Google',
+    resumo: 'Veja qual app Google abrir para texto, vídeo, voz, música ou apps.',
+    link: '/09-biblioteca/catalogo-ferramentas-google'
   }
 ]
 
-const explorePaths = [
+const recursosSecundarios = [
   {
-    title: 'IA local no computador',
-    badge: 'Opcional · Exige GPU/RAM',
-    desc: 'Para baixar e rodar Ollama, ComfyUI ou Whisper offline na sua máquina.',
-    link: '/ia-local/'
+    titulo: 'Planos e Simulador Google',
+    detalhe: 'Brasil · R$ 0 a API',
+    resumo: 'Compare Gratuito, Plus (R$ 24,99), Pro (R$ 96,99), Ultra e Gemini API.',
+    link: '/07-ai-studio-api-e-gemma/simulador-custos-google-planos-vs-api#simulador-de-custo'
   },
   {
-    title: 'Simulador de custos de API',
-    badge: 'Interativo · Em reais',
-    desc: 'Calcule quanto custa usar APIs sob demanda conforme quantos vídeos você produz.',
-    link: '/14-provedores-e-modelos-de-ia/agregadores-apis-e-chat-vs-api#simulador-de-custo'
+    titulo: 'Vídeos Google curados',
+    detalhe: 'Objetivo → Ferramenta',
+    resumo: 'Tutoriais selecionados de Flow, Gemini, NotebookLM, Vids e AI Studio.',
+    link: '/09-biblioteca/videos-google'
   },
   {
-    title: 'Vídeos de referência',
-    badge: 'Por ferramenta',
-    desc: 'Aulas gratuitas no YouTube em português e inglês organizadas por tema.',
-    link: '/07-ferramentas/videos-auditados'
+    titulo: 'Google Labs e Agentes',
+    detalhe: 'Opal · Pomelli · Antigravity',
+    resumo: 'Mini-apps sem código, campanhas, Firebase Studio, Jules e Gemma.',
+    link: '/08-labs-e-agentes/'
   },
   {
-    title: 'Índice completo e trilhas',
-    badge: 'Mapa do site',
-    desc: 'Filtre todos os guias entre nuvem, celular, fluxos mistos e IA local.',
+    titulo: 'Índice completo',
+    detalhe: '9 módulos · 5 trilhas',
+    resumo: 'Navegue por todas as páginas e busque por objetivo ou ferramenta.',
     link: '/indice'
   }
 ]
 </script>
 
 <template>
-  <div class="home-inicio">
+  <div class="hi-wrap">
     <header class="hi-hero">
-      <h1 class="hi-title">IA para Criadores</h1>
+      <h1 class="hi-title">Comunidade IA Google</h1>
       <p class="hi-lead">
-        Escolha o que você quer criar, abra uma ferramenta gratuita no navegador ou no celular e execute o primeiro passo hoje — sem placa de vídeo e sem cursos fechados.
+        Guias práticos e gratuitos para dominar todo o universo de IA do Google — <strong>Gemini</strong>, <strong>Google Flow</strong>, <strong>Veo</strong>, <strong>Whisk</strong>, <strong>Nano Banana</strong>, <strong>NotebookLM</strong>, <strong>Google Vids</strong>, <strong>YouTube IA</strong>, <strong>AI Studio</strong>, <strong>Gemma</strong> e <strong>Google Labs</strong>.
       </p>
     </header>
 
-    <section class="hi-section" aria-labelledby="hi-intent-heading">
-      <div class="hi-section-head">
-        <h2 id="hi-intent-heading">O que você quer criar?</h2>
-        <p>Comece por um projeto completo passo a passo (compare resultado, tempo de atividade e custo):</p>
-      </div>
+    <!-- 1. Ponto de partida: projetos completos no ecossistema Google -->
+    <section class="hi-section" aria-labelledby="hi-start-heading">
+      <h2 id="hi-start-heading" class="hi-h2">O que você quer criar com IA do Google?</h2>
+      <p class="hi-sub">Comece por um projeto completo passo a passo (compare resultado, tempo e custo):</p>
 
       <div class="hi-projects-grid">
         <a
-          v-for="item in projectPaths"
-          :key="item.id"
-          :href="withBase(item.link)"
+          v-for="p in projetosPrincipais"
+          :key="p.link"
+          :href="withBase(p.link)"
           class="hi-project-card"
         >
-          <span class="hi-tag">{{ item.badge }}</span>
-          <h3 class="hi-card-title">{{ item.title }}</h3>
+          <span class="hi-pill">{{ p.badge }}</span>
+          <strong class="hi-project-title">{{ p.titulo }}</strong>
           <dl class="hi-specs">
             <div>
               <dt>Resultado</dt>
-              <dd>{{ item.resultado }}</dd>
+              <dd>{{ p.resultado }}</dd>
             </div>
             <div>
               <dt>Tempo de trabalho</dt>
-              <dd>{{ item.tempo }}</dd>
+              <dd>{{ p.tempo }}</dd>
             </div>
             <div>
               <dt>Custo estimado</dt>
-              <dd>{{ item.custo }}</dd>
+              <dd>{{ p.custo }}</dd>
             </div>
           </dl>
-          <span class="hi-card-cta">{{ item.action }} →</span>
+          <span class="hi-cta">{{ p.cta }} →</span>
         </a>
       </div>
 
-      <p class="hi-distinction-note">
-        <strong>Dica rápida:</strong> no projeto de celular, <strong>45 segundos</strong> é a duração do vídeo pronto; a atividade inteira leva <strong>cerca de 45 minutos</strong>. Os dois caminhos funcionam sem instalar modelos de IA no computador.
+      <p class="hi-note-compare">
+        <strong>Tudo começa com uma conta Google gratuita (R$ 0):</strong> você pode testar Gemini, NotebookLM, Google Flow (créditos diários), YouTube Create e Google AI Studio direto no navegador ou no celular, sem instalar nada.
       </p>
     </section>
 
+    <!-- 2. Tarefas rápidas -->
     <section class="hi-section" aria-labelledby="hi-tasks-heading">
-      <div class="hi-section-head">
-        <h2 id="hi-tasks-heading">Ou resolva uma tarefa específica agora</h2>
-        <p>Atalhos diretos para uma etapa pronta em poucos minutos:</p>
-      </div>
+      <h2 id="hi-tasks-heading" class="hi-h2">Ou resolva uma tarefa específica agora</h2>
+      <p class="hi-sub">Atalhos diretos para abrir a ferramenta certa do Google em poucos minutos:</p>
 
       <div class="hi-tasks-grid">
         <a
-          v-for="task in quickTasks"
-          :key="task.link"
-          :href="withBase(task.link)"
+          v-for="t in tarefasRapidas"
+          :key="t.link"
+          :href="withBase(t.link)"
           class="hi-task-card"
         >
-          <span class="hi-task-meta">{{ task.meta }}</span>
-          <strong class="hi-task-title">{{ task.title }}</strong>
-          <span class="hi-task-desc">{{ task.desc }}</span>
+          <span class="hi-task-meta">{{ t.meta }}</span>
+          <strong class="hi-task-title">{{ t.titulo }}</strong>
+          <span class="hi-task-desc">{{ t.resumo }}</span>
         </a>
       </div>
     </section>
 
-    <section class="hi-section hi-secondary-wrap" aria-labelledby="hi-other-heading">
-      <h2 id="hi-other-heading" class="hi-sub-heading">Ferramentas, vídeos e IA no computador</h2>
+    <!-- 3. Planos, vídeos, Labs e índice -->
+    <section class="hi-section" aria-labelledby="hi-more-heading">
+      <h2 id="hi-more-heading" class="hi-h2">Planos, vídeos, Google Labs e mapa do site</h2>
       <div class="hi-secondary-grid">
         <a
-          v-for="item in explorePaths"
-          :key="item.link"
-          :href="withBase(item.link)"
+          v-for="r in recursosSecundarios"
+          :key="r.link"
+          :href="withBase(r.link)"
           class="hi-sec-card"
         >
-          <span class="hi-sec-badge">{{ item.badge }}</span>
-          <strong>{{ item.title }}</strong>
-          <span>{{ item.desc }}</span>
+          <span class="hi-sec-meta">{{ r.detalhe }}</span>
+          <strong>{{ r.titulo }}</strong>
+          <span class="hi-sec-desc">{{ r.resumo }}</span>
         </a>
       </div>
     </section>
 
-    <NovidadesRecentes :limite="3" />
+    <!-- 4. Novidades e estatísticas sincronizadas -->
+    <NovidadesRecentes :limite="3" :compacto="true" />
+    <StatsBar />
 
-    <section class="hi-section hi-about" aria-labelledby="hi-about-heading">
-      <h2 id="hi-about-heading" class="hi-sub-heading">Como esta base é mantida</h2>
-      <p class="hi-about-text">
-        Todo o conteúdo é gratuito, sem links de afiliado e atualizado em português. Você também encontra arquivos prontos na
-        <a :href="withBase('/07-ferramentas/central-de-blueprints')">Central de Blueprints</a>,
-        <a :href="withBase('/trilhas/')">7 trilhas guiadas</a> e
-        <a :href="withBase('/07-ferramentas/videos-auditados')">vídeos de referência organizados por tema</a>.
+    <!-- 5. Sobre a comunidade -->
+    <section class="hi-about" aria-labelledby="hi-about-heading">
+      <h2 id="hi-about-heading" class="hi-h2">Como mantemos esta base</h2>
+      <p>
+        A <strong>Comunidade IA Google</strong> é um projeto independente e aberto (licença CC BY-SA 4.0), sem paywall, sem cursos disfarçados e sem links de afiliado. Todos os números de guias, vídeos, templates e tarifas são calculados automaticamente a partir das fontes do repositório e revisados com foco nos limites reais do Brasil.
       </p>
+      <div class="hi-about-links">
+        <a :href="withBase('/01-ecossistema-e-planos/planos-e-limites-brasil')">Comparar planos Google no Brasil →</a>
+        <a :href="withBase('/trilhas/')">Ver as 5 trilhas guiadas →</a>
+        <a :href="withBase('/09-biblioteca/templates-e-blueprints')">Baixar templates e prompts →</a>
+      </div>
     </section>
   </div>
 </template>
 
 <style scoped>
-.home-inicio {
-  padding-top: 1rem;
+.hi-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2.5rem;
 }
 
 .hi-hero {
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.5rem;
 }
 
 .hi-title {
-  margin: 0 0 0.4rem;
-  font-size: clamp(1.65rem, 4.2vw, 2.35rem);
-  font-weight: 800;
+  margin: 0 0 0.5rem !important;
+  font-size: clamp(1.85rem, 4.2vw, 2.55rem);
   line-height: 1.15;
+  font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
 }
 
 .hi-lead {
   margin: 0;
-  max-width: 68ch;
-  font-size: clamp(0.95rem, 2vw, 1.08rem);
-  line-height: 1.5;
+  max-width: 72ch;
+  font-size: 1.02rem;
+  line-height: 1.55;
   color: var(--vp-c-text-2);
 }
 
 .hi-section {
-  margin-top: 1.35rem;
+  margin-top: 1.8rem;
 }
 
-.hi-section-head {
-  margin-bottom: 0.75rem;
-}
-
-.hi-section-head h2 {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+.hi-h2 {
+  margin: 0 0 0.3rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: 1.22rem;
   font-weight: 700;
-  line-height: 1.25;
   color: var(--vp-c-text-1);
 }
 
-.hi-section-head p {
-  margin: 0.2rem 0 0;
-  font-size: 0.9rem;
+.hi-sub {
+  margin: 0 0 0.9rem;
+  font-size: 0.92rem;
   color: var(--vp-c-text-2);
 }
 
 .hi-projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 0.95rem;
 }
 
 .hi-project-card {
   display: flex;
   flex-direction: column;
-  padding: 1.05rem 1.15rem;
-  border-radius: 12px;
+  gap: 0.65rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: 14px;
   background: var(--vp-c-bg-soft);
   border: 1.5px solid var(--vp-c-border);
   text-decoration: none !important;
-  color: inherit;
-  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  color: inherit !important;
+  transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
 .hi-project-card:hover {
   border-color: var(--vp-c-brand-1);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 }
 
-.hi-tag {
+.hi-pill {
   align-self: flex-start;
   font-size: 0.74rem;
   font-weight: 700;
-  padding: 0.16rem 0.55rem;
+  padding: 0.2rem 0.6rem;
   border-radius: 999px;
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
-  margin-bottom: 0.55rem;
 }
 
-.hi-card-title {
-  margin: 0 0 0.65rem;
+.hi-project-title {
   font-size: 1.08rem;
-  font-weight: 700;
   line-height: 1.3;
   color: var(--vp-c-text-1);
 }
 
 .hi-specs {
-  margin: 0 0 0.85rem;
+  margin: 0;
   display: grid;
-  gap: 0.35rem;
-  flex: 1;
+  gap: 0.4rem;
 }
 
 .hi-specs > div {
   display: grid;
-  grid-template-columns: 126px 1fr;
-  gap: 0.4rem;
-  font-size: 0.86rem;
-  line-height: 1.4;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: baseline;
+  font-size: 0.87rem;
+  line-height: 1.42;
 }
 
 .hi-specs dt {
@@ -295,173 +310,176 @@ const explorePaths = [
   color: var(--vp-c-text-1);
 }
 
-.hi-card-cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
+.hi-cta {
+  margin-top: auto;
+  padding-top: 0.4rem;
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--vp-c-brand-1);
 }
 
-.hi-distinction-note {
-  margin: 0.65rem 0 0;
-  padding: 0.55rem 0.8rem;
-  border-radius: 8px;
+.hi-note-compare {
+  margin: 0.85rem 0 0;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
   background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
-  font-size: 0.84rem;
-  line-height: 1.45;
+  border: 1px solid var(--vp-c-border);
+  font-size: 0.85rem;
+  line-height: 1.48;
   color: var(--vp-c-text-2);
 }
 
 .hi-tasks-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.7rem;
+  gap: 0.75rem;
 }
 
 .hi-task-card {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 0.85rem 0.95rem;
-  border-radius: 10px;
+  padding: 0.9rem 0.95rem;
+  border-radius: 12px;
   background: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-border);
   text-decoration: none !important;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+  color: inherit !important;
+  min-height: 44px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
 .hi-task-card:hover {
   border-color: var(--vp-c-brand-1);
-  background: var(--vp-c-bg-elv);
+  transform: translateY(-2px);
 }
 
-.hi-task-meta {
-  font-size: 0.72rem;
+.hi-task-meta,
+.hi-sec-meta {
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--vp-c-brand-1);
 }
 
 .hi-task-title {
   font-size: 0.95rem;
-  font-weight: 700;
   line-height: 1.3;
   color: var(--vp-c-text-1);
 }
 
-.hi-task-desc {
+.hi-task-desc,
+.hi-sec-desc {
   font-size: 0.82rem;
-  line-height: 1.4;
+  line-height: 1.42;
   color: var(--vp-c-text-2);
-}
-
-.hi-secondary-wrap {
-  margin-top: 1.65rem;
-}
-
-.hi-sub-heading {
-  margin: 0 0 0.7rem;
-  padding: 0;
-  border: 0;
-  font-size: 1.12rem;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
 }
 
 .hi-secondary-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.7rem;
+  gap: 0.75rem;
+  margin-top: 0.7rem;
 }
 
 .hi-sec-card {
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
+  gap: 0.22rem;
   padding: 0.85rem 0.95rem;
   border-radius: 10px;
   background: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-border);
   text-decoration: none !important;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  color: inherit !important;
+  transition: border-color 0.18s ease;
 }
 
 .hi-sec-card:hover {
   border-color: var(--vp-c-brand-1);
-  background: var(--vp-c-bg-elv);
-}
-
-.hi-sec-badge {
-  font-size: 0.71rem;
-  font-weight: 700;
-  color: var(--vp-c-text-2);
 }
 
 .hi-sec-card strong {
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   color: var(--vp-c-text-1);
-}
-
-.hi-sec-card span:last-child {
-  font-size: 0.82rem;
-  line-height: 1.4;
-  color: var(--vp-c-text-2);
 }
 
 .hi-about {
   margin-top: 2rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--vp-c-divider);
+  padding: 1.15rem 1.25rem;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
 }
 
-.hi-about-text {
-  margin: 0;
-  font-size: 0.92rem;
+.hi-about p {
+  margin: 0.4rem 0 0.8rem;
+  font-size: 0.9rem;
   line-height: 1.55;
   color: var(--vp-c-text-2);
-  max-width: 72ch;
 }
 
-@media (max-width: 960px) {
+.hi-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.hi-about-links a {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+
+.hi-about-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .hi-projects-grid {
+    grid-template-columns: 1fr;
+  }
+
   .hi-tasks-grid,
   .hi-secondary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
-  .home-inicio {
-    padding-top: 0.45rem;
+@media (max-width: 560px) {
+  .hi-wrap {
+    padding: 1rem 0.95rem 2rem;
   }
 
   .hi-hero {
-    margin-bottom: 0.85rem;
+    margin-bottom: 1.1rem;
   }
 
-  .hi-projects-grid {
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
+  .hi-lead {
+    font-size: 0.94rem;
+  }
+
+  .hi-section {
+    margin-top: 1.35rem;
   }
 
   .hi-project-card {
-    padding: 0.85rem 0.95rem;
+    padding: 0.95rem;
+    gap: 0.5rem;
   }
 
   .hi-specs > div {
-    grid-template-columns: 108px 1fr;
-    font-size: 0.82rem;
+    grid-template-columns: 98px minmax(0, 1fr);
+    font-size: 0.83rem;
   }
 
-  /* Composição compacta 2x2 no celular para ver as tarefas rápidas sem longa pilha vertical */
   .hi-tasks-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.55rem;
   }
 
   .hi-task-card {
-    padding: 0.72rem 0.78rem;
+    padding: 0.72rem 0.75rem;
   }
 
   .hi-task-desc {
@@ -469,12 +487,8 @@ const explorePaths = [
   }
 
   .hi-secondary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 0.55rem;
-  }
-
-  .hi-sec-card {
-    padding: 0.75rem 0.8rem;
   }
 }
 </style>

@@ -7,10 +7,18 @@ import {
   resumirBancoVideos
 } from '../../../scripts/lib/curadoria-youtube.mjs'
 
-export interface TopicoVideosCatalog {
+export interface EtapaVideosCatalog {
   id: string
   titulo: string
-  tituloCurto: string
+  descricao: string
+}
+
+export interface ObjetivoVideosCatalog {
+  id: string
+  etapa: string
+  objetivo: string
+  ferramenta: string
+  titulo: string
   videoIds: string[]
 }
 
@@ -25,27 +33,35 @@ export interface VideosCatalogData {
     reprovados: number
     comTestePratico: number
   }
-  topicos: TopicoVideosCatalog[]
+  etapas: EtapaVideosCatalog[]
+  objetivos: ObjetivoVideosCatalog[]
 }
 
 declare const data: VideosCatalogData
 export { data }
 
-function shortenTema(tema: string): string {
-  const clean = tema
-    .replace(/^\d+\.\s*/, '')
-    .replace(/^Fundamentos:\s*Como LLMs funcionam e Engenharia de Prompt$/i, 'Fundamentos: LLMs e Prompts')
-    .replace(/^Ferramenta\s*\([^)]+\):\s*/i, '')
-    .replace(/^Ferramentas?:\s*/i, '')
-    .replace(/^Ferramenta & Processo:\s*/i, '')
-    .replace(/^Processo\s*\([^)]+\):\s*/i, '')
-    .replace(/^Processo & APIs:\s*/i, '')
-    .replace(/^Processo:\s*/i, '')
-    .replace(/^Políticas Oficiais:\s*/i, '')
-    .replace(/^IA Local\s*\([^)]+\):\s*/i, 'IA Local: ')
-    .trim()
-  return clean.length > 42 ? `${clean.slice(0, 41).trim()}…` : clean
-}
+const DEFAULT_ETAPAS: EtapaVideosCatalog[] = [
+  {
+    id: 'gemini-pesquisa',
+    titulo: 'Gemini e NotebookLM',
+    descricao: 'Gems, Canvas, Deep Research, Gemini Live, Google Workspace e pesquisa com NotebookLM.'
+  },
+  {
+    id: 'flow-imagem-audio',
+    titulo: 'Flow, Imagem e Voz',
+    descricao: 'Vídeos no Google Flow/Veo, consistência com Whisk, imagens no Nano Banana, narração no AI Studio e música no Lyria.'
+  },
+  {
+    id: 'vids-youtube',
+    titulo: 'Vids e YouTube IA',
+    descricao: 'Google Vids, YouTube Create no celular, Ask Studio, Teste A/B e políticas oficiais de monetização.'
+  },
+  {
+    id: 'studio-labs-agentes',
+    titulo: 'AI Studio, Labs e Agentes',
+    descricao: 'Google AI Studio, Gemini API, Gemma aberto, Opal, Pomelli, Stitch, Firebase Studio, Jules e Antigravity.'
+  }
+]
 
 export default {
   watch: ['../../sources/videos-auditados.json', '../../sources/youtube-buscas.json'],
@@ -55,6 +71,8 @@ export default {
     const db = JSON.parse(readFileSync(dbPath, 'utf8'))
     const buscasCfg = existsSync(buscasPath) ? JSON.parse(readFileSync(buscasPath, 'utf8')) : { buscas: [] }
     const grupos = buscasCfg.buscas || []
+    const etapas: EtapaVideosCatalog[] =
+      Array.isArray(buscasCfg.etapas) && buscasCfg.etapas.length > 0 ? buscasCfg.etapas : DEFAULT_ETAPAS
     const refDate = db.meta?.atualizado_em || new Date().toISOString().slice(0, 10)
 
     const resumo = resumirBancoVideos(db, refDate)
@@ -68,7 +86,10 @@ export default {
       const offA = isOfficialOrEducationalChannel(a.canal) ? 1 : 0
       const offB = isOfficialOrEducationalChannel(b.canal) ? 1 : 0
       if (offB !== offA) return offB - offA
-      return String(b.data_publicacao || '').localeCompare(String(a.data_publicacao || '')) || String(a.titulo || '').localeCompare(String(b.titulo || ''))
+      return (
+        String(b.data_publicacao || '').localeCompare(String(a.data_publicacao || '')) ||
+        String(a.titulo || '').localeCompare(String(b.titulo || ''))
+      )
     }
 
     const porTopico = new Map<string, Array<Record<string, any>>>(
@@ -79,17 +100,21 @@ export default {
       if (tId && porTopico.has(tId)) porTopico.get(tId)!.push(v)
     }
 
-    const topicos: TopicoVideosCatalog[] = grupos.map((g: { topico?: string; secao: string; tema: string }) => {
-      const id = g.topico || g.secao
-      const list = (porTopico.get(id) || []).sort(sortRef)
-      return {
-        id,
-        titulo: g.tema,
-        tituloCurto: shortenTema(g.tema),
-        videoIds: list.map((v) => v.videoId)
+    const objetivos: ObjetivoVideosCatalog[] = grupos.map(
+      (g: { topico?: string; secao: string; etapa?: string; objetivo?: string; ferramenta?: string; tema: string }) => {
+        const id = g.topico || g.secao
+        const list = (porTopico.get(id) || []).sort(sortRef)
+        return {
+          id,
+          etapa: g.etapa || etapas[0].id,
+          objetivo: g.objetivo || g.tema,
+          ferramenta: g.ferramenta || '',
+          titulo: g.tema,
+          videoIds: list.map((v) => v.videoId)
+        }
       }
-    })
+    )
 
-    return { resumo, topicos }
+    return { resumo, etapas, objetivos }
   }
 }

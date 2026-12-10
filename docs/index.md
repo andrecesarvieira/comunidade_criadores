@@ -1,9 +1,8 @@
 ---
 layout: home
-title: IA para Criadores — Crie conteúdo com serviços de IA online
-description: "Guias práticos e gratuitos para criar vídeos, roteiros e artes usando serviços de IA no navegador ou celular, além de área dedicada para IA local no computador."
+title: Comunidade IA Google — Guias Práticos de Gemini, Google Flow, NotebookLM e AI Studio
+description: "Base de conhecimento aberta e gratuita dedicada ao ecossistema de IA do Google: Gemini, Google Flow, Veo, Whisk, Nano Banana, NotebookLM, Google Vids, YouTube IA, AI Studio, Gemma e Google Labs."
+ultima_revisao: 2026-12-10
 ---
 
 <HomeInicio />
-
-<StatsBar />
