@@ -60,49 +60,49 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
   <section class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 shadow-xs">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
       <div class="space-y-3 max-w-2xl">
-        <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/50 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+        <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/50 px-3 py-1 text-apoio font-semibold text-emerald-800 dark:text-emerald-300">
           <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
           <span>100% Gratuito · Sem cadastro</span>
           <span class="opacity-40">•</span>
-          <span>4 Trilhas · {totalLessons} Passos Práticos</span>
+          <span>4 Trilhas · {totalLessons} Passos</span>
         </div>
 
-        <h1 class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+        <h1 class="text-titulo font-extrabold tracking-tight text-slate-900 dark:text-white">
           Aprenda IA do Google no passo a passo — sem complicação
         </h1>
 
-        <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed">
+        <p class="text-corpo text-slate-600 dark:text-slate-400">
           Não sabe por onde começar? Siga a ordem abaixo: cada aula diz exatamente <strong class="text-slate-900 dark:text-white">o que fazer agora</strong>, <strong class="text-slate-900 dark:text-white">como fazer</strong> e qual botão clicar — salvando seu avanço automaticamente neste navegador.
         </p>
 
         <!-- Visual 3-step micro-guide -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-apoio">
           <div class="flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 px-3 py-2">
-            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">1</span>
-            <span class="text-slate-700 dark:text-slate-300 font-medium">Escolha uma trilha abaixo</span>
+            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-apoio font-bold text-white">1</span>
+            <span class="text-slate-700 dark:text-slate-300 font-medium">Escolha uma trilha</span>
           </div>
           <div class="flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 px-3 py-2">
-            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">2</span>
-            <span class="text-slate-700 dark:text-slate-300 font-medium">Marque os passos feitos</span>
+            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-apoio font-bold text-white">2</span>
+            <span class="text-slate-700 dark:text-slate-300 font-medium">Marque os passos</span>
           </div>
           <div class="flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 px-3 py-2">
-            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">3</span>
-            <span class="text-slate-700 dark:text-slate-300 font-medium">Avance para a próxima aula</span>
+            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-apoio font-bold text-white">3</span>
+            <span class="text-slate-700 dark:text-slate-300 font-medium">Vá ao próximo passo</span>
           </div>
         </div>
       </div>
 
       <!-- Right Progress & Primary CTA Box -->
       <div class="w-full lg:w-80 rounded-2xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/40 dark:bg-slate-950/70 p-4 space-y-3 shrink-0">
-        <div class="flex items-center justify-between text-xs font-semibold">
+        <div class="flex items-center justify-between text-apoio font-semibold">
           <span class="uppercase tracking-wider text-blue-700 dark:text-blue-400">Seu progresso</span>
-          <span id="ac-progress-pct" class="rounded-full bg-blue-600 px-2 py-0.5 text-[11px] font-bold text-white">0%</span>
+          <span id="ac-progress-pct" class="rounded-full bg-blue-600 px-2.5 py-0.5 text-apoio font-bold text-white">0%</span>
         </div>
         <div class="space-y-1.5">
           <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
             <div id="ac-progress-bar" class="h-full rounded-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
           </div>
-          <div id="ac-progress-text" class="text-xs font-medium text-slate-600 dark:text-slate-400">
+          <div id="ac-progress-text" class="text-apoio font-medium text-slate-600 dark:text-slate-400">
             0 de {totalLessons} aulas concluídas
           </div>
         </div>
@@ -110,14 +110,14 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
           <button
             id="ac-continue-btn"
             type="button"
-            class="flex-1 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs transition cursor-pointer"
+            class="flex-1 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-apoio font-bold text-white shadow-xs transition cursor-pointer"
           >
-            Começar pelo Passo 1 (Grátis) →
+            Começar Passo 1 →
           </button>
           <button
             id="ac-reset-btn"
             type="button"
-            class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-2.5 text-xs font-medium text-slate-500 hover:text-red-600 dark:hover:text-red-400 transition cursor-pointer"
+            class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2.5 text-apoio font-medium text-slate-500 hover:text-red-600 dark:hover:text-red-400 transition cursor-pointer"
             title="Zerar progresso salvo neste navegador"
           >
             Zerar
@@ -129,11 +129,11 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
 
   <!-- 2. Track Selector: Compact 2x2 on mobile, 4 columns on desktop -->
   <section class="space-y-2.5" aria-label="Escolha uma trilha">
-    <div class="flex items-center justify-between gap-2 px-1">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-        Por onde começo? Escolha uma das 4 trilhas em ordem:
+    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+      <h2 class="text-apoio font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        Por onde começo? Escolha uma das 4 trilhas:
       </h2>
-      <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400">Recomendado começar pela Trilha 1</span>
+      <span class="hidden sm:inline text-apoio text-slate-500 dark:text-slate-400">Recomendado começar pela Trilha 1</span>
     </div>
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
@@ -159,25 +159,25 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
                       ? 'bg-red-50 text-red-600 dark:bg-red-950/70 dark:text-red-400'
                       : 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400'
               }`} set:html={track.iconSvg} />
-              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{track.duration}</span>
+              <span class="text-apoio font-semibold text-slate-500 dark:text-slate-400">{track.duration}</span>
             </div>
 
             <div class="space-y-0.5">
-              <div class="text-[11px] font-bold uppercase tracking-wide text-blue-700 dark:text-blue-400">
+              <div class="text-apoio font-bold uppercase tracking-wide text-blue-700 dark:text-blue-400">
                 Trilha {track.number}
               </div>
-              <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">
+              <div class="text-corpo font-bold text-slate-900 dark:text-white leading-snug">
                 <span class="sm:hidden">{track.shortTitle}</span>
                 <span class="hidden sm:inline">{track.title.replace(/^Trilha \d+:\s*/, '')}</span>
               </div>
-              <div class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">{track.cost}</div>
+              <div class="text-apoio font-semibold text-emerald-700 dark:text-emerald-400">{track.cost}</div>
             </div>
           </div>
 
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+            <div class="flex items-center justify-between gap-1 text-apoio font-semibold text-slate-600 dark:text-slate-400">
               <span data-track-count={track.id}>0/{track.lessons.length}</span>
-              <span data-track-status={track.id} class="text-[10px] font-bold uppercase tracking-wide">Começar</span>
+              <span data-track-status={track.id} class="text-apoio font-bold">Iniciar</span>
             </div>
             <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
               <div data-track-bar={track.id} class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
@@ -206,7 +206,7 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
   <!-- 4. Clear Quick Links Strip -->
   {showFooterStrip && (
     <section class="pt-2 space-y-3" aria-label="Atalhos úteis">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">
+      <h2 class="text-apoio font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">
         Precisa ir direto para uma ferramenta, prompt ou vídeo?
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
@@ -218,11 +218,11 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           </span>
           <div class="space-y-0.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Qual app abrir e quanto custa</span>
-            <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
-              Ferramentas &amp; Custos Brasil →
+            <span class="text-apoio font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Custos Brasil</span>
+            <div class="text-corpo font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+              Ferramentas &amp; Custos →
             </div>
-            <p class="text-xs text-slate-600 dark:text-slate-400">Veja o que é R$ 0, compare planos e confira as regras do YouTube.</p>
+            <p class="text-apoio text-slate-600 dark:text-slate-400">Veja o que é R$ 0, compare planos e confira as regras do YouTube.</p>
           </div>
         </a>
 
@@ -234,11 +234,11 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           </span>
           <div class="space-y-0.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Copiar e usar na hora</span>
-            <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
-              Biblioteca ({stats.videosDisponiveis} vídeos · {stats.totalPrompts} prompts) →
+            <span class="text-apoio font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Copiar na hora</span>
+            <div class="text-corpo font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+              Biblioteca ({stats.videosDisponiveis} vídeos) →
             </div>
-            <p class="text-xs text-slate-600 dark:text-slate-400">Vídeos com prévia, prompts prontos, templates e glossário simples.</p>
+            <p class="text-apoio text-slate-600 dark:text-slate-400">Vídeos com prévia, prompts prontos, templates e glossário simples.</p>
           </div>
         </a>
 
@@ -250,11 +250,11 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </span>
           <div class="space-y-0.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Atualizado em {novidades.atualizadoEmPtBr}</span>
-            <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
-              Últimas novidades Google IA →
+            <span class="text-apoio font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">{novidades.atualizadoEmPtBr}</span>
+            <div class="text-corpo font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+              Últimas novidades →
             </div>
-            <p class="text-xs text-slate-600 dark:text-slate-400">Acompanhe novas aulas, preços no Brasil e lançamentos oficiais.</p>
+            <p class="text-apoio text-slate-600 dark:text-slate-400">Acompanhe novas aulas, preços no Brasil e lançamentos oficiais.</p>
           </div>
         </a>
       </div>
@@ -324,17 +324,17 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
         const cEl = document.querySelector(`[data-track-count="${t.id}"]`)
         const sEl = document.querySelector(`[data-track-status="${t.id}"]`)
         const bEl = document.querySelector(`[data-track-bar="${t.id}"]`)
-        if (cEl) cEl.textContent = `${td}/${t.lessons.length} aulas`
+        if (cEl) cEl.textContent = `${td}/${t.lessons.length}`
         if (sEl) {
           if (td === t.lessons.length) {
-            sEl.textContent = 'Concluída ✓'
-            sEl.className = 'text-[10px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400'
+            sEl.textContent = 'Feita ✓'
+            sEl.className = 'text-apoio font-bold text-emerald-700 dark:text-emerald-400'
           } else if (td > 0) {
             sEl.textContent = `${pct}%`
-            sEl.className = 'text-[10px] font-bold uppercase tracking-wide text-blue-700 dark:text-blue-400'
+            sEl.className = 'text-apoio font-bold text-blue-700 dark:text-blue-400'
           } else {
-            sEl.textContent = 'Começar'
-            sEl.className = 'text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400'
+            sEl.textContent = 'Iniciar'
+            sEl.className = 'text-apoio font-bold text-slate-500 dark:text-slate-400'
           }
         }
         if (bEl) bEl.style.width = `${pct}%`
@@ -349,12 +349,12 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
       if (barEl) barEl.style.width = `${globalPct}%`
 
       if (continueBtn) {
-        if (totalDone === 0) continueBtn.textContent = 'Começar pelo Passo 1 (Grátis) →'
-        else if (totalDone === totalLessons) continueBtn.textContent = 'Tudo concluído ✓ (Revisar)'
+        if (totalDone === 0) continueBtn.textContent = 'Começar Passo 1 →'
+        else if (totalDone === totalLessons) continueBtn.textContent = 'Tudo concluído ✓'
         else {
           const nextPending = flatLessons.find((x) => !doneMap[x.lessonId])
           continueBtn.textContent = nextPending
-            ? `Continuar: Trilha ${nextPending.trackNumber} · Passo ${nextPending.lessonNumber} →`
+            ? `Continuar: T${nextPending.trackNumber} · Passo ${nextPending.lessonNumber} →`
             : 'Continuar próxima aula →'
         }
       }
@@ -376,13 +376,13 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
 
       if (summaryEl) {
         summaryEl.innerHTML = `
-          <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+          <div class="inline-flex items-center gap-1.5 text-apoio font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
             <span>Trilha ${track.number}</span>
             <span>·</span>
             <span>${esc(track.badge)}</span>
           </div>
-          <h2 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${esc(track.title.replace(/^Trilha \d+:\s*/, ''))}</h2>
-          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"><strong class="text-slate-800 dark:text-slate-200">Resultado:</strong> ${esc(track.outcome)}</p>
+          <h2 class="text-corpo font-bold text-slate-900 dark:text-white">${esc(track.title.replace(/^Trilha \d+:\s*/, ''))}</h2>
+          <p class="text-apoio text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Resultado:</strong> ${esc(track.outcome)}</p>
         `
       }
 
@@ -401,7 +401,7 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
                     : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60'
                 }"
               >
-                <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-apoio font-bold ${
                   lDone
                     ? 'bg-emerald-600 text-white'
                     : lActive
@@ -412,12 +412,12 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
                 </span>
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-bold uppercase tracking-wider ${
+                    <span class="text-apoio font-bold ${
                       lActive ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'
                     }">${lActive ? 'Você está aqui' : `Passo ${l.number}`}</span>
-                    <span class="text-[11px] text-slate-500 dark:text-slate-400">${esc(l.duration)}</span>
+                    <span class="text-apoio text-slate-500 dark:text-slate-400">${esc(l.duration)}</span>
                   </div>
-                  <div class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white leading-snug mt-0.5">${esc(l.title)}</div>
+                  <div class="text-corpo font-semibold text-slate-900 dark:text-white mt-0.5">${esc(l.title)}</div>
                 </div>
               </button>
             `
@@ -446,7 +446,7 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
         viewEl.innerHTML = `
           <!-- Visual Stepper Bar (Passo 1 -> 2 -> 3 -> 4) -->
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
-            <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar" role="navigation" aria-label="Passos da trilha atual">
+            <div class="flex flex-wrap items-center gap-1.5" role="navigation" aria-label="Passos da trilha atual">
               ${track.lessons
                 .map((l, idx) => {
                   const lDone = Boolean(doneMap[l.id])
@@ -455,7 +455,7 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
                     <button
                       type="button"
                       data-stepper-btn="${l.id}"
-                      class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold border transition cursor-pointer shrink-0 ${
+                      class="inline-flex items-center gap-1 rounded-full px-3 py-1 text-apoio font-bold border transition cursor-pointer shrink-0 ${
                         lActive
                           ? 'border-blue-600 bg-blue-600 text-white shadow-xs'
                           : lDone
@@ -466,13 +466,13 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
                       <span>${lDone && !lActive ? '✓' : l.number}</span>
                       <span class="${lActive ? 'inline' : 'hidden sm:inline'}">Passo ${l.number}</span>
                     </button>
-                    ${idx < track.lessons.length - 1 ? '<span class="text-slate-300 dark:text-slate-700 text-xs select-none">→</span>' : ''}
+                    ${idx < track.lessons.length - 1 ? '<span class="text-slate-300 dark:text-slate-700 text-apoio select-none">→</span>' : ''}
                   `
                 })
                 .join('')}
             </div>
 
-            <span class="rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
+            <span class="rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-3 py-0.5 text-apoio font-bold text-emerald-800 dark:text-emerald-300">
               ${esc(lesson.costTag)}
             </span>
           </div>
@@ -480,30 +480,30 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
           <!-- CARD 1: "O QUE FAÇO AGORA?" -->
           <div class="rounded-2xl border border-blue-200/80 dark:border-blue-900/70 bg-blue-50/40 dark:bg-blue-950/20 p-4 sm:p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+              <span class="inline-flex items-center gap-1.5 text-apoio font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-400">
                 <span class="inline-flex h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
-                O que faço agora? · Trilha ${track.number}, Passo ${lesson.number} de ${track.lessons.length}
+                O que faço agora? · Passo ${lesson.number} de ${track.lessons.length}
               </span>
-              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">⏱ ${esc(lesson.duration)} · ${esc(lesson.tool)}</span>
+              <span class="text-apoio font-semibold text-slate-500 dark:text-slate-400">⏱ ${esc(lesson.duration)} · ${esc(lesson.tool)}</span>
             </div>
 
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">${esc(lesson.title)}</h2>
-            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${esc(lesson.summary)}</p>
+            <h2 class="text-titulo font-bold text-slate-900 dark:text-white">${esc(lesson.title)}</h2>
+            <p class="text-corpo text-slate-700 dark:text-slate-300">${esc(lesson.summary)}</p>
 
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
               <a
                 href="${esc(lesson.toolUrl)}"
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-xs transition"
+                class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-corpo font-bold text-white shadow-xs transition"
               >
                 ${esc(lesson.toolActionLabel)} ↗
               </a>
               <a
                 href="${esc(lesson.guideHref)}"
-                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500 transition"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-apoio font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500 transition"
               >
-                Abrir guia em tela cheia ↗
+                Abrir guia completo ↗
               </a>
             </div>
           </div>
@@ -512,12 +512,12 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+                <h3 class="text-corpo font-bold text-slate-900 dark:text-white">
                   Como faço? (Siga e marque cada passo)
                 </h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Clique em cada item conforme concluir na prática.</p>
+                <p class="text-apoio text-slate-500 dark:text-slate-400 mt-0.5">Clique em cada item conforme concluir na prática.</p>
               </div>
-              <span id="ac-step-counter" class="rounded-full px-2.5 py-0.5 text-xs font-bold ${
+              <span id="ac-step-counter" class="rounded-full px-3 py-0.5 text-apoio font-bold ${
                 allStepsChecked
                   ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
@@ -536,20 +536,20 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
                       type="button"
                       data-step-check="${key}"
                       aria-pressed="${checked}"
-                      class="w-full text-left flex items-start gap-3 rounded-2xl border px-3.5 py-3 text-sm transition cursor-pointer ${
+                      class="w-full text-left flex items-start gap-3 rounded-2xl border px-3.5 py-3 text-corpo transition cursor-pointer ${
                         checked
                           ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30 text-slate-600 dark:text-slate-300'
                           : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 text-slate-800 dark:text-slate-100 hover:border-blue-400'
                       }"
                     >
-                      <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-xs font-bold transition ${
+                      <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-apoio font-bold transition ${
                         checked
                           ? 'border-emerald-600 bg-emerald-600 text-white'
                           : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400'
                       }">
                         ${checked ? '✓' : idx + 1}
                       </span>
-                      <span class="${checked ? 'line-through decoration-emerald-600/50' : ''} leading-snug">${esc(c)}</span>
+                      <span class="${checked ? 'line-through decoration-emerald-600/50' : ''}">${esc(c)}</span>
                     </button>
                   `
                 })
@@ -558,7 +558,7 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
 
             ${
               allStepsChecked && !isDone
-                ? `<div class="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 px-3.5 py-2.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+                ? `<div class="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 px-3.5 py-2.5 text-apoio font-semibold text-emerald-800 dark:text-emerald-300">
                     ✓ Excelente! Você completou os passos desta aula. Clique em "Concluir e ir para o próximo passo" abaixo.
                   </div>`
                 : ''
@@ -570,10 +570,10 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
             lesson.videos && lesson.videos.length > 0
               ? `<div class="space-y-2.5">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+                    <h3 class="text-corpo font-bold text-slate-900 dark:text-white">
                       Prefere ver na tela? (Vídeo selecionado)
                     </h3>
-                    <span class="text-[11px] text-slate-500 dark:text-slate-400">Em vídeos EN, ative Legendas → Português no YouTube</span>
+                    <span class="text-apoio text-slate-500 dark:text-slate-400">Em vídeos EN, ative Legendas → Português</span>
                   </div>
                   <div class="grid grid-cols-1 ${lesson.videos.length > 1 ? 'sm:grid-cols-2' : ''} gap-3">
                     ${lesson.videos
@@ -585,16 +585,16 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
                             <div class="relative aspect-video bg-slate-900 overflow-hidden">
                               <img src="${thumbUrl}" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover group-hover:scale-105 transition duration-300 opacity-95" />
                               <span class="absolute inset-0 flex items-center justify-center bg-slate-950/25 group-hover:bg-slate-950/10 transition">
-                                <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-red-600 text-white shadow-md group-hover:scale-110 transition">
+                                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-red-600 text-white shadow-md group-hover:scale-110 transition">
                                   <svg class="h-5 w-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                                 </span>
                               </span>
-                              <span class="absolute top-2 left-2 rounded-full bg-slate-950/80 px-2 py-0.5 text-[10px] font-bold text-white">${esc(v.idiomaBadge)}</span>
-                              <span class="absolute bottom-2 right-2 rounded-md bg-slate-950/85 px-1.5 py-0.5 text-[11px] font-bold text-white">~${v.duracaoMin} min</span>
+                              <span class="absolute top-2 left-2 rounded-full bg-slate-950/80 px-2.5 py-0.5 text-apoio font-bold text-white">${esc(v.idiomaBadge)}</span>
+                              <span class="absolute bottom-2 right-2 rounded-md bg-slate-950/85 px-2 py-0.5 text-apoio font-bold text-white">~${v.duracaoMin} min</span>
                             </div>
                             <div class="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
-                              <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 leading-snug line-clamp-2">${esc(v.titulo)} ↗</div>
-                              <div class="flex flex-wrap items-center justify-between gap-1 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                              <div class="text-corpo font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 line-clamp-2">${esc(v.titulo)} ↗</div>
+                              <div class="flex flex-wrap items-center justify-between gap-1 pt-1 text-apoio text-slate-500 dark:text-slate-400">
                                 <span>${esc(v.canal)} · ${esc(v.partePublicacao)}</span>
                                 <span class="font-semibold text-emerald-700 dark:text-emerald-400">${simpleBadge}</span>
                               </div>
@@ -607,12 +607,12 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
               : ''
           }
 
-          <!-- PROMINENT STEP-BY-STEP FOOTER BAR (ABOVE THE COLLAPSED DEEP GUIDE!) -->
+          <!-- PROMINENT STEP-BY-STEP FOOTER BAR -->
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
               ${
                 prevPair
-                  ? `<button type="button" id="ac-prev-lesson" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer">
+                  ? `<button type="button" id="ac-prev-lesson" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 px-3.5 py-2 text-apoio font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer">
                       ← Anterior
                     </button>`
                   : ''
@@ -620,7 +620,7 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
               <button
                 type="button"
                 id="ac-toggle-done"
-                class="rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                class="rounded-xl px-3.5 py-2 text-apoio font-semibold transition cursor-pointer ${
                   isDone
                     ? 'bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
                     : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-emerald-500'
@@ -632,34 +632,34 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
 
             ${
               nextPair
-                ? `<button type="button" id="ac-next-lesson" class="w-full sm:w-auto rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs transition cursor-pointer">
+                ? `<button type="button" id="ac-next-lesson" class="w-full sm:w-auto rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-corpo font-bold text-white shadow-xs transition cursor-pointer">
                     ${
                       nextPair.trackId === track.id
                         ? `Concluir e ir para o Passo ${nextPair.lessonNumber} →`
                         : `Concluir e iniciar Trilha ${nextPair.trackNumber} →`
                     }
                   </button>`
-                : `<span class="rounded-xl bg-emerald-100 dark:bg-emerald-950/70 px-3.5 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                : `<span class="rounded-xl bg-emerald-100 dark:bg-emerald-950/70 px-3.5 py-2 text-apoio font-bold text-emerald-800 dark:text-emerald-300">
                     ✓ Último passo da Academia!
                   </span>`
             }
           </div>
 
-          <!-- COLLAPSED BY DEFAULT: DEEP GUIDE (keeps Home compact, fast, scannable!) -->
+          <!-- COLLAPSED BY DEFAULT: DEEP GUIDE -->
           ${
             lesson.guideHtml
               ? `<details id="ac-full-guide-details" class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40 overflow-hidden">
-                  <summary class="flex cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-sm font-bold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-900/70 select-none hover:bg-blue-50/60 dark:hover:bg-slate-800/70 transition list-none">
+                  <summary class="flex cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-corpo font-bold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-900/70 select-none hover:bg-blue-50/60 dark:hover:bg-slate-800/70 transition list-none">
                     <div class="flex items-center gap-2.5">
-                      <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400">
+                      <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                       </span>
                       <div>
-                        <span class="block text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Ler explicação completa desta aula</span>
-                        <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400">${lesson.readingMinutes} min de leitura · tabelas, exemplos e detalhes</span>
+                        <span class="block text-corpo font-bold text-slate-900 dark:text-white">Ler explicação completa desta aula</span>
+                        <span class="block text-apoio font-medium text-slate-500 dark:text-slate-400">${lesson.readingMinutes} min de leitura · tabelas, exemplos e detalhes</span>
                       </div>
                     </div>
-                    <span class="shrink-0 rounded-lg border border-blue-200 dark:border-blue-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs font-semibold text-blue-700 dark:text-blue-400">
+                    <span class="shrink-0 rounded-lg border border-blue-200 dark:border-blue-800 bg-white dark:bg-slate-900 px-3 py-1 text-apoio font-semibold text-blue-700 dark:text-blue-400">
                       Abrir guia ▾
                     </span>
                   </summary>
@@ -671,7 +671,6 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
           }
         `
 
-        // Stepper buttons
         viewEl.querySelectorAll('[data-stepper-btn]').forEach((btn) => {
           btn.addEventListener('click', () => {
             activeLessonId = btn.getAttribute('data-stepper-btn')
@@ -679,7 +678,6 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
           })
         })
 
-        // Interactive checklist checkboxes
         viewEl.querySelectorAll('[data-step-check]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const key = btn.getAttribute('data-step-check')
@@ -689,7 +687,6 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
           })
         })
 
-        // Prev / Done / Next
         document.getElementById('ac-prev-lesson')?.addEventListener('click', () => {
           if (prevPair) {
             activeTrackId = prevPair.trackId
@@ -719,7 +716,6 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
           viewEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
         })
 
-        // Render Mermaid diagrams smoothly when user opens the collapsed full guide
         const detailsEl = document.getElementById('ac-full-guide-details')
         detailsEl?.addEventListener('toggle', () => {
           if (detailsEl.open) {

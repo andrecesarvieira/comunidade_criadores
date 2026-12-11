@@ -15,14 +15,14 @@ const recentlyRevised = getAllGuides()
   description="Registro cronológico das novidades, novos guias, revisões de preços no Brasil e atualizações da Comunidade IA Google."
 >
   <div class="mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-    <header class="space-y-2">
-      <span class="inline-flex rounded-full bg-blue-50 dark:bg-blue-950/70 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300">
+    <header class="space-y-2.5">
+      <span class="inline-flex rounded-full bg-blue-50 dark:bg-blue-950/70 px-3 py-1 text-apoio font-semibold text-blue-700 dark:text-blue-300">
         Último registro em {novidades.atualizadoEmPtBr}
       </span>
-      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      <h1 class="text-titulo font-extrabold tracking-tight text-slate-900 dark:text-white">
         Últimas Atualizações da Comunidade IA Google
       </h1>
-      <p class="text-sm text-slate-600 dark:text-slate-400">
+      <p class="text-corpo text-slate-600 dark:text-slate-400">
         Histórico real de mudanças nos guias, planos no Brasil, ferramentas Google/YouTube e curadoria de vídeos.
       </p>
     </header>
@@ -31,31 +31,31 @@ const recentlyRevised = getAllGuides()
       {novidades.atualizacoes.map((item) => (
         <a
           href={withBase(item.link)}
-          class="block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-blue-500 transition space-y-1.5"
+          class="block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-blue-500 transition space-y-1.5 shadow-xs"
         >
-          <div class="flex items-center gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2 text-apoio">
             <time datetime={item.data} class="font-semibold text-slate-500 dark:text-slate-400">{item.dataPtBr}</time>
-            <span class="rounded-full bg-blue-50 dark:bg-blue-950/70 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:text-blue-300">
+            <span class="rounded-full bg-blue-50 dark:bg-blue-950/70 px-2.5 py-0.5 text-apoio font-semibold text-blue-700 dark:text-blue-300">
               {item.categoria}
             </span>
           </div>
-          <h2 class="text-base font-bold text-slate-900 dark:text-white">{item.titulo}</h2>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.resumo}</p>
+          <h2 class="text-corpo font-bold text-slate-900 dark:text-white">{item.titulo}</h2>
+          <p class="text-apoio text-slate-600 dark:text-slate-400">{item.resumo}</p>
         </a>
       ))}
     </div>
 
-    <details class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
-      <summary class="cursor-pointer text-sm font-bold text-blue-600 dark:text-blue-400 select-none">
-        Ver últimos {recentlyRevised.length} guias revisados (gerado automaticamente por data de revisão) ▾
+    <details class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs">
+      <summary class="cursor-pointer text-corpo font-bold text-blue-600 dark:text-blue-400 select-none">
+        Ver últimos {recentlyRevised.length} guias revisados (por data de revisão) ▾
       </summary>
-      <ul class="mt-4 divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+      <ul class="mt-4 divide-y divide-slate-100 dark:divide-slate-800 text-corpo">
         {recentlyRevised.map((g) => (
           <li class="py-2.5 flex flex-wrap items-center justify-between gap-2">
             <a href={withBase(`/${g.slug}`)} class="font-medium text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400">
               {g.title}
             </a>
-            <time datetime={g.ultimaRevisao} class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <time datetime={g.ultimaRevisao} class="text-apoio font-semibold text-slate-500 dark:text-slate-400">
               {g.ultimaRevisaoPtBr}
             </time>
           </li>

@@ -5,18 +5,18 @@ import { withBase } from '../lib/urls'
 
 <BaseLayout title="Página não encontrada" description="Volte para a Academia em Trilhas da Comunidade IA Google.">
   <div class="mx-auto max-w-xl px-4 py-20 text-center space-y-5">
-    <div class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 dark:bg-blue-950/70 text-xl font-extrabold text-blue-600 dark:text-blue-400">
+    <div class="inline-flex h-16 w-20 items-center justify-center rounded-2xl bg-blue-50 dark:bg-blue-950/70 text-titulo font-extrabold text-blue-600 dark:text-blue-400">
       404
     </div>
-    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Página não encontrada</h1>
-    <p class="text-sm text-slate-600 dark:text-slate-400">
+    <h1 class="text-titulo font-extrabold text-slate-900 dark:text-white">Página não encontrada</h1>
+    <p class="text-corpo text-slate-600 dark:text-slate-400">
       O endereço pode ter mudado na nova organização do site. Volte para as trilhas ou abra a biblioteca:
     </p>
     <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-      <a href={withBase('/')} class="rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition">
+      <a href={withBase('/')} class="rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-corpo font-semibold text-white transition shadow-xs">
         Ir para a Academia em Trilhas →
       </a>
-      <a href={withBase('/biblioteca/')} class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-blue-500 transition">
+      <a href={withBase('/biblioteca/')} class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-2.5 text-corpo font-semibold text-slate-800 dark:text-slate-200 hover:border-blue-500 transition">
         Abrir Biblioteca
       </a>
     </div>

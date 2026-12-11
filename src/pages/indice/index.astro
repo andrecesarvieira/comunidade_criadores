@@ -20,20 +20,20 @@ const modules = Array.from(byModule.values())
 >
   <div class="mx-auto max-w-5xl px-4 sm:px-6 py-8 sm:py-10 space-y-6">
     <header class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
-      <div class="space-y-1.5">
-        <span class="inline-flex rounded-full bg-blue-50 dark:bg-blue-950/70 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300">
+      <div class="space-y-2">
+        <span class="inline-flex rounded-full bg-blue-50 dark:bg-blue-950/70 px-3 py-1 text-apoio font-semibold text-blue-700 dark:text-blue-300">
           Mapa Completo · {modules.length} Módulos · {guides.length} Guias
         </span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Todos os Guias da Base ({guides.length})</h1>
-        <p class="text-sm text-slate-600 dark:text-slate-400">
+        <h1 class="text-titulo font-extrabold text-slate-900 dark:text-white">Todos os Guias da Base ({guides.length})</h1>
+        <p class="text-corpo text-slate-600 dark:text-slate-400">
           Não sabe por onde começar? Siga a ordem guiada na <a href={withBase('/')} class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Academia em Trilhas (Grátis) →</a>
         </p>
       </div>
       <div class="flex flex-wrap gap-2 shrink-0">
-        <a href={withBase('/')} class="rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-bold text-white shadow-xs transition">
+        <a href={withBase('/')} class="rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-apoio font-bold text-white shadow-xs transition">
           Começar Trilha 1 →
         </a>
-        <button type="button" data-open-search class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-blue-500 px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 cursor-pointer transition">
+        <button type="button" data-open-search class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-blue-500 px-3.5 py-2.5 text-apoio font-semibold text-slate-800 dark:text-slate-200 cursor-pointer transition">
           Buscar (Ctrl K)
         </button>
       </div>
@@ -43,22 +43,22 @@ const modules = Array.from(byModule.values())
       {modules.map((mod, idx) => (
         <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3 shadow-xs">
           <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
-            <a href={withBase(`/${mod.folder}/`)} class="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400">
-              <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-950/70 text-xs font-extrabold text-blue-700 dark:text-blue-400">
+            <a href={withBase(`/${mod.folder}/`)} class="flex items-center gap-2 text-corpo font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400">
+              <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-950/70 text-apoio font-extrabold text-blue-700 dark:text-blue-400">
                 {String(idx + 1).padStart(2, '0')}
               </span>
               <span>{mod.title}</span>
             </a>
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">{mod.items.length} guias</span>
+            <span class="text-apoio font-semibold text-slate-500 dark:text-slate-400 shrink-0">{mod.items.length} guias</span>
           </div>
-          <ul class="space-y-2.5 text-sm">
+          <ul class="space-y-2.5 text-corpo">
             {mod.items.map((item) => (
-              <li class="flex items-start justify-between gap-2">
-                <a href={withBase(`/${item.slug}`)} class="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium leading-snug">
+              <li class="flex flex-wrap items-start justify-between gap-2">
+                <a href={withBase(`/${item.slug}`)} class="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium">
                   {item.title}
                 </a>
                 {item.isPlaybook && (
-                  <span class="shrink-0 rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                  <span class="shrink-0 rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 text-apoio font-semibold text-emerald-700 dark:text-emerald-300">
                     Passo a Passo
                   </span>
                 )}
