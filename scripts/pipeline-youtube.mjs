@@ -7,6 +7,7 @@ import {
   avaliarJanelaMovel12Meses,
   avaliarRecomendacaoVideo,
   calcularCoberturaPorTema,
+  detectVideoLanguageBadge,
   ESTADOS_CURADORIA,
   evaluateDeterministic,
   evaluateMetadataOnly,
@@ -20,7 +21,8 @@ import {
   priorizarCandidatosDescoberta,
   resolverTopicoVideo,
   resumirBancoVideos,
-  runOptionalSemanticAudit
+  runOptionalSemanticAudit,
+  selecionarAlvosDescoberta
 } from './lib/curadoria-youtube.mjs'
 
 const args = process.argv.slice(2)
@@ -163,18 +165,24 @@ export function generateDocsPage(db, options = {}) {
   // Metas de cobertura recolhidas dentro de "Como fazemos a curadoria"
   if (cobertura.length > 0) {
     const temasAtendidos = cobertura.filter((c) => c.faltamParaMeta === 0).length
+    const temasPtAtendidos = cobertura.filter((c) => c.faltamParaMetaPt === 0).length
     lines.push(
       '<details>',
-      `<summary>Ver metas de cobertura por objetivo e ferramenta (${temasAtendidos}/${cobertura.length} objetivos com 3+ referências)</summary>`,
+      `<summary>Ver metas de cobertura por objetivo e ferramenta (${temasAtendidos}/${cobertura.length} com 3+ vídeos · ${temasPtAtendidos}/${cobertura.length} com 2+ em PT)</summary>`,
       '',
-      '| Objetivo → Ferramenta | Meta | ✅ Auditoria detalhada | 📚 Referências aprovadas | Total disponível | Status |',
-      '| :--- | :---: | :---: | :---: | :---: | :--- |'
+      '| Objetivo → Ferramenta | Meta | ✅ Auditoria detalhada | 📚 Referências aprovadas | 🇧🇷 Em Português | Total disponível | Status |',
+      '| :--- | :---: | :---: | :---: | :---: | :---: | :--- |'
     )
     for (const c of cobertura) {
       const totalDisp = c.auditados + c.triagem
-      const status = c.faltamParaMeta === 0 ? '✅ Meta atingida' : `Faltam ${c.faltamParaMeta}`
+      const status =
+        c.faltamParaMeta > 0
+          ? `Faltam ${c.faltamParaMeta}`
+          : c.faltamParaMetaPt > 0
+            ? `✅ Meta total (falta ${c.faltamParaMetaPt} PT)`
+            : '✅ Meta atingida'
       lines.push(
-        `| ${c.tema} | ${c.meta} | ${c.auditados} | ${c.triagem} | **${totalDisp}** | ${status} |`
+        `| ${c.tema} | ${c.meta} (${c.metaPt} PT) | ${c.auditados} | ${c.triagem} | ${c.prontosPt} | **${totalDisp}** | ${status} |`
       )
     }
     lines.push('', '</details>', '')
@@ -427,6 +435,7 @@ async function main() {
   }
 
   const today = new Date().toISOString().slice(0, 10)
+  const videosSnapshotBefore = JSON.stringify(db.videos || {})
 
   if (processPending) {
     console.log(`Processando fila de vídeos EM_REVISAO (limit=${limitArg}, delay=${delayMs}ms, metadataOnly=${metadataOnly})...`)
@@ -438,10 +447,15 @@ async function main() {
       forceMeta: forceReaudit,
       useAi
     })
-    db.meta.atualizado_em = today
-    writeFileSync(dbPath, JSON.stringify(db, null, 2) + '\n', 'utf8')
-    generateDocsPage(db, { buscasConfig: config })
-    console.log('✅ Fila processada:', JSON.stringify(qStats))
+    const videosChanged = JSON.stringify(db.videos || {}) !== videosSnapshotBefore
+    if (videosChanged || forceReaudit) {
+      db.meta.atualizado_em = today
+      writeFileSync(dbPath, JSON.stringify(db, null, 2) + '\n', 'utf8')
+      generateDocsPage(db, { buscasConfig: config })
+      console.log('✅ Fila processada e banco atualizado:', JSON.stringify(qStats))
+    } else {
+      console.log('ℹ️ Fila vazia ou sem alterações reais nos vídeos; arquivos preservados sem commit vazio:', JSON.stringify(qStats))
+    }
     process.exit(0)
   }
 
@@ -452,24 +466,25 @@ async function main() {
   const ativosPorTopico = new Map(
     coberturaAtual.map((c) => [c.topico, c.auditados + c.triagem + c.emRevisaoPrioritarios])
   )
-  const gruposAlvo = config.buscas.filter((grupo) => {
-    if (secaoFilter.length > 0 && !secaoFilter.includes(grupo.secao)) return false
-    if (topicoFilter.length > 0 && !topicoFilter.includes(grupo.topico || grupo.secao)) return false
-    if (focusGaps) {
-      const topicoId = grupo.topico || grupo.secao
-      const cov = covByTopico.get(topicoId)
-      const ativos = ativosPorTopico.get(topicoId) || 0
-      return !cov || (cov.faltamParaMeta > 0 && ativos < maxPerTopic)
-    }
-    return true
+  const ptPorTopico = new Map(coberturaAtual.map((c) => [c.topico, c.prontosPt]))
+  const alvos = selecionarAlvosDescoberta(config.buscas, coberturaAtual, {
+    focusGaps,
+    maxPerTopic,
+    secaoFilter,
+    topicoFilter
   })
+
+  if (alvos.length === 0) {
+    console.log('ℹ️ Todos os objetivos já atingiram as metas de cobertura (total e PT-BR). Nenhuma busca necessária.')
+    process.exit(0)
+  }
 
   const rawCandidates = []
   const seen = new Set()
 
-  for (const grupo of gruposAlvo) {
-    for (const query of grupo.queries) {
-      console.log(`🔎 Pesquisando: "${query}"...`)
+  for (const { grupo, queries, somentePt } of alvos) {
+    for (const query of queries) {
+      console.log(`🔎 Pesquisando${somentePt ? ' [lacuna PT]' : ''}: "${query}"...`)
       const found = searchYoutube(query, maxPerQuery)
       for (const item of found) {
         if (seen.has(item.videoId)) continue
@@ -480,6 +495,7 @@ async function main() {
           secao: grupo.secao,
           topico: grupo.topico || grupo.secao,
           tema: grupo.tema,
+          somentePt,
           tipo_conteudo: grupo.tipo_conteudo || inferTipoConteudo({ ...item, tema: grupo.tema, query_origem: query }),
           query
         })
@@ -516,8 +532,14 @@ async function main() {
 
     try {
       const topicoId = cand.topico || cand.secao
-      if (focusGaps && !existing && (ativosPorTopico.get(topicoId) || 0) >= maxPerTopic) {
-        continue
+      const covTopic = covByTopico.get(topicoId)
+      const metaPtTopic = covTopic?.metaPt ?? (config.meta?.meta_minima_pt_por_tema ?? 2)
+      if (focusGaps && !existing) {
+        if (cand.somentePt) {
+          if ((ptPorTopico.get(topicoId) || 0) >= metaPtTopic) continue
+        } else if ((ativosPorTopico.get(topicoId) || 0) >= maxPerTopic) {
+          continue
+        }
       }
 
       // Pré-triagem de metadados, idioma (PT/EN) e janela de 12 meses ANTES de baixar legenda
@@ -525,6 +547,11 @@ async function main() {
       const langNorm = String(meta.idioma_video || '').toLowerCase()
       if (langNorm && !langNorm.startsWith('pt') && !langNorm.startsWith('en')) {
         console.log(`⏭️  Idioma fora do escopo (${meta.idioma_video}): ${meta.titulo}`)
+        continue
+      }
+      const isPtVideo = detectVideoLanguageBadge({ ...meta, query_origem: cand.query }).includes('PT')
+      if (cand.somentePt && !isPtVideo) {
+        console.log(`⏭️  Ignorado (buscando lacuna PT-BR): ${meta.titulo}`)
         continue
       }
       const tipo = existing?.tipo_conteudo || cand.tipo_conteudo || inferTipoConteudo(meta)
@@ -621,6 +648,9 @@ async function main() {
       }
       if (!existing && estadoFinal !== 'REPROVADO') {
         ativosPorTopico.set(topicoId, (ativosPorTopico.get(topicoId) || 0) + 1)
+        if (isPtVideo) {
+          ptPorTopico.set(topicoId, (ptPorTopico.get(topicoId) || 0) + 1)
+        }
       }
       console.log(
         `   → ${getEstadoMeta(estadoFinal).rotulo} (${evalRes.palavras_transcricao}w · ${full.transcricao_status}) — ${full.titulo}`
@@ -631,9 +661,14 @@ async function main() {
     }
   }
 
-  db.meta.atualizado_em = today
-  writeFileSync(dbPath, JSON.stringify(db, null, 2) + '\n', 'utf8')
-  generateDocsPage(db, { buscasConfig: config })
+  const videosChanged = JSON.stringify(db.videos || {}) !== videosSnapshotBefore
+  if (videosChanged || forceReaudit) {
+    db.meta.atualizado_em = today
+    writeFileSync(dbPath, JSON.stringify(db, null, 2) + '\n', 'utf8')
+    generateDocsPage(db, { buscasConfig: config })
+  } else {
+    console.log('\nℹ️ Nenhuma alteração real no banco de vídeos; arquivos preservados sem commit vazio.')
+  }
 
   const all = Object.values(db.videos)
   console.log(

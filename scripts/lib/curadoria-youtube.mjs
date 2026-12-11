@@ -727,15 +727,21 @@ export function calcularCoberturaPorTema(db, buscasConfig, dataReferencia = new 
 
     let auditados = 0
     let triagem = 0
+    let prontosPt = 0
     let emRevisaoPrioritarios = 0
     let emRevisaoOutros = 0
     let reprovados = 0
 
     for (const v of doGrupo) {
       const av = avaliarRecomendacaoVideo(v, dataReferencia)
-      if (av.estado === 'CONTEUDO_AUDITADO' && av.elegivel_trilha_principal) auditados++
-      else if (av.estado === 'TRIAGEM_AUTOMATICA_CONCLUIDA') triagem++
-      else if (av.estado === 'REPROVADO') reprovados++
+      const isPt = detectVideoLanguageBadge(v).includes('PT')
+      if (av.estado === 'CONTEUDO_AUDITADO' && av.elegivel_trilha_principal) {
+        auditados++
+        if (isPt) prontosPt++
+      } else if (av.estado === 'TRIAGEM_AUTOMATICA_CONCLUIDA') {
+        triagem++
+        if (isPt) prontosPt++
+      } else if (av.estado === 'REPROVADO') reprovados++
       else if (av.estado === 'EM_REVISAO') {
         const isOldNonOfficialTut =
           av.tipo_conteudo === 'tutorial_operacional' &&
@@ -746,20 +752,73 @@ export function calcularCoberturaPorTema(db, buscasConfig, dataReferencia = new 
       }
     }
 
+    const metaMinimaPt = g.meta_minima_pt ?? (buscasConfig?.meta?.meta_minima_pt_por_tema ?? 2)
     const prontosOuTriados = auditados + triagem
     return {
       secao: g.secao,
       topico: topicoId,
       tema: g.tema,
       meta: g.meta_minima ?? metaMinima,
+      metaPt: metaMinimaPt,
       auditados,
       triagem,
+      prontosPt,
       emRevisaoPrioritarios,
       emRevisaoOutros,
       reprovados,
-      faltamParaMeta: Math.max(0, (g.meta_minima ?? metaMinima) - prontosOuTriados)
+      faltamParaMeta: Math.max(0, (g.meta_minima ?? metaMinima) - prontosOuTriados),
+      faltamParaMetaPt: Math.max(0, metaMinimaPt - prontosPt)
     }
   })
+}
+
+const PT_QUERY_RE = /\b(portugues|português|como usar|como criar|como fazer|gratis|grátis|celular|narracao|narração|editar|legendar|completo|brasil|pt-br)\b/i
+
+export function isPortugueseQuery(query) {
+  return PT_QUERY_RE.test(String(query || ''))
+}
+
+/**
+ * Seleciona quais grupos e queries devem rodar na descoberta.
+ * Em modo focusGaps:
+ * - Se o tópico tem < meta total (3): roda todas as queries (PT + EN).
+ * - Se o tópico já atingiu a meta total, mas tem < meta PT (2): roda SOMENTE queries em português
+ *   com flag `somentePt: true` para preencher lacunas em PT-BR sem inflar com mais vídeos em inglês.
+ */
+export function selecionarAlvosDescoberta(grupos, cobertura, options = {}) {
+  const {
+    focusGaps = false,
+    maxPerTopic = 5,
+    secaoFilter = [],
+    topicoFilter = []
+  } = options
+
+  const covByTopico = new Map(cobertura.map((c) => [c.topico, c]))
+  const out = []
+
+  for (const grupo of grupos || []) {
+    const topicoId = grupo.topico || grupo.secao
+    if (secaoFilter.length > 0 && !secaoFilter.includes(grupo.secao)) continue
+    if (topicoFilter.length > 0 && !topicoFilter.includes(topicoId)) continue
+
+    const cov = covByTopico.get(topicoId)
+    if (!focusGaps) {
+      out.push({ grupo, queries: grupo.queries || [], somentePt: false })
+      continue
+    }
+
+    const ativos = cov ? cov.auditados + cov.triagem + cov.emRevisaoPrioritarios : 0
+    if (!cov || (cov.faltamParaMeta > 0 && ativos < maxPerTopic)) {
+      out.push({ grupo, queries: grupo.queries || [], somentePt: false })
+    } else if (cov.faltamParaMetaPt > 0) {
+      const ptQueries = (grupo.queries || []).filter(isPortugueseQuery)
+      if (ptQueries.length > 0) {
+        out.push({ grupo, queries: ptQueries, somentePt: true })
+      }
+    }
+  }
+
+  return out
 }
 
 export function extractVideoId(input) {

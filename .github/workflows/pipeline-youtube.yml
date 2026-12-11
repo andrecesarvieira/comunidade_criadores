@@ -3,11 +3,11 @@ name: Pipeline Automático de Pesquisa e Fila de Curadoria no YouTube (Google IA
 on:
   schedule:
     - cron: '0 7 * * *' # Diariamente às 07:00 UTC: drena lote espaçado da fila Em revisão
-    - cron: '0 8 * * 3' # Toda quarta às 08:00 UTC: busca novos candidatos para objetivos Google abaixo de 3 vídeos
+    - cron: '0 8 * * 3' # Toda quarta às 08:00 UTC: busca novos candidatos para objetivos com < 3 vídeos ou < 2 em PT-BR
   workflow_dispatch:
     inputs:
       modo:
-        description: 'Modo de execução (pending = fila Em revisão, discover = buscar lacunas, both = ambos)'
+        description: 'Modo de execução (pending = fila Em revisão, discover = buscar lacunas/PT-BR, both = ambos)'
         required: false
         default: 'both'
       limit:
@@ -32,7 +32,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Instalar yt-dlp
         run: python3 -m pip install --quiet yt-dlp
@@ -44,7 +44,7 @@ jobs:
           PIPELINE_LIMIT: ${{ inputs.limit || '12' }}
         run: node scripts/pipeline-youtube.mjs --process-pending --limit="$PIPELINE_LIMIT" --delay=5000 --ai
 
-      - name: Buscar novos candidatos para objetivos Google abaixo da meta de 3 vídeos
+      - name: Buscar novos candidatos para lacunas (meta 3+ total e 2+ em Português)
         if: github.event.schedule == '0 8 * * 3' || inputs.modo == 'discover' || inputs.modo == 'both'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -54,7 +54,7 @@ jobs:
       - name: Validar testes de curadoria
         run: npm run test:curadoria
 
-      - name: Commitar atualizações do banco e catálogo (se houver mudanças)
+      - name: Commitar atualizações do banco e catálogo (somente se houver mudanças reais)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

@@ -10,9 +10,11 @@ import {
   calcularCoberturaPorTema,
   evaluateMetadataOnly,
   isOfficialOrEducationalChannel,
+  isPortugueseQuery,
   priorizarCandidatosDescoberta,
   resolverTopicoVideo,
-  resumirBancoVideos
+  resumirBancoVideos,
+  selecionarAlvosDescoberta
 } from './lib/curadoria-youtube.mjs'
 import { generateDocsPage, runPendingQueue } from './pipeline-youtube.mjs'
 
@@ -551,4 +553,67 @@ test('Cobertura por objetivo Google: todos os 13 objetivos atingem a meta de >= 
       `Tema "${row.topico}" tem apenas ${prontos} referência(s) aprovada(s) para meta ${row.meta}`
     )
   }
+
+  // Todo objetivo configurado deve ter ao menos 1 query em português para preenchimento automático de lacunas PT-BR
+  for (const g of cfg.buscas) {
+    const ptQueries = (g.queries || []).filter(isPortugueseQuery)
+    assert.ok(
+      ptQueries.length >= 1,
+      `Objetivo "${g.topico}" precisa de ao menos 1 query em português em sources/youtube-buscas.json`
+    )
+  }
+})
+
+test('Descoberta com focusGaps seleciona lacunas de Português (meta >= 2 PT) sem inflar com mais vídeos EN', () => {
+  const cfg = {
+    meta: { meta_minima_por_tema: 3, meta_minima_pt_por_tema: 2 },
+    buscas: [
+      {
+        secao: 's1',
+        topico: 'completo',
+        tema: 'Completo',
+        queries: ['Google Tool EN tutorial', 'como usar Google Tool portugues 2026']
+      },
+      {
+        secao: 's2',
+        topico: 'so_en',
+        tema: 'Só Inglês',
+        queries: ['Google Lyria EN tutorial', 'como criar musica Google Lyria portugues 2026']
+      },
+      {
+        secao: 's3',
+        topico: 'abaixo_meta_total',
+        tema: 'Abaixo da meta total',
+        queries: ['Google Vids EN tutorial', 'como usar Google Vids portugues 2026']
+      }
+    ]
+  }
+  const db = {
+    videos: {
+      c1: { videoId: 'c1', topico: 'completo', secao: 's1', estado: 'TRIAGEM_AUTOMATICA_CONCLUIDA', idioma_video: 'pt', data_publicacao: '2026-10-01' },
+      c2: { videoId: 'c2', topico: 'completo', secao: 's1', estado: 'TRIAGEM_AUTOMATICA_CONCLUIDA', idioma_video: 'pt-BR', data_publicacao: '2026-10-02' },
+      c3: { videoId: 'c3', topico: 'completo', secao: 's1', estado: 'TRIAGEM_AUTOMATICA_CONCLUIDA', idioma_video: 'en', data_publicacao: '2026-10-03' },
+      e1: { videoId: 'e1', topico: 'so_en', secao: 's2', estado: 'TRIAGEM_AUTOMATICA_CONCLUIDA', idioma_video: 'en', data_publicacao: '2026-10-01' },
+      e2: { videoId: 'e2', topico: 'so_en', secao: 's2', estado: 'TRIAGEM_AUTOMATICA_CONCLUIDA', idioma_video: 'en', data_publicacao: '2026-10-02' },
+      e3: { videoId: 'e3', topico: 'so_en', secao: 's2', estado: 'TRIAGEM_AUTOMATICA_CONCLUIDA', idioma_video: 'en', data_publicacao: '2026-10-03' },
+      a1: { videoId: 'a1', topico: 'abaixo_meta_total', secao: 's3', estado: 'TRIAGEM_AUTOMATICA_CONCLUIDA', idioma_video: 'en', data_publicacao: '2026-10-01' }
+    }
+  }
+
+  const cov = calcularCoberturaPorTema(db, cfg, '2026-12-11')
+  const byId = Object.fromEntries(cov.map((c) => [c.topico, c]))
+  assert.equal(byId.completo.prontosPt, 2)
+  assert.equal(byId.completo.faltamParaMetaPt, 0)
+  assert.equal(byId.so_en.prontosPt, 0)
+  assert.equal(byId.so_en.faltamParaMeta, 0)
+  assert.equal(byId.so_en.faltamParaMetaPt, 2)
+
+  const alvos = selecionarAlvosDescoberta(cfg.buscas, cov, { focusGaps: true, maxPerTopic: 5 })
+  assert.deepEqual(
+    alvos.map((a) => ({ topico: a.grupo.topico, somentePt: a.somentePt, queries: a.queries.length })),
+    [
+      { topico: 'so_en', somentePt: true, queries: 1 },
+      { topico: 'abaixo_meta_total', somentePt: false, queries: 2 }
+    ]
+  )
 })

@@ -1,7 +1,8 @@
 {
   "meta": {
-    "descricao": "Configuração de buscas automatizadas no YouTube (PT-BR e EN) 100% focada no ecossistema IA do Google (Objetivo -> Ferramenta), priorizando canais oficiais/educacionais, janela móvel de 12 meses para tutoriais e meta mínima de 3 vídeos por objetivo.",
+    "descricao": "Configuração de buscas automatizadas no YouTube (PT-BR e EN) 100% focada no ecossistema IA do Google (Objetivo -> Ferramenta), priorizando canais oficiais/educacionais, janela móvel de 12 meses para tutoriais, meta mínima de 3 vídeos por objetivo e mínimo de 2 vídeos em Português (PT-BR).",
     "meta_minima_por_tema": 3,
+    "meta_minima_pt_por_tema": 2,
     "min_duracao_seg": 200,
     "max_duracao_seg": 7200,
     "janela_tutoriais_meses": 12,
@@ -50,6 +51,7 @@
       "queries": [
         "Google Gemini tutorial Gems Canvas Deep Research 2026",
         "como usar Google Gemini Gems Canvas tutorial portugues 2026",
+        "como criar Gem no Gemini tutorial completo portugues 2026",
         "Google Workspace Gemini Docs Gmail tutorial official",
         "Gemini Live tutorial features 2026"
       ]
@@ -72,7 +74,8 @@
       "queries": [
         "Google Workspace NotebookLM official tutorial",
         "NotebookLM Video Overviews tutorial 2026",
-        "NotebookLM tutorial completo portugues 2026"
+        "NotebookLM tutorial completo portugues 2026",
+        "como usar NotebookLM criar podcast resumo portugues 2026"
       ]
     },
     {
@@ -94,7 +97,8 @@
       ],
       "queries": [
         "how large language models work explained 3blue1brown",
-        "Google Cloud Tech prompt engineering generative AI explained"
+        "Google Cloud Tech prompt engineering generative AI explained",
+        "como fazer bons prompts Gemini engenharia de prompt portugues 2026"
       ]
     },
     {
@@ -187,6 +191,7 @@
         "Google Lyria 3 Gemini music generation tutorial 2026",
         "Google Flow Music Lyria tutorial",
         "Google MusicFX tutorial criar musica IA gratis portugues",
+        "como criar musica com IA Google Lyria Gemini portugues 2026",
         "Google DeepMind Lyria music tutorial"
       ]
     },
@@ -206,7 +211,8 @@
       "queries": [
         "Google Vids tutorial beginners AI video Veo 2026",
         "Google Workspace Google Vids official tutorial",
-        "como usar Google Vids tutorial portugues 2026"
+        "como usar Google Vids tutorial portugues 2026",
+        "Google Vids criar videos com IA tutorial completo portugues"
       ]
     },
     {
@@ -251,7 +257,8 @@
       "queries": [
         "Creator Insider YouTube Ask Studio AI tools",
         "YouTube Creators A/B testing titles thumbnails official",
-        "Creator Insider YouTube reused content monetization policy"
+        "Creator Insider YouTube reused content monetization policy",
+        "monetizacao YouTube IA selo conteudo sintetico regras portugues 2026"
       ]
     },
     {
@@ -273,7 +280,8 @@
       "queries": [
         "Google for Developers Google AI Studio tutorial",
         "Google AI Studio Build apps tutorial 2026",
-        "como usar Google AI Studio gratis tutorial completo portugues 2026"
+        "como usar Google AI Studio gratis tutorial completo portugues 2026",
+        "Google AI Studio Gemini API gratis passo a passo portugues 2026"
       ]
     },
     {
@@ -296,7 +304,8 @@
         "Google Opal AI mini apps tutorial 2026",
         "Google Stitch UI design AI tutorial 2026",
         "Google Pomelli marketing AI tutorial 2026",
-        "Google Labs Opal Stitch tutorial portugues"
+        "Google Labs Opal Stitch tutorial portugues",
+        "como usar Google Stitch Opal criar apps sem codigo portugues 2026"
       ]
     },
     {
@@ -319,7 +328,9 @@
         "Firebase Studio AI app builder tutorial 2026",
         "Google Antigravity IDE agent tutorial 2026",
         "Google Jules AI coding agent GitHub tutorial",
-        "Google Gemma open model tutorial 2026"
+        "Google Gemma open model tutorial 2026",
+        "como usar Firebase Studio criar apps com IA portugues 2026",
+        "como usar Google Antigravity Gemma IA portugues 2026"
       ]
     }
   ]

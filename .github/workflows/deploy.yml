@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Pipeline Automático de Pesquisa e Fila de Curadoria no YouTube (Google IA)"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -18,36 +21,72 @@ concurrency:
 
 jobs:
   build:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.gate.outputs.should_deploy }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
           fetch-depth: 0
 
+      - name: Verificar necessidade de build/deploy
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            HEAD_SHA=$(git rev-parse HEAD)
+            ORIG_SHA="${{ github.event.workflow_run.head_sha }}"
+            if [ "$HEAD_SHA" = "$ORIG_SHA" ]; then
+              echo "Curadoria concluída sem novos commits em main; pulando rebuild."
+              echo "should_build=false" >> "$GITHUB_OUTPUT"
+              echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "Novo commit da curadoria detectado ($HEAD_SHA); executando build e deploy."
+              echo "should_build=true" >> "$GITHUB_OUTPUT"
+              echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+            if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+              echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
       - name: Setup Node
+        if: steps.gate.outputs.should_build == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
 
       - name: Instalar dependências
+        if: steps.gate.outputs.should_build == 'true'
         run: npm ci
 
       - name: Validar testes de curadoria
+        if: steps.gate.outputs.should_build == 'true'
         run: npm run test:curadoria
 
       - name: Build do Astro
+        if: steps.gate.outputs.should_build == 'true'
         run: npm run build
 
       - name: Upload do artefato para GitHub Pages
-        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        if: steps.gate.outputs.should_deploy == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    if: needs.build.outputs.should_deploy == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
