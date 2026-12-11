@@ -12,6 +12,6 @@ Fechar o ciclo de produção sem sair do ecossistema Google significa editar no 
 ## Guias deste módulo
 
 - **[Playbook: Google Vids com Veo](/06-vids-e-youtube/playbook-google-vids-com-veo):** crie vídeos explicativos, aulas e apresentações com storyboard automático, narração e cenas geradas pelo Veo.
-- **[Playbook: YouTube Create no celular (R$ 0)](/06-vids-e-youtube/playbook-youtube-create-celular):** grave, corte, limpe o áudio, gere legendas automáticas e adicione elementos com IA sem marca d'água.
-- **[Ask Studio, Teste A/B, legendas e retenção](/06-vids-e-youtube/ask-studio-teste-ab-e-retencao):** use o assistente nativo do YouTube Studio, teste miniaturas/títulos e alcance outros idiomas com dublagem automática.
-- **[Políticas oficiais do YouTube (YPP, conteúdo reutilizado e selo IA)](/06-vids-e-youtube/politicas-youtube-ia-e-monetizacao):** o que protege sua monetização ao usar Google Flow, Nano Banana, Gemini TTS e NotebookLM.
+- **[Playbook: YouTube Create e Shorts com IA (R$ 0)](/06-vids-e-youtube/playbook-youtube-create-celular):** faça o primeiro corte com *Edit with AI*, limpe o áudio, legende grátis e use *Veo 3 Fast*, *Dream Screen* e *Speech to Song*.
+- **[Ask Studio, Teste A/B e Dublagem Automática](/06-vids-e-youtube/ask-studio-teste-ab-e-retencao):** use o parceiro conversacional do YouTube Studio, teste miniaturas/títulos e alcance outros idiomas com *Expressive Speech*.
+- **[Políticas oficiais do YouTube (YPP, Conteúdo Inautêntico, selo IA e Likeness)](/06-vids-e-youtube/politicas-youtube-ia-e-monetizacao):** regras oficiais de monetização, combate ao *"AI slop"*, marcação de conteúdo sintético, SynthID e proteção facial/vocal.

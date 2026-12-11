@@ -5,6 +5,14 @@
   },
   "atualizacoes": [
     {
+      "id": "atualizacao-youtube-ia-oficial",
+      "data": "2026-12-10",
+      "categoria": "YouTube IA",
+      "titulo": "Guias de YouTube IA atualizados com recursos e políticas oficiais Google",
+      "resumo": "Incluídos Edit with AI, Veo 3 Fast (Add Motion, Stylize, Add Objects), Speech to Song, Dublagem Automática com Expressive Speech em português, Conteúdo Inautêntico (YPP) e Likeness Detection.",
+      "link": "/06-vids-e-youtube/"
+    },
+    {
       "id": "nova-fase-comunidade-ia-google",
       "data": "2026-12-10",
       "categoria": "Arquitetura",
