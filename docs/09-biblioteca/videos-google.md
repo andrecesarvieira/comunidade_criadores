@@ -2,7 +2,7 @@
 title: Curadoria de Vídeos Google IA no YouTube (Objetivo → Ferramenta)
 description: "Escolha a etapa e o objetivo (ex.: criar vídeo no Google Flow, narração por IA no AI Studio, NotebookLM, Nano Banana 3) para ver vídeos gratuitos do universo Google IA com data de publicação e o que foi conferido."
 nivel: todos
-ultima_revisao: 2026-12-10
+ultima_revisao: 2026-12-11
 tags: [youtube, google-ia, gemini, flow, veo, whisk, notebooklm, nano-banana, ai-studio, videos]
 ---
 
