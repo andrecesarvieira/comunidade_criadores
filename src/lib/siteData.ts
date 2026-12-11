@@ -119,6 +119,7 @@ export interface DownloadItem {
   descricao: string
   href: string
   ext: string
+  rawContent: string
 }
 
 export interface NovidadeItem {
@@ -273,6 +274,9 @@ export function getVideosCatalog(): VideosCatalog {
   const disponiveis = all.filter((v) => avaliarRecomendacaoVideo(v, refDate).elegivel_trilha_principal)
 
   const sortRef = (a: Record<string, any>, b: Record<string, any>) => {
+    const ptA = detectVideoLanguageBadge(a).includes('PT') ? 1 : 0
+    const ptB = detectVideoLanguageBadge(b).includes('PT') ? 1 : 0
+    if (ptB !== ptA) return ptB - ptA
     const estA = (a.estado || a.veredito) === 'CONTEUDO_AUDITADO' ? 2 : 1
     const estB = (b.estado || b.veredito) === 'CONTEUDO_AUDITADO' ? 2 : 1
     if (estB !== estA) return estB - estA
@@ -408,7 +412,8 @@ export function getGlossarioData(): GlossarioItem[] {
 }
 
 export function getDownloadsData(): DownloadItem[] {
-  return [
+  const root = process.cwd()
+  const baseItems: Array<Omit<DownloadItem, 'rawContent'>> = [
     {
       nome: 'Manual de Tom de Voz para Gems',
       categoria: 'Criadores & Equipes',
@@ -474,6 +479,12 @@ export function getDownloadsData(): DownloadItem[] {
       ext: '.mjs'
     }
   ]
+
+  return baseItems.map((item) => {
+    const abs = resolve(root, 'docs/public', item.href.replace(/^\/+/, ''))
+    const rawContent = existsSync(abs) ? readFileSync(abs, 'utf8').trim() : ''
+    return { ...item, rawContent }
+  })
 }
 
 export function getNovidadesData() {
@@ -514,7 +525,7 @@ export function getSiteStats() {
   const fontesAtivas = (fontesDb.fontes || []).filter((f: { ativo?: boolean }) => f.ativo).length
 
   return {
-    totalGuias: guides.length,
+    totalGuias: guides.filter((g) => !g.isIndex).length,
     totalPlaybooks: guides.filter((g) => g.isPlaybook).length,
     totalTrilhas: ACADEMY_TRACKS.length,
     totalAulas: ACADEMY_TRACKS.reduce((acc, t) => acc + t.lessons.length, 0),

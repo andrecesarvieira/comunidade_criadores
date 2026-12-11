@@ -1,5 +1,5 @@
 ---
-import { ACADEMY_TRACKS } from '../data/academyTracks'
+import { ACADEMY_TRACKS, type TrackIconKey } from '../data/academyTracks'
 import { renderGuideMarkdown } from '../lib/renderGuideMarkdown'
 import { getGuideBySlug, getNovidadesData, getSiteStats, getVideosMap } from '../lib/siteData'
 import { withBase } from '../lib/urls'
@@ -14,8 +14,16 @@ const videosMap = getVideosMap()
 const stats = getSiteStats()
 const novidades = getNovidadesData()
 
+const trackIcons: Record<TrackIconKey, string> = {
+  spark: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg>`,
+  film: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3V9z"/></svg>`,
+  youtube: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>`,
+  code: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`
+}
+
 const tracksPayload = ACADEMY_TRACKS.map((track) => ({
   ...track,
+  iconSvg: trackIcons[track.icon],
   lessons: track.lessons.map((lesson) => {
     const guide = getGuideBySlug(lesson.guideSlug)
     const videos = lesson.videoIds
@@ -29,12 +37,14 @@ const tracksPayload = ACADEMY_TRACKS.map((track) => ({
         idiomaBadge: v.idiomaBadge,
         duracaoMin: v.duracaoMin,
         partePublicacao: v.partePublicacao,
+        estado: v.estado,
         estadoIcone: v.estadoIcone,
         estadoPublico: v.estadoPublico,
         oQueFoiVerificado: v.oQueFoiVerificado
       }))
     return {
       ...lesson,
+      videos,
       guideHref: withBase(`/${lesson.guideSlug}`),
       readingMinutes: guide?.readingMinutes || 5,
       guideHtml: guide ? renderGuideMarkdown(guide.bodyMarkdown) : ''
@@ -45,137 +55,207 @@ const tracksPayload = ACADEMY_TRACKS.map((track) => ({
 const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
 ---
 
-<div class="mx-auto max-w-6xl px-4 sm:px-6 py-7 sm:py-10 space-y-7">
-  <!-- Academy Header + Personal Progress Bar -->
-  <section class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs">
-    <div class="space-y-2.5 max-w-2xl">
-      <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/50 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-        <span>Academia Aberta · 100% Gratuita</span>
-        <span class="opacity-40">•</span>
-        <span>4 Trilhas · {totalLessons} Aulas</span>
-        <span class="opacity-40">•</span>
-        <span>Foco Brasil</span>
-      </div>
-      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
-        Aprenda todo o universo IA do Google em trilhas práticas
-      </h1>
-      <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed">
-        Siga uma trilha com começo, meio e fim: cada aula reúne resumo objetivo, o que praticar, vídeo curado e o guia completo no mesmo lugar. Sem cadastro — seu progresso fica salvo neste navegador.
-      </p>
-    </div>
+<div class="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-9 space-y-6">
+  <!-- 1. Hero: Immediate answer to "Por onde começo?" -->
+  <section class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 shadow-xs">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="space-y-3 max-w-2xl">
+        <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/50 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+          <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span>100% Gratuito · Sem cadastro</span>
+          <span class="opacity-40">•</span>
+          <span>4 Trilhas · {totalLessons} Passos Práticos</span>
+        </div>
 
-    <div class="w-full lg:w-80 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 space-y-3 shrink-0">
-      <div class="flex items-center justify-between text-xs font-semibold">
-        <span id="ac-progress-text" class="text-slate-700 dark:text-slate-300">0 de {totalLessons} aulas concluídas</span>
-        <span id="ac-progress-pct" class="text-blue-600 dark:text-blue-400 font-bold">0%</span>
+        <h1 class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+          Aprenda IA do Google no passo a passo — sem complicação
+        </h1>
+
+        <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed">
+          Não sabe por onde começar? Siga a ordem abaixo: cada aula diz exatamente <strong class="text-slate-900 dark:text-white">o que fazer agora</strong>, <strong class="text-slate-900 dark:text-white">como fazer</strong> e qual botão clicar — salvando seu avanço automaticamente neste navegador.
+        </p>
+
+        <!-- Visual 3-step micro-guide -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
+          <div class="flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 px-3 py-2">
+            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">1</span>
+            <span class="text-slate-700 dark:text-slate-300 font-medium">Escolha uma trilha abaixo</span>
+          </div>
+          <div class="flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 px-3 py-2">
+            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">2</span>
+            <span class="text-slate-700 dark:text-slate-300 font-medium">Marque os passos feitos</span>
+          </div>
+          <div class="flex items-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 px-3 py-2">
+            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">3</span>
+            <span class="text-slate-700 dark:text-slate-300 font-medium">Avance para a próxima aula</span>
+          </div>
+        </div>
       </div>
-      <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-        <div id="ac-progress-bar" class="h-full rounded-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
-      </div>
-      <div class="flex items-center justify-between gap-2 pt-0.5">
-        <button
-          id="ac-continue-btn"
-          type="button"
-          class="flex-1 rounded-xl bg-blue-600 hover:bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white transition cursor-pointer"
-        >
-          Começar Trilha 1 →
-        </button>
-        <button
-          id="ac-reset-btn"
-          type="button"
-          class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-2 text-xs font-medium text-slate-500 hover:text-red-600 dark:hover:text-red-400 transition cursor-pointer"
-          title="Zerar progresso salvo neste navegador"
-        >
-          Zerar
-        </button>
+
+      <!-- Right Progress & Primary CTA Box -->
+      <div class="w-full lg:w-80 rounded-2xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/40 dark:bg-slate-950/70 p-4 space-y-3 shrink-0">
+        <div class="flex items-center justify-between text-xs font-semibold">
+          <span class="uppercase tracking-wider text-blue-700 dark:text-blue-400">Seu progresso</span>
+          <span id="ac-progress-pct" class="rounded-full bg-blue-600 px-2 py-0.5 text-[11px] font-bold text-white">0%</span>
+        </div>
+        <div class="space-y-1.5">
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+            <div id="ac-progress-bar" class="h-full rounded-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="ac-progress-text" class="text-xs font-medium text-slate-600 dark:text-slate-400">
+            0 de {totalLessons} aulas concluídas
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-0.5">
+          <button
+            id="ac-continue-btn"
+            type="button"
+            class="flex-1 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs transition cursor-pointer"
+          >
+            Começar pelo Passo 1 (Grátis) →
+          </button>
+          <button
+            id="ac-reset-btn"
+            type="button"
+            class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-2.5 text-xs font-medium text-slate-500 hover:text-red-600 dark:hover:text-red-400 transition cursor-pointer"
+            title="Zerar progresso salvo neste navegador"
+          >
+            Zerar
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 4 Course Track Selector Cards -->
-  <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Escolha uma trilha">
-    {tracksPayload.map((track, idx) => (
-      <button
-        type="button"
-        data-track-btn={track.id}
-        aria-pressed={idx === 0 ? 'true' : 'false'}
-        class={`text-left rounded-2xl border p-4 transition cursor-pointer flex flex-col justify-between gap-3 ${
-          idx === 0
-            ? 'border-blue-600 bg-white dark:bg-slate-900 ring-2 ring-blue-600/20 shadow-sm'
-            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 hover:border-blue-400'
-        }`}
-      >
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2 text-[11px] font-semibold">
-            <span class="rounded-full bg-blue-50 dark:bg-blue-950/70 px-2.5 py-0.5 text-blue-700 dark:text-blue-300">
-              {track.level}
-            </span>
-            <span class="text-slate-500 dark:text-slate-400">{track.duration}</span>
+  <!-- 2. Track Selector: Compact 2x2 on mobile, 4 columns on desktop -->
+  <section class="space-y-2.5" aria-label="Escolha uma trilha">
+    <div class="flex items-center justify-between gap-2 px-1">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        Por onde começo? Escolha uma das 4 trilhas em ordem:
+      </h2>
+      <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400">Recomendado começar pela Trilha 1</span>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+      {tracksPayload.map((track, idx) => (
+        <button
+          type="button"
+          data-track-btn={track.id}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class={`text-left rounded-2xl border p-3.5 sm:p-4 transition cursor-pointer flex flex-col justify-between gap-3 ${
+            idx === 0
+              ? 'border-blue-600 bg-white dark:bg-slate-900 ring-2 ring-blue-600/20 shadow-sm'
+              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 hover:border-blue-400'
+          }`}
+        >
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class={`inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl ${
+                track.accent === 'blue'
+                  ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400'
+                  : track.accent === 'indigo'
+                    ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400'
+                    : track.accent === 'red'
+                      ? 'bg-red-50 text-red-600 dark:bg-red-950/70 dark:text-red-400'
+                      : 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400'
+              }`} set:html={track.iconSvg} />
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{track.duration}</span>
+            </div>
+
+            <div class="space-y-0.5">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-blue-700 dark:text-blue-400">
+                Trilha {track.number}
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                <span class="sm:hidden">{track.shortTitle}</span>
+                <span class="hidden sm:inline">{track.title.replace(/^Trilha \d+:\s*/, '')}</span>
+              </div>
+              <div class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">{track.cost}</div>
+            </div>
           </div>
-          <div class="text-sm font-bold text-slate-900 dark:text-white leading-snug">
-            {track.title}
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+              <span data-track-count={track.id}>0/{track.lessons.length}</span>
+              <span data-track-status={track.id} class="text-[10px] font-bold uppercase tracking-wide">Começar</span>
+            </div>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div data-track-bar={track.id} class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
           </div>
-          <div class="text-xs text-emerald-700 dark:text-emerald-400 font-medium">{track.cost}</div>
-        </div>
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-            <span data-track-count={track.id}>0/{track.lessons.length} aulas</span>
-            <span data-track-pct={track.id}>0%</span>
-          </div>
-          <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-            <div data-track-bar={track.id} class="h-full rounded-full bg-emerald-600 transition-all" style="width: 0%"></div>
-          </div>
-        </div>
-      </button>
-    ))}
+        </button>
+      ))}
+    </div>
   </section>
 
-  <!-- Main 2-Column Academy Workspace -->
+  <!-- 3. Main Step-by-Step Workspace (Active Lesson FIRST on mobile!) -->
   <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-    <!-- Left: Track Syllabus -->
-    <aside class="lg:col-span-4 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4 lg:sticky lg:top-20 shadow-xs">
+    <!-- Left on Desktop / Second on Mobile: Track Syllabus -->
+    <aside class="order-2 lg:order-1 lg:col-span-4 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4 lg:sticky lg:top-20 shadow-xs">
       <div id="ac-track-summary" class="space-y-1.5 pb-3 border-b border-slate-100 dark:border-slate-800"></div>
-      <div id="ac-lesson-list" class="space-y-2" role="list" aria-label="Aulas desta trilha"></div>
+      <div id="ac-lesson-list" class="space-y-2" role="list" aria-label="Passos desta trilha"></div>
     </aside>
 
-    <!-- Right: Active Lesson View -->
-    <article id="ac-lesson-view" class="lg:col-span-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 space-y-6 shadow-xs"></article>
+    <!-- Right on Desktop / FIRST on Mobile: Active Step-by-Step Lesson Card -->
+    <article
+      id="ac-lesson-view"
+      class="order-1 lg:order-2 lg:col-span-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-7 space-y-5 shadow-xs scroll-mt-20"
+    ></article>
   </section>
 
+  <!-- 4. Clear Quick Links Strip -->
   {showFooterStrip && (
-    <section class="pt-2 space-y-4" aria-label="Recursos de apoio da Academia">
+    <section class="pt-2 space-y-3" aria-label="Atalhos úteis">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">
+        Precisa ir direto para uma ferramenta, prompt ou vídeo?
+      </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
         <a
-          href={withBase('/ferramentas/#simulador')}
-          class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-blue-500 transition space-y-1"
+          href={withBase('/ferramentas/')}
+          class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-blue-500 transition flex items-start gap-3"
         >
-          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Custos Brasil</span>
-          <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
-            Simulador: Planos Google vs. Gemini API →
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+          <div class="space-y-0.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Qual app abrir e quanto custa</span>
+            <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+              Ferramentas &amp; Custos Brasil →
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Veja o que é R$ 0, compare planos e confira as regras do YouTube.</p>
           </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400">Compare Gratuito, Plus, Pro, Ultra e API em reais.</p>
         </a>
 
         <a
           href={withBase('/biblioteca/')}
-          class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-blue-500 transition space-y-1"
+          class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-blue-500 transition flex items-start gap-3"
         >
-          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Consulta Rápida</span>
-          <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
-            Biblioteca ({stats.videosDisponiveis} vídeos · {stats.totalPrompts} prompts) →
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <div class="space-y-0.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Copiar e usar na hora</span>
+            <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+              Biblioteca ({stats.videosDisponiveis} vídeos · {stats.totalPrompts} prompts) →
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Vídeos com prévia, prompts prontos, templates e glossário simples.</p>
           </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400">Vídeos filtráveis, prompts copiáveis, downloads e glossário.</p>
         </a>
 
         <a
           href={withBase('/novidades/')}
-          class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-blue-500 transition space-y-1"
+          class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-blue-500 transition flex items-start gap-3"
         >
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Atualizado em {novidades.atualizadoEmPtBr}</span>
-          <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
-            Últimas atualizações &amp; novidades →
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <div class="space-y-0.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Atualizado em {novidades.atualizadoEmPtBr}</span>
+            <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+              Últimas novidades Google IA →
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Acompanhe novas aulas, preços no Brasil e lançamentos oficiais.</p>
           </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400">Veja novas aulas, tarifas atualizadas e recursos oficiais Google.</p>
         </a>
       </div>
     </section>
@@ -185,16 +265,18 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
 <script is:inline define:vars={{ tracks: tracksPayload, totalLessons }}>
   ;(function () {
     const STORAGE_KEY = 'cig-academy-done-v3'
-    const loadDone = () => {
+    const STEPS_KEY = 'cig-academy-steps-v1'
+
+    const loadJson = (key) => {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')
+        return JSON.parse(localStorage.getItem(key) || '{}')
       } catch {
         return {}
       }
     }
-    const saveDone = (map) => {
+    const saveJson = (key, map) => {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(map))
+        localStorage.setItem(key, JSON.stringify(map))
       } catch {}
     }
 
@@ -205,7 +287,9 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
 
-    let doneMap = loadDone()
+    let doneMap = loadJson(STORAGE_KEY)
+    let stepChecks = loadJson(STEPS_KEY)
+
     const params = new URLSearchParams(window.location.search)
     const qTrack = params.get('trilha')
     const qAula = params.get('aula')
@@ -221,7 +305,15 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
     const viewEl = document.getElementById('ac-lesson-view')
     const continueBtn = document.getElementById('ac-continue-btn')
 
-    const flatLessons = tracks.flatMap((t) => t.lessons.map((l) => ({ trackId: t.id, lessonId: l.id })))
+    const flatLessons = tracks.flatMap((t) =>
+      t.lessons.map((l) => ({
+        trackId: t.id,
+        trackNumber: t.number,
+        lessonId: l.id,
+        lessonNumber: l.number,
+        lessonTitle: l.title
+      }))
+    )
 
     const updateProgressUI = () => {
       let totalDone = 0
@@ -230,12 +322,24 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
         totalDone += td
         const pct = Math.round((td / t.lessons.length) * 100)
         const cEl = document.querySelector(`[data-track-count="${t.id}"]`)
-        const pEl = document.querySelector(`[data-track-pct="${t.id}"]`)
+        const sEl = document.querySelector(`[data-track-status="${t.id}"]`)
         const bEl = document.querySelector(`[data-track-bar="${t.id}"]`)
-        if (cEl) cEl.textContent = `${td}/${t.lessons.length} aulas${td === t.lessons.length ? ' ✓' : ''}`
-        if (pEl) pEl.textContent = `${pct}%`
+        if (cEl) cEl.textContent = `${td}/${t.lessons.length} aulas`
+        if (sEl) {
+          if (td === t.lessons.length) {
+            sEl.textContent = 'Concluída ✓'
+            sEl.className = 'text-[10px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400'
+          } else if (td > 0) {
+            sEl.textContent = `${pct}%`
+            sEl.className = 'text-[10px] font-bold uppercase tracking-wide text-blue-700 dark:text-blue-400'
+          } else {
+            sEl.textContent = 'Começar'
+            sEl.className = 'text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400'
+          }
+        }
         if (bEl) bEl.style.width = `${pct}%`
       })
+
       const globalPct = Math.round((totalDone / totalLessons) * 100)
       const textEl = document.getElementById('ac-progress-text')
       const pctEl = document.getElementById('ac-progress-pct')
@@ -243,10 +347,16 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
       if (textEl) textEl.textContent = `${totalDone} de ${totalLessons} aulas concluídas`
       if (pctEl) pctEl.textContent = `${globalPct}%`
       if (barEl) barEl.style.width = `${globalPct}%`
+
       if (continueBtn) {
-        if (totalDone === 0) continueBtn.textContent = 'Começar Trilha 1 →'
-        else if (totalDone === totalLessons) continueBtn.textContent = 'Todas concluídas ✓ (Revisar)'
-        else continueBtn.textContent = 'Continuar próxima aula →'
+        if (totalDone === 0) continueBtn.textContent = 'Começar pelo Passo 1 (Grátis) →'
+        else if (totalDone === totalLessons) continueBtn.textContent = 'Tudo concluído ✓ (Revisar)'
+        else {
+          const nextPending = flatLessons.find((x) => !doneMap[x.lessonId])
+          continueBtn.textContent = nextPending
+            ? `Continuar: Trilha ${nextPending.trackNumber} · Passo ${nextPending.lessonNumber} →`
+            : 'Continuar próxima aula →'
+        }
       }
     }
 
@@ -260,15 +370,19 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
         const active = btn.getAttribute('data-track-btn') === track.id
         btn.setAttribute('aria-pressed', String(active))
         btn.className = active
-          ? 'text-left rounded-2xl border border-blue-600 bg-white dark:bg-slate-900 ring-2 ring-blue-600/20 shadow-sm p-4 transition cursor-pointer flex flex-col justify-between gap-3'
-          : 'text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 hover:border-blue-400 p-4 transition cursor-pointer flex flex-col justify-between gap-3'
+          ? 'text-left rounded-2xl border border-blue-600 bg-white dark:bg-slate-900 ring-2 ring-blue-600/20 shadow-sm p-3.5 sm:p-4 transition cursor-pointer flex flex-col justify-between gap-3'
+          : 'text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 hover:border-blue-400 p-3.5 sm:p-4 transition cursor-pointer flex flex-col justify-between gap-3'
       })
 
       if (summaryEl) {
         summaryEl.innerHTML = `
-          <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">${esc(track.badge)}</div>
-          <h2 class="text-base font-bold text-slate-900 dark:text-white">${esc(track.title)}</h2>
-          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${esc(track.outcome)}</p>
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+            <span>Trilha ${track.number}</span>
+            <span>·</span>
+            <span>${esc(track.badge)}</span>
+          </div>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${esc(track.title.replace(/^Trilha \d+:\s*/, ''))}</h2>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"><strong class="text-slate-800 dark:text-slate-200">Resultado:</strong> ${esc(track.outcome)}</p>
         `
       }
 
@@ -283,7 +397,7 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
                 data-lesson-btn="${l.id}"
                 class="w-full text-left rounded-2xl border p-3 flex items-start gap-3 transition cursor-pointer ${
                   lActive
-                    ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/40'
+                    ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 shadow-xs'
                     : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60'
                 }"
               >
@@ -297,8 +411,13 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
                   ${lDone ? '✓' : l.number}
                 </span>
                 <div class="min-w-0 flex-1">
-                  <div class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white leading-snug">${esc(l.title)}</div>
-                  <div class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">${esc(l.tool)} · ${esc(l.duration)}</div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider ${
+                      lActive ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'
+                    }">${lActive ? 'Você está aqui' : `Passo ${l.number}`}</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">${esc(l.duration)}</span>
+                  </div>
+                  <div class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white leading-snug mt-0.5">${esc(l.title)}</div>
                 </div>
               </button>
             `
@@ -309,78 +428,240 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
           btn.addEventListener('click', () => {
             activeLessonId = btn.getAttribute('data-lesson-btn')
             render()
+            if (window.innerWidth < 1024) {
+              viewEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }
           })
         })
       }
 
       const flatIdx = flatLessons.findIndex((x) => x.lessonId === lesson.id)
+      const prevPair = flatIdx > 0 ? flatLessons[flatIdx - 1] : null
       const nextPair = flatIdx >= 0 && flatIdx < flatLessons.length - 1 ? flatLessons[flatIdx + 1] : null
+
+      const checkedCount = lesson.checklist.filter((_, idx) => Boolean(stepChecks[`${lesson.id}-${idx}`])).length
+      const allStepsChecked = checkedCount === lesson.checklist.length && lesson.checklist.length > 0
 
       if (viewEl) {
         viewEl.innerHTML = `
-          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span class="rounded-full bg-blue-50 dark:bg-blue-950/70 px-2.5 py-0.5 text-blue-700 dark:text-blue-300">
-                  Aula ${lesson.number} de ${track.lessons.length} · ${esc(lesson.tool)}
-                </span>
-                <span class="text-slate-500 dark:text-slate-400">${esc(lesson.duration)}</span>
-              </div>
-              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-tight">${esc(lesson.title)}</h2>
-              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${esc(lesson.summary)}</p>
-            </div>
-            <a
-              href="${esc(lesson.guideHref)}"
-              class="shrink-0 inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:border-blue-500 transition"
-            >
-              Abrir página completa ↗
-            </a>
-          </div>
-
-          <div class="space-y-2.5">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">O que praticar nesta aula</div>
-            <ul class="space-y-2">
-              ${lesson.checklist
-                .map(
-                  (c, idx) => `
-                <li class="flex items-start gap-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-200">
-                  <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-400 text-xs font-bold">${idx + 1}</span>
-                  <span>${esc(c)}</span>
-                </li>`
-                )
+          <!-- Visual Stepper Bar (Passo 1 -> 2 -> 3 -> 4) -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar" role="navigation" aria-label="Passos da trilha atual">
+              ${track.lessons
+                .map((l, idx) => {
+                  const lDone = Boolean(doneMap[l.id])
+                  const lActive = l.id === lesson.id
+                  return `
+                    <button
+                      type="button"
+                      data-stepper-btn="${l.id}"
+                      class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold border transition cursor-pointer shrink-0 ${
+                        lActive
+                          ? 'border-blue-600 bg-blue-600 text-white shadow-xs'
+                          : lDone
+                            ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
+                            : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:border-blue-400'
+                      }"
+                    >
+                      <span>${lDone && !lActive ? '✓' : l.number}</span>
+                      <span class="${lActive ? 'inline' : 'hidden sm:inline'}">Passo ${l.number}</span>
+                    </button>
+                    ${idx < track.lessons.length - 1 ? '<span class="text-slate-300 dark:text-slate-700 text-xs select-none">→</span>' : ''}
+                  `
+                })
                 .join('')}
-            </ul>
+            </div>
+
+            <span class="rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
+              ${esc(lesson.costTag)}
+            </span>
           </div>
 
+          <!-- CARD 1: "O QUE FAÇO AGORA?" -->
+          <div class="rounded-2xl border border-blue-200/80 dark:border-blue-900/70 bg-blue-50/40 dark:bg-blue-950/20 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+                <span class="inline-flex h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+                O que faço agora? · Trilha ${track.number}, Passo ${lesson.number} de ${track.lessons.length}
+              </span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">⏱ ${esc(lesson.duration)} · ${esc(lesson.tool)}</span>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">${esc(lesson.title)}</h2>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${esc(lesson.summary)}</p>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <a
+                href="${esc(lesson.toolUrl)}"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-xs transition"
+              >
+                ${esc(lesson.toolActionLabel)} ↗
+              </a>
+              <a
+                href="${esc(lesson.guideHref)}"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500 transition"
+              >
+                Abrir guia em tela cheia ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- CARD 2: "COMO FAÇO? (PASSO A PASSO)" WITH INTERACTIVE CHECKBOXES -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+                  Como faço? (Siga e marque cada passo)
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Clique em cada item conforme concluir na prática.</p>
+              </div>
+              <span id="ac-step-counter" class="rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                allStepsChecked
+                  ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+              }">
+                ${checkedCount} de ${lesson.checklist.length} feitos
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              ${lesson.checklist
+                .map((c, idx) => {
+                  const key = `${lesson.id}-${idx}`
+                  const checked = Boolean(stepChecks[key])
+                  return `
+                    <button
+                      type="button"
+                      data-step-check="${key}"
+                      aria-pressed="${checked}"
+                      class="w-full text-left flex items-start gap-3 rounded-2xl border px-3.5 py-3 text-sm transition cursor-pointer ${
+                        checked
+                          ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30 text-slate-600 dark:text-slate-300'
+                          : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 text-slate-800 dark:text-slate-100 hover:border-blue-400'
+                      }"
+                    >
+                      <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-xs font-bold transition ${
+                        checked
+                          ? 'border-emerald-600 bg-emerald-600 text-white'
+                          : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400'
+                      }">
+                        ${checked ? '✓' : idx + 1}
+                      </span>
+                      <span class="${checked ? 'line-through decoration-emerald-600/50' : ''} leading-snug">${esc(c)}</span>
+                    </button>
+                  `
+                })
+                .join('')}
+            </div>
+
+            ${
+              allStepsChecked && !isDone
+                ? `<div class="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 px-3.5 py-2.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+                    ✓ Excelente! Você completou os passos desta aula. Clique em "Concluir e ir para o próximo passo" abaixo.
+                  </div>`
+                : ''
+            }
+          </div>
+
+          <!-- CARD 3: "PREFERE VER NA TELA?" (YOUTUBE THUMBNAIL CARDS) -->
           ${
             lesson.videos && lesson.videos.length > 0
               ? `<div class="space-y-2.5">
-                  <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Vídeo(s) selecionado(s) para esta aula</div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+                      Prefere ver na tela? (Vídeo selecionado)
+                    </h3>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">Em vídeos EN, ative Legendas → Português no YouTube</span>
+                  </div>
                   <div class="grid grid-cols-1 ${lesson.videos.length > 1 ? 'sm:grid-cols-2' : ''} gap-3">
                     ${lesson.videos
-                      .map(
-                        (v) => `
-                      <a href="${esc(v.url)}" target="_blank" rel="noopener" class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4 hover:border-blue-500 transition space-y-1.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
-                          <span class="text-blue-700 dark:text-blue-400">${v.estadoIcone} ${esc(v.estadoPublico)}</span>
-                          <span class="text-slate-500 dark:text-slate-400">${esc(v.idiomaBadge)} · ~${v.duracaoMin} min</span>
-                        </div>
-                        <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 leading-snug">${esc(v.titulo)} ↗</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400">${esc(v.canal)} · ${esc(v.partePublicacao)}</div>
-                      </a>`
-                      )
+                      .map((v) => {
+                        const thumbUrl = `https://i.ytimg.com/vi/${encodeURIComponent(v.videoId)}/mqdefault.jpg`
+                        const simpleBadge = v.estado === 'CONTEUDO_AUDITADO' ? '✓ Conferido' : '★ Recomendado'
+                        return `
+                          <a href="${esc(v.url)}" target="_blank" rel="noopener" class="group overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 hover:border-blue-500 transition flex flex-col shadow-xs">
+                            <div class="relative aspect-video bg-slate-900 overflow-hidden">
+                              <img src="${thumbUrl}" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover group-hover:scale-105 transition duration-300 opacity-95" />
+                              <span class="absolute inset-0 flex items-center justify-center bg-slate-950/25 group-hover:bg-slate-950/10 transition">
+                                <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-red-600 text-white shadow-md group-hover:scale-110 transition">
+                                  <svg class="h-5 w-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                              </span>
+                              <span class="absolute top-2 left-2 rounded-full bg-slate-950/80 px-2 py-0.5 text-[10px] font-bold text-white">${esc(v.idiomaBadge)}</span>
+                              <span class="absolute bottom-2 right-2 rounded-md bg-slate-950/85 px-1.5 py-0.5 text-[11px] font-bold text-white">~${v.duracaoMin} min</span>
+                            </div>
+                            <div class="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
+                              <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 leading-snug line-clamp-2">${esc(v.titulo)} ↗</div>
+                              <div class="flex flex-wrap items-center justify-between gap-1 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                                <span>${esc(v.canal)} · ${esc(v.partePublicacao)}</span>
+                                <span class="font-semibold text-emerald-700 dark:text-emerald-400">${simpleBadge}</span>
+                              </div>
+                            </div>
+                          </a>`
+                      })
                       .join('')}
                   </div>
                 </div>`
               : ''
           }
 
+          <!-- PROMINENT STEP-BY-STEP FOOTER BAR (ABOVE THE COLLAPSED DEEP GUIDE!) -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              ${
+                prevPair
+                  ? `<button type="button" id="ac-prev-lesson" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer">
+                      ← Anterior
+                    </button>`
+                  : ''
+              }
+              <button
+                type="button"
+                id="ac-toggle-done"
+                class="rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                  isDone
+                    ? 'bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
+                    : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-emerald-500'
+                }"
+              >
+                ${isDone ? '✓ Aula concluída' : 'Marcar como concluída'}
+              </button>
+            </div>
+
+            ${
+              nextPair
+                ? `<button type="button" id="ac-next-lesson" class="w-full sm:w-auto rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs transition cursor-pointer">
+                    ${
+                      nextPair.trackId === track.id
+                        ? `Concluir e ir para o Passo ${nextPair.lessonNumber} →`
+                        : `Concluir e iniciar Trilha ${nextPair.trackNumber} →`
+                    }
+                  </button>`
+                : `<span class="rounded-xl bg-emerald-100 dark:bg-emerald-950/70 px-3.5 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                    ✓ Último passo da Academia!
+                  </span>`
+            }
+          </div>
+
+          <!-- COLLAPSED BY DEFAULT: DEEP GUIDE (keeps Home compact, fast, scannable!) -->
           ${
             lesson.guideHtml
-              ? `<details class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/30 overflow-hidden" open>
-                  <summary class="flex cursor-pointer items-center justify-between gap-2 px-4 py-3.5 text-sm font-bold text-slate-900 dark:text-white bg-slate-50 dark:bg-slate-900/70 select-none hover:text-blue-600 dark:hover:text-blue-400">
-                    <span>Conteúdo completo da aula (${lesson.readingMinutes} min de leitura)</span>
-                    <span class="text-xs font-semibold text-blue-600 dark:text-blue-400">Recolher / Expandir ▾</span>
+              ? `<details id="ac-full-guide-details" class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40 overflow-hidden">
+                  <summary class="flex cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-sm font-bold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-900/70 select-none hover:bg-blue-50/60 dark:hover:bg-slate-800/70 transition list-none">
+                    <div class="flex items-center gap-2.5">
+                      <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                      </span>
+                      <div>
+                        <span class="block text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Ler explicação completa desta aula</span>
+                        <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400">${lesson.readingMinutes} min de leitura · tabelas, exemplos e detalhes</span>
+                      </div>
+                    </div>
+                    <span class="shrink-0 rounded-lg border border-blue-200 dark:border-blue-800 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs font-semibold text-blue-700 dark:text-blue-400">
+                      Abrir guia ▾
+                    </span>
                   </summary>
                   <div class="guide-prose p-4 sm:p-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40">
                     ${lesson.guideHtml}
@@ -388,35 +669,39 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
                 </details>`
               : ''
           }
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <button
-              type="button"
-              id="ac-toggle-done"
-              class="rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${
-                isDone
-                  ? 'bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
-                  : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white'
-              }"
-            >
-              ${isDone ? '✓ Aula concluída (desmarcar)' : 'Marcar aula como concluída'}
-            </button>
-
-            ${
-              nextPair
-                ? `<button type="button" id="ac-next-lesson" class="rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition cursor-pointer">
-                    Concluir e ir para próxima aula →
-                  </button>`
-                : `<span class="rounded-xl bg-emerald-50 dark:bg-emerald-950/60 px-3.5 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                    Última aula da Academia!
-                  </span>`
-            }
-          </div>
         `
+
+        // Stepper buttons
+        viewEl.querySelectorAll('[data-stepper-btn]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeLessonId = btn.getAttribute('data-stepper-btn')
+            render()
+          })
+        })
+
+        // Interactive checklist checkboxes
+        viewEl.querySelectorAll('[data-step-check]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-step-check')
+            stepChecks[key] = !stepChecks[key]
+            saveJson(STEPS_KEY, stepChecks)
+            render()
+          })
+        })
+
+        // Prev / Done / Next
+        document.getElementById('ac-prev-lesson')?.addEventListener('click', () => {
+          if (prevPair) {
+            activeTrackId = prevPair.trackId
+            activeLessonId = prevPair.lessonId
+            render()
+            viewEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }
+        })
 
         document.getElementById('ac-toggle-done')?.addEventListener('click', () => {
           doneMap[lesson.id] = !doneMap[lesson.id]
-          saveDone(doneMap)
+          saveJson(STORAGE_KEY, doneMap)
           updateProgressUI()
           render()
           window.__showToast?.(doneMap[lesson.id] ? 'Aula marcada como concluída!' : 'Progresso atualizado.')
@@ -424,7 +709,7 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
 
         document.getElementById('ac-next-lesson')?.addEventListener('click', () => {
           doneMap[lesson.id] = true
-          saveDone(doneMap)
+          saveJson(STORAGE_KEY, doneMap)
           if (nextPair) {
             activeTrackId = nextPair.trackId
             activeLessonId = nextPair.lessonId
@@ -433,18 +718,29 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
           render()
           viewEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
         })
+
+        // Render Mermaid diagrams smoothly when user opens the collapsed full guide
+        const detailsEl = document.getElementById('ac-full-guide-details')
+        detailsEl?.addEventListener('toggle', () => {
+          if (detailsEl.open) {
+            window.__renderMermaid?.()
+          }
+        })
       }
 
       updateProgressUI()
-      window.__renderMermaid?.()
     }
 
     trackBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeTrackId = btn.getAttribute('data-track-btn') || tracks[0].id
         const t = tracks.find((x) => x.id === activeTrackId) || tracks[0]
-        activeLessonId = t.lessons[0].id
+        const firstPending = t.lessons.find((l) => !doneMap[l.id]) || t.lessons[0]
+        activeLessonId = firstPending.id
         render()
+        if (window.innerWidth < 1024) {
+          viewEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
       })
     })
 
@@ -458,7 +754,9 @@ const totalLessons = tracksPayload.reduce((acc, t) => acc + t.lessons.length, 0)
 
     document.getElementById('ac-reset-btn')?.addEventListener('click', () => {
       doneMap = {}
-      saveDone(doneMap)
+      stepChecks = {}
+      saveJson(STORAGE_KEY, doneMap)
+      saveJson(STEPS_KEY, stepChecks)
       updateProgressUI()
       render()
       window.__showToast?.('Progresso da Academia zerado.')

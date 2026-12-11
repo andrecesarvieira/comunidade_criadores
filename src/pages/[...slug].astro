@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { ALL_LESSONS_FLAT } from '../data/academyTracks'
+import { ACADEMY_TRACKS, ALL_LESSONS_FLAT } from '../data/academyTracks'
 import { renderGuideMarkdown } from '../lib/renderGuideMarkdown'
 import { getAllGuides, type GuideDoc } from '../lib/siteData'
 import { withBase } from '../lib/urls'
@@ -21,10 +21,59 @@ const { guide } = Astro.props
 const html = renderGuideMarkdown(guide.bodyMarkdown)
 const hasMermaid = html.includes('class="mermaid')
 
-const matchingLesson = ALL_LESSONS_FLAT.find((l) => l.guideSlug === guide.slug)
-const siblingGuides = getAllGuides().filter(
-  (g) => g.folder === guide.folder && g.slug !== guide.slug && !g.isIndex
-)
+const allGuides = getAllGuides()
+const nonIndexGuides = allGuides.filter((g) => !g.isIndex)
+
+const lessonIdx = ALL_LESSONS_FLAT.findIndex((l) => l.guideSlug === guide.slug)
+const matchingLesson = lessonIdx >= 0 ? ALL_LESSONS_FLAT[lessonIdx] : undefined
+const matchingTrack = matchingLesson ? ACADEMY_TRACKS.find((t) => t.id === matchingLesson.trackId) : undefined
+
+const moduleGuides = nonIndexGuides.filter((g) => g.folder === guide.folder)
+const siblingGuides = moduleGuides.filter((g) => g.slug !== guide.slug)
+const firstModuleGuide = moduleGuides[0]
+
+// Compute mandatory sequential Step-by-Step Prev & Next links (zero dead-ends!)
+let prevNav: { label: string; title: string; href: string } | null = null
+let nextNav: { label: string; title: string; href: string } | null = null
+
+if (!guide.isIndex) {
+  if (lessonIdx >= 0) {
+    if (lessonIdx > 0) {
+      const p = ALL_LESSONS_FLAT[lessonIdx - 1]
+      prevNav = {
+        label: `← Passo anterior (${p.trackShortTitle})`,
+        title: p.title,
+        href: withBase(`/${p.guideSlug}`)
+      }
+    }
+    if (lessonIdx < ALL_LESSONS_FLAT.length - 1) {
+      const n = ALL_LESSONS_FLAT[lessonIdx + 1]
+      nextNav = {
+        label: `Próximo passo (${n.trackShortTitle}) →`,
+        title: n.title,
+        href: withBase(`/${n.guideSlug}`)
+      }
+    }
+  } else {
+    const gIdx = nonIndexGuides.findIndex((g) => g.slug === guide.slug)
+    if (gIdx > 0) {
+      const p = nonIndexGuides[gIdx - 1]
+      prevNav = {
+        label: `← Guia anterior (${p.moduleTitle})`,
+        title: p.title,
+        href: withBase(`/${p.slug}`)
+      }
+    }
+    if (gIdx >= 0 && gIdx < nonIndexGuides.length - 1) {
+      const n = nonIndexGuides[gIdx + 1]
+      nextNav = {
+        label: `Próximo guia (${n.moduleTitle}) →`,
+        title: n.title,
+        href: withBase(`/${n.slug}`)
+      }
+    }
+  }
+}
 
 const editPath = guide.isIndex ? `${guide.slug}/index.md` : `${guide.slug}.md`
 const githubEditUrl = `https://github.com/andrecesarvieira/comunidade_criadores/edit/main/docs/${editPath}`
@@ -36,11 +85,11 @@ const githubEditUrl = `https://github.com/andrecesarvieira/comunidade_criadores/
   activeNav={guide.folder === '09-biblioteca' ? 'biblioteca' : matchingLesson ? 'academia' : 'outro'}
   hasMermaid={hasMermaid}
 >
-  <article class="mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+  <article class="mx-auto max-w-4xl px-4 sm:px-6 py-7 sm:py-10 space-y-6">
     <!-- Clean Breadcrumb + Academy Shortcut -->
     <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
       <nav class="flex flex-wrap items-center gap-1.5 text-slate-500 dark:text-slate-400" aria-label="Caminho">
-        <a href={withBase('/')} class="hover:text-blue-600 dark:hover:text-blue-400 font-medium">Trilhas</a>
+        <a href={withBase('/')} class="hover:text-blue-600 dark:hover:text-blue-400 font-semibold">Trilhas</a>
         <span>/</span>
         {guide.isIndex ? (
           <span class="font-semibold text-slate-900 dark:text-slate-200">{guide.moduleTitle}</span>
@@ -50,7 +99,7 @@ const githubEditUrl = `https://github.com/andrecesarvieira/comunidade_criadores/
               {guide.moduleTitle}
             </a>
             <span>/</span>
-            <span class="font-semibold text-slate-900 dark:text-slate-200 truncate max-w-[260px] sm:max-w-md">
+            <span class="font-semibold text-slate-900 dark:text-slate-200 line-clamp-1 max-w-[220px] sm:max-w-md">
               {guide.title}
             </span>
           </>
@@ -62,23 +111,59 @@ const githubEditUrl = `https://github.com/andrecesarvieira/comunidade_criadores/
           href={withBase(`/?trilha=${matchingLesson.trackId}&aula=${matchingLesson.id}`)}
           class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-600 hover:text-white transition"
         >
-          Abrir esta aula na Trilha →
+          Ver esta aula na Trilha →
         </a>
       )}
     </div>
 
+    <!-- Track Stepper Banner (when guide is part of an Academy Track) -->
+    {matchingTrack && matchingLesson && (
+      <div class="rounded-2xl border border-blue-200/80 dark:border-blue-900/70 bg-blue-50/40 dark:bg-blue-950/20 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs font-bold text-blue-800 dark:text-blue-300">
+          Trilha {matchingTrack.number} · {matchingTrack.shortTitle} · Passo {matchingLesson.number} de {matchingTrack.lessons.length}
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          {matchingTrack.lessons.map((l, idx) => {
+            const isCurrent = l.id === matchingLesson.id
+            return (
+              <>
+                <a
+                  href={withBase(`/${l.guideSlug}`)}
+                  class={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold border transition shrink-0 ${
+                    isCurrent
+                      ? 'border-blue-600 bg-blue-600 text-white'
+                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-blue-500'
+                  }`}
+                >
+                  <span>Passo {l.number}</span>
+                </a>
+                {idx < matchingTrack.lessons.length - 1 && (
+                  <span class="text-slate-300 dark:text-slate-700 text-xs select-none">→</span>
+                )}
+              </>
+            )
+          })}
+        </div>
+      </div>
+    )}
+
     <!-- Clean Editorial Header Card -->
-    <header class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 space-y-3 shadow-xs">
+    <header class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 space-y-3.5 shadow-xs">
       <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
         <span class="rounded-full bg-blue-50 dark:bg-blue-950/70 px-2.5 py-0.5 text-blue-700 dark:text-blue-300">
           {guide.moduleTitle}
         </span>
         {guide.isPlaybook && (
           <span class="rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 text-emerald-700 dark:text-emerald-300">
-            Playbook Prático
+            Passo a Passo Prático
           </span>
         )}
-        <span class="text-slate-500 dark:text-slate-400">{guide.readingMinutes} min de leitura</span>
+        {matchingLesson && (
+          <span class="rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 text-emerald-800 dark:text-emerald-300">
+            {matchingLesson.costTag}
+          </span>
+        )}
+        <span class="text-slate-500 dark:text-slate-400">⏱ {guide.readingMinutes} min de leitura</span>
         {guide.ultimaRevisaoPtBr && (
           <span class="text-slate-500 dark:text-slate-400">· Revisado em {guide.ultimaRevisaoPtBr}</span>
         )}
@@ -93,18 +178,106 @@ const githubEditUrl = `https://github.com/andrecesarvieira/comunidade_criadores/
           {guide.description}
         </p>
       )}
+
+      <!-- Immediate Action CTA on Track Lessons or Module Hubs -->
+      {matchingLesson && (
+        <div class="flex flex-wrap items-center gap-2.5 pt-2">
+          <a
+            href={matchingLesson.toolUrl}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-xs transition"
+          >
+            {matchingLesson.toolActionLabel} ↗
+          </a>
+          <a
+            href={withBase(`/?trilha=${matchingLesson.trackId}&aula=${matchingLesson.id}`)}
+            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:border-blue-500 transition"
+          >
+            Marcar progresso na Trilha →
+          </a>
+        </div>
+      )}
+
+      {guide.isIndex && firstModuleGuide && (
+        <div class="pt-2">
+          <a
+            href={withBase(`/${firstModuleGuide.slug}`)}
+            class="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs transition"
+          >
+            Começar pelo 1º guia deste módulo: {firstModuleGuide.title} →
+          </a>
+        </div>
+      )}
     </header>
 
-    <!-- Main Guide Body (Clean, No Developer Sidebar) -->
+    <!-- Main Guide Body -->
     <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 shadow-xs">
       <div class="guide-prose" set:html={html} />
     </div>
 
-    <!-- Related Guides in Same Module -->
-    {siblingGuides.length > 0 && (
-      <section class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-3">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Mais guias em {guide.moduleTitle}
+    <!-- Mandatory Sequential Step-by-Step Navigation (Zero Dead-Ends!) -->
+    {(prevNav || nextNav) && (
+      <nav aria-label="Navegação passo a passo" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {prevNav ? (
+          <a
+            href={prevNav.href}
+            class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-blue-500 transition space-y-1 shadow-xs"
+          >
+            <div class="text-xs font-bold text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+              {prevNav.label}
+            </div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+              {prevNav.title}
+            </div>
+          </a>
+        ) : (
+          <a
+            href={withBase('/')}
+            class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-blue-500 transition space-y-1 shadow-xs"
+          >
+            <div class="text-xs font-bold text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+              ← Voltar ao início
+            </div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+              Academia em Trilhas (Todas as 4 trilhas)
+            </div>
+          </a>
+        )}
+
+        {nextNav ? (
+          <a
+            href={nextNav.href}
+            class="group rounded-2xl border border-blue-600 bg-blue-600 hover:bg-blue-700 p-4 transition space-y-1 text-left sm:text-right shadow-xs"
+          >
+            <div class="text-xs font-bold text-blue-100">
+              {nextNav.label}
+            </div>
+            <div class="text-sm font-bold text-white leading-snug">
+              {nextNav.title}
+            </div>
+          </a>
+        ) : (
+          <a
+            href={withBase('/biblioteca/')}
+            class="group rounded-2xl border border-emerald-600 bg-emerald-600 hover:bg-emerald-700 p-4 transition space-y-1 text-left sm:text-right shadow-xs"
+          >
+            <div class="text-xs font-bold text-emerald-100">
+              Próximo passo →
+            </div>
+            <div class="text-sm font-bold text-white leading-snug">
+              Explorar Vídeos, Prompts e Templates na Biblioteca
+            </div>
+          </a>
+        )}
+      </nav>
+    )}
+
+    <!-- Related Guides in Same Module (ONLY on non-index guides so module hubs never duplicate their own list!) -->
+    {!guide.isIndex && siblingGuides.length > 0 && (
+      <section class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-3 shadow-xs">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Outros guias em {guide.moduleTitle}
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {siblingGuides.map((s) => (
@@ -113,7 +286,7 @@ const githubEditUrl = `https://github.com/andrecesarvieira/comunidade_criadores/
               class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-3.5 hover:border-blue-500 transition space-y-1"
             >
               <div class="text-sm font-bold text-slate-900 dark:text-white leading-snug">{s.title}</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">{s.readingMinutes} min de leitura</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">⏱ {s.readingMinutes} min de leitura</div>
             </a>
           ))}
         </div>
@@ -123,12 +296,14 @@ const githubEditUrl = `https://github.com/andrecesarvieira/comunidade_criadores/
     <!-- Bottom Utility Bar -->
     <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-3.5 text-xs">
       <div class="flex flex-wrap items-center gap-3">
-        <a href={withBase('/')} class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">← Voltar para a Academia em Trilhas</a>
+        <a href={withBase('/')} class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">← Academia em Trilhas</a>
         <span class="text-slate-300 dark:text-slate-700">|</span>
-        <a href={withBase('/biblioteca/')} class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">Abrir Biblioteca</a>
+        <a href={withBase('/biblioteca/')} class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">Biblioteca</a>
+        <span class="text-slate-300 dark:text-slate-700">|</span>
+        <a href={withBase('/ferramentas/')} class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">Ferramentas &amp; Custos</a>
       </div>
       <a href={githubEditUrl} target="_blank" rel="noopener" class="font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400">
-        Sugerir melhoria nesta página no GitHub ↗
+        Sugerir melhoria no GitHub ↗
       </a>
     </div>
   </article>

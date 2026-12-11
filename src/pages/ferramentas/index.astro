@@ -1,10 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import { BRAZIL_PLANS, GEMINI_API_MODELS, GOOGLE_TOOLS } from '../../data/toolsAndPricing'
+import { BRAZIL_PLANS, GEMINI_API_MODELS, GOOGLE_TOOLS, type ToolCategory } from '../../data/toolsAndPricing'
 import { withBase } from '../../lib/urls'
+
+const toolIcons: Record<ToolCategory, string> = {
+  texto: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+  pesquisa: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+  video: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3V9z"/></svg>`,
+  imagem: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`,
+  audio: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`,
+  youtube: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>`,
+  labs: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`
+}
 
 const toolsPayload = GOOGLE_TOOLS.map((t) => ({
   ...t,
+  iconSvg: toolIcons[t.category],
   guideHref: t.guideSlug ? withBase(`/${t.guideSlug}`) : null
 }))
 
@@ -22,54 +33,69 @@ const categories = [
 ---
 
 <BaseLayout
-  title="Ferramentas Google IA & Simulador de Custos (Brasil)"
-  description="Descubra qual ferramenta Google IA abrir para cada objetivo e compare em reais os planos Gratuito, Plus, Pro, Ultra e a Gemini API com Caching e Batch (-50%)."
+  title="Ferramentas Google IA & Custos no Brasil"
+  description="Descubra em segundos qual ferramenta Google IA abrir para cada tarefa, veja o que funciona de graça (R$ 0) no Brasil e entenda as regras do YouTube."
   activeNav="ferramentas"
 >
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10 space-y-12">
-    <!-- Header + Quick Section Anchors -->
-    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-7 sm:py-10 space-y-10">
+    <!-- Hero Header + Step Shortcuts -->
+    <section class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-xs">
       <div class="space-y-2 max-w-2xl">
-        <span class="inline-flex items-center rounded-full bg-blue-50 dark:bg-blue-950/70 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
           Ecossistema 100% Google · Preços reais no Brasil
         </span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          Ferramentas Google &amp; Simulador de Custos
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+          Qual ferramenta Google abrir — e quanto custa?
         </h1>
         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          Compare rapidamente qual app Google abrir para cada tarefa e descubra quando ficar no gratuito (R$ 0), assinar um plano pessoal ou usar a Gemini API por uso.
+          Não precisa decorar nomes técnicos. Filtre pelo que você quer fazer agora, veja se dá para começar no <strong class="text-slate-900 dark:text-white">R$ 0</strong> e confira as regras do YouTube em 30 segundos.
         </p>
       </div>
-      <div class="flex flex-wrap gap-2 text-xs font-semibold">
-        <a href="#catalogo" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2 text-slate-800 dark:text-slate-200 hover:border-blue-500">Ferramentas ({GOOGLE_TOOLS.length})</a>
-        <a href="#simulador" class="rounded-xl bg-blue-600 hover:bg-blue-700 px-3.5 py-2 text-white">Simulador de Custos ↓</a>
-        <a href="#ypp" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2 text-slate-800 dark:text-slate-200 hover:border-blue-500">Regras YouTube YPP</a>
+      <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 shrink-0 text-xs font-semibold">
+        <a href="#catalogo" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition flex items-center justify-between gap-3">
+          <span>1. Escolher ferramenta ({GOOGLE_TOOLS.length})</span>
+          <span class="text-blue-600 dark:text-blue-400">↓</span>
+        </a>
+        <a href="#simulador" class="rounded-xl bg-blue-600 hover:bg-blue-700 px-3.5 py-2.5 text-white transition flex items-center justify-between gap-3 shadow-xs">
+          <span>2. Planos Brasil &amp; Custos</span>
+          <span>↓</span>
+        </a>
+        <a href="#ypp" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition flex items-center justify-between gap-3">
+          <span>3. Regras de monetização YouTube</span>
+          <span class="text-blue-600 dark:text-blue-400">↓</span>
+        </a>
       </div>
     </section>
 
     <!-- 1. Tools Directory -->
-    <section id="catalogo" class="space-y-5">
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
-        <div class="flex flex-col sm:flex-row gap-3">
-          <input
-            id="tool-search"
-            type="search"
-            placeholder="Filtrar ferramenta ou tarefa (ex.: Flow, Whisk, narração, legendas, sem código, Gemma)..."
-            class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
-          />
-          <span id="tool-count" class="self-center text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
-            Exibindo {GOOGLE_TOOLS.length} ferramentas
-          </span>
+    <section id="catalogo" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Passo 1 · Qual app abrir?</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Diretório prático de ferramentas Google IA</h2>
         </div>
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="group" aria-label="Filtrar por categoria">
+        <span id="tool-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+          Exibindo {GOOGLE_TOOLS.length} ferramentas
+        </span>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 shadow-xs">
+        <input
+          id="tool-search"
+          type="search"
+          placeholder="Digite o que quer fazer (ex.: capa, vídeo, narração, resumir PDF, grátis, legenda)..."
+          class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+        />
+        <!-- flex-wrap so pills NEVER clip off-screen on mobile -->
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por categoria">
           {categories.map((c, idx) => (
             <button
               type="button"
               data-tool-cat={c.id}
               aria-pressed={idx === 0 ? 'true' : 'false'}
-              class={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold border transition cursor-pointer ${
+              class={`rounded-full px-3 py-1.5 text-xs font-semibold border transition cursor-pointer ${
                 idx === 0
-                  ? 'border-blue-600 bg-blue-600 text-white'
+                  ? 'border-blue-600 bg-blue-600 text-white shadow-xs'
                   : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-blue-500'
               }`}
             >
@@ -82,55 +108,105 @@ const categories = [
       <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- 2. Interactive Cost Simulator (Brazil Plans vs Gemini API) -->
-    <section id="simulador" class="space-y-5">
+    <!-- 2. Plain-Language Plans Guide + Optional API Cost Simulator -->
+    <section id="simulador" class="space-y-6">
       <div class="space-y-1.5">
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Simulador em Reais (R$)</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Passo 2 · Preciso pagar algum plano?</span>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-          Planos pessoais no Brasil vs. Gemini API sob demanda
+          Como decidir sem gastar à toa (em 3 passos simples)
         </h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400">
-          Planos pessoais cobrem Gemini App, NotebookLM e créditos do Google Flow. Já a <strong>Gemini API</strong> cobra apenas pelos tokens usados em automações, scripts e apps externos.
-        </p>
       </div>
 
-      <!-- Brazil Personal Plans Strip -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <!-- 3-Step Plain-Portuguese Decision Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="rounded-2xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/50 dark:bg-emerald-950/20 p-4 space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">1</span>
+            <strong class="text-sm font-bold text-emerald-900 dark:text-emerald-300">Comece no R$ 0 (90% dos casos)</strong>
+          </div>
+          <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+            Sua conta Google gratuita já libera Gemini, 50 créditos/dia no Google Flow, 50 fontes no NotebookLM e YouTube Create sem marca d’água. Teste por 2 semanas antes de pagar.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-blue-200 dark:border-blue-900/70 bg-blue-50/50 dark:bg-blue-950/20 p-4 space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">2</span>
+            <strong class="text-sm font-bold text-blue-900 dark:text-blue-300">Só assine Plus ou Pro se travar</strong>
+          </div>
+          <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+            Se você produz toda semana e bate no limite diário, o <strong>Plus (R$ 24,99)</strong> dá respiro e o <strong>Pro (R$ 96,99)</strong> libera Gemini no Docs/Gmail e ~1.000 créditos/mês no Flow.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 dark:bg-slate-600 text-xs font-bold text-white">3</span>
+            <strong class="text-sm font-bold text-slate-900 dark:text-white">API é só para código / automação</strong>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Se você só usa os apps no navegador ou celular, <strong>pode pular a Gemini API</strong>. Ela serve apenas para quem conecta o Gemini a scripts ou aplicativos próprios.
+          </p>
+        </div>
+      </div>
+
+      <!-- Brazil Personal Plans Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {BRAZIL_PLANS.map((plan) => (
-          <div class={`rounded-2xl border p-4 space-y-2 bg-white dark:bg-slate-900 ${plan.id === 'pro' ? 'border-blue-500 ring-1 ring-blue-500/20' : 'border-slate-200 dark:border-slate-800'}`}>
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-900 dark:text-white">{plan.name}</span>
-              <span class={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                plan.brl === 0
-                  ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
-                  : plan.id === 'pro'
-                    ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300'
-                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
-              }`}>
-                {plan.badge}
-              </span>
+          <div class={`rounded-2xl border p-4 space-y-3 bg-white dark:bg-slate-900 flex flex-col justify-between shadow-xs ${
+            plan.id === 'gratuito'
+              ? 'border-emerald-500 ring-2 ring-emerald-500/15'
+              : plan.id === 'pro'
+                ? 'border-blue-500 ring-1 ring-blue-500/20'
+                : 'border-slate-200 dark:border-slate-800'
+          }`}>
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-slate-900 dark:text-white">{plan.name}</span>
+                <span class={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                  plan.brl === 0
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
+                    : plan.id === 'pro'
+                      ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300'
+                      : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                }`}>
+                  {plan.badge}
+                </span>
+              </div>
+              <div class="text-2xl font-extrabold text-slate-900 dark:text-white">
+                {plan.brl.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                <span class="text-xs font-medium text-slate-500">/mês</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
+                <li class="flex gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span><strong class="text-slate-800 dark:text-slate-200">Flow:</strong> {plan.flow}</span></li>
+                <li class="flex gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span><strong class="text-slate-800 dark:text-slate-200">NotebookLM:</strong> {plan.notebooklm}</span></li>
+                <li class="flex gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span><strong class="text-slate-800 dark:text-slate-200">Modelos:</strong> {plan.models}</span></li>
+              </ul>
             </div>
-            <div class="text-2xl font-extrabold text-slate-900 dark:text-white">
-              {plan.brl.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
-              <span class="text-xs font-medium text-slate-500">/mês</span>
-            </div>
-            <ul class="space-y-1 text-xs text-slate-600 dark:text-slate-400">
-              <li>• <strong class="text-slate-800 dark:text-slate-200">Flow:</strong> {plan.flow}</li>
-              <li>• <strong class="text-slate-800 dark:text-slate-200">NotebookLM:</strong> {plan.notebooklm}</li>
-              <li>• <strong class="text-slate-800 dark:text-slate-200">Modelos:</strong> {plan.models}</li>
-            </ul>
-            <p class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">
+            <p class="pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">
               {plan.bestFor}
             </p>
           </div>
         ))}
       </div>
 
-      <!-- Interactive API Calculator Box -->
+      <!-- Optional Developer/Automation API Calculator -->
       <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-5 shadow-xs">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div class="space-y-1">
+            <span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+              Opcional · Para quem programa ou automatiza
+            </span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              Simulador de Custos da Gemini API (em reais)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              Na API você paga só pelos <strong>tokens</strong> usados (~1.000 tokens ≈ 750 palavras). Arraste o controle abaixo para estimar o gasto mensal:
+            </p>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 p-4 space-y-4">
-            <span class="block text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">1. Qual é o seu ritmo mensal na API?</span>
+            <span class="block text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">1. Qual é o seu volume mensal na API?</span>
             <div class="flex flex-wrap gap-2" role="group" aria-label="Cenários rápidos">
               {[2, 4, 12, 30].map((n) => (
                 <button
@@ -148,18 +224,18 @@ const categories = [
             </div>
             <label class="block space-y-1.5 text-sm">
               <span class="text-slate-700 dark:text-slate-300">
-                Produzo <strong id="sim-proj-val" class="text-slate-900 dark:text-white">4 projetos/mês</strong> (<span id="sim-calls-val">40</span> chamadas/mês)
+                Volume: <strong id="sim-proj-val" class="text-slate-900 dark:text-white">4 projetos/mês</strong> (<span id="sim-calls-val">40</span> chamadas/mês)
               </span>
               <input id="sim-proj" type="range" min="1" max="40" value="4" class="w-full accent-blue-600" />
             </label>
             <div class="flex flex-wrap gap-4 pt-1 text-xs font-medium text-slate-700 dark:text-slate-300">
               <label class="inline-flex items-center gap-2 cursor-pointer">
                 <input id="sim-cache" type="checkbox" checked class="h-4 w-4 accent-blue-600" />
-                <span><strong>Context Caching</strong> (reuso de prefixo)</span>
+                <span><strong>Context Caching</strong> (reaproveitar instruções fixas)</span>
               </label>
               <label class="inline-flex items-center gap-2 cursor-pointer">
                 <input id="sim-batch" type="checkbox" class="h-4 w-4 accent-blue-600" />
-                <span><strong>Batch API</strong> (-50% assíncrono)</span>
+                <span><strong>Batch API</strong> (-50% em lotes sem pressa)</span>
               </label>
             </div>
           </div>
@@ -187,7 +263,7 @@ const categories = [
         <!-- Expandable Advanced Assumptions -->
         <details class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-4">
           <summary class="cursor-pointer text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 select-none">
-            Ajustar premissas avançadas (chamadas/projeto, tokens, % cache e câmbio R$/US$) ▾
+            Ajustar detalhes técnicos (chamadas/projeto, tokens e câmbio R$/US$) ▾
           </summary>
           <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
             <label class="space-y-1">
@@ -209,57 +285,69 @@ const categories = [
           </div>
         </details>
 
-        <!-- Comparison Table -->
-        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
-          <table class="w-full border-collapse text-left text-xs sm:text-sm">
+        <!-- Desktop Table (hidden on mobile to prevent cramped columns) -->
+        <div class="hidden md:block overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full border-collapse text-left text-sm">
             <thead>
-              <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-slate-600 dark:text-slate-400">
+              <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-slate-600 dark:text-slate-400 text-xs">
                 <th class="px-4 py-3 font-semibold">Modelo Gemini API</th>
                 <th class="px-4 py-3 font-semibold">Tarifas / 1M (Entr. · Cache · Saída)</th>
                 <th class="px-4 py-3 font-semibold">Estimativa / mês</th>
-                <th class="px-4 py-3 font-semibold">Ref. AI Pro (R$ 96,99)</th>
+                <th class="px-4 py-3 font-semibold">Comparado ao AI Pro (R$ 96,99)</th>
               </tr>
             </thead>
             <tbody id="sim-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
           </table>
         </div>
 
+        <!-- Mobile Stacked Cards (replaces cramped table on <768px) -->
+        <div id="sim-mobile-cards" class="grid grid-cols-1 gap-2.5 md:hidden"></div>
+
         <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4 text-xs text-slate-600 dark:text-slate-400 space-y-1">
-          <div class="font-bold text-slate-800 dark:text-slate-200">Referência de mídia multimodal na API Google:</div>
-          <p>• <strong>Narração (Gemini TTS):</strong> ~US$ 0,01 a US$ 0,027/min (ou R$ 0 no Free Tier do AI Studio) · <strong>Imagens (Nano Banana):</strong> ~US$ 0,034 a US$ 0,15/img · <strong>Vídeo + áudio (Omni Flash):</strong> ~US$ 0,07–0,10/seg em 720p.</p>
+          <div class="font-bold text-slate-800 dark:text-slate-200">Referência de áudio, imagem e vídeo na API Google:</div>
+          <p>• <strong>Narração (Gemini TTS):</strong> ~US$ 0,01 a US$ 0,027/min (ou R$ 0 no AI Studio) · <strong>Imagens (Nano Banana):</strong> ~US$ 0,034 a US$ 0,15/img · <strong>Vídeo + áudio:</strong> ~US$ 0,07–0,10/seg em 720p.</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. Official YouTube YPP Quick Summary -->
-    <section id="ypp" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 space-y-5">
+    <!-- 3. Official YouTube Monetization Rules with Traffic-Light Visuals -->
+    <section id="ypp" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 space-y-5 shadow-xs">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Resumo Oficial YouTube</span>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Monetização (YPP), Selo de IA e Likeness em 30 segundos</h2>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Passo 3 · Regras oficiais do YouTube</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Monetização, Selo de IA e proteção de rosto/voz em 30 segundos</h2>
         </div>
-        <a href={withBase('/06-vids-e-youtube/politicas-youtube-ia-e-monetizacao')} class="rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white transition">
-          Ler guia completo de políticas →
+        <a href={withBase('/06-vids-e-youtube/politicas-youtube-ia-e-monetizacao')} class="rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white transition shadow-xs">
+          Ler guia completo das regras →
         </a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-        <div class="rounded-2xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/50 dark:bg-emerald-950/20 p-4 space-y-1.5">
-          <div class="font-bold text-emerald-800 dark:text-emerald-300">Permitido &amp; Monetizável</div>
+        <div class="rounded-2xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/60 dark:bg-emerald-950/20 p-4 space-y-2">
+          <div class="flex items-center gap-2 font-bold text-emerald-800 dark:text-emerald-300">
+            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs text-white">✓</span>
+            <span>Pode fazer e monetizar</span>
+          </div>
           <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-            Usar Gemini, Google Flow, Nano Banana, NotebookLM, TTS ou YouTube Create mantendo <strong>roteiro autoral, comentário próprio e edição humana</strong>.
+            Usar Gemini, Google Flow, Nano Banana, NotebookLM, narração TTS ou YouTube Create mantendo <strong>roteiro próprio, comentário autoral e edição humana</strong>.
           </p>
         </div>
-        <div class="rounded-2xl border border-amber-200 dark:border-amber-900/70 bg-amber-50/50 dark:bg-amber-950/20 p-4 space-y-1.5">
-          <div class="font-bold text-amber-900 dark:text-amber-300">Selo Sintético Obrigatório</div>
+        <div class="rounded-2xl border border-amber-200 dark:border-amber-900/70 bg-amber-50/60 dark:bg-amber-950/20 p-4 space-y-2">
+          <div class="flex items-center gap-2 font-bold text-amber-900 dark:text-amber-300">
+            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs text-white">!</span>
+            <span>Ative o selo de IA no Studio</span>
+          </div>
           <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-            Obrigatório em cenas ou vozes <strong>realistas</strong> alteradas/geradas (destaque no player em saúde, notícias, finanças e eleições). <strong>Marcar o selo NÃO desmonetiza.</strong>
+            Obrigatório em cenas ou vozes <strong>realistas</strong> feitas por IA (principalmente em notícias, saúde, finanças e política). <strong>Marcar o selo NÃO tira sua monetização.</strong>
           </p>
         </div>
-        <div class="rounded-2xl border border-red-200 dark:border-red-900/70 bg-red-50/50 dark:bg-red-950/20 p-4 space-y-1.5">
-          <div class="font-bold text-red-800 dark:text-red-300">Evite (Conteúdo Inautêntico)</div>
+        <div class="rounded-2xl border border-red-200 dark:border-red-900/70 bg-red-50/60 dark:bg-red-950/20 p-4 space-y-2">
+          <div class="flex items-center gap-2 font-bold text-red-800 dark:text-red-300">
+            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-600 text-xs text-white">✕</span>
+            <span>Evite (risco de perder receita)</span>
+          </div>
           <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-            Produção em massa sem edição autoral (<em>"AI slop"</em>) e clones não autorizados de rosto/voz (sujeitos a remoção via <strong>Likeness Detection</strong>).
+            Vídeos repetitivos em massa sem toque humano (<em>conteúdo inautêntico</em>) e imitação de rosto/voz de outra pessoa sem permissão (removidos pela <strong>detecção de rosto e voz</strong>).
           </p>
         </div>
       </div>
@@ -294,7 +382,7 @@ const categories = [
           if (activeCat === 'gratis' && !t.free) return false
           if (activeCat !== 'todas' && activeCat !== 'gratis' && t.category !== activeCat) return false
           if (!q) return true
-          return norm(`${t.name} ${t.categoryLabel} ${t.bestFor} ${t.costAndLimits} ${t.layer}`).includes(q)
+          return norm(`${t.name} ${t.categoryLabel} ${t.bestFor} ${t.costAndLimits} ${t.layer} ${t.minPlan}`).includes(q)
         })
 
         if (countEl) countEl.textContent = `Exibindo ${list.length} de ${tools.length} ferramentas`
@@ -302,36 +390,53 @@ const categories = [
 
         if (list.length === 0) {
           gridEl.innerHTML =
-            '<div class="col-span-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-center text-sm text-slate-500">Nenhuma ferramenta encontrada com esse filtro.</div>'
+            '<div class="col-span-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-center text-sm text-slate-500">Nenhuma ferramenta encontrada. Tente outro termo ou clique em <strong>Todas</strong>.</div>'
           return
         }
 
         gridEl.innerHTML = list
           .map(
             (t) => `
-          <article id="${esc(t.id)}" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 dark:hover:border-blue-500 transition">
-            <div class="space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
-                <span class="rounded-full bg-blue-50 dark:bg-blue-950/70 px-2.5 py-0.5 text-blue-700 dark:text-blue-300">${esc(t.layer)}</span>
-                <span class="rounded-full px-2.5 py-0.5 ${
+          <article id="${esc(t.id)}" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 dark:hover:border-blue-500 transition shadow-xs">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400">
+                    ${t.iconSvg}
+                  </span>
+                  <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${esc(t.categoryLabel)}</span>
+                </div>
+                <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold shrink-0 ${
                   t.free
-                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
-                    : 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                }">${esc(t.minPlan)}</span>
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
+                    : 'bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300'
+                }">${t.free ? 'GRÁTIS · R$ 0' : 'PLANO PAGO'}</span>
               </div>
+
               <div>
                 <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${esc(t.name)}</h3>
-                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${esc(t.whereToOpen)}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${esc(t.whereToOpen)} · ${esc(t.minPlan)}</div>
               </div>
+
               <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${esc(t.bestFor)}</p>
+
               <div class="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800 p-2.5 text-xs space-y-1 text-slate-600 dark:text-slate-400">
                 <div><strong class="text-slate-800 dark:text-slate-200">Limites:</strong> ${esc(t.costAndLimits)}</div>
-                <div><strong class="text-amber-800 dark:text-amber-300">Atenção:</strong> ${esc(t.caveat)}</div>
+                <div><strong class="text-amber-800 dark:text-amber-300">Importante:</strong> ${esc(t.caveat)}</div>
               </div>
             </div>
+
             <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold">
-              <a href="${esc(t.url)}" target="_blank" rel="noopener" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">Abrir site oficial ↗</a>
-              ${t.guideHref ? `<a href="${esc(t.guideHref)}" class="text-blue-600 dark:text-blue-400 hover:underline">${esc(t.guideLabel || 'Abrir guia')} →</a>` : ''}
+              <a href="${esc(t.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition">
+                Abrir site ↗
+              </a>
+              ${
+                t.guideHref
+                  ? `<a href="${esc(t.guideHref)}" class="inline-flex items-center gap-1 rounded-lg bg-blue-600 hover:bg-blue-700 px-3 py-1.5 text-white transition">
+                      ${esc(t.guideLabel || 'Passo a passo')} →
+                    </a>`
+                  : ''
+              }
             </div>
           </article>`
           )
@@ -345,8 +450,8 @@ const categories = [
             const on = b.getAttribute('data-tool-cat') === activeCat
             b.setAttribute('aria-pressed', String(on))
             b.className = on
-              ? 'whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold border border-blue-600 bg-blue-600 text-white transition cursor-pointer'
-              : 'whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition cursor-pointer'
+              ? 'rounded-full px-3 py-1.5 text-xs font-semibold border border-blue-600 bg-blue-600 text-white shadow-xs transition cursor-pointer'
+              : 'rounded-full px-3 py-1.5 text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition cursor-pointer'
           })
           renderTools()
         })
@@ -460,6 +565,39 @@ const categories = [
                 }">${esc(r.label)}</span>
               </td>
             </tr>`
+            )
+            .join('')
+        }
+
+        const mobileCards = document.getElementById('sim-mobile-cards')
+        if (mobileCards) {
+          mobileCards.innerHTML = rows
+            .map(
+              (r) => `
+            <div class="rounded-2xl border p-3.5 space-y-2 ${
+              r.id === pickedId
+                ? 'border-blue-500 bg-blue-50/40 dark:bg-blue-950/25'
+                : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40'
+            }">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white">${esc(r.nome)}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">${esc(r.linha)}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-sm font-extrabold text-slate-900 dark:text-white">${fmtBRL(r.brl)}</div>
+                  <div class="text-[11px] text-slate-500">${fmtUSD(r.usd)}/mês</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200/70 dark:border-slate-800 text-[11px]">
+                <span class="text-slate-500 dark:text-slate-400">Free Tier: ${esc(r.freeTier)}</span>
+                <span class="rounded-full px-2 py-0.5 font-bold ${
+                  r.cheap
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                }">${esc(r.label)}</span>
+              </div>
+            </div>`
             )
             .join('')
         }

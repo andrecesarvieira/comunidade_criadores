@@ -7,9 +7,9 @@
     {
       "id": "novo-site-v3-academia-trilhas",
       "data": "2026-12-11",
-      "categoria": "Novo Site v3",
-      "titulo": "Novo formato do site: Academia Aberta em Trilhas",
-      "resumo": "Saímos do formato de documentação técnica para uma Academia visual em Astro + Tailwind: 4 trilhas sequenciais (16 aulas práticas) direto na entrada, com progresso salvo no navegador, vídeos curados e guias completos integrados.",
+      "categoria": "Novo Site",
+      "titulo": "Novo visual em passo a passo: Academia Aberta em Trilhas",
+      "resumo": "O site ficou mais simples e visual para qualquer pessoa usar sem se perder: 4 trilhas em ordem (16 aulas práticas) direto na entrada, checklist clicável salvo no navegador, vídeos com prévia e guias passo a passo.",
       "link": "/"
     },
     {

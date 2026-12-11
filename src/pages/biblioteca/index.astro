@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import { highlightPlaceholdersHtml } from '../../lib/renderGuideMarkdown'
 import {
   getDownloadsData,
   getGlossarioData,
@@ -11,9 +12,25 @@ import { withBase } from '../../lib/urls'
 
 const catalog = getVideosCatalog()
 const videosMap = getVideosMap()
-const prompts = getPromptsData()
-const downloads = getDownloadsData()
+const prompts = getPromptsData().map((p) => ({
+  ...p,
+  codigoHighlightedHtml: highlightPlaceholdersHtml(p.codigo, 'light')
+}))
+const downloads = getDownloadsData().map((d, idx) => ({
+  ...d,
+  id: `dl-${idx + 1}`,
+  href: withBase(d.href)
+}))
 const glossario = getGlossarioData()
+
+const essentialTerms = [
+  { nome: 'Gemini', resumo: 'Assistente principal do Google para conversar, escrever, criar imagens e estudar.' },
+  { nome: 'NotebookLM', resumo: 'Caderno inteligente que responde usando apenas os PDFs e links que você enviou.' },
+  { nome: 'Google Flow', resumo: 'Estúdio de vídeo com IA do Google (junta Veo para vídeo e Whisk para manter o visual).' },
+  { nome: 'Nano Banana 3', resumo: 'Ferramenta de imagens e capas (thumbnails) do Google que escreve texto nítido.' },
+  { nome: 'YouTube Create', resumo: 'Editor de vídeo oficial e gratuito do YouTube para celular, sem marca d’água.' },
+  { nome: 'SynthID', resumo: 'Marca invisível que o Google coloca em imagens, áudios e vídeos feitos com IA.' }
+]
 
 const compactVideos: Record<string, any> = {}
 for (const [id, v] of Object.entries(videosMap)) {
@@ -35,89 +52,124 @@ for (const [id, v] of Object.entries(videosMap)) {
     fonteOficial: v.fonteOficial
   }
 }
-
-const downloadsResolved = downloads.map((d) => ({ ...d, href: withBase(d.href) }))
 ---
 
 <BaseLayout
-  title="Biblioteca — Vídeos Curados, Prompts, Templates e Glossário"
-  description="73 vídeos curados do ecossistema Google IA por objetivo, 10 prompts copiáveis em 1 clique, 8 arquivos para download e glossário A–Z pesquisável."
+  title="Biblioteca — Vídeos, Prompts, Templates e Glossário"
+  description="73 vídeos com prévia e filtro por assunto, 10 prompts prontos com campos destacados, 8 templates copiáveis em 1 clique e glossário simples."
   activeNav="biblioteca"
 >
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-7 sm:py-10 space-y-6">
     <!-- Header -->
-    <section class="space-y-2 max-w-3xl">
+    <section class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 space-y-2 shadow-xs">
       <span class="inline-flex items-center rounded-full bg-blue-50 dark:bg-blue-950/70 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300">
-        Biblioteca Unificada · 100% Gratuita
+        Biblioteca Prática · 100% Gratuita
       </span>
       <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-        Vídeos Curados, Prompts Prontos, Downloads e Glossário
+        Vídeos, Prompts Prontos, Templates e Glossário
       </h1>
-      <p class="text-sm text-slate-600 dark:text-slate-400">
-        Tudo em um só lugar com abas rápidas, cópia em 1 clique e transparência real sobre datas e curadoria.
+      <p class="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+        Escolha uma das 4 abas abaixo para assistir a demonstrações reais, copiar comandos prontos ou consultar qualquer palavra em linguagem simples.
       </p>
     </section>
 
-    <!-- 4 Clean Tabs -->
-    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-slate-200 dark:border-slate-800 pb-3" role="tablist" aria-label="Seções da Biblioteca">
-      <button type="button" role="tab" data-lib-tab="videos" aria-selected="true" class="whitespace-nowrap rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold border border-blue-600 bg-blue-600 text-white transition cursor-pointer">
-        Vídeos Curados ({catalog.resumo.disponiveisConsulta})
+    <!-- 4 Clean Tabs: 2x2 grid on mobile (ZERO clipping!), inline row on desktop -->
+    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3" role="tablist" aria-label="Seções da Biblioteca">
+      <button type="button" role="tab" data-lib-tab="videos" aria-selected="true" class="rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border border-blue-600 bg-blue-600 text-white transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs">
+        <span>▶ Vídeos ({catalog.resumo.disponiveisConsulta})</span>
       </button>
-      <button type="button" role="tab" data-lib-tab="prompts" aria-selected="false" class="whitespace-nowrap rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition cursor-pointer">
-        Prompts &amp; Gems ({prompts.length})
+      <button type="button" role="tab" data-lib-tab="prompts" aria-selected="false" class="rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition cursor-pointer flex items-center justify-center gap-1.5">
+        <span>✦ Prompts ({prompts.length})</span>
       </button>
-      <button type="button" role="tab" data-lib-tab="downloads" aria-selected="false" class="whitespace-nowrap rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition cursor-pointer">
-        Templates &amp; Downloads ({downloads.length})
+      <button type="button" role="tab" data-lib-tab="downloads" aria-selected="false" class="rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition cursor-pointer flex items-center justify-center gap-1.5">
+        <span>↓ Templates ({downloads.length})</span>
       </button>
-      <button type="button" role="tab" data-lib-tab="glossario" aria-selected="false" class="whitespace-nowrap rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition cursor-pointer">
-        Glossário A–Z ({glossario.length})
+      <button type="button" role="tab" data-lib-tab="glossario" aria-selected="false" class="rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition cursor-pointer flex items-center justify-center gap-1.5">
+        <span>Aa Glossário ({glossario.length})</span>
       </button>
     </div>
 
     <!-- PANEL 1: CURATED VIDEOS -->
     <section id="panel-videos" data-lib-panel="videos" class="space-y-5">
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
-          <div>
-            <strong class="text-slate-900 dark:text-white">{catalog.resumo.disponiveisConsulta}</strong> vídeos disponíveis ·
-            <strong>{catalog.resumo.auditoriaDetalhada}</strong> auditoria detalhada ·
-            <strong>{catalog.resumo.referenciasAprovadas}</strong> referências aprovadas
-          </div>
-          <a href={withBase('/09-biblioteca/videos-google')} class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-            Ver metodologia completa da curadoria →
-          </a>
-        </div>
-
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3.5 shadow-xs">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           <div class="md:col-span-7">
             <input
               id="vid-search"
               type="search"
-              placeholder="Buscar vídeo por objetivo, ferramenta ou canal (ex.: Google Flow, narração, NotebookLM, Veo)..."
+              placeholder="Buscar vídeo por assunto ou ferramenta (ex.: Google Flow, narração, NotebookLM)..."
               class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
             />
           </div>
           <div class="md:col-span-5 flex flex-wrap gap-1.5 md:justify-end" role="group" aria-label="Filtrar idioma">
-            <button type="button" data-vid-lang="todos" class="rounded-full px-3 py-1.5 text-xs font-semibold border border-blue-600 bg-blue-600 text-white cursor-pointer">Todos</button>
-            <button type="button" data-vid-lang="pt" class="rounded-full px-3 py-1.5 text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 cursor-pointer">🇧🇷 Português</button>
+            <button type="button" data-vid-lang="todos" class="rounded-full px-3 py-1.5 text-xs font-semibold border border-blue-600 bg-blue-600 text-white cursor-pointer">Todos (PT primeiro)</button>
+            <button type="button" data-vid-lang="pt" class="rounded-full px-3 py-1.5 text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 cursor-pointer">🇧🇷 Só Português</button>
             <button type="button" data-vid-lang="en" class="rounded-full px-3 py-1.5 text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 cursor-pointer">🇺🇸 Inglês</button>
           </div>
         </div>
 
-        <div id="vid-stages" class="flex flex-wrap gap-2"></div>
-        <div id="vid-objectives" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <!-- Stage pills (always visible) -->
+        <div id="vid-stages" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Mobile toggle for fine objective cards so videos appear immediately on 390px screens -->
+        <div class="sm:hidden flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800">
+          <button
+            id="vid-toggle-obj-mobile"
+            type="button"
+            class="text-xs font-semibold text-blue-600 dark:text-blue-400 cursor-pointer"
+          >
+            Filtrar por objetivo específico ▾
+          </button>
+          <a href={withBase('/09-biblioteca/videos-google')} class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:underline">
+            Como curamos →
+          </a>
+        </div>
+
+        <div id="vid-objectives-wrap" class="hidden sm:block">
+          <div id="vid-objectives" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="hidden sm:flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+          <span>
+            <strong class="text-slate-800 dark:text-slate-200">{catalog.resumo.disponiveisConsulta}</strong> vídeos selecionados · vídeos em português aparecem primeiro.
+          </span>
+          <a href={withBase('/09-biblioteca/videos-google')} class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+            Ver critérios de curadoria →
+          </a>
+        </div>
       </div>
 
       <p id="vid-status" class="text-xs text-slate-500 dark:text-slate-400" role="status" aria-live="polite"></p>
-      <div id="vid-results" class="space-y-4"></div>
+      <div id="vid-results" class="space-y-5"></div>
     </section>
 
     <!-- PANEL 2: PROMPTS & GEMS -->
-    <section id="panel-prompts" data-lib-panel="prompts" class="hidden space-y-4">
+    <section id="panel-prompts" data-lib-panel="prompts" class="hidden space-y-5">
+      <!-- 3-Step Visual Banner -->
+      <div class="rounded-2xl border border-blue-200 dark:border-blue-900/70 bg-blue-50/50 dark:bg-blue-950/25 p-4">
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-2">
+          Como usar qualquer prompt em 3 passos:
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-700 dark:text-slate-300">
+          <div class="flex items-center gap-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-3 py-2">
+            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">1</span>
+            <span>Clique em <strong>Copiar prompt</strong></span>
+          </div>
+          <div class="flex items-center gap-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-3 py-2">
+            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">2</span>
+            <span>Cole no Gemini, Flow ou NotebookLM</span>
+          </div>
+          <div class="flex items-center gap-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-3 py-2">
+            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">3</span>
+            <span>Troque só os trechos em <mark class="placeholder-chip-light">[AZUL]</mark></span>
+          </div>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {prompts.map((p) => (
-          <article id={p.id} class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-3">
-            <div class="space-y-2.5">
+          <article id={p.id} class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-3 shadow-xs">
+            <div class="space-y-3">
               <div class="flex items-start justify-between gap-3">
                 <div>
                   <span class="inline-block rounded-full bg-blue-50 dark:bg-blue-950/70 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:text-blue-300">
@@ -128,24 +180,28 @@ const downloadsResolved = downloads.map((d) => ({ ...d, href: withBase(d.href) }
                 <button
                   type="button"
                   data-copy-prompt={p.id}
-                  class="shrink-0 rounded-xl bg-blue-600 hover:bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white transition cursor-pointer"
+                  class="shrink-0 rounded-xl bg-blue-600 hover:bg-blue-700 px-3.5 py-2 text-xs font-bold text-white transition cursor-pointer shadow-xs"
                 >
-                  Copiar
+                  Copiar prompt
                 </button>
               </div>
-              <pre data-prompt-code={p.id} class="overflow-x-auto whitespace-pre-wrap rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 font-mono text-xs leading-relaxed text-slate-800 dark:text-slate-200">{p.codigo}</pre>
+              <pre data-prompt-code={p.id} class="overflow-x-auto whitespace-pre-wrap rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 font-mono text-xs leading-relaxed text-slate-800 dark:text-slate-200" set:html={p.codigoHighlightedHtml} />
             </div>
           </article>
         ))}
       </div>
     </section>
 
-    <!-- PANEL 3: DOWNLOADS -->
-    <section id="panel-downloads" data-lib-panel="downloads" class="hidden space-y-4">
+    <!-- PANEL 3: TEMPLATES & DOWNLOADS -->
+    <section id="panel-downloads" data-lib-panel="downloads" class="hidden space-y-5">
+      <div class="rounded-2xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/50 dark:bg-emerald-950/20 p-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+        <strong class="text-emerald-900 dark:text-emerald-300">Dica rápida:</strong> não sabe como abrir arquivos <code class="rounded bg-white dark:bg-slate-900 px-1.5 py-0.5 font-mono text-xs">.md</code>? Basta clicar em <strong>Copiar texto</strong> e colar direto no Google Docs, Gemini ou bloco de notas!
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {downloadsResolved.map((d) => (
-          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-4">
-            <div class="space-y-1.5">
+        {downloads.map((d) => (
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-4 shadow-xs">
+            <div class="space-y-2">
               <div class="flex items-center justify-between gap-2 text-[11px] font-semibold">
                 <span class="rounded-full bg-blue-50 dark:bg-blue-950/70 px-2.5 py-0.5 text-blue-700 dark:text-blue-300">{d.categoria}</span>
                 <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-slate-600 dark:text-slate-300">{d.ext}</span>
@@ -153,12 +209,27 @@ const downloadsResolved = downloads.map((d) => ({ ...d, href: withBase(d.href) }
               <h2 class="text-base font-bold text-slate-900 dark:text-white">{d.nome}</h2>
               <p class="text-xs text-slate-500 dark:text-slate-400"><strong>Onde usar:</strong> {d.ondeUsar}</p>
               <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{d.descricao}</p>
+              {d.rawContent && (
+                <details class="pt-1 text-xs">
+                  <summary class="cursor-pointer font-semibold text-blue-600 dark:text-blue-400 select-none">Ver prévia do conteúdo ▾</summary>
+                  <pre data-dl-code={d.id} class="mt-2 max-h-48 overflow-auto whitespace-pre-wrap rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 font-mono text-[11px] leading-relaxed text-slate-700 dark:text-slate-300">{d.rawContent}</pre>
+                </details>
+              )}
             </div>
-            <div>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              {d.rawContent && (
+                <button
+                  type="button"
+                  data-copy-dl={d.id}
+                  class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-3.5 py-2 text-xs font-bold text-white transition cursor-pointer shadow-xs"
+                >
+                  Copiar texto (1 clique)
+                </button>
+              )}
               <a
                 href={d.href}
                 download
-                class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white transition"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-blue-500 px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 transition"
               >
                 Baixar {d.ext} ↓
               </a>
@@ -169,15 +240,53 @@ const downloadsResolved = downloads.map((d) => ({ ...d, href: withBase(d.href) }
     </section>
 
     <!-- PANEL 4: GLOSSARY -->
-    <section id="panel-glossario" data-lib-panel="glossario" class="hidden space-y-4">
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col sm:flex-row gap-3 items-center">
-        <input
-          id="gloss-search"
-          type="search"
-          placeholder="Buscar termo no glossário (ex.: SynthID, Whisk, Gem, Batch API, Token, Gemma)..."
-          class="w-full flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
-        />
-        <span id="gloss-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">{glossario.length} termos</span>
+    <section id="panel-glossario" data-lib-panel="glossario" class="hidden space-y-5">
+      <!-- 6 Essential Terms for Beginners -->
+      <div class="rounded-2xl border border-blue-200 dark:border-blue-900/70 bg-blue-50/40 dark:bg-blue-950/20 p-4 sm:p-5 space-y-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Comece por aqui</span>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">6 nomes essenciais para entender o ecossistema Google IA</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          {essentialTerms.map((t) => (
+            <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 space-y-0.5">
+              <div class="text-xs font-bold text-blue-700 dark:text-blue-400">{t.nome}</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{t.resumo}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 shadow-xs">
+        <div class="flex flex-col sm:flex-row gap-3 items-center">
+          <input
+            id="gloss-search"
+            type="search"
+            placeholder="Buscar qualquer termo (ex.: SynthID, Whisk, Gem, Token, YPP)..."
+            class="w-full flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
+          />
+          <span id="gloss-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">{glossario.length} termos</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por letra inicial">
+          {[
+            { id: 'todos', label: 'Todos' },
+            { id: 'af', label: 'A – F' },
+            { id: 'gm', label: 'G – M' },
+            { id: 'nz', label: 'N – Z' }
+          ].map((g, i) => (
+            <button
+              type="button"
+              data-gloss-range={g.id}
+              class={`rounded-full px-3 py-1 text-xs font-semibold border transition cursor-pointer ${
+                i === 0
+                  ? 'border-blue-600 bg-blue-600 text-white'
+                  : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-blue-500'
+              }`}
+            >
+              {g.label}
+            </button>
+          ))}
+        </div>
       </div>
       <div id="gloss-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
@@ -212,8 +321,8 @@ const downloadsResolved = downloads.map((d) => ({ ...d, href: withBase(d.href) }
           const on = b.getAttribute('data-lib-tab') === tabId
           b.setAttribute('aria-selected', String(on))
           b.className = on
-            ? 'whitespace-nowrap rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold border border-blue-600 bg-blue-600 text-white transition cursor-pointer'
-            : 'whitespace-nowrap rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition cursor-pointer'
+            ? 'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border border-blue-600 bg-blue-600 text-white transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs'
+            : 'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition cursor-pointer flex items-center justify-center gap-1.5'
         })
         panels.forEach((p) => {
           p.classList.toggle('hidden', p.getAttribute('data-lib-panel') !== tabId)
@@ -229,32 +338,83 @@ const downloadsResolved = downloads.map((d) => ({ ...d, href: withBase(d.href) }
           const id = btn.getAttribute('data-copy-prompt')
           const text = document.querySelector(`[data-prompt-code="${id}"]`)?.textContent || ''
           navigator.clipboard?.writeText(text).catch(() => {})
-          window.__showToast?.('Prompt copiado!')
+          const orig = btn.textContent
+          btn.textContent = '✓ Copiado!'
+          window.__showToast?.('Prompt copiado! Cole no app Google e troque os [CAMPOS].')
+          setTimeout(() => {
+            btn.textContent = orig || 'Copiar prompt'
+          }, 1600)
         })
       })
 
-      // --- Glossary Filter ---
+      // --- Templates 1-click Copy ---
+      document.querySelectorAll('[data-copy-dl]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-copy-dl')
+          const text = document.querySelector(`[data-dl-code="${id}"]`)?.textContent || ''
+          if (!text) return
+          navigator.clipboard?.writeText(text).catch(() => {})
+          const orig = btn.textContent
+          btn.textContent = '✓ Texto copiado!'
+          window.__showToast?.('Template copiado! Cole no Google Docs ou no Gemini.')
+          setTimeout(() => {
+            btn.textContent = orig || 'Copiar texto (1 clique)'
+          }, 1600)
+        })
+      })
+
+      // --- Glossary Filter + Letter Range ---
       const glossInput = document.getElementById('gloss-search')
       const glossGrid = document.getElementById('gloss-grid')
       const glossCount = document.getElementById('gloss-count')
+      const glossRangeBtns = Array.from(document.querySelectorAll('[data-gloss-range]'))
+      let glossRange = 'todos'
+
+      const inRange = (termo) => {
+        if (glossRange === 'todos') return true
+        const first = norm(termo).charAt(0)
+        if (glossRange === 'af') return first >= 'a' && first <= 'f'
+        if (glossRange === 'gm') return first >= 'g' && first <= 'm'
+        return first >= 'n' && first <= 'z'
+      }
 
       const renderGloss = () => {
         const q = norm(glossInput?.value || '')
-        const list = q
-          ? glossData.filter((g) => norm(`${g.termo} ${g.definicao}`).includes(q))
-          : glossData
+        const list = glossData.filter((g) => {
+          if (!q && !inRange(g.termo)) return false
+          if (!q) return true
+          return norm(`${g.termo} ${g.definicao}`).includes(q)
+        })
         if (glossCount) glossCount.textContent = `${list.length} de ${glossData.length} termos`
         if (!glossGrid) return
+        if (list.length === 0) {
+          glossGrid.innerHTML =
+            '<div class="col-span-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-center text-sm text-slate-500">Nenhum termo encontrado.</div>'
+          return
+        }
         glossGrid.innerHTML = list
           .map(
             (g) => `
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-1">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-1 shadow-xs">
             <div class="text-sm font-bold text-slate-900 dark:text-white">${esc(g.termo)}</div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${esc(g.definicao)}</p>
           </div>`
           )
           .join('')
       }
+
+      glossRangeBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          glossRange = b.getAttribute('data-gloss-range') || 'todos'
+          glossRangeBtns.forEach((btn) => {
+            const on = btn.getAttribute('data-gloss-range') === glossRange
+            btn.className = on
+              ? 'rounded-full px-3 py-1 text-xs font-semibold border border-blue-600 bg-blue-600 text-white transition cursor-pointer'
+              : 'rounded-full px-3 py-1 text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition cursor-pointer'
+          })
+          renderGloss()
+        })
+      })
       glossInput?.addEventListener('input', renderGloss)
       renderGloss()
 
@@ -266,9 +426,19 @@ const downloadsResolved = downloads.map((d) => ({ ...d, href: withBase(d.href) }
       const vidSearch = document.getElementById('vid-search')
       const vidStages = document.getElementById('vid-stages')
       const vidObjectives = document.getElementById('vid-objectives')
+      const vidObjWrap = document.getElementById('vid-objectives-wrap')
+      const vidMobToggle = document.getElementById('vid-toggle-obj-mobile')
       const vidStatus = document.getElementById('vid-status')
       const vidResults = document.getElementById('vid-results')
       const langBtns = Array.from(document.querySelectorAll('[data-vid-lang]'))
+
+      vidMobToggle?.addEventListener('click', () => {
+        const isHidden = vidObjWrap?.classList.contains('hidden')
+        vidObjWrap?.classList.toggle('hidden')
+        if (vidMobToggle) {
+          vidMobToggle.textContent = isHidden ? 'Ocultar objetivos ▴' : 'Filtrar por objetivo específico ▾'
+        }
+      })
 
       const matchesLang = (vid) => {
         if (langFilter === 'todos') return true
@@ -281,7 +451,6 @@ const downloadsResolved = downloads.map((d) => ({ ...d, href: withBase(d.href) }
       const renderVideos = () => {
         const q = norm(vidSearch?.value || '')
 
-        // Stages
         if (vidStages) {
           vidStages.classList.toggle('hidden', Boolean(q))
           const totalLang = catalogData.objetivos.reduce((acc, o) => acc + o.videoIds.filter(matchesLang).length, 0)
@@ -291,17 +460,17 @@ const downloadsResolved = downloads.map((d) => ({ ...d, href: withBase(d.href) }
                 .filter((o) => o.etapa === e.id)
                 .reduce((acc, o) => acc + o.videoIds.filter(matchesLang).length, 0)
               const on = selectedEtapa === e.id
-              return `<button type="button" data-stage-pick="${e.id}" class="rounded-xl px-3.5 py-2 text-xs font-semibold border transition cursor-pointer ${
+              return `<button type="button" data-stage-pick="${e.id}" class="rounded-xl px-3 py-1.5 text-xs font-semibold border transition cursor-pointer ${
                 on
-                  ? 'border-blue-600 bg-blue-600 text-white'
+                  ? 'border-blue-600 bg-blue-600 text-white shadow-xs'
                   : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-blue-500'
               }">${esc(e.titulo)} (${cnt})</button>`
             }),
-            `<button type="button" data-stage-pick="todos" class="rounded-xl px-3.5 py-2 text-xs font-semibold border transition cursor-pointer ${
+            `<button type="button" data-stage-pick="todos" class="rounded-xl px-3 py-1.5 text-xs font-semibold border transition cursor-pointer ${
               selectedEtapa === 'todos'
-                ? 'border-blue-600 bg-blue-600 text-white'
+                ? 'border-blue-600 bg-blue-600 text-white shadow-xs'
                 : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-blue-500'
-            }">Ver todos (${totalLang})</button>`
+            }">Todos (${totalLang})</button>`
           ].join('')
 
           vidStages.querySelectorAll('[data-stage-pick]').forEach((b) => {
@@ -317,9 +486,9 @@ const downloadsResolved = downloads.map((d) => ({ ...d, href: withBase(d.href) }
           })
         }
 
-        // Objectives
         if (vidObjectives) {
-          vidObjectives.classList.toggle('hidden', Boolean(q) || selectedEtapa === 'todos')
+          const hideObjs = Boolean(q) || selectedEtapa === 'todos'
+          vidObjectives.classList.toggle('hidden', hideObjs)
           const stageObjs = catalogData.objetivos.filter((o) => o.etapa === selectedEtapa)
           vidObjectives.innerHTML = stageObjs
             .map((o) => {
@@ -349,7 +518,6 @@ const downloadsResolved = downloads.map((d) => ({ ...d, href: withBase(d.href) }
           })
         }
 
-        // Compute visible groups
         let groups = []
         if (q) {
           groups = catalogData.objetivos
@@ -379,7 +547,7 @@ const downloadsResolved = downloads.map((d) => ({ ...d, href: withBase(d.href) }
         if (vidStatus) {
           vidStatus.textContent = q
             ? `Encontrados ${totalShown} vídeo(s) para "${vidSearch.value.trim()}". Em vídeos EN, ative Legendas → Traduzir para Português no YouTube.`
-            : `Exibindo ${totalShown} vídeo(s). Em vídeos EN, ative Legendas → Traduzir para Português no YouTube.`
+            : `Exibindo ${totalShown} vídeo(s). Em vídeos em inglês, ative Legendas → Traduzir para Português no YouTube.`
         }
 
         if (!vidResults) return
@@ -397,34 +565,51 @@ const downloadsResolved = downloads.map((d) => ({ ...d, href: withBase(d.href) }
               <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${esc(g.objetivo)}</h2>
               <span class="text-xs font-semibold text-blue-600 dark:text-blue-400">→ ${esc(g.ferramenta)} · ${g.ids.length} vídeo(s)</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               ${g.ids
                 .map((vid) => {
                   const v = videosData[vid]
                   if (!v) return ''
                   const isAud = v.estado === 'CONTEUDO_AUDITADO'
-                  return `<article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col justify-between gap-2.5 hover:border-blue-400 transition">
-                    <div class="space-y-2">
-                      <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-                        <span class="rounded-full px-2.5 py-0.5 ${
-                          isAud
-                            ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                            : 'bg-blue-50 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
-                        }">${v.estadoIcone} ${esc(v.estadoPublico)}</span>
-                        <span class="rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-slate-600 dark:text-slate-300">${esc(v.idiomaBadge)} · ~${v.duracaoMin} min</span>
+                  const simpleBadge = isAud ? '✓ Conferido' : '★ Selecionado'
+                  const thumbUrl = `https://i.ytimg.com/vi/${encodeURIComponent(v.videoId)}/mqdefault.jpg`
+                  return `<article class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between hover:border-blue-400 transition shadow-xs">
+                    <a href="${esc(v.url)}" target="_blank" rel="noopener" class="group relative block aspect-video bg-slate-900 overflow-hidden" aria-label="Assistir ${esc(v.titulo)} no YouTube">
+                      <img src="${thumbUrl}" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover group-hover:scale-105 transition duration-300 opacity-95" />
+                      <span class="absolute inset-0 flex items-center justify-center bg-slate-950/20 group-hover:bg-slate-950/10 transition">
+                        <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-red-600 text-white shadow-md group-hover:scale-110 transition">
+                          <svg class="h-5 w-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        </span>
+                      </span>
+                      <span class="absolute top-2.5 left-2.5 rounded-full bg-slate-950/80 px-2.5 py-0.5 text-[11px] font-bold text-white">${esc(v.idiomaBadge)}</span>
+                      <span class="absolute bottom-2.5 right-2.5 rounded-md bg-slate-950/85 px-2 py-0.5 text-[11px] font-bold text-white">~${v.duracaoMin} min</span>
+                    </a>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                      <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-semibold">
+                          <span class="rounded-full px-2.5 py-0.5 ${
+                            isAud
+                              ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                              : 'bg-blue-50 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
+                          }">${simpleBadge}</span>
+                          <span class="text-slate-500 dark:text-slate-400">${esc(v.partePublicacao)}</span>
+                        </div>
+                        <a href="${esc(v.url)}" target="_blank" rel="noopener" class="block text-sm font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 leading-snug">
+                          ${esc(v.titulo)} ↗
+                        </a>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">
+                          <strong>${esc(v.canal)}</strong>
+                        </div>
+                        ${
+                          v.ressalvaAntesLink
+                            ? `<p class="rounded-lg bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1.5 text-xs text-amber-900 dark:text-amber-200"><strong>Atenção:</strong> ${esc(v.ressalvaAntesLink)}</p>`
+                            : ''
+                        }
                       </div>
-                      <a href="${esc(v.url)}" target="_blank" rel="noopener" class="block text-sm font-bold text-blue-700 dark:text-blue-400 hover:underline leading-snug">
-                        ${esc(v.titulo)} ↗
-                      </a>
-                      <div class="text-xs text-slate-500 dark:text-slate-400">
-                        <strong>${esc(v.canal)}</strong> · ${esc(v.partePublicacao)}${v.dataRevisaoPtBr ? ` · Revisado em ${esc(v.dataRevisaoPtBr)}` : ''}
-                      </div>
-                      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${esc(v.oQueFoiVerificado)}</p>
-                      ${
-                        v.ressalvaAntesLink
-                          ? `<p class="rounded-lg bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1.5 text-xs text-amber-900 dark:text-amber-200"><strong>Atenção:</strong> ${esc(v.ressalvaAntesLink)}</p>`
-                          : ''
-                      }
+                      <details class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+                        <summary class="cursor-pointer font-semibold text-blue-600 dark:text-blue-400 select-none">Detalhes da revisão ▾</summary>
+                        <p class="mt-1.5 text-slate-600 dark:text-slate-400 leading-relaxed">${esc(v.oQueFoiVerificado)}${v.dataRevisaoPtBr ? ` (Revisado em ${esc(v.dataRevisaoPtBr)})` : ''}</p>
+                      </details>
                     </div>
                   </article>`
                 })

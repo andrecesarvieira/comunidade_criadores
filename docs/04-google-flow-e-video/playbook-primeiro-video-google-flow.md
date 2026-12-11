@@ -96,8 +96,8 @@ Os modelos recentes do Veo/Omni geram **áudio sincronizado nativamente** (ambie
 >
 
 ```mermaid
-flowchart LR
-  S1["1. Gemini: roteiro em 4 cenas (4s-8s)"] --> S2["2. Whisk / Nano Banana 3: travar visual"]
+flowchart TD
+  S1["1. Gemini: roteiro em 4 cenas (4s–8s)"] --> S2["2. Whisk / Nano Banana 3: travar visual"]
   S2 --> S3["3. Veo Lite/Flash (720p): validar movimento"]
   S3 --> S4["4. Scene Builder + Flow Agent: conectar cenas"]
   S4 --> S5["5. Áudio nativo, AI Studio TTS ou Lyria"]

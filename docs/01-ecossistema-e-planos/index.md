@@ -22,20 +22,12 @@ O ecossistema de Inteligência Artificial do Google cobre todas as etapas da cri
 >
 
 ```mermaid
-flowchart LR
-  Conta["Conta Google (R$ 0)"] --> Pesquisa["Pesquisa e Escrita"]
-  Conta --> Estudio["Estúdio Audiovisual"]
-  Conta --> Edicao["Edição e Publicação"]
-  Conta --> Dev["Laboratório, API e Agentes"]
-
-  Pesquisa --> P1["Gemini App (Gems, Canvas, Live)"]
-  Pesquisa --> P2["NotebookLM (Fontes e Overviews)"]
-  Estudio --> E1["Google Flow (Veo e Whisk)"]
-  Estudio --> E2["Nano Banana 3, AI Studio TTS e Lyria"]
-  Edicao --> Y1["Google Vids e YouTube Create"]
-  Edicao --> Y2["YouTube Studio (Ask Studio e YPP)"]
-  Dev --> D1["AI Studio, Gemini API e Gemma"]
-  Dev --> D2["Opal, Stitch, Firebase, Jules e Antigravity"]
+flowchart TD
+  Conta["Conta Google Gratuita (R$ 0)"]
+  Conta --> P["1. Pesquisa e Escrita<br/>Gemini App (Gems, Canvas, Live) · NotebookLM"]
+  P --> E["2. Estúdio Audiovisual<br/>Google Flow (Veo e Whisk) · Nano Banana 3 · AI Studio TTS · Lyria"]
+  E --> Y["3. Edição e Publicação<br/>Google Vids · YouTube Create · YouTube Studio (Ask Studio e YPP)"]
+  Y --> D["4. Laboratório, API e Agentes (Opcional)<br/>AI Studio · Gemini API · Gemma · Opal · Stitch · Firebase · Jules · Antigravity"]
 ```
 
 <template #texto>
