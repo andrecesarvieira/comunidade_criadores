@@ -1,12 +1,16 @@
 {
   "name": "comunidade_criadores",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Comunidade IA Google — Base de conhecimento aberta, gratuita e prática dedicada ao ecossistema de IA do Google (Gemini, Flow, Veo, Whisk, Nano Banana, NotebookLM, Vids, YouTube IA, AI Studio, Gemma e Google Labs).",
+  "type": "module",
+  "description": "Comunidade IA Google — Academia aberta em trilhas dedicada ao ecossistema de IA do Google (Gemini, Flow, Veo, Whisk, Nano Banana, NotebookLM, Vids, YouTube IA, AI Studio, Gemma e Google Labs).",
   "scripts": {
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "docs:dev": "astro dev",
+    "docs:build": "astro build",
+    "docs:preview": "astro preview",
     "sources:opml": "node scripts/generate-opml.mjs",
     "radar:run": "node scripts/fetch-radar.mjs",
     "docs:stale": "node scripts/check-stale.mjs",
@@ -14,9 +18,11 @@
     "youtube:pipeline": "node scripts/pipeline-youtube.mjs",
     "test:curadoria": "node --test scripts/test-curadoria-atualidade.mjs"
   },
-  "devDependencies": {
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.0",
+    "marked": "^18.4.1",
     "mermaid": "^11.17.2",
-    "vitepress": "^1.6.3",
-    "vitepress-plugin-mermaid": "^2.0.17"
+    "tailwindcss": "^4.3.5"
   }
 }

@@ -1,9 +1,17 @@
 {
   "meta": {
     "descricao": "Registro editorial das atualizações recentes da Comunidade IA Google (exibido de forma resumida na página inicial e completo em /novidades).",
-    "atualizado_em": "2026-12-10"
+    "atualizado_em": "2026-12-11"
   },
   "atualizacoes": [
+    {
+      "id": "novo-site-v3-academia-trilhas",
+      "data": "2026-12-11",
+      "categoria": "Novo Site v3",
+      "titulo": "Novo formato do site: Academia Aberta em Trilhas",
+      "resumo": "Saímos do formato de documentação técnica para uma Academia visual em Astro + Tailwind: 4 trilhas sequenciais (16 aulas práticas) direto na entrada, com progresso salvo no navegador, vídeos curados e guias completos integrados.",
+      "link": "/"
+    },
     {
       "id": "atualizacao-youtube-ia-oficial",
       "data": "2026-12-10",

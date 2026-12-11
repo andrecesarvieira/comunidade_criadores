@@ -1,0 +1,45 @@
+---
+import { getSiteStats } from '../lib/siteData'
+import { withBase } from '../lib/urls'
+
+const stats = getSiteStats()
+---
+
+<footer class="mt-16 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+      <div class="md:col-span-2 space-y-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600 text-white font-bold text-sm shadow-xs">G</span>
+          <span class="font-bold text-slate-900 dark:text-white tracking-tight">Comunidade IA Google</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+          Base aberta e gratuita em português dedicada ao ecossistema de IA do Google — sem paywall, sem hype e sem links de afiliado. Conteúdo sob licença <strong>CC BY-SA 4.0</strong>.
+        </p>
+        <p class="text-xs text-slate-500 dark:text-slate-500">
+          {stats.totalAulas} aulas em {stats.totalTrilhas} trilhas · {stats.videosDisponiveis} vídeos curados · {stats.totalGuias} guias completos · {stats.fontesAtivas} fontes oficiais monitoradas.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Navegação</div>
+        <ul class="space-y-1.5 text-xs sm:text-sm">
+          <li><a href={withBase('/')} class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">Academia em Trilhas</a></li>
+          <li><a href={withBase('/ferramentas/')} class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">Ferramentas &amp; Custos BR</a></li>
+          <li><a href={withBase('/biblioteca/')} class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">Biblioteca (Vídeos &amp; Prompts)</a></li>
+          <li><a href={withBase('/indice/')} class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">Mapa completo de guias</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Comunidade</div>
+        <ul class="space-y-1.5 text-xs sm:text-sm">
+          <li><a href={withBase('/novidades/')} class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">Últimas atualizações</a></li>
+          <li><a href={withBase('/06-vids-e-youtube/politicas-youtube-ia-e-monetizacao')} class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">Políticas YouTube YPP</a></li>
+          <li><a href="https://github.com/andrecesarvieira/comunidade_criadores" target="_blank" rel="noopener" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">Contribuir no GitHub ↗</a></li>
+          <li><a href="https://github.com/andrecesarvieira/comunidade_criadores/issues/new/choose" target="_blank" rel="noopener" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">Enviar relato prático ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-blue-600/20 selection:text-blue-900 dark:selection:text-blue-200;
+  }
+
+  h1, h2, h3, h4, [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  summary:focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue-600 dark:outline-blue-400 rounded-md;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Editorial guide typography */
+.guide-prose {
+  @apply text-[15px] sm:text-base leading-7 text-slate-700 dark:text-slate-300;
+}
+
+.guide-prose h2 {
+  @apply mt-9 mb-3 pb-2 border-b border-slate-200 dark:border-slate-800 text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white;
+}
+
+.guide-prose h3 {
+  @apply mt-6 mb-2 text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100;
+}
+
+.guide-prose p {
+  @apply my-3.5;
+}
+
+.guide-prose ul {
+  @apply my-3.5 space-y-2 list-disc pl-5;
+}
+
+.guide-prose ol {
+  @apply my-3.5 space-y-2 list-decimal pl-5;
+}
+
+.guide-prose li > strong {
+  @apply text-slate-900 dark:text-slate-100;
+}
+
+.guide-prose a {
+  @apply font-medium text-blue-600 dark:text-blue-400 underline decoration-blue-600/30 underline-offset-2 hover:decoration-blue-600;
+}
+
+.guide-prose blockquote {
+  @apply my-5 rounded-xl border border-blue-200 dark:border-blue-900/70 border-l-4 border-l-blue-600 bg-blue-50/60 dark:bg-blue-950/30 px-4 py-3 text-sm text-slate-800 dark:text-slate-200;
+}
+
+.guide-prose blockquote p {
+  @apply my-1.5;
+}
+
+.guide-prose code:not(pre code) {
+  @apply rounded-md bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[0.87em] font-mono text-slate-800 dark:text-blue-300;
+}
+
+.guide-prose hr {
+  @apply my-8 border-slate-200 dark:border-slate-800;
+}
+
+.guide-prose .table-wrap {
+  @apply my-5 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900;
+}
+
+.guide-prose table {
+  @apply w-full border-collapse text-left text-xs sm:text-sm;
+}
+
+.guide-prose thead tr {
+  @apply border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300;
+}
+
+.guide-prose th {
+  @apply px-3.5 py-2.5 font-semibold whitespace-nowrap;
+}
+
+.guide-prose td {
+  @apply px-3.5 py-2.5 border-t border-slate-100 dark:border-slate-800/80 align-top;
+}
+
+/* Legacy playbook intro callout preserved cleanly */
+.guide-prose .guia-abertura {
+  @apply my-6 rounded-2xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-blue-600 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-xs;
+}
+
+.guide-prose .guia-abertura-grid {
+  @apply grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4;
+}
+
+.guide-prose .guia-abertura-item strong {
+  @apply block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1;
+}
+
+.guide-prose .guia-abertura-item span {
+  @apply block text-sm leading-relaxed text-slate-800 dark:text-slate-200;
+}
+
+.guide-prose .guia-abertura-acao {
+  @apply flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-slate-100 dark:border-slate-800 text-sm;
+}
+
+.guide-prose .guia-abertura-btn {
+  @apply inline-flex items-center justify-center rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs sm:text-sm font-semibold text-white! no-underline! transition whitespace-nowrap;
+}

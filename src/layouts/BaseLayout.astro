@@ -1,0 +1,338 @@
+---
+import '../styles/global.css'
+import Footer from '../components/Footer.astro'
+import SearchModal from '../components/SearchModal.astro'
+import { stripBase, withBase } from '../lib/urls'
+
+interface Props {
+  title: string
+  description?: string
+  activeNav?: 'academia' | 'ferramentas' | 'biblioteca' | 'outro'
+  hasMermaid?: boolean
+}
+
+const {
+  title,
+  description = 'Academia aberta e gratuita em trilhas para dominar Gemini, Google Flow, Veo, Whisk, Nano Banana 3, NotebookLM, YouTube IA, AI Studio, Gemma e Google Labs.',
+  activeNav,
+  hasMermaid = false
+} = Astro.props
+
+const currentPath = stripBase(Astro.url.pathname)
+const inferredNav =
+  activeNav ||
+  (currentPath === '/' ||
+  currentPath === '' ||
+  currentPath.startsWith('/academia') ||
+  currentPath.startsWith('/trilhas')
+    ? 'academia'
+    : currentPath.startsWith('/ferramentas')
+      ? 'ferramentas'
+      : currentPath.startsWith('/biblioteca') || currentPath.startsWith('/09-biblioteca')
+        ? 'biblioteca'
+        : 'outro')
+
+const navLinks = [
+  { id: 'academia', label: 'Trilhas', href: withBase('/') },
+  { id: 'ferramentas', label: 'Ferramentas & Custos', href: withBase('/ferramentas/') },
+  { id: 'biblioteca', label: 'Biblioteca', href: withBase('/biblioteca/') }
+]
+
+const fullTitle = title.includes('Comunidade IA Google') ? title : `${title} · Comunidade IA Google`
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      ;(function () {
+        try {
+          const saved = localStorage.getItem('cig-theme')
+          if (saved === 'dark') document.documentElement.classList.add('dark')
+          else document.documentElement.classList.remove('dark')
+        } catch {}
+      })()
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Clean Product UI Top Bar (4 focused items) -->
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <a href={withBase('/')} class="flex items-center gap-2.5 shrink-0 group">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white font-extrabold text-sm shadow-xs group-hover:bg-blue-700 transition">
+            G
+          </span>
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-[15px] font-bold tracking-tight text-slate-900 dark:text-white">
+              Comunidade IA Google
+            </span>
+            <span class="hidden sm:block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              Academia aberta · 100% gratuita
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="Navegação principal">
+          {navLinks.map((link) => {
+            const isActive = inferredNav === link.id
+            return (
+              <a
+                href={link.href}
+                aria-current={isActive ? 'page' : undefined}
+                class={`rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
+                  isActive
+                    ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {link.label}
+              </a>
+            )
+          })}
+        </nav>
+
+        <!-- Actions: Search + Theme + Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-open-search
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:border-blue-500 hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
+            aria-label="Buscar na Comunidade IA Google"
+          >
+            <svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span class="hidden sm:inline">Buscar</span>
+            <kbd class="hidden lg:inline rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-500">
+              Ctrl K
+            </kbd>
+          </button>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer"
+            aria-label="Alternar tema claro e escuro"
+            title="Alternar tema claro e escuro"
+          >
+            <svg class="h-4 w-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="h-4 w-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Abrir menu"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <nav
+        id="mobile-nav"
+        class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1"
+        aria-label="Navegação móvel"
+      >
+        {navLinks.map((link) => {
+          const isActive = inferredNav === link.id
+          return (
+            <a
+              href={link.href}
+              class={`block rounded-xl px-3.5 py-2.5 text-sm font-semibold ${
+                isActive
+                  ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300'
+                  : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+              }`}
+            >
+              {link.label}
+            </a>
+          )
+        })}
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <SearchModal />
+
+    <!-- Global Toast -->
+    <div
+      id="global-toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-slate-900 dark:bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg"
+    ></div>
+
+    <!-- Diagram Lightbox Modal -->
+    <div
+      id="diagram-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 p-3 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Diagrama ampliado"
+    >
+      <div class="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-2xl">
+        <div class="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-4 py-3">
+          <strong id="diagram-modal-title" class="text-sm font-bold text-slate-900 dark:text-white">Diagrama</strong>
+          <button
+            id="diagram-modal-close"
+            type="button"
+            class="rounded-xl bg-blue-600 hover:bg-blue-700 px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
+          >
+            Fechar
+          </button>
+        </div>
+        <div id="diagram-modal-stage" class="flex-1 overflow-auto p-6 bg-white dark:bg-slate-950"></div>
+      </div>
+    </div>
+
+    <script is:inline>
+      ;(function () {
+        // Theme toggle
+        const toggleBtn = document.getElementById('theme-toggle')
+        toggleBtn?.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark')
+          try {
+            localStorage.setItem('cig-theme', isDark ? 'dark' : 'light')
+          } catch {}
+          window.dispatchEvent(new CustomEvent('cig-theme-change', { detail: { isDark } }))
+        })
+
+        // Mobile menu toggle
+        const mobBtn = document.getElementById('mobile-menu-btn')
+        const mobNav = document.getElementById('mobile-nav')
+        mobBtn?.addEventListener('click', () => {
+          const isOpen = !mobNav?.classList.contains('hidden')
+          mobNav?.classList.toggle('hidden')
+          mobBtn.setAttribute('aria-expanded', String(!isOpen))
+        })
+
+        // Global toast helper
+        window.__showToast = (msg) => {
+          const toast = document.getElementById('global-toast')
+          if (!toast) return
+          toast.textContent = msg
+          toast.classList.remove('hidden')
+          clearTimeout(window.__toastTimeout)
+          window.__toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2000)
+        }
+
+        // Copy code buttons in rendered guides
+        document.addEventListener('click', (e) => {
+          const btn = e.target instanceof Element ? e.target.closest('[data-copy-code]') : null
+          if (!btn) return
+          const code = btn.closest('div.not-prose')?.querySelector('pre code')?.textContent || ''
+          if (!code) return
+          navigator.clipboard?.writeText(code).catch(() => {})
+          const orig = btn.textContent
+          btn.textContent = 'Copiado!'
+          window.__showToast?.('Copiado para a área de transferência!')
+          setTimeout(() => {
+            btn.textContent = orig || 'Copiar'
+          }, 1600)
+        })
+
+        // Diagram zoom modal
+        const diagModal = document.getElementById('diagram-modal')
+        const diagTitle = document.getElementById('diagram-modal-title')
+        const diagStage = document.getElementById('diagram-modal-stage')
+        const diagClose = document.getElementById('diagram-modal-close')
+
+        const closeDiag = () => {
+          diagModal?.classList.add('hidden')
+          diagModal?.classList.remove('flex')
+          document.body.style.overflow = ''
+        }
+
+        document.addEventListener('click', (e) => {
+          const btn = e.target instanceof Element ? e.target.closest('[data-diagram-zoom]') : null
+          if (!btn || !diagModal || !diagStage) return
+          const box = btn.closest('[data-diagram-box]')
+          const svg = box?.querySelector('[data-diagram-preview] svg')
+          const caption = box?.querySelector('figcaption')?.textContent || 'Diagrama'
+          if (diagTitle) diagTitle.textContent = caption
+          if (svg) {
+            const clone = svg.cloneNode(true)
+            clone.removeAttribute('style')
+            clone.setAttribute('width', '100%')
+            clone.style.minWidth = '640px'
+            clone.style.height = 'auto'
+            diagStage.innerHTML = ''
+            diagStage.appendChild(clone)
+          } else {
+            diagStage.innerHTML = '<p class="text-sm text-slate-500">Consulte a versão em texto abaixo do diagrama.</p>'
+          }
+          diagModal.classList.remove('hidden')
+          diagModal.classList.add('flex')
+          document.body.style.overflow = 'hidden'
+        })
+
+        diagClose?.addEventListener('click', closeDiag)
+        diagModal?.addEventListener('click', (e) => {
+          if (e.target === diagModal) closeDiag()
+        })
+      })()
+    </script>
+
+    {hasMermaid && (
+      <script>
+        import mermaid from 'mermaid'
+        const initAndRender = (forceRerender = false) => {
+          const isDark = document.documentElement.classList.contains('dark')
+          mermaid.initialize({
+            startOnLoad: false,
+            theme: isDark ? 'dark' : 'neutral',
+            securityLevel: 'loose'
+          })
+          const allNodes = Array.from(document.querySelectorAll('pre.mermaid')) as HTMLElement[]
+          const targetNodes: HTMLElement[] = []
+          for (const node of allNodes) {
+            if (!node.dataset.mermaidSrc) {
+              node.dataset.mermaidSrc = node.textContent || ''
+            }
+            if (forceRerender) {
+              node.removeAttribute('data-processed')
+              node.textContent = node.dataset.mermaidSrc
+              targetNodes.push(node)
+            } else if (!node.hasAttribute('data-processed')) {
+              targetNodes.push(node)
+            }
+          }
+          if (targetNodes.length > 0) {
+            mermaid.run({ nodes: targetNodes }).catch(() => {})
+          }
+        }
+        ;(window as any).__renderMermaid = () => initAndRender(false)
+        window.addEventListener('cig-theme-change', () => initAndRender(true))
+        initAndRender(false)
+      </script>
+    )}
+  </body>
+</html>

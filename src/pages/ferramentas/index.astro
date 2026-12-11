@@ -1,0 +1,481 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { BRAZIL_PLANS, GEMINI_API_MODELS, GOOGLE_TOOLS } from '../../data/toolsAndPricing'
+import { withBase } from '../../lib/urls'
+
+const toolsPayload = GOOGLE_TOOLS.map((t) => ({
+  ...t,
+  guideHref: t.guideSlug ? withBase(`/${t.guideSlug}`) : null
+}))
+
+const categories = [
+  { id: 'todas', label: `Todas (${GOOGLE_TOOLS.length})` },
+  { id: 'gratis', label: 'Grátis (R$ 0)' },
+  { id: 'texto', label: 'Escrita & Gems' },
+  { id: 'pesquisa', label: 'Pesquisa' },
+  { id: 'video', label: 'Vídeo & Cinema' },
+  { id: 'imagem', label: 'Imagens & Capas' },
+  { id: 'audio', label: 'Voz & Música' },
+  { id: 'youtube', label: 'YouTube IA' },
+  { id: 'labs', label: 'Labs, API & Gemma' }
+]
+---
+
+<BaseLayout
+  title="Ferramentas Google IA & Simulador de Custos (Brasil)"
+  description="Descubra qual ferramenta Google IA abrir para cada objetivo e compare em reais os planos Gratuito, Plus, Pro, Ultra e a Gemini API com Caching e Batch (-50%)."
+  activeNav="ferramentas"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10 space-y-12">
+    <!-- Header + Quick Section Anchors -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="space-y-2 max-w-2xl">
+        <span class="inline-flex items-center rounded-full bg-blue-50 dark:bg-blue-950/70 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300">
+          Ecossistema 100% Google · Preços reais no Brasil
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Ferramentas Google &amp; Simulador de Custos
+        </h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          Compare rapidamente qual app Google abrir para cada tarefa e descubra quando ficar no gratuito (R$ 0), assinar um plano pessoal ou usar a Gemini API por uso.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <a href="#catalogo" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2 text-slate-800 dark:text-slate-200 hover:border-blue-500">Ferramentas ({GOOGLE_TOOLS.length})</a>
+        <a href="#simulador" class="rounded-xl bg-blue-600 hover:bg-blue-700 px-3.5 py-2 text-white">Simulador de Custos ↓</a>
+        <a href="#ypp" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2 text-slate-800 dark:text-slate-200 hover:border-blue-500">Regras YouTube YPP</a>
+      </div>
+    </section>
+
+    <!-- 1. Tools Directory -->
+    <section id="catalogo" class="space-y-5">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="tool-search"
+            type="search"
+            placeholder="Filtrar ferramenta ou tarefa (ex.: Flow, Whisk, narração, legendas, sem código, Gemma)..."
+            class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+          />
+          <span id="tool-count" class="self-center text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+            Exibindo {GOOGLE_TOOLS.length} ferramentas
+          </span>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="group" aria-label="Filtrar por categoria">
+          {categories.map((c, idx) => (
+            <button
+              type="button"
+              data-tool-cat={c.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold border transition cursor-pointer ${
+                idx === 0
+                  ? 'border-blue-600 bg-blue-600 text-white'
+                  : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-blue-500'
+              }`}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 2. Interactive Cost Simulator (Brazil Plans vs Gemini API) -->
+    <section id="simulador" class="space-y-5">
+      <div class="space-y-1.5">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Simulador em Reais (R$)</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+          Planos pessoais no Brasil vs. Gemini API sob demanda
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Planos pessoais cobrem Gemini App, NotebookLM e créditos do Google Flow. Já a <strong>Gemini API</strong> cobra apenas pelos tokens usados em automações, scripts e apps externos.
+        </p>
+      </div>
+
+      <!-- Brazil Personal Plans Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {BRAZIL_PLANS.map((plan) => (
+          <div class={`rounded-2xl border p-4 space-y-2 bg-white dark:bg-slate-900 ${plan.id === 'pro' ? 'border-blue-500 ring-1 ring-blue-500/20' : 'border-slate-200 dark:border-slate-800'}`}>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-900 dark:text-white">{plan.name}</span>
+              <span class={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                plan.brl === 0
+                  ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                  : plan.id === 'pro'
+                    ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300'
+                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+              }`}>
+                {plan.badge}
+              </span>
+            </div>
+            <div class="text-2xl font-extrabold text-slate-900 dark:text-white">
+              {plan.brl.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+              <span class="text-xs font-medium text-slate-500">/mês</span>
+            </div>
+            <ul class="space-y-1 text-xs text-slate-600 dark:text-slate-400">
+              <li>• <strong class="text-slate-800 dark:text-slate-200">Flow:</strong> {plan.flow}</li>
+              <li>• <strong class="text-slate-800 dark:text-slate-200">NotebookLM:</strong> {plan.notebooklm}</li>
+              <li>• <strong class="text-slate-800 dark:text-slate-200">Modelos:</strong> {plan.models}</li>
+            </ul>
+            <p class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">
+              {plan.bestFor}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Interactive API Calculator Box -->
+      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-5 shadow-xs">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 p-4 space-y-4">
+            <span class="block text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">1. Qual é o seu ritmo mensal na API?</span>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Cenários rápidos">
+              {[2, 4, 12, 30].map((n) => (
+                <button
+                  type="button"
+                  data-sim-preset={n}
+                  class={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition cursor-pointer ${
+                    n === 4
+                      ? 'border-blue-600 bg-blue-600 text-white'
+                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-500'
+                  }`}
+                >
+                  {n} projetos/mês
+                </button>
+              ))}
+            </div>
+            <label class="block space-y-1.5 text-sm">
+              <span class="text-slate-700 dark:text-slate-300">
+                Produzo <strong id="sim-proj-val" class="text-slate-900 dark:text-white">4 projetos/mês</strong> (<span id="sim-calls-val">40</span> chamadas/mês)
+              </span>
+              <input id="sim-proj" type="range" min="1" max="40" value="4" class="w-full accent-blue-600" />
+            </label>
+            <div class="flex flex-wrap gap-4 pt-1 text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="sim-cache" type="checkbox" checked class="h-4 w-4 accent-blue-600" />
+                <span><strong>Context Caching</strong> (reuso de prefixo)</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="sim-batch" type="checkbox" class="h-4 w-4 accent-blue-600" />
+                <span><strong>Batch API</strong> (-50% assíncrono)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl border border-blue-200 dark:border-blue-900/70 border-l-4 border-l-blue-600 bg-blue-50/40 dark:bg-blue-950/30 p-4 flex flex-col justify-between gap-3" role="status" aria-live="polite">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">2. Estimativa mensal</span>
+              <select id="sim-model" aria-label="Escolher modelo Gemini" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs font-semibold text-slate-900 dark:text-slate-100">
+                {GEMINI_API_MODELS.map((m) => (
+                  <option value={m.id} selected={m.id === 'gemini-4-hydrogen'}>{m.nome}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <div id="sim-live-brl" class="text-3xl font-extrabold text-slate-900 dark:text-white">R$ 0,00</div>
+              <div id="sim-live-usd" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">US$ 0,00/mês</div>
+            </div>
+            <div class="space-y-1">
+              <span id="sim-live-badge" class="inline-block rounded-full bg-emerald-100 dark:bg-emerald-950/80 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-300"></span>
+              <p id="sim-live-range" class="text-xs text-slate-600 dark:text-slate-400"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable Advanced Assumptions -->
+        <details class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-4">
+          <summary class="cursor-pointer text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 select-none">
+            Ajustar premissas avançadas (chamadas/projeto, tokens, % cache e câmbio R$/US$) ▾
+          </summary>
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <label class="space-y-1">
+              <span>Chamadas/projeto: <strong id="sim-cpp-val">10</strong></span>
+              <input id="sim-cpp" type="range" min="1" max="30" value="10" class="w-full accent-blue-600" />
+            </label>
+            <label class="space-y-1">
+              <span>Entrada/chamada: <strong id="sim-in-val">4.000</strong> tok</span>
+              <input id="sim-in" type="range" min="1000" max="30000" step="500" value="4000" class="w-full accent-blue-600" />
+            </label>
+            <label class="space-y-1">
+              <span>Saída/chamada: <strong id="sim-out-val">1.500</strong> tok</span>
+              <input id="sim-out" type="range" min="300" max="8000" step="100" value="1500" class="w-full accent-blue-600" />
+            </label>
+            <label class="space-y-1">
+              <span>Câmbio (R$/US$):</span>
+              <input id="sim-fx" type="number" min="4" max="9" step="0.1" value="5.8" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-semibold" />
+            </label>
+          </div>
+        </details>
+
+        <!-- Comparison Table -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full border-collapse text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-slate-600 dark:text-slate-400">
+                <th class="px-4 py-3 font-semibold">Modelo Gemini API</th>
+                <th class="px-4 py-3 font-semibold">Tarifas / 1M (Entr. · Cache · Saída)</th>
+                <th class="px-4 py-3 font-semibold">Estimativa / mês</th>
+                <th class="px-4 py-3 font-semibold">Ref. AI Pro (R$ 96,99)</th>
+              </tr>
+            </thead>
+            <tbody id="sim-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+          </table>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4 text-xs text-slate-600 dark:text-slate-400 space-y-1">
+          <div class="font-bold text-slate-800 dark:text-slate-200">Referência de mídia multimodal na API Google:</div>
+          <p>• <strong>Narração (Gemini TTS):</strong> ~US$ 0,01 a US$ 0,027/min (ou R$ 0 no Free Tier do AI Studio) · <strong>Imagens (Nano Banana):</strong> ~US$ 0,034 a US$ 0,15/img · <strong>Vídeo + áudio (Omni Flash):</strong> ~US$ 0,07–0,10/seg em 720p.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Official YouTube YPP Quick Summary -->
+    <section id="ypp" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Resumo Oficial YouTube</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Monetização (YPP), Selo de IA e Likeness em 30 segundos</h2>
+        </div>
+        <a href={withBase('/06-vids-e-youtube/politicas-youtube-ia-e-monetizacao')} class="rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white transition">
+          Ler guia completo de políticas →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="rounded-2xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/50 dark:bg-emerald-950/20 p-4 space-y-1.5">
+          <div class="font-bold text-emerald-800 dark:text-emerald-300">Permitido &amp; Monetizável</div>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+            Usar Gemini, Google Flow, Nano Banana, NotebookLM, TTS ou YouTube Create mantendo <strong>roteiro autoral, comentário próprio e edição humana</strong>.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-amber-200 dark:border-amber-900/70 bg-amber-50/50 dark:bg-amber-950/20 p-4 space-y-1.5">
+          <div class="font-bold text-amber-900 dark:text-amber-300">Selo Sintético Obrigatório</div>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+            Obrigatório em cenas ou vozes <strong>realistas</strong> alteradas/geradas (destaque no player em saúde, notícias, finanças e eleições). <strong>Marcar o selo NÃO desmonetiza.</strong>
+          </p>
+        </div>
+        <div class="rounded-2xl border border-red-200 dark:border-red-900/70 bg-red-50/50 dark:bg-red-950/20 p-4 space-y-1.5">
+          <div class="font-bold text-red-800 dark:text-red-300">Evite (Conteúdo Inautêntico)</div>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+            Produção em massa sem edição autoral (<em>"AI slop"</em>) e clones não autorizados de rosto/voz (sujeitos a remoção via <strong>Likeness Detection</strong>).
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline define:vars={{ tools: toolsPayload, apiModels: GEMINI_API_MODELS }}>
+    ;(function () {
+      const esc = (s) =>
+        String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+
+      const norm = (s) =>
+        String(s || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+
+      // --- 1. Tools Filter ---
+      let activeCat = 'todas'
+      const searchInput = document.getElementById('tool-search')
+      const countEl = document.getElementById('tool-count')
+      const gridEl = document.getElementById('tools-grid')
+      const catBtns = Array.from(document.querySelectorAll('[data-tool-cat]'))
+
+      const renderTools = () => {
+        const q = norm(searchInput?.value || '').trim()
+        const list = tools.filter((t) => {
+          if (activeCat === 'gratis' && !t.free) return false
+          if (activeCat !== 'todas' && activeCat !== 'gratis' && t.category !== activeCat) return false
+          if (!q) return true
+          return norm(`${t.name} ${t.categoryLabel} ${t.bestFor} ${t.costAndLimits} ${t.layer}`).includes(q)
+        })
+
+        if (countEl) countEl.textContent = `Exibindo ${list.length} de ${tools.length} ferramentas`
+        if (!gridEl) return
+
+        if (list.length === 0) {
+          gridEl.innerHTML =
+            '<div class="col-span-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-center text-sm text-slate-500">Nenhuma ferramenta encontrada com esse filtro.</div>'
+          return
+        }
+
+        gridEl.innerHTML = list
+          .map(
+            (t) => `
+          <article id="${esc(t.id)}" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-4 hover:border-blue-400 dark:hover:border-blue-500 transition">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
+                <span class="rounded-full bg-blue-50 dark:bg-blue-950/70 px-2.5 py-0.5 text-blue-700 dark:text-blue-300">${esc(t.layer)}</span>
+                <span class="rounded-full px-2.5 py-0.5 ${
+                  t.free
+                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    : 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                }">${esc(t.minPlan)}</span>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${esc(t.name)}</h3>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${esc(t.whereToOpen)}</div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${esc(t.bestFor)}</p>
+              <div class="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800 p-2.5 text-xs space-y-1 text-slate-600 dark:text-slate-400">
+                <div><strong class="text-slate-800 dark:text-slate-200">Limites:</strong> ${esc(t.costAndLimits)}</div>
+                <div><strong class="text-amber-800 dark:text-amber-300">Atenção:</strong> ${esc(t.caveat)}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold">
+              <a href="${esc(t.url)}" target="_blank" rel="noopener" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">Abrir site oficial ↗</a>
+              ${t.guideHref ? `<a href="${esc(t.guideHref)}" class="text-blue-600 dark:text-blue-400 hover:underline">${esc(t.guideLabel || 'Abrir guia')} →</a>` : ''}
+            </div>
+          </article>`
+          )
+          .join('')
+      }
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-tool-cat') || 'todas'
+          catBtns.forEach((b) => {
+            const on = b.getAttribute('data-tool-cat') === activeCat
+            b.setAttribute('aria-pressed', String(on))
+            b.className = on
+              ? 'whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold border border-blue-600 bg-blue-600 text-white transition cursor-pointer'
+              : 'whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition cursor-pointer'
+          })
+          renderTools()
+        })
+      })
+      searchInput?.addEventListener('input', renderTools)
+      renderTools()
+
+      // --- 2. Cost Simulator ---
+      const PLANO_PRO = 96.99
+      const fmtBRL = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 })
+      const fmtUSD = (v, d = 2) => `US$ ${v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d })}`
+
+      const elProj = document.getElementById('sim-proj')
+      const elCpp = document.getElementById('sim-cpp')
+      const elIn = document.getElementById('sim-in')
+      const elOut = document.getElementById('sim-out')
+      const elFx = document.getElementById('sim-fx')
+      const elCache = document.getElementById('sim-cache')
+      const elBatch = document.getElementById('sim-batch')
+      const elModel = document.getElementById('sim-model')
+      const presetBtns = Array.from(document.querySelectorAll('[data-sim-preset]'))
+
+      const recalc = () => {
+        const proj = Number(elProj?.value || 4)
+        const cpp = Number(elCpp?.value || 10)
+        const inTok = Number(elIn?.value || 4000)
+        const outTok = Number(elOut?.value || 1500)
+        const fx = Math.max(1, Number(elFx?.value || 5.8))
+        const useCache = Boolean(elCache?.checked)
+        const useBatch = Boolean(elBatch?.checked)
+        const pickedId = elModel?.value || 'gemini-4-hydrogen'
+
+        const calls = Math.max(1, proj * cpp)
+        const factor = useBatch ? 0.5 : 1
+        const prefixTok = Math.round(inTok * 0.65)
+        const varTok = inTok - prefixTok
+        const writes = useCache ? Math.ceil(calls / 5) : 0
+        const reads = useCache ? Math.max(0, calls - writes) : 0
+
+        document.getElementById('sim-proj-val').textContent = `${proj} ${proj === 1 ? 'projeto' : 'projetos'}/mês`
+        document.getElementById('sim-calls-val').textContent = String(calls)
+        document.getElementById('sim-cpp-val').textContent = String(cpp)
+        document.getElementById('sim-in-val').textContent = inTok.toLocaleString('pt-BR')
+        document.getElementById('sim-out-val').textContent = outTok.toLocaleString('pt-BR')
+
+        presetBtns.forEach((b) => {
+          const on = Number(b.getAttribute('data-sim-preset')) === proj
+          b.className = on
+            ? 'rounded-full px-3.5 py-1.5 text-xs font-semibold border border-blue-600 bg-blue-600 text-white transition cursor-pointer'
+            : 'rounded-full px-3.5 py-1.5 text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-500 transition cursor-pointer'
+        })
+
+        const rows = apiModels.map((m) => {
+          const eligible = useCache && prefixTok >= m.minPrefixTokens && reads > 0
+          const inCommon = eligible ? calls * varTok : calls * inTok
+          const wTok = eligible ? writes * prefixTok : 0
+          const rTok = eligible ? reads * prefixTok : 0
+          const usd =
+            ((inCommon / 1e6) * m.inputPor1M +
+              (wTok / 1e6) * m.cacheWritePor1M +
+              (rTok / 1e6) * m.cacheReadPor1M +
+              ((calls * outTok) / 1e6) * m.outputPor1M) *
+            factor
+          const brl = usd * fx
+          const diffPct = Math.round((1 - brl / PLANO_PRO) * 100)
+          const label =
+            brl > PLANO_PRO
+              ? 'Acima do AI Pro'
+              : diffPct >= 100 && brl > 0
+                ? '>99% menor que o AI Pro'
+                : `${diffPct}% menor que o AI Pro`
+          return { ...m, usd, brl, label, cheap: brl <= PLANO_PRO }
+        })
+
+        const featured = rows.find((r) => r.id === pickedId) || rows[2]
+        const minRow = rows.reduce((a, b) => (b.brl < a.brl ? b : a), rows[0])
+        const maxRow = rows.reduce((a, b) => (b.brl > a.brl ? b : a), rows[0])
+
+        document.getElementById('sim-live-brl').textContent = `${fmtBRL(featured.brl)}/mês`
+        document.getElementById('sim-live-usd').textContent = `${fmtUSD(featured.usd)}/mês · ${featured.nome}${useBatch ? ' · Batch -50%' : ''}`
+        const badgeEl = document.getElementById('sim-live-badge')
+        badgeEl.textContent = featured.label
+        badgeEl.className = featured.cheap
+          ? 'inline-block rounded-full bg-emerald-100 dark:bg-emerald-950/80 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-300'
+          : 'inline-block rounded-full bg-amber-100 dark:bg-amber-950/80 px-2.5 py-0.5 text-xs font-bold text-amber-800 dark:text-amber-300'
+        document.getElementById('sim-live-range').textContent =
+          `Faixa entre os 5 modelos: ${fmtBRL(minRow.brl)} (${minRow.nome}) até ${fmtBRL(maxRow.brl)} (${maxRow.nome}).`
+
+        const tbody = document.getElementById('sim-table-body')
+        if (tbody) {
+          tbody.innerHTML = rows
+            .map(
+              (r) => `
+            <tr class="${r.id === pickedId ? 'bg-blue-50/50 dark:bg-blue-950/25' : ''}">
+              <td class="px-4 py-3">
+                <div class="font-bold text-slate-900 dark:text-white">${esc(r.nome)}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">${esc(r.linha)} · Free Tier: ${esc(r.freeTier)}</div>
+              </td>
+              <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                ${fmtUSD(r.inputPor1M, 2)} · ${fmtUSD(r.cacheReadPor1M, 3)} · ${fmtUSD(r.outputPor1M, 2)}
+              </td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <div class="font-bold text-slate-900 dark:text-white">${fmtBRL(r.brl)}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">${fmtUSD(r.usd)}</div>
+              </td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                  r.cheap
+                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    : 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                }">${esc(r.label)}</span>
+              </td>
+            </tr>`
+            )
+            .join('')
+        }
+      }
+
+      presetBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          if (elProj) elProj.value = b.getAttribute('data-sim-preset') || '4'
+          recalc()
+        })
+      })
+      ;[elProj, elCpp, elIn, elOut, elFx, elCache, elBatch, elModel].forEach((el) => {
+        el?.addEventListener('input', recalc)
+        el?.addEventListener('change', recalc)
+      })
+      recalc()
+    })()
+  </script>
+</BaseLayout>

@@ -40,8 +40,8 @@ tags: [google-flow, gemini]
 ---
 ```
 
-5. Se adicionou uma nova página, adicione o link na barra lateral em `docs/.vitepress/config.mts` (ou avise no PR que ajudamos).
-6. Rode `npm run docs:build` para garantir que não há links quebrados.
+5. Novos arquivos salvos em `docs/` entram automaticamente na busca global (`Ctrl K`), no mapa completo (`/indice`) e nas rotas do site Astro (se quiser destacar em uma trilha da Academia, edite `src/data/academyTracks.ts` ou avise no PR).
+6. Rode `npm run build` (ou `npm run docs:build`) e `npm run test:curadoria` para garantir que o build e os testes passam.
 7. Abra o **Pull Request** preenchendo o checklist.
 
 ---

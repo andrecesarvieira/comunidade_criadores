@@ -28,8 +28,9 @@ Projeto independente e aberto (licença CC BY-SA 4.0), sem paywall, sem hype e s
 ## Comandos do repositório
 
 ```bash
-npm run docs:dev           # Sobe o site localmente com busca e Mermaid
-npm run docs:build         # Valida links internos e gera o build de produção
+npm run dev                # Sobe o site Astro localmente (alias: npm run docs:dev)
+npm run build              # Gera o build estático em dist/ (alias: npm run docs:build)
+npm run preview            # Visualiza o build de produção localmente
 npm run sources:opml       # Atualiza sources/fontes.opml a partir de sources/fontes.json
 npm run radar:run          # Coleta novidades dos feeds oficiais Google/YouTube
 npm run docs:stale         # Verifica páginas sem revisão há mais de 180 dias
