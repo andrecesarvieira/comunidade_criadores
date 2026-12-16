@@ -9,8 +9,10 @@ import {
   avaliarRecomendacaoVideo,
   calcularCoberturaPorTema,
   evaluateMetadataOnly,
+  isBotBlockedError,
   isOfficialOrEducationalChannel,
   isPortugueseQuery,
+  parseIso8601DurationToSeconds,
   priorizarCandidatosDescoberta,
   resolverTopicoVideo,
   resumirBancoVideos,
@@ -616,4 +618,38 @@ test('Descoberta com focusGaps seleciona lacunas de Português (meta >= 2 PT) se
       { topico: 'abaixo_meta_total', somentePt: false, queries: 2 }
     ]
   )
+})
+
+test('YouTube Data API v3: parse de duração ISO-8601, detecção anti-bot e circuit-breaker na fila', async () => {
+  assert.equal(parseIso8601DurationToSeconds('PT1H2M5S'), 3725)
+  assert.equal(parseIso8601DurationToSeconds('PT15M'), 900)
+  assert.equal(parseIso8601DurationToSeconds('PT45S'), 45)
+  assert.equal(parseIso8601DurationToSeconds('invalid'), 0)
+
+  assert.equal(isBotBlockedError("ERROR: [youtube] abc: Sign in to confirm you're not a bot. Use --cookies"), true)
+  assert.equal(isBotBlockedError('HTTP Error 403: Forbidden'), true)
+  assert.equal(isBotBlockedError('Video unavailable'), false)
+
+  const db = {
+    meta: { atualizado_em: '2026-12-16' },
+    videos: {
+      b1: { videoId: 'b1', titulo: 'Video 1', canal: 'Canal', tipo_conteudo: 'tutorial_operacional', data_publicacao: '2026-11-01', estado: 'TRIAGEM_AUTOMATICA_CONCLUIDA', origem_decisao: 'triagem_automatica', palavras_transcricao: 0 },
+      b2: { videoId: 'b2', titulo: 'Video 2', canal: 'Canal', tipo_conteudo: 'tutorial_operacional', data_publicacao: '2026-11-02', estado: 'TRIAGEM_AUTOMATICA_CONCLUIDA', origem_decisao: 'triagem_automatica', palavras_transcricao: 0 },
+      b3: { videoId: 'b3', titulo: 'Video 3', canal: 'Canal', tipo_conteudo: 'tutorial_operacional', data_publicacao: '2026-11-03', estado: 'TRIAGEM_AUTOMATICA_CONCLUIDA', origem_decisao: 'triagem_automatica', palavras_transcricao: 0 }
+    }
+  }
+  const called = []
+  const stats = await runPendingQueue(db, {
+    today: '2026-12-16',
+    limit: 10,
+    delayMs: 0,
+    fetchFullFn: async (id) => {
+      called.push(id)
+      throw new Error("ERROR: [youtube] Sign in to confirm you're not a bot")
+    }
+  })
+
+  assert.equal(stats.circuitBreakerBot, true)
+  assert.equal(stats.bloqueiosBot, 2)
+  assert.equal(called.length, 2, 'Deve interromper após 2 bloqueios anti-bot sem tentar o 3º vídeo')
 })

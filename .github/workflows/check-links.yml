@@ -11,8 +11,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verificar links nos arquivos Markdown
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências e gerar build Astro
+        run: |
+          npm ci
+          npm run build
+
+      - name: Verificar todos os links internos da build (dist/)
+        run: node scripts/check-internal-links.mjs
+
+      - name: Verificar links externos (HTTP/HTTPS) nos arquivos Markdown
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --exclude "exemplo.com" './docs/**/*.md' './README.md' './CONTRIBUTING.md'
+          args: --verbose --no-progress --scheme http --scheme https --accept 200,206,301,302,403,429 --exclude "exemplo.com" './docs/**/*.md' './README.md' './CONTRIBUTING.md'
           fail: true

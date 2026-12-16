@@ -606,15 +606,146 @@ export function priorizarCandidatosDescoberta(candidatos, dataReferencia = new D
   })
 }
 
+export function parseIso8601DurationToSeconds(iso) {
+  const m = String(iso || '').match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/)
+  if (!m) return 0
+  return Number(m[1] || 0) * 3600 + Number(m[2] || 0) * 60 + Number(m[3] || 0)
+}
+
+export function isBotBlockedError(message) {
+  return /sign in to confirm you['’]?re not a bot|use --cookies|cookies-from-browser|http error 403|bot detection/i.test(
+    String(message || '')
+  )
+}
+
+export async function searchYoutubeOfficialApi(query, count, apiKey, options = {}) {
+  if (!apiKey) return { ok: false, status: 0, reason: 'missing_api_key', items: [] }
+  const params = new URLSearchParams({
+    part: 'snippet',
+    type: 'video',
+    maxResults: String(Math.max(1, Math.min(25, Number(count) || 3))),
+    q: query,
+    key: apiKey
+  })
+  if (options.somentePt) {
+    params.set('relevanceLanguage', 'pt')
+    params.set('regionCode', 'BR')
+  }
+  if (options.publishedAfterIso) {
+    params.set('publishedAfter', options.publishedAfterIso)
+  }
+
+  try {
+    const res = await fetch(`https://www.googleapis.com/youtube/v3/search?${params.toString()}`, {
+      signal: AbortSignal.timeout(15000)
+    })
+    const json = await res.json().catch(() => ({}))
+    if (!res.ok) {
+      const apiReason = json?.error?.errors?.[0]?.reason || ''
+      const apiMsg = json?.error?.message || `HTTP ${res.status}`
+      return {
+        ok: false,
+        status: res.status,
+        reason: apiReason || apiMsg,
+        accessNotConfigured: apiReason === 'accessNotConfigured' || /has not been used in project|disabled/i.test(apiMsg),
+        items: []
+      }
+    }
+
+    const ids = (json.items || []).map((i) => i?.id?.videoId).filter(Boolean)
+    if (ids.length === 0) return { ok: true, status: 200, items: [] }
+
+    const detParams = new URLSearchParams({
+      part: 'snippet,contentDetails',
+      id: ids.join(','),
+      key: apiKey
+    })
+    const detRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?${detParams.toString()}`, {
+      signal: AbortSignal.timeout(15000)
+    })
+    const detJson = await detRes.json().catch(() => ({}))
+    if (!detRes.ok) {
+      return {
+        ok: false,
+        status: detRes.status,
+        reason: detJson?.error?.message || `HTTP ${detRes.status}`,
+        items: []
+      }
+    }
+
+    const items = (detJson.items || []).map((v) => {
+      const sn = v.snippet || {}
+      const cd = v.contentDetails || {}
+      const published = String(sn.publishedAt || '').slice(0, 10)
+      return {
+        videoId: v.id,
+        url: `https://www.youtube.com/watch?v=${v.id}`,
+        titulo: sn.title || 'Sem título',
+        canal: sn.channelTitle || 'Desconhecido',
+        duracao_seg: parseIso8601DurationToSeconds(cd.duration),
+        idioma_video: sn.defaultAudioLanguage || sn.defaultLanguage || null,
+        data_publicacao: /^\d{4}-\d{2}-\d{2}$/.test(published) ? published : null,
+        descricao: sn.description || '',
+        has_captions: cd.caption === 'true',
+        caption_pick: { available: cd.caption === 'true', track: null },
+        fonte_metadados: 'youtube_data_api_v3'
+      }
+    })
+    return { ok: true, status: 200, items }
+  } catch (err) {
+    return { ok: false, status: 0, reason: err.message, items: [] }
+  }
+}
+
+export async function fetchYoutubeMetadataOfficialApi(videoId, apiKey) {
+  if (!apiKey) return null
+  const params = new URLSearchParams({
+    part: 'snippet,contentDetails',
+    id: videoId,
+    key: apiKey
+  })
+  const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?${params.toString()}`, {
+    signal: AbortSignal.timeout(15000)
+  })
+  const json = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    throw new Error(`YouTube Data API v3 HTTP ${res.status}: ${json?.error?.message || 'erro'}`)
+  }
+  const v = (json.items || [])[0]
+  if (!v) throw new Error(`Vídeo ${videoId} não encontrado na YouTube Data API v3`)
+  const sn = v.snippet || {}
+  const cd = v.contentDetails || {}
+  const published = String(sn.publishedAt || '').slice(0, 10)
+  return {
+    videoId: v.id,
+    url: `https://www.youtube.com/watch?v=${v.id}`,
+    titulo: sn.title || 'Sem título',
+    canal: sn.channelTitle || 'Desconhecido',
+    duracao_seg: parseIso8601DurationToSeconds(cd.duration),
+    idioma_video: sn.defaultAudioLanguage || sn.defaultLanguage || null,
+    data_publicacao: /^\d{4}-\d{2}-\d{2}$/.test(published) ? published : null,
+    descricao: sn.description || '',
+    has_captions: cd.caption === 'true',
+    caption_pick: { available: cd.caption === 'true', track: null },
+    fonte_metadados: 'youtube_data_api_v3'
+  }
+}
+
 export function fetchYoutubeMetadataOnly(videoId) {
   const ytDlpBin = getYtDlpBin()
   const url = `https://www.youtube.com/watch?v=${videoId}`
-  const metaRaw = execFileSync(ytDlpBin, ['--skip-download', '--dump-json', '--no-warnings', url], {
-    encoding: 'utf8',
-    timeout: 30000,
-    maxBuffer: 25 * 1024 * 1024,
-    stdio: ['ignore', 'pipe', 'ignore']
-  })
+  let metaRaw
+  try {
+    metaRaw = execFileSync(ytDlpBin, ['--skip-download', '--dump-json', '--no-warnings', url], {
+      encoding: 'utf8',
+      timeout: 30000,
+      maxBuffer: 25 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'pipe']
+    })
+  } catch (err) {
+    const stderrText = String(err?.stderr || '').trim().split('\n').slice(-2).join(' | ')
+    throw new Error(stderrText || err.message)
+  }
   const meta = JSON.parse(metaRaw.trim().split('\n')[0])
   const captionPick = pickBestCaptionTrack(meta)
   return {
@@ -629,7 +760,8 @@ export function fetchYoutubeMetadataOnly(videoId) {
       : null,
     descricao: meta.description || '',
     has_captions: captionPick.available,
-    caption_pick: captionPick
+    caption_pick: captionPick,
+    fonte_metadados: 'yt-dlp'
   }
 }
 

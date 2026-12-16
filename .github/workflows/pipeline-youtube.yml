@@ -40,6 +40,7 @@ jobs:
       - name: Processar fila incremental de vídeos Em revisão
         if: github.event.schedule == '0 7 * * *' || inputs.modo == 'pending' || inputs.modo == 'both'
         env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIPELINE_LIMIT: ${{ inputs.limit || '12' }}
         run: node scripts/pipeline-youtube.mjs --process-pending --limit="$PIPELINE_LIMIT" --delay=5000 --ai
@@ -47,6 +48,7 @@ jobs:
       - name: Buscar novos candidatos para lacunas (meta 3+ total e 2+ em Português)
         if: github.event.schedule == '0 8 * * 3' || inputs.modo == 'discover' || inputs.modo == 'both'
         env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PER_QUERY: ${{ inputs.per_query || '3' }}
         run: node scripts/pipeline-youtube.mjs --focus-gaps --per-query="$PER_QUERY" --delay=5000 --ai

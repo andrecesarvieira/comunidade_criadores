@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import {
@@ -12,16 +12,19 @@ import {
   evaluateDeterministic,
   evaluateMetadataOnly,
   fetchYoutubeMetadataAndTranscript,
+  fetchYoutubeMetadataOfficialApi,
   fetchYoutubeMetadataOnly,
   getEstadoMeta,
   getYtDlpBin,
   inferTipoConteudo,
+  isBotBlockedError,
   isOfficialOrEducationalChannel,
   normalizeEstado,
   priorizarCandidatosDescoberta,
   resolverTopicoVideo,
   resumirBancoVideos,
   runOptionalSemanticAudit,
+  searchYoutubeOfficialApi,
   selecionarAlvosDescoberta
 } from './lib/curadoria-youtube.mjs'
 
@@ -58,14 +61,22 @@ const docOutPath = resolve('docs/09-biblioteca/videos-google.md')
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-function searchYoutube(query, count) {
+function appendStepSummary(lines) {
+  const summaryPath = process.env.GITHUB_STEP_SUMMARY
+  if (!summaryPath) return
+  try {
+    appendFileSync(summaryPath, lines.join('\n') + '\n\n', 'utf8')
+  } catch {}
+}
+
+function searchYoutubeViaYtDlp(query, count) {
   try {
     const out = execFileSync(
       ytDlpBin,
       ['--flat-playlist', '--dump-json', '--no-warnings', `ytsearch${count}:${query}`],
-      { encoding: 'utf8', timeout: 30000, maxBuffer: 25 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }
+      { encoding: 'utf8', timeout: 30000, maxBuffer: 25 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }
     )
-    return out
+    const items = out
       .trim()
       .split('\n')
       .filter(Boolean)
@@ -78,11 +89,15 @@ function searchYoutube(query, count) {
         duracao_seg: Number(item.duration || 0),
         data_publicacao: item.upload_date
           ? `${item.upload_date.slice(0, 4)}-${item.upload_date.slice(4, 6)}-${item.upload_date.slice(6, 8)}`
-          : null
+          : null,
+        fonte_metadados: 'yt-dlp-flat'
       }))
+    return { ok: true, source: 'yt-dlp', items }
   } catch (err) {
-    console.error(`Erro na busca "${query}": ${err.message}`)
-    return []
+    const stderrText = String(err?.stderr || '').trim().split('\n').slice(-2).join(' | ')
+    const reason = stderrText || err.message
+    console.error(`Erro na busca yt-dlp "${query}": ${reason}`)
+    return { ok: false, source: 'yt-dlp', reason, botBlocked: isBotBlockedError(reason), items: [] }
   }
 }
 
@@ -243,7 +258,10 @@ export async function runPendingQueue(db, options = {}) {
     tentativasLegenda: 0,
     promovidosTriagem: 0,
     reprovadosPorTranscricao: 0,
-    circuitBreaker429: false
+    errosExtracao: 0,
+    bloqueiosBot: 0,
+    circuitBreaker429: false,
+    circuitBreakerBot: false
   }
 
   // Passo 1: triagem de metadados e descrição em registros pendentes (sem risco de HTTP 429)
@@ -349,10 +367,12 @@ export async function runPendingQueue(db, options = {}) {
   ).slice(0, limit)
 
   let consecutive429 = 0
+  let consecutiveBot = 0
   for (const v of filaAtiva) {
     stats.tentativasLegenda++
     try {
       const full = await fetchFullFn(v.videoId)
+      consecutiveBot = 0
       if (full.rate_limited_429) {
         consecutive429++
         v.transcricao_status = 'falha_extracao'
@@ -411,7 +431,17 @@ export async function runPendingQueue(db, options = {}) {
       if (estadoFinal === 'REPROVADO') stats.reprovadosPorTranscricao++
       console.log(`   → ${v.videoId}: ${getEstadoMeta(estadoFinal).rotulo} (${evalRes.palavras_transcricao}w)`)
     } catch (err) {
+      stats.errosExtracao++
       console.error(`   → Erro em ${v.videoId}: ${err.message}`)
+      if (isBotBlockedError(err.message)) {
+        consecutiveBot++
+        stats.bloqueiosBot++
+        if (consecutiveBot >= 2) {
+          stats.circuitBreakerBot = true
+          console.log('🛑 Circuit-breaker anti-bot ativado após 2 bloqueios consecutivos do YouTube em yt-dlp.')
+          break
+        }
+      }
     }
     if (pauseMs > 0) await sleep(pauseMs)
   }
@@ -436,6 +466,10 @@ async function main() {
 
   const today = new Date().toISOString().slice(0, 10)
   const videosSnapshotBefore = JSON.stringify(db.videos || {})
+  const dedicatedYtKey = (process.env.YOUTUBE_API_KEY || '').trim()
+  const fallbackGeminiKey = (process.env.GEMINI_API_KEY || '').trim()
+  let activeYtApiKey = dedicatedYtKey || fallbackGeminiKey
+  let ytApiKeySource = dedicatedYtKey ? 'YOUTUBE_API_KEY' : fallbackGeminiKey ? 'GEMINI_API_KEY (fallback)' : 'nenhuma'
 
   if (processPending) {
     console.log(`Processando fila de vídeos EM_REVISAO (limit=${limitArg}, delay=${delayMs}ms, metadataOnly=${metadataOnly})...`)
@@ -456,10 +490,19 @@ async function main() {
     } else {
       console.log('ℹ️ Fila vazia ou sem alterações reais nos vídeos; arquivos preservados sem commit vazio:', JSON.stringify(qStats))
     }
+    if (qStats.circuitBreakerBot) {
+      console.log('::warning::YouTube bloqueou yt-dlp neste IP do GitHub Actions durante o enriquecimento de legendas (circuit-breaker ativado). Vídeos já aprovados continuam intactos.')
+    }
+    appendStepSummary([
+      '### 📋 Curadoria YouTube — Fila Incremental (`--process-pending`)',
+      `- **Banco alterado:** ${videosChanged ? 'Sim' : 'Não (sem commit vazio)'}`,
+      `- **Metadados avaliados:** ${qStats.avaliadosMeta} · **Tentativas de legenda:** ${qStats.tentativasLegenda}`,
+      `- **Promovidos:** ${qStats.promovidosTriagem} · **Reprovados:** ${qStats.reprovadosPorMeta + qStats.reprovadosPorTranscricao} · **Erros de extração:** ${qStats.errosExtracao} (bloqueios anti-bot: ${qStats.bloqueiosBot})`
+    ])
     process.exit(0)
   }
 
-  console.log(`Iniciando pipeline YouTube (per-query=${maxPerQuery}, focusGaps=${focusGaps}, yt-dlp=${ytDlpBin})...`)
+  console.log(`Iniciando pipeline YouTube (per-query=${maxPerQuery}, focusGaps=${focusGaps}, ytApi=${ytApiKeySource}, yt-dlp=${ytDlpBin})...`)
 
   const coberturaAtual = calcularCoberturaPorTema(db, config, today)
   const covByTopico = new Map(coberturaAtual.map((c) => [c.topico, c]))
@@ -476,7 +519,26 @@ async function main() {
 
   if (alvos.length === 0) {
     console.log('ℹ️ Todos os objetivos já atingiram as metas de cobertura (total e PT-BR). Nenhuma busca necessária.')
+    appendStepSummary([
+      '### 🔎 Curadoria YouTube — Descoberta (`--focus-gaps`)',
+      '- Todos os 13 objetivos já cumprem a meta mínima (`>= 3` vídeos totais e `>= 2` em Português).'
+    ])
     process.exit(0)
+  }
+
+  const runStats = {
+    fonteBusca: activeYtApiKey ? `YouTube Data API v3 (${ytApiKeySource})` : 'yt-dlp',
+    apiDesabilitadaMotivo: null,
+    buscasExecutadas: 0,
+    buscasComErro: 0,
+    candidatosUnicos: 0,
+    novosAdicionados: 0,
+    atualizados: 0,
+    errosMetadados: 0,
+    bloqueiosBot: 0,
+    descartadosIdioma: 0,
+    descartadosHype: 0,
+    descartadosAntigos: 0
   }
 
   const rawCandidates = []
@@ -484,8 +546,36 @@ async function main() {
 
   for (const { grupo, queries, somentePt } of alvos) {
     for (const query of queries) {
+      runStats.buscasExecutadas++
       console.log(`🔎 Pesquisando${somentePt ? ' [lacuna PT]' : ''}: "${query}"...`)
-      const found = searchYoutube(query, maxPerQuery)
+      let found = []
+      let apiWorked = false
+
+      if (activeYtApiKey) {
+        const apiRes = await searchYoutubeOfficialApi(query, maxPerQuery, activeYtApiKey, { somentePt })
+        if (apiRes.ok) {
+          found = apiRes.items
+          apiWorked = true
+        } else {
+          console.warn(`⚠️ YouTube Data API v3 indisponível (${apiRes.status}: ${apiRes.reason}). Usando fallback yt-dlp.`)
+          if (apiRes.accessNotConfigured || apiRes.status === 403 || apiRes.status === 400) {
+            runStats.apiDesabilitadaMotivo = `${apiRes.status}: ${apiRes.reason}`
+            runStats.fonteBusca = 'yt-dlp (fallback — YouTube Data API v3 não habilitada nesta chave)'
+            activeYtApiKey = ''
+          }
+        }
+      }
+
+      if (!apiWorked) {
+        const yRes = searchYoutubeViaYtDlp(query, maxPerQuery)
+        if (yRes.ok) {
+          found = yRes.items
+        } else {
+          runStats.buscasComErro++
+          if (yRes.botBlocked) runStats.bloqueiosBot++
+        }
+      }
+
       for (const item of found) {
         if (seen.has(item.videoId)) continue
         if (item.duracao_seg && (item.duracao_seg < minDur || item.duracao_seg > maxDur)) continue
@@ -504,9 +594,11 @@ async function main() {
   }
 
   const candidates = priorizarCandidatosDescoberta(rawCandidates, today)
+  runStats.candidatosUnicos = candidates.length
   console.log(`Total de candidatos únicos priorizados: ${candidates.length}`)
 
   let consecutive429 = 0
+  let consecutiveBotYtdlp = 0
 
   for (const cand of candidates) {
     const existing = db.videos[cand.videoId]
@@ -542,15 +634,29 @@ async function main() {
         }
       }
 
-      // Pré-triagem de metadados, idioma (PT/EN) e janela de 12 meses ANTES de baixar legenda
-      const meta = fetchYoutubeMetadataOnly(cand.videoId)
+      // Metadados: usa YouTube Data API v3 quando já veio na busca ou pela chave oficial; fallback yt-dlp com circuit-breaker
+      let meta
+      if (cand.fonte_metadados === 'youtube_data_api_v3') {
+        meta = cand
+      } else if (activeYtApiKey) {
+        meta = await fetchYoutubeMetadataOfficialApi(cand.videoId, activeYtApiKey)
+      } else {
+        if (consecutiveBotYtdlp >= 2) {
+          continue
+        }
+        meta = fetchYoutubeMetadataOnly(cand.videoId)
+        consecutiveBotYtdlp = 0
+      }
+
       const langNorm = String(meta.idioma_video || '').toLowerCase()
       if (langNorm && !langNorm.startsWith('pt') && !langNorm.startsWith('en')) {
+        runStats.descartadosIdioma++
         console.log(`⏭️  Idioma fora do escopo (${meta.idioma_video}): ${meta.titulo}`)
         continue
       }
       const isPtVideo = detectVideoLanguageBadge({ ...meta, query_origem: cand.query }).includes('PT')
       if (cand.somentePt && !isPtVideo) {
+        runStats.descartadosIdioma++
         console.log(`⏭️  Ignorado (buscando lacuna PT-BR): ${meta.titulo}`)
         continue
       }
@@ -559,16 +665,18 @@ async function main() {
       const detMeta = evaluateMetadataOnly(meta)
 
       if (detMeta.estado === 'REPROVADO') {
+        runStats.descartadosHype++
         console.log(`⛔ Descartado na pré-triagem de descrição: ${meta.titulo} (${detMeta.motivos[0]})`)
         continue
       }
       if (tipo === 'tutorial_operacional' && !jan.dentro_janela && !isOfficialOrEducationalChannel(meta.canal)) {
+        runStats.descartadosAntigos++
         console.log(`⏭️  Tutorial >12m ignorado na descoberta: ${meta.data_publicacao} — ${meta.titulo}`)
         continue
       }
 
       let full
-      if (consecutive429 >= 2 || metadataOnly) {
+      if (consecutive429 >= 2 || consecutiveBotYtdlp >= 2 || metadataOnly) {
         full = {
           ...meta,
           idioma_transcricao: meta.caption_pick?.track?.lang || null,
@@ -576,17 +684,42 @@ async function main() {
           transcricao_status: meta.has_captions ? 'aguardando_extracao' : 'legenda_indisponivel',
           erro_extracao: metadataOnly
             ? null
-            : 'Pausado por circuit-breaker HTTP 429 (aguardando fila incremental)',
+            : consecutiveBotYtdlp >= 2
+              ? 'Legenda ignorada por bloqueio anti-bot em yt-dlp (aprovado via metadados oficiais YouTube API v3)'
+              : 'Pausado por circuit-breaker HTTP 429 (aguardando fila incremental)',
           rate_limited_429: false,
           transcript: ''
         }
       } else {
-        full = await fetchYoutubeMetadataAndTranscript(cand.videoId)
-        if (full.rate_limited_429) {
-          consecutive429++
-          console.log(`⏳ HTTP 429 em ${cand.videoId} (${consecutive429}/2)`)
-        } else {
-          consecutive429 = 0
+        try {
+          full = await fetchYoutubeMetadataAndTranscript(cand.videoId)
+          if (full.rate_limited_429) {
+            consecutive429++
+            console.log(`⏳ HTTP 429 em ${cand.videoId} (${consecutive429}/2)`)
+          } else {
+            consecutive429 = 0
+          }
+          consecutiveBotYtdlp = 0
+        } catch (ytErr) {
+          // Se já temos metadados oficiais da YouTube Data API v3, NÃO descartamos o vídeo só porque o yt-dlp sofreu bloqueio anti-bot!
+          if (isBotBlockedError(ytErr.message)) {
+            consecutiveBotYtdlp++
+            runStats.bloqueiosBot++
+            console.warn(`⚠️ yt-dlp bloqueado ao extrair legenda de ${cand.videoId} (${consecutiveBotYtdlp}/2): usando metadados oficiais da API.`)
+          }
+          if (meta.fonte_metadados === 'youtube_data_api_v3') {
+            full = {
+              ...meta,
+              idioma_transcricao: null,
+              tipo_legenda: null,
+              transcricao_status: meta.has_captions ? 'aguardando_extracao' : 'legenda_indisponivel',
+              erro_extracao: `Legenda indisponível no runner (${ytErr.message.slice(0, 120)}); aprovado via YouTube Data API v3`,
+              rate_limited_429: false,
+              transcript: ''
+            }
+          } else {
+            throw ytErr
+          }
         }
       }
 
@@ -605,7 +738,12 @@ async function main() {
       const newHistEntry = {
         data: today,
         estado: estadoFinal,
-        metodo: useAi && aiRes?.executado ? 'triagem_deterministica_e_ia' : 'triagem_deterministica',
+        metodo:
+          full.fonte_metadados === 'youtube_data_api_v3' && !full.transcript
+            ? 'triagem_pratica_youtube_api_v3'
+            : useAi && aiRes?.executado
+              ? 'triagem_deterministica_e_ia'
+              : 'triagem_deterministica',
         palavras_transcricao: evalRes.palavras_transcricao,
         transcricao_status: full.transcricao_status,
         motivos: evalRes.motivos
@@ -646,18 +784,31 @@ async function main() {
         verificacao_atualidade: existing?.verificacao_atualidade || null,
         historico_decisoes: [...prevHist, newHistEntry]
       }
-      if (!existing && estadoFinal !== 'REPROVADO') {
-        ativosPorTopico.set(topicoId, (ativosPorTopico.get(topicoId) || 0) + 1)
-        if (isPtVideo) {
-          ptPorTopico.set(topicoId, (ptPorTopico.get(topicoId) || 0) + 1)
+      if (!existing) {
+        runStats.novosAdicionados++
+        if (estadoFinal !== 'REPROVADO') {
+          ativosPorTopico.set(topicoId, (ativosPorTopico.get(topicoId) || 0) + 1)
+          if (isPtVideo) {
+            ptPorTopico.set(topicoId, (ptPorTopico.get(topicoId) || 0) + 1)
+          }
         }
+      } else {
+        runStats.atualizados++
       }
       console.log(
         `   → ${getEstadoMeta(estadoFinal).rotulo} (${evalRes.palavras_transcricao}w · ${full.transcricao_status}) — ${full.titulo}`
       )
-      if (!metadataOnly && consecutive429 < 2 && delayMs > 0) await sleep(delayMs)
+      if (!metadataOnly && consecutive429 < 2 && consecutiveBotYtdlp < 2 && delayMs > 0) await sleep(delayMs)
     } catch (err) {
+      runStats.errosMetadados++
       console.error(`   → Erro ao inspecionar ${cand.videoId}: ${err.message}`)
+      if (isBotBlockedError(err.message)) {
+        consecutiveBotYtdlp++
+        runStats.bloqueiosBot++
+        if (consecutiveBotYtdlp >= 2) {
+          console.log('🛑 Circuit-breaker anti-bot ativado após 2 bloqueios consecutivos no yt-dlp.')
+        }
+      }
     }
   }
 
@@ -669,6 +820,25 @@ async function main() {
   } else {
     console.log('\nℹ️ Nenhuma alteração real no banco de vídeos; arquivos preservados sem commit vazio.')
   }
+
+  if (runStats.bloqueiosBot > 0 && runStats.novosAdicionados === 0) {
+    console.log(
+      '::warning::Descoberta bloqueada pelo anti-bot do YouTube no yt-dlp. Configure o secret YOUTUBE_API_KEY (YouTube Data API v3 gratuita) ou habilite a YouTube Data API v3 no projeto da GEMINI_API_KEY para buscar e aprovar vídeos PT-BR sem bloqueio.'
+    )
+  }
+
+  const cobFinal = calcularCoberturaPorTema(db, config, today)
+  const ptOk = cobFinal.filter((c) => c.faltamParaMetaPt === 0).length
+  appendStepSummary([
+    '### 🔎 Curadoria YouTube — Descoberta (`--focus-gaps`)',
+    `- **Fonte de busca/metadados:** ${runStats.fonteBusca}`,
+    ...(runStats.apiDesabilitadaMotivo ? [`- **Aviso API v3:** ${runStats.apiDesabilitadaMotivo}`] : []),
+    `- **Buscas executadas:** ${runStats.buscasExecutadas} (erros: ${runStats.buscasComErro}) · **Candidatos únicos:** ${runStats.candidatosUnicos}`,
+    `- **Novos adicionados:** ${runStats.novosAdicionados} · **Descartados (idioma/hype/antigos):** ${runStats.descartadosIdioma}/${runStats.descartadosHype}/${runStats.descartadosAntigos}`,
+    `- **Erros de metadados:** ${runStats.errosMetadados} (bloqueios anti-bot yt-dlp: ${runStats.bloqueiosBot})`,
+    `- **Cobertura PT-BR (meta >= 2):** ${ptOk}/${cobFinal.length} objetivos atingidos`,
+    `- **Banco alterado:** ${videosChanged ? 'Sim (commit será enviado)' : 'Não (sem commit vazio)'}`
+  ])
 
   const all = Object.values(db.videos)
   console.log(
