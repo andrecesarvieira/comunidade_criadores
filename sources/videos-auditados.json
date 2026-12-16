@@ -1,6 +1,6 @@
 {
   "meta": {
-    "atualizado_em": "2026-12-11",
+    "atualizado_em": "2026-12-16",
     "commit_referencia_revisao_32": "f8f6339",
     "esquema_estados": [
       "CONTEUDO_AUDITADO",
@@ -4141,6 +4141,448 @@
           "metodo": "triagem_deterministica",
           "palavras_transcricao": 0,
           "transcricao_status": "aguardando_extracao",
+          "motivos": [
+            "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+          ]
+        }
+      ]
+    },
+    "-hNRkw7cMKA": {
+      "videoId": "-hNRkw7cMKA",
+      "url": "https://www.youtube.com/watch?v=-hNRkw7cMKA",
+      "titulo": "Google Antigravity: guia completo para começar | Tutorial em português",
+      "canal": "Michela Galvão",
+      "secao": "06-vids-e-youtube",
+      "topico": "google-vids-workspace",
+      "tema": "Criar vídeos explicativos → Google Vids",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "como usar Google Vids tutorial portugues 2026",
+      "duracao_seg": 641,
+      "idioma_video": "pt-BR",
+      "data_publicacao": "2026-11-18",
+      "idioma_transcricao": null,
+      "tipo_legenda": null,
+      "transcricao_status": "legenda_indisponivel",
+      "erro_extracao": "Legenda indisponível no runner (ERROR: [youtube] -hNRkw7cMKA: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-); aprovado via YouTube Data API v3",
+      "palavras_transcricao": 0,
+      "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "estado_publico": "Referência aprovada",
+      "veredito": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-12-16",
+      "meta_triada_em": "2026-12-16",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-12-16",
+          "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+          "metodo": "triagem_pratica_youtube_api_v3",
+          "palavras_transcricao": 0,
+          "transcricao_status": "legenda_indisponivel",
+          "motivos": [
+            "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+          ]
+        }
+      ]
+    },
+    "r_1VdoUa2-g": {
+      "videoId": "r_1VdoUa2-g",
+      "url": "https://www.youtube.com/watch?v=r_1VdoUa2-g",
+      "titulo": "Como Usar o Gemini igual ao Claude Code (INSTALAÇÃO + PASSO A PASSO)",
+      "canal": "Lobo WP",
+      "secao": "08-labs-e-agentes",
+      "topico": "firebase-jules-antigravity-gemma",
+      "tema": "Apps, agentes e aberto → Firebase Studio, Jules, Antigravity e Gemma",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "como usar Google Antigravity Gemma IA portugues 2026",
+      "duracao_seg": 1020,
+      "idioma_video": "pt-BR",
+      "data_publicacao": "2026-11-13",
+      "idioma_transcricao": null,
+      "tipo_legenda": null,
+      "transcricao_status": "legenda_indisponivel",
+      "erro_extracao": "Legenda indisponível no runner (ERROR: [youtube] r_1VdoUa2-g: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-); aprovado via YouTube Data API v3",
+      "palavras_transcricao": 0,
+      "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "estado_publico": "Referência aprovada",
+      "veredito": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-12-16",
+      "meta_triada_em": "2026-12-16",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-12-16",
+          "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+          "metodo": "triagem_pratica_youtube_api_v3",
+          "palavras_transcricao": 0,
+          "transcricao_status": "legenda_indisponivel",
+          "motivos": [
+            "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+          ]
+        }
+      ]
+    },
+    "BHZZ4mN_NlU": {
+      "videoId": "BHZZ4mN_NlU",
+      "url": "https://www.youtube.com/watch?v=BHZZ4mN_NlU",
+      "titulo": "IA GRÁTIS do GOOGLE que cria MÚSICAS - CURSO COMPLETO GOOGLE FLOW MUSIC",
+      "canal": "Negócios em Mente",
+      "secao": "05-imagem-voz-e-musica",
+      "topico": "lyria-flow-music",
+      "tema": "Criar músicas e trilhas → Lyria, Flow Music e MusicFX",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "Google MusicFX tutorial criar musica IA gratis portugues",
+      "duracao_seg": 857,
+      "idioma_video": "pt-BR",
+      "data_publicacao": "2026-10-28",
+      "idioma_transcricao": null,
+      "tipo_legenda": null,
+      "transcricao_status": "legenda_indisponivel",
+      "erro_extracao": "Legenda ignorada por bloqueio anti-bot em yt-dlp (aprovado via metadados oficiais YouTube API v3)",
+      "palavras_transcricao": 0,
+      "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "estado_publico": "Referência aprovada",
+      "veredito": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [
+        "25% OFF"
+      ],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-12-16",
+      "meta_triada_em": "2026-12-16",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-12-16",
+          "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+          "metodo": "triagem_pratica_youtube_api_v3",
+          "palavras_transcricao": 0,
+          "transcricao_status": "legenda_indisponivel",
+          "motivos": [
+            "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+          ]
+        }
+      ]
+    },
+    "HQFkyIQ4iPI": {
+      "videoId": "HQFkyIQ4iPI",
+      "url": "https://www.youtube.com/watch?v=HQFkyIQ4iPI",
+      "titulo": "Aprenda GEMINI NOTEBOOK do ZERO: Guia Completo e Atualizado",
+      "canal": "Karine Lago",
+      "secao": "03-notebooklm",
+      "topico": "notebooklm-fontes-overviews",
+      "tema": "Pesquisar fontes e criar podcasts/vídeos → NotebookLM",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "NotebookLM tutorial completo portugues 2026",
+      "duracao_seg": 1062,
+      "idioma_video": "pt",
+      "data_publicacao": "2026-10-14",
+      "idioma_transcricao": null,
+      "tipo_legenda": null,
+      "transcricao_status": "legenda_indisponivel",
+      "erro_extracao": "Legenda ignorada por bloqueio anti-bot em yt-dlp (aprovado via metadados oficiais YouTube API v3)",
+      "palavras_transcricao": 0,
+      "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "estado_publico": "Referência aprovada",
+      "veredito": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-12-16",
+      "meta_triada_em": "2026-12-16",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-12-16",
+          "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+          "metodo": "triagem_pratica_youtube_api_v3",
+          "palavras_transcricao": 0,
+          "transcricao_status": "legenda_indisponivel",
+          "motivos": [
+            "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+          ]
+        }
+      ]
+    },
+    "h0gkIpo64Yw": {
+      "videoId": "h0gkIpo64Yw",
+      "url": "https://www.youtube.com/watch?v=h0gkIpo64Yw",
+      "titulo": "Como migrar Gems para Skills no Gemini | Passo a passo",
+      "canal": "Circle Leaders",
+      "secao": "02-gemini-e-workspace",
+      "topico": "gems-canvas-live",
+      "tema": "Usar Gemini no dia a dia → Gemini App, Gems, Canvas e Workspace",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "como criar Gem no Gemini tutorial completo portugues 2026",
+      "duracao_seg": 738,
+      "idioma_video": "pt-BR",
+      "data_publicacao": "2026-10-07",
+      "idioma_transcricao": null,
+      "tipo_legenda": null,
+      "transcricao_status": "legenda_indisponivel",
+      "erro_extracao": "Legenda ignorada por bloqueio anti-bot em yt-dlp (aprovado via metadados oficiais YouTube API v3)",
+      "palavras_transcricao": 0,
+      "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "estado_publico": "Referência aprovada",
+      "veredito": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-12-16",
+      "meta_triada_em": "2026-12-16",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-12-16",
+          "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+          "metodo": "triagem_pratica_youtube_api_v3",
+          "palavras_transcricao": 0,
+          "transcricao_status": "legenda_indisponivel",
+          "motivos": [
+            "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+          ]
+        }
+      ]
+    },
+    "PSAw-CvSnW0": {
+      "videoId": "PSAw-CvSnW0",
+      "url": "https://www.youtube.com/watch?v=PSAw-CvSnW0",
+      "titulo": "Google AI Studio 2.0: do Zero ao App Publicado na Internet",
+      "canal": "Chiara Costa - Crie com IA",
+      "secao": "07-ai-studio-api-e-gemma",
+      "topico": "google-ai-studio-api",
+      "tema": "Laboratório técnico e API → Google AI Studio e Gemini API",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "como usar Google AI Studio gratis tutorial completo portugues 2026",
+      "duracao_seg": 854,
+      "idioma_video": "pt-BR",
+      "data_publicacao": "2026-06-25",
+      "idioma_transcricao": null,
+      "tipo_legenda": null,
+      "transcricao_status": "legenda_indisponivel",
+      "erro_extracao": "Legenda ignorada por bloqueio anti-bot em yt-dlp (aprovado via metadados oficiais YouTube API v3)",
+      "palavras_transcricao": 0,
+      "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "estado_publico": "Referência aprovada",
+      "veredito": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+      ],
+      "links_checkout": [
+        "https://www.skool.com/@vibe-coding-na-pratica-3599"
+      ],
+      "links_afiliado": [
+        "https://www.testsprite.com/?via=chiara",
+        "https://www.hostg.xyz/SHJgA"
+      ],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-12-16",
+      "meta_triada_em": "2026-12-16",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-12-16",
+          "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+          "metodo": "triagem_pratica_youtube_api_v3",
+          "palavras_transcricao": 0,
+          "transcricao_status": "legenda_indisponivel",
+          "motivos": [
+            "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+          ]
+        }
+      ]
+    },
+    "4YWI_B2XWBg": {
+      "videoId": "4YWI_B2XWBg",
+      "url": "https://www.youtube.com/watch?v=4YWI_B2XWBg",
+      "titulo": "Google MusicFX A IA que Cria Música de Graça!",
+      "canal": "Dj Cleverson Guaruja",
+      "secao": "05-imagem-voz-e-musica",
+      "topico": "lyria-flow-music",
+      "tema": "Criar músicas e trilhas → Lyria, Flow Music e MusicFX",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "Google MusicFX tutorial criar musica IA gratis portugues",
+      "duracao_seg": 612,
+      "idioma_video": "pt-BR",
+      "data_publicacao": "2026-06-23",
+      "idioma_transcricao": null,
+      "tipo_legenda": null,
+      "transcricao_status": "legenda_indisponivel",
+      "erro_extracao": "Legenda ignorada por bloqueio anti-bot em yt-dlp (aprovado via metadados oficiais YouTube API v3)",
+      "palavras_transcricao": 0,
+      "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "estado_publico": "Referência aprovada",
+      "veredito": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [
+        "https://meli.la/2BrSjwa"
+      ],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-12-16",
+      "meta_triada_em": "2026-12-16",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-12-16",
+          "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+          "metodo": "triagem_pratica_youtube_api_v3",
+          "palavras_transcricao": 0,
+          "transcricao_status": "legenda_indisponivel",
+          "motivos": [
+            "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+          ]
+        }
+      ]
+    },
+    "iuFlT35PW-U": {
+      "videoId": "iuFlT35PW-U",
+      "url": "https://www.youtube.com/watch?v=iuFlT35PW-U",
+      "titulo": "✨ Crie um App com Google AI Studio e Publique de Verdade!",
+      "canal": "Onde eu Clico",
+      "secao": "08-labs-e-agentes",
+      "topico": "firebase-jules-antigravity-gemma",
+      "tema": "Apps, agentes e aberto → Firebase Studio, Jules, Antigravity e Gemma",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "como usar Firebase Studio criar apps com IA portugues 2026",
+      "duracao_seg": 315,
+      "idioma_video": "pt-BR",
+      "data_publicacao": "2026-04-14",
+      "idioma_transcricao": null,
+      "tipo_legenda": null,
+      "transcricao_status": "legenda_indisponivel",
+      "erro_extracao": "Legenda ignorada por bloqueio anti-bot em yt-dlp (aprovado via metadados oficiais YouTube API v3)",
+      "palavras_transcricao": 0,
+      "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "estado_publico": "Referência aprovada",
+      "veredito": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [
+        "https://www.hostg.xyz/SHJFm",
+        "https://amzn.to/3ZoffaX",
+        "https://amzn.to/4afOOYX",
+        "https://amzn.to/414BML6",
+        "https://amzn.to/497xRzk",
+        "https://amzn.to/3C7r2BM",
+        "https://amzn.to/40xBjjZ"
+      ],
+      "sinais_venda_curso": [
+        "10% OFF"
+      ],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-12-16",
+      "meta_triada_em": "2026-12-16",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-12-16",
+          "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+          "metodo": "triagem_pratica_youtube_api_v3",
+          "palavras_transcricao": 0,
+          "transcricao_status": "legenda_indisponivel",
+          "motivos": [
+            "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+          ]
+        }
+      ]
+    },
+    "HuGYy8oGyDM": {
+      "videoId": "HuGYy8oGyDM",
+      "url": "https://www.youtube.com/watch?v=HuGYy8oGyDM",
+      "titulo": "Vibe Design: O Google Stitch agora faz isso e É ABSURDO (veja tudo que mudou)",
+      "canal": "Matheus Battisti - Hora de Codar",
+      "secao": "08-labs-e-agentes",
+      "topico": "google-labs-opal-pomelli",
+      "tema": "Mini-apps e design sem código → Opal, Pomelli e Stitch",
+      "tipo_conteudo": "tutorial_operacional",
+      "query_origem": "Google Labs Opal Stitch tutorial portugues",
+      "duracao_seg": 917,
+      "idioma_video": "pt",
+      "data_publicacao": "2026-03-19",
+      "idioma_transcricao": null,
+      "tipo_legenda": null,
+      "transcricao_status": "legenda_indisponivel",
+      "erro_extracao": "Legenda ignorada por bloqueio anti-bot em yt-dlp (aprovado via metadados oficiais YouTube API v3)",
+      "palavras_transcricao": 0,
+      "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "estado_publico": "Referência aprovada",
+      "veredito": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+      "origem_decisao": "triagem_automatica",
+      "motivos": [
+        "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
+      ],
+      "links_checkout": [],
+      "links_afiliado": [],
+      "sinais_venda_curso": [],
+      "sinais_promessa_irreal": [],
+      "analise_semantica_ia": null,
+      "resumo_ia": null,
+      "auditado_em": "2026-12-16",
+      "meta_triada_em": "2026-12-16",
+      "verificacao_atualidade": null,
+      "historico_decisoes": [
+        {
+          "data": "2026-12-16",
+          "estado": "TRIAGEM_AUTOMATICA_CONCLUIDA",
+          "metodo": "triagem_pratica_youtube_api_v3",
+          "palavras_transcricao": 0,
+          "transcricao_status": "legenda_indisponivel",
           "motivos": [
             "Referência prática aprovada para consulta com base nos metadados e descrição do vídeo."
           ]
