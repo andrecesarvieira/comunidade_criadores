@@ -138,8 +138,8 @@ export const ACADEMY_TRACKS: AcademyTrack[] = [
     duration: '55 min',
     cost: 'Grátis (50 créd./dia)',
     description:
-      'Monte vídeos curtos do zero: roteiro em 4 cenas, mesmo personagem em todos os planos no Whisk, cenas no Veo, narração em português e trilha no Lyria.',
-    outcome: 'Você produz uma sequência pronta (20s–40s) com personagem consistente, movimento controlado, voz natural e música original.',
+      'Monte desde clipes curtos até vídeos multi-cenas de 60s: roteiro de cenas, consistência no Whisk, Flow Agent (Deep Thinking + edição cirúrgica), Omni Extend, narração e trilhas no Lyria.',
+    outcome: 'Você produz sequências prontas (até 60s) com personagem consistente, movimento controlado, voz natural, motion graphics e trilha original.',
     lessons: [
       {
         id: 'flow-1',
@@ -182,20 +182,20 @@ export const ACADEMY_TRACKS: AcademyTrack[] = [
       {
         id: 'flow-3',
         number: 3,
-        title: 'Conectar cenas e dirigir câmera no Scene Builder',
+        title: 'Vídeos longos até 60s no Flow Agent, Omni Extend e Scene Builder',
         duration: '15 min',
-        tool: 'Scene Builder + Veo',
+        tool: 'Flow Agent + Scene Builder',
         toolUrl: 'https://labs.google/flow',
-        toolActionLabel: 'Abrir Scene Builder',
-        costTag: 'Grátis · 50 créd./dia',
+        toolActionLabel: 'Abrir Google Flow Agent',
+        costTag: 'Chat Agent = 0 créd.',
         summary:
-          'Continue uma cena a partir do último quadro ou defina início e fim exatos usando comandos simples de câmera que o Veo obedece bem.',
+          'Use o Flow Agent (Standard / Deep Thinking) para planejar vídeos multi-cenas de até 60s, fazer edição cirúrgica sem regerar tudo e estender cenas com Omni Extend.',
         guideSlug: '04-google-flow-e-video/scene-builder-flow-agent-e-veo',
         videoIds: ['Qg0VG_qqxww'],
         checklist: [
-          'Use apenas 1 movimento de câmera claro por clipe (ex.: aproximação lenta)',
-          'Teste "Primeiro e Último Frame" para ligar uma imagem inicial a uma final',
-          'Peça ajuda ao Flow Agent para corrigir cenas que ficaram estranhas'
+          'Ative "Agent" no prompt do Flow e aprove o plano de cenas antes de gerar vídeo (chat = 0 créditos)',
+          'Use edição cirúrgica (arraste 1 clipe ao Agent) para ajustar só um plano, texto ou voz sem refazer tudo',
+          'Use Omni Extend (com até 3 referências) ou Jump To no Scene Builder para ampliar sequências contínuas'
         ]
       },
       {

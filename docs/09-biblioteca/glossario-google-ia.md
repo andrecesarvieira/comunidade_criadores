@@ -1,7 +1,7 @@
 ---
 title: Glossário Google IA (A–Z)
 description: "Termos essenciais do universo IA do Google (Gemini, Flow, Veo, Whisk, Nano Banana, Lyria, NotebookLM, SynthID, Gemma, Opal, Pomelli, Antigravity) explicados em português simples."
-ultima_revisao: 2026-12-10
+ultima_revisao: 2026-12-16
 tags: [glossario, termos, google-ia, gemini, flow, veo, whisk, synthid, gemma]
 ---
 
@@ -21,7 +21,7 @@ Tradução direta dos termos, produtos e siglas que aparecem nos guias da **Comu
 - **Context Caching:** recurso da Gemini API que guarda um prefixo fixo reutilizado em várias chamadas seguidas cobrando uma fração do preço de entrada.
 - **Deep Research:** modo agêntico do Gemini que pesquisa dezenas de páginas em etapas e entrega um relatório completo com fontes citadas.
 - **Firebase Studio:** ambiente de desenvolvimento na nuvem do Google com Gemini integrado para criar e publicar aplicativos web e mobile.
-- **Flow Agent:** assistente alimentado pelo Gemini dentro do Google Flow que ajuda a planejar cenas, prompts e sequências.
+- **Flow Agent:** assistente agêntico do Google Flow (modos *Standard* e *Deep Thinking*) que planeja, gera, narra, sonoriza (Lyria) e edita vídeos multi-cenas de até 60 segundos em um único chat — com edição cirúrgica, histórico de versões, motion graphics/logotipos e organização em *Collections* (conversar no chat não gasta créditos do Flow).
 - **Flow Music:** estúdio musical ligado ao Google Flow baseado na família Lyria, capaz de gerar faixas completas e separar *stems*.
 - **Free Tier vs. Paid Tier (AI Studio):** no Free Tier (gratuito) há limite de requisições e seus dados podem ajudar a melhorar produtos do Google; no Paid Tier (pago por uso) há privacidade comercial garantida.
 
@@ -47,6 +47,7 @@ Tradução direta dos termos, produtos e siglas que aparecem nos guias da **Comu
 
 - **Nano Banana 3:** modelo de geração e edição granular de imagens integrado ao app Gemini (*Select, Erase, Restyle, Resize* e estilos salvos).
 - **NotebookLM:** assistente de pesquisa do Google ancorado exclusivamente nas fontes que você carrega (PDFs, links, Docs e vídeos do YouTube).
+- **Omni Extend:** recurso do Google Flow Web (Omni Flash 1.2, nos planos Plus, Pro e Ultra) que prolonga um clipe existente a partir dos últimos frames, aceitando texto de continuação e até 3 imagens de referência (*Ingredients*) para manter continuidade.
 - **Opal:** ferramenta do Google Labs para montar e compartilhar mini-apps e cadeias de prompts usando linguagem natural, sem programar.
 - **Pomelli:** ferramenta de IA do Google Labs voltada a pequenos negócios para gerar campanhas e peças visuais alinhadas ao DNA da marca.
 - **Scene Builder:** linha do tempo integrada ao Google Flow para estender cenas, ligar primeiro e último frame e montar sequências contínuas.

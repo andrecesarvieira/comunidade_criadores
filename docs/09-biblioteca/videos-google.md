@@ -31,7 +31,7 @@ Os vídeos são mantidos na fonte única `sources/videos-auditados.json` pelo sc
 - **Atualidade (janela móvel de 12 meses):** tutoriais de interfaces e ferramentas priorizam vídeos publicados nos últimos 12 meses; aulas de **fundamentos duradouros** permanecem disponíveis independentemente do ano quando sua validade está documentada.
 
 <details>
-<summary>Ver metas de cobertura por objetivo e ferramenta (13/13 com 3+ vídeos · 13/13 com 2+ em PT)</summary>
+<summary>Ver metas de cobertura por objetivo e ferramenta (13/13 com 3+ vídeos · 12/13 com 2+ em PT)</summary>
 
 | Objetivo → Ferramenta | Meta | ✅ Auditoria detalhada | 📚 Referências aprovadas | 🇧🇷 Em Português | Total disponível | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -42,12 +42,12 @@ Os vídeos são mantidos na fonte única `sources/videos-auditados.json` pelo sc
 | Criar capas e consistência visual → Nano Banana 3 e Whisk | 3 (2 PT) | 0 | 5 | 3 | **5** | ✅ Meta atingida |
 | Narração por IA (voz sintética) → Google AI Studio TTS | 3 (2 PT) | 0 | 6 | 4 | **6** | ✅ Meta atingida |
 | Criar músicas e trilhas → Lyria, Flow Music e MusicFX | 3 (2 PT) | 0 | 7 | 2 | **7** | ✅ Meta atingida |
-| Criar vídeos explicativos → Google Vids | 3 (2 PT) | 0 | 6 | 2 | **6** | ✅ Meta atingida |
+| Criar vídeos explicativos → Google Vids | 3 (2 PT) | 0 | 5 | 1 | **5** | ✅ Meta total (falta 1 PT) |
 | Editar e legendar no celular → YouTube Create | 3 (2 PT) | 0 | 5 | 2 | **5** | ✅ Meta atingida |
 | Crescer e monetizar no YouTube → Ask Studio, Teste A/B e YPP | 3 (2 PT) | 1 | 11 | 2 | **12** | ✅ Meta atingida |
 | Laboratório técnico e API → Google AI Studio e Gemini API | 3 (2 PT) | 0 | 7 | 2 | **7** | ✅ Meta atingida |
 | Mini-apps e design sem código → Opal, Pomelli e Stitch | 3 (2 PT) | 0 | 6 | 2 | **6** | ✅ Meta atingida |
-| Apps, agentes e aberto → Firebase Studio, Jules, Antigravity e Gemma | 3 (2 PT) | 0 | 7 | 2 | **7** | ✅ Meta atingida |
+| Apps, agentes e aberto → Firebase Studio, Jules, Antigravity e Gemma | 3 (2 PT) | 0 | 8 | 3 | **8** | ✅ Meta atingida |
 
 </details>
 

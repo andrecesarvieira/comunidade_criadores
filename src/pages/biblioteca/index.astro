@@ -56,7 +56,7 @@ for (const [id, v] of Object.entries(videosMap)) {
 
 <BaseLayout
   title="Biblioteca — Vídeos, Prompts, Templates e Glossário"
-  description="73 vídeos com prévia e filtro por assunto, 10 prompts prontos com campos destacados, 8 templates copiáveis em 1 clique e glossário simples."
+  description={`${catalog.resumo.disponiveisConsulta} vídeos com prévia e filtro por assunto, ${prompts.length} prompts prontos com campos destacados, ${downloads.length} templates copiáveis em 1 clique e glossário simples.`}
   activeNav="biblioteca"
 >
   <div class="mx-auto max-w-6xl px-4 sm:px-6 py-7 sm:py-10 space-y-6">

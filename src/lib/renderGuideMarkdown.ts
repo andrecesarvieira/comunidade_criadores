@@ -276,7 +276,7 @@ export function renderGuideMarkdown(markdown: string): string {
       `<div class="not-prose my-6 rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/40 p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div class="text-apoio font-bold uppercase tracking-wide text-blue-700 dark:text-blue-400">Catálogo de Vídeos Curados</div>
-          <p class="mt-1 text-corpo font-semibold text-slate-900 dark:text-slate-100">Filtre todos os 73 vídeos Google IA por etapa, objetivo e idioma (PT/EN).</p>
+          <p class="mt-1 text-corpo font-semibold text-slate-900 dark:text-slate-100">Filtre todos os vídeos Google IA por etapa, objetivo e idioma (PT/EN).</p>
         </div>
         <a href="${withBase('/biblioteca/?aba=videos')}" class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-apoio font-semibold !text-white !no-underline">Abrir Catálogo de Vídeos →</a>
       </div>`

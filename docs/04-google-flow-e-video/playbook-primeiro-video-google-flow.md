@@ -1,7 +1,7 @@
 ---
 title: "Playbook: Criar Seu Primeiro Vídeo no Google Flow (6 Etapas)"
 description: "Passo a passo completo para planejar, travar o visual no Whisk, gerar cenas com áudio nativo no Veo e montar seu primeiro mini-vídeo no Google Flow usando créditos gratuitos ou planos Google AI."
-ultima_revisao: 2026-12-10
+ultima_revisao: 2026-12-16
 pageClass: guia-com-etapas
 tags: [google-flow, veo, whisk, playbook, scene-builder, video-ia, passo-a-passo]
 ---
@@ -68,13 +68,13 @@ Abra `labs.google/flow`, crie um novo projeto e monte o primeiro clipe usando **
 - Descreva **1 movimento de câmera por clipe** (ex.: *"travelling lento para a direita, iluminação natural de fim de tarde, som ambiente suave de chuva na janela"*).
 - Confira o orçamento de créditos exibido na tela antes de clicar em gerar.
 
-## Etapa 4 — Conectar as cenas no Scene Builder (10 min) {#etapa-4}
+## Etapa 4 — Conectar e estender cenas (Scene Builder, Omni Extend e Flow Agent) (10 min) {#etapa-4}
 
-Com a primeira cena aprovada, abra o **Scene Builder** no Google Flow:
+Com a primeira cena aprovada, transforme clipes soltos em um vídeo contínuo usando o trio oficial do Google Flow (no navegador desktop):
 
-- Use **Extensão de cena** para continuar o movimento a partir do último frame sem cortes bruscos.
-- Ou use **Primeiro e último frame** (*Frames to Video*) quando você quiser garantir exatamente onde o movimento começa e onde termina.
-- Peça ajuda ao **Flow Agent** (powered by Gemini) para sugerir transições coerentes entre um plano e o seguinte.
+- **Omni Extend (*Extend*, Plus/Pro/Ultra com Omni Flash 1.2):** clique em **Extend** no clipe, escolha a duração extra, descreva a continuação e anexe **até 3 imagens de referência (*Ingredients*)** para continuar a ação sem mudar rosto ou cenário.
+- **Scene Builder:** organize a sequência na linha do tempo, apare sobras pelas alças (*trim*), use **Jump To** para levar o personagem a outro ambiente ou **Primeiro e último frame** (*Frames to Video*) para transições exatas.
+- **Flow Agent (modos *Standard* e *Deep Thinking*):** ative **Agent** na caixa de prompt para planejar *shot lists* sem gastar créditos (0 créditos no chat!), organizar takes aprovados em **Coleções** ou fazer **edição cirúrgica** (arrastando 1 clipe específico para corrigir sem regerar tudo). No acesso antecipado do **Google AI Ultra**, o Flow Agent já coordena **vídeos multi-cenas completos de até 60 segundos** com motion graphics, logotipo animado, narração e trilha sincronizada no Lyria — veja o guia completo em [Flow Agent para Vídeos Longos, Scene Builder e Omni Extend](/04-google-flow-e-video/scene-builder-flow-agent-e-veo).
 
 ## Etapa 5 — Conferir áudio nativo, narração e trilha (5 min) {#etapa-5}
 
@@ -85,7 +85,8 @@ Os modelos recentes do Veo/Omni geram **áudio sincronizado nativamente** (ambie
 
 ## Etapa 6 — Exportar e publicar com transparência (5 min) {#etapa-6}
 
-- Só faça upscale para **1080p ou 4K** nas cenas que realmente entraram na montagem final (economiza créditos).
+- Só faça upscale para **1080p ou 4K** nas cenas aprovadas na montagem final (economiza créditos) e exporte no formato certo (**16:9** YouTube horizontal, **9:16** Shorts/Reels ou **1:1** quadrado).
+- Lembre do horário de pico no plano gratuito (50 créditos/dia): entre ~11h e 14h de Brasília (14h–17h UTC), a geração de vídeo pode ser limitada para contas gratuitas, enquanto imagens e planejamento no Flow Agent continuam disponíveis.
 - Todo vídeo exportado pelo Google Flow carrega **SynthID** embutido. Ao publicar no YouTube cenas realistas criadas com IA, marque corretamente a opção de conteúdo alterado/sintético seguindo [Políticas YPP e selo de IA](/06-vids-e-youtube/politicas-youtube-ia-e-monetizacao).
 
 ## Mapa visual do fluxo completo

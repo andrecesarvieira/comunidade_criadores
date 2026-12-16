@@ -1,7 +1,7 @@
 ---
 title: Prompts e Gems Prontos para o Universo IA Google
-description: "10 prompts e instruções de Gems prontos para copiar e adaptar no Gemini, Google Flow, Whisk, Nano Banana 3, NotebookLM, Google AI Studio TTS, Lyria e Ask Studio."
-ultima_revisao: 2026-12-10
+description: "11 prompts e instruções de Gems prontos para copiar e adaptar no Gemini, Google Flow Agent (vídeos longos até 60s), Whisk, Nano Banana 3, NotebookLM, Google AI Studio TTS, Lyria e Ask Studio."
+ultima_revisao: 2026-12-16
 tags: [prompts, gems, gemini, flow, whisk, nano-banana, notebooklm, tts, lyria]
 ---
 
@@ -100,4 +100,21 @@ Analise o vídeo anexado e entregue:
 1. Lista de capítulos com minutagem no formato 00:00 para colar na descrição do YouTube.
 2. Os 3 trechos de 35 a 50 segundos mais autossuficientes para cortar como Shorts no YouTube Create.
 3. 2 pontos onde o ritmo ficou lento ou repetitivo e como melhorar no próximo vídeo.
+```
+
+## 11. Direção de Vídeo Longo (até 60s) no Google Flow Agent (*Deep Thinking*)
+
+```text
+Atue como diretor de vídeo no Google Flow para um vídeo multi-cenas de [DURAÇÃO: 30 A 60 SEGUNDOS] no formato [16:9 / 9:16 / 1:1].
+
+Objetivo do vídeo: [DESCREVA O TEMA E A MENSAGEM CENTRAL EM 2 FRASES].
+Público e tom: [EX.: INICIANTES NO BRASIL, TOM CLARO, DIRETO E ACOLHEDOR].
+Ativos anexados (Ingredients): [DESCREVA PERSONAGEM, PRODUTO OU LOGOTIPO ANEXADO].
+
+IMPORTANTE — Fase 1 (NÃO gere vídeo ainda):
+1. Monte o plano de cenas (shot list) dividido em blocos de 4s a 8s, indicando enquadramento, 1 movimento de câmera simples por plano e onde entrarão cartelas de texto ou motion graphics.
+2. Escreva a narração em português do Brasil sincronizada ao tempo de cada corte.
+3. Sugira o estilo da trilha instrumental (Lyria) para acompanhar o ritmo sem competir com a voz.
+
+Aguarde minha aprovação do roteiro e da lista de planos antes de gerar a mídia.
 ```

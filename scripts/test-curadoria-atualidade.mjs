@@ -16,7 +16,8 @@ import {
   priorizarCandidatosDescoberta,
   resolverTopicoVideo,
   resumirBancoVideos,
-  selecionarAlvosDescoberta
+  selecionarAlvosDescoberta,
+  videoCorrespondeAoGrupo
 } from './lib/curadoria-youtube.mjs'
 import { generateDocsPage, runPendingQueue } from './pipeline-youtube.mjs'
 
@@ -652,4 +653,20 @@ test('YouTube Data API v3: parse de duração ISO-8601, detecção anti-bot e ci
   assert.equal(stats.circuitBreakerBot, true)
   assert.equal(stats.bloqueiosBot, 2)
   assert.equal(called.length, 2, 'Deve interromper após 2 bloqueios anti-bot sem tentar o 3º vídeo')
+
+  assert.equal(
+    videoCorrespondeAoGrupo(
+      { titulo: 'Google Antigravity: guia completo em português', descricao: 'IDE com agentes Google' },
+      { keywords: ['google vids', 'vids workspace'] }
+    ),
+    false,
+    'Vídeo de Google Antigravity não deve entrar em google-vids-workspace'
+  )
+  assert.equal(
+    videoCorrespondeAoGrupo(
+      { titulo: 'Como usar Google Vids no Workspace', descricao: 'Tutorial completo' },
+      { keywords: ['google vids', 'vids workspace'] }
+    ),
+    true
+  )
 })

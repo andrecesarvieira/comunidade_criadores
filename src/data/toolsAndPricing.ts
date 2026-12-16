@@ -87,16 +87,16 @@ export const GOOGLE_TOOLS: GoogleToolCard[] = [
     category: 'video',
     categoryLabel: 'Vídeo & Cinema',
     free: true,
-    name: 'Google Flow (Veo + Whisk + Scene Builder)',
+    name: 'Google Flow (Flow Agent 60s + Veo + Whisk + Omni Extend)',
     url: 'https://labs.google/flow',
-    whereToOpen: 'labs.google/flow (navegador)',
+    whereToOpen: 'flow.google · labs.google/flow (desktop)',
     layer: 'Google Labs / Flow',
     minPlan: 'Gratuito (50 créd./dia)',
-    costAndLimits: 'Gratuito: 50 créditos/dia (Lite/Flash) · Plus: +~200/mês · Pro: +~1.000/mês · Ultra: 10.000+ e 4K.',
-    bestFor: 'Estúdio audiovisual completo: clipes de 4s–8s com áudio nativo, controle de câmera, extensão e consistência no Whisk.',
-    caveat: 'Alta resolução (1080p/4K) consome créditos rápido — valide primeiro em imagem e 720p.',
-    guideSlug: '04-google-flow-e-video/playbook-primeiro-video-google-flow',
-    guideLabel: 'Playbook 6 etapas Flow'
+    costAndLimits: 'Chat do Flow Agent = 0 créditos (limite diário por plano). Gratuito: 50 créd./dia · Plus/Pro: Omni Extend (Omni Flash 1.2) + 200–1.000 créd./mês · Ultra: 10.000+ créd., 4K e acesso antecipado ao Flow Agent 60s (Deep Thinking).',
+    bestFor: 'Produzir desde clipes curtos até vídeos multi-cenas de 60s com motion graphics/logos, narração, trilha Lyria sincronizada, edição cirúrgica, histórico de versões e exportação 16:9, 9:16 ou 1:1.',
+    caveat: 'No plano gratuito, o vídeo pode ter limite no horário de pico (~11h–14h BRT); planeje tudo no chat do Agent antes de gerar mídia.',
+    guideSlug: '04-google-flow-e-video/scene-builder-flow-agent-e-veo',
+    guideLabel: 'Guia Flow Agent (60s)'
   },
   {
     id: 'google-vids',

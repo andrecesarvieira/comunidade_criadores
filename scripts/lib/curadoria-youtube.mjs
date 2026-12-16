@@ -911,6 +911,28 @@ export function isPortugueseQuery(query) {
 }
 
 /**
+ * Verifica se o vídeo (título/descrição) realmente menciona ao menos uma palavra-chave
+ * do tópico alvo — evita que ruído da busca do YouTube (ex.: vídeo de Antigravity numa busca de Google Vids)
+ * seja salvo no tópico errado.
+ */
+export function videoCorrespondeAoGrupo(video, grupo) {
+  const keywords = Array.isArray(grupo?.keywords) ? grupo.keywords : []
+  if (keywords.length === 0) return true
+  const hay = `${video?.titulo || ''} ${(video?.descricao || '').slice(0, 600)}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+  return keywords.some((kw) => {
+    const clean = String(kw || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim()
+    return clean.length >= 2 && hay.includes(clean)
+  })
+}
+
+/**
  * Seleciona quais grupos e queries devem rodar na descoberta.
  * Em modo focusGaps:
  * - Se o tópico tem < meta total (3): roda todas as queries (PT + EN).

@@ -25,7 +25,8 @@ import {
   resumirBancoVideos,
   runOptionalSemanticAudit,
   searchYoutubeOfficialApi,
-  selecionarAlvosDescoberta
+  selecionarAlvosDescoberta,
+  videoCorrespondeAoGrupo
 } from './lib/curadoria-youtube.mjs'
 
 const args = process.argv.slice(2)
@@ -585,6 +586,7 @@ async function main() {
           secao: grupo.secao,
           topico: grupo.topico || grupo.secao,
           tema: grupo.tema,
+          grupoKeywords: grupo.keywords || [],
           somentePt,
           tipo_conteudo: grupo.tipo_conteudo || inferTipoConteudo({ ...item, tema: grupo.tema, query_origem: query }),
           query
@@ -658,6 +660,10 @@ async function main() {
       if (cand.somentePt && !isPtVideo) {
         runStats.descartadosIdioma++
         console.log(`⏭️  Ignorado (buscando lacuna PT-BR): ${meta.titulo}`)
+        continue
+      }
+      if (!videoCorrespondeAoGrupo(meta, { keywords: cand.grupoKeywords })) {
+        console.log(`⏭️  Fora do tema "${cand.topico}" (nenhuma keyword encontrada): ${meta.titulo}`)
         continue
       }
       const tipo = existing?.tipo_conteudo || cand.tipo_conteudo || inferTipoConteudo(meta)
